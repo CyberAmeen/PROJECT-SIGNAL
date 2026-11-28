@@ -2,12 +2,12 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-Phase 1 shipped (PR: emoji purge + Decks). Next: PHASE 2 Vault entrance reborn (WebGL). Wake-ups scheduled hourly through 2026-11-29T04:05Z — add more before they run out.
+Phases 1–2 shipped. Next: PHASE 3 Beef Up — start with Atlas +50 world hubs (research runner: Wikipedia extracts for candidate cases). Wake-ups scheduled hourly through 2026-11-29T04:05Z — add more before they run out.
 
 ## Mission: "OPERATION BEEF UP" → "FIRST CONTACT" (started 2026-11-28 ~20:00Z)
 - [x] P0 Resume system (this file + hourly wake-ups)
 - [x] P1 Emoji purge → per-deck SVG icon sets; "Decks" + "Mission Control" terminology
-- [ ] P2 Vault entrance reborn (WebGL 3D blast door, corridor, archive; fallback + reduced motion)
+- [x] P2 Vault entrance reborn (WebGL 3D blast door, corridor, archive; fallback + reduced motion)
 - [ ] P3 Operation Beef Up
   - [ ] Atlas: +50 sourced world hubs (empty regions first)
   - [ ] Coverage log ≥ 50% (2 stories + 2 images per hub)
@@ -30,3 +30,14 @@ Phase 1 shipped (PR: emoji purge + Decks). Next: PHASE 2 Vault entrance reborn (
 - Kept on purpose: Decrypt share grid (🟩🟪⬛ — the shareable format); typographic marks that never render as emoji (◈ ◆ ● → × █ ─).
 - Terminology: deck tags on all four Mission Control tiles (INTEL / ATLAS / WATCH / VAULT DECK), deck kickers inside each deck, "MISSION HUB"/"HUB" → MISSION CONTROL, aria labels updated. No user-facing "section" copy existed.
 - Critic pass (implemented): 1 heat legend stars → "1/5…5/5" text; 2 Atbash hint rewritten without ↔; 3 stars() heat → SVG, analysis heat switched to innerHTML; 4 decrypt keyboard rebuilt from key names (no ⏎/⌫ sentinels) with an SVG backspace; 5 sound toggles render SVG speaker states in Intel + hub; 6 recon Play/Pause/Replay labels as SVG + text; 7 watch mask strips the misregistration layer (masks can't do opacity); 8 intel node ping disabled under reduced motion; 9 icon-only buttons keep aria-labels, icons aria-hidden + focusable=false; 10 runtime scan in headless Chrome across all decks: zero emoji in rendered text, zero unrendered templates, no console errors.
+
+## PHASE 2 — Vault entrance reborn (design → shipped)
+- vault-door3d.js, lazy (loaded by vault.js on the first Vault entry of a session; precached by sw with the Vault stamp). One raymarched WebGL fragment shader, no library:
+  - steel blast door with brushed radial finish, procedural scratches, 36 rivets, grooves, 8 status lights (red → emerald on verification), 8 lock bolts across the seam, an 18-tooth gear ring and a 3-spoke handwheel turning in opposite directions;
+  - GGX/Schlick PBR, soft shadows, AO, filmic tone map;
+  - steam venting off the seam (dedicated volumetric band), volumetric light shafts through the opening;
+  - the door rolls aside (rotation tied to travel) with a settle; the camera flies down a lit corridor into an archive hall of shelves; fade to the UI.
+- Timeline 7.8 s; cues drive the existing Vault sound effects; HTML overlay "AGENT [ID] / BIOMETRIC SCAN → CLEARANCE VERIFIED"; Skip.
+- Reduced motion: one still of the verified door, cross-fade at 1.1 s. Fallback: no WebGL, compile failure, or a device that can't hold frame rate in the first 1.2 s at the lowest resolution → the SVG door.
+- Performance: renders at ~1 CSS px per pixel on phones (0.7–0.9 of device px), watchdog drops internal resolution by 22% steps after sustained >26 ms frames; door detail evaluated inside a bounding sphere only; lights via polar repetition; shadow march 14 steps. WebGL context released on finish.
+- Critic pass (implemented): 1 aspect-aware camera (door fit on portrait and landscape); 2 behind-door light white-out tamed; 3 corridor light strips narrowed and cooled; 4 hall lights bound bug fixed (hall was black); 5 wall: dark steel panels with seams; 6 steam given its own sampling band so it reads; 7 hall overhead light so the shelves resolve; 8 fade later so the hall is seen; 9 volumetric shaft weighted to the opening's centre and falloff from the wall; 10 bounding sphere + polar lights → 38% faster.

@@ -122,6 +122,12 @@
       T(6400, finish);
     });
   }
+  // VAULT DECK entrance, reborn: a raymarched WebGL scene (vault-door3d.js); false → the SVG door below
+  function entrance3d() {
+    const V = ((document.querySelector('script[src*="vault.js"]') || {}).src || '').split('v=')[1] || '';
+    const load = () => window.PSVaultDoor3D ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'vault-door3d.js' + (V ? '?v=' + V : ''); sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+    return load().then(() => window.PSVaultDoor3D.play({ id: agentId(), sfx, rm: RM(), host: shell })).catch(() => false);
+  }
   let dustRaf = 0;
   function startDust(cv) {
     const ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
@@ -139,7 +145,7 @@
     shell.hidden = false; document.body.classList.add('vault-open');
     try { history.pushState({ vault: 1 }, '', location.pathname + location.search + '#vault'); pushed = true; } catch {}
     let first = true; try { first = !sessionStorage.getItem('ps-vault-in'); sessionStorage.setItem('ps-vault-in', '1'); } catch {}
-    if (first && !opts.doc) await entrance(); else sfx.drawer();
+    if (first && !opts.doc) { if (!(await entrance3d())) await entrance(); } else sfx.drawer();
     shell.querySelector('.vs-x').focus({ preventScroll: true });
     if (opts.doc) openDoc(opts.doc);
     try { window.PSAnomalies && window.PSAnomalies.visit('vault'); } catch {}
