@@ -1,14 +1,17 @@
-# Research only (FIRST CONTACT media: public-domain Navy video from Wikimedia Commons). Never deploys.
+# Live check only (poll endpoint). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
 jobs:
-  fetch:
+  check:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p out && cd out; UA="ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)"
-          curl -sL -A "$UA" -o flir1.webm "https://commons.wikimedia.org/wiki/Special:FilePath/FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm"
-          curl -s -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&titles=File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm&prop=imageinfo&iiprop=url|size|mime|extmetadata&format=json" -o flir1-info.json
-          ls -la; file flir1.webm
-          git init -q && git checkout -q -b fcmedia-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fcmedia-results
+          mkdir out; cd out; S=https://project-signal-sentinel.aminhersi10.workers.dev
+          { echo "GET:"; curl -s $S/v1/poll/fc; echo
+            echo "POST no origin:"; curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"vote":"mostly","voter":"0000000000000000000000000000ffff"}' $S/v1/poll/fc; echo
+            echo "OPTIONS:"; curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://cyberameen.github.io' $S/v1/poll/fc; echo
+            echo "health:"; curl -s $S/health; echo
+            echo "site fc:"; curl -s -o /dev/null -w '%{http_code}' https://cyberameen.github.io/PROJECT-SIGNAL/first-contact.js; echo
+            echo "archive:"; curl -s https://cyberameen.github.io/PROJECT-SIGNAL/data/intel-archive.json | head -c 120; echo; } > live.txt; cat live.txt
+          git init -q && git checkout -q -b poll-live && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm live && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" poll-live
