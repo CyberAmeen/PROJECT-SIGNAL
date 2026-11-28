@@ -1,0 +1,12 @@
+GET:
+{"poll":"fc","counts":{"nothing":0,"mostly":0,"unknown":0,"visited":0},"total":0}
+POST no origin:
+403
+OPTIONS:
+204
+health:
+{"service":"SENTINEL NETWORK","status":"ONLINE","mode":"READ ONLY","version":"5.2"}
+site fc:
+200
+archive:
+{"v":1,"items":[{"id":"https://news.google.com/rss/articles/CBMivgFBVV95cUxNcFItWk5Teml5bk53RjBNc21SSF9BUmVjMG01WHU5M1VK
