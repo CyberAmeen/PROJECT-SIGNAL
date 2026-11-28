@@ -31,12 +31,12 @@
   const F = { q: '', agency: '', decade: '', motif: '', status: '' };
   function build() {
     shell = document.createElement('div'); shell.id = 'vault-shell'; shell.hidden = true; shell.setAttribute('role', 'dialog'); shell.setAttribute('aria-modal', 'true'); shell.setAttribute('aria-label', 'The Vault — declassified archive');
-    shell.innerHTML = `<div class="vs-room"><header class="vs-top"><div class="vs-mark"><span>◈ DECLASSIFIED ARCHIVE</span><b>THE VAULT</b></div><span class="vs-count"></span><button class="vs-x" type="button" data-x aria-label="Close the Vault">✕</button></header>
+    shell.innerHTML = `<div class="vs-room"><header class="vs-top"><div class="vs-mark"><span>◈ VAULT DECK · DECLASSIFIED ARCHIVE</span><b>THE VAULT</b></div><span class="vs-count"></span><button class="vs-x" type="button" data-x aria-label="Close the Vault">${PSI('close','vault')}</button></header>
       <div class="vs-scroll"><div class="vs-wrap">
         <section class="vs-hero"><h1>Real files. <em>Plain English.</em></h1><p>${esc(D.intro)}</p>
           <div class="vs-stats">${(() => { const pages = DOCS.reduce((n, d) => n + (d.pages ? d.pages.length : 0), 0), ys = DOCS.map(d => d.year); return [[DOCS.length, 'FILES'], [D.drawers.length, 'DRAWERS'], [pages, 'PAGES SCANNED'], [Math.min(...ys) + '–' + Math.max(...ys), 'SPAN']].map(([v, k]) => `<span><b>${v}</b>${k}</span>`).join(''); })()}</div>
-          <button type="button" class="vs-arcbtn" data-arc><i>▶</i><div><b>THE DISCLOSURE ARC</b><span>${D.arc.length} chapters, 1947 → today: how the government handled UFOs, in the documents themselves.</span></div></button></section>
-        <div class="vs-tools"><label class="vs-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search files, places, years…" aria-label="Search the Vault" autocomplete="off"></label><div class="vs-chips" role="toolbar" aria-label="Filters"></div><details class="vs-legend"><summary>What the badges mean</summary><p><span class="vs-st record">OFFICIAL RECORD</span> a primary document. <span class="vs-st explained">EXPLAINED</span> the document itself attributes the reports to known causes. <span class="vs-st unresolved">UNRESOLVED</span> the case stayed unexplained. <span class="vs-st contested">CONTESTED</span> its conclusion is publicly disputed. <span class="vs-st claim">UNVERIFIED CLAIM</span> it relays an assertion nobody confirmed. Badges describe the record — not a verdict on what people saw.</p></details></div>
+          <button type="button" class="vs-arcbtn" data-arc><i>${PSI('play','vault')}</i><div><b>THE DISCLOSURE ARC</b><span>${D.arc.length} chapters, 1947 → today: how the government handled UFOs, in the documents themselves.</span></div></button></section>
+        <div class="vs-tools"><label class="vs-search"><span aria-hidden="true">${PSI('search','vault')}</span><input type="search" placeholder="Search files, places, years…" aria-label="Search the Vault" autocomplete="off"></label><div class="vs-chips" role="toolbar" aria-label="Filters"></div><details class="vs-legend"><summary>What the badges mean</summary><p><span class="vs-st record">OFFICIAL RECORD</span> a primary document. <span class="vs-st explained">EXPLAINED</span> the document itself attributes the reports to known causes. <span class="vs-st unresolved">UNRESOLVED</span> the case stayed unexplained. <span class="vs-st contested">CONTESTED</span> its conclusion is publicly disputed. <span class="vs-st claim">UNVERIFIED CLAIM</span> it relays an assertion nobody confirmed. Badges describe the record — not a verdict on what people saw.</p></details></div>
         <div class="vs-drawers"></div>
         <p class="vs-foot">${esc(D.footer)}</p>
       </div></div></div>
@@ -171,7 +171,7 @@
     vv.innerHTML = `<header class="vv-head"><button class="vs-x" type="button" data-close aria-label="Back to the archive">‹</button><div class="t"><span>${esc(d.agency)} · ${esc(d.year)}</span><b>${esc(d.t)}</b></div></header>
       <div class="vv-body"><div class="vv-stagewrap">${d.pages && d.pages.length ? `<div class="vv-stage" aria-label="Page scan. Pinch or scroll to zoom, drag to pan."><div class="vv-pan"><div class="vv-sheet"><img class="vv-lq" alt=""><img class="vv-full" alt="" decoding="async"><div class="vv-hls"></div><i class="vv-scan"></i></div></div><span class="vv-hint">Pinch or double-tap to zoom</span></div>
         <div class="vv-bar"><button class="vv-btn" type="button" data-pp aria-label="Previous page">‹</button><span class="vv-pg"></span><button class="vv-btn" type="button" data-np aria-label="Next page">›</button><button class="vv-btn" type="button" data-zf aria-label="Fit page">FIT</button></div>`
-        : `<div class="vv-nopage"><div><b>NO SCAN HOSTED HERE</b><p>${esc(d.noScan || 'This file is not public domain or openly licensed, so Project Signal shows a summary and links to the official copy.')}</p>${d.src ? `<p><a href="${esc(d.src.url)}" target="_blank" rel="noopener">Open it at ${esc(d.src.label)} ↗</a></p>` : ''}</div></div>`}</div>
+        : `<div class="vv-nopage"><div><b>NO SCAN HOSTED HERE</b><p>${esc(d.noScan || 'This file is not public domain or openly licensed, so Project Signal shows a summary and links to the official copy.')}</p>${d.src ? `<p><a href="${esc(d.src.url)}" target="_blank" rel="noopener">Open it at ${esc(d.src.label)}${PSI('ext','vault', 'psi-after')}</a></p>` : ''}</div></div>`}</div>
         <aside class="vv-side">${solved ? `<span class="vv-dec">DECRYPTED BY ${esc(agentId())} · #${solved.join(', #')}</span>` : ''}<h2>${esc(d.t)}</h2>
           <div class="vv-badges"><span class="vs-st ${d.status}">${STATUS[d.status]}</span>${d.cls ? `<span class="vs-cls" style="color:#ff8aa0;border-color:rgba(255,120,140,.7)">${esc(d.cls)}</span>` : ''}</div>
           <dl class="vv-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -179,7 +179,7 @@
           <div class="vv-sec why"><h3>WHY IT MATTERS</h3><p>${esc(d.why)}</p></div>
           ${d.hl && d.hl.length ? `<div class="vv-sec"><h3>KEY LINES</h3><ol class="vv-notes">${d.hl.map((h, i) => `<li><button type="button" data-note="${i}"><i>${i + 1}</i><div>${h.q ? `<q>${esc(h.q)}</q>` : ''}<span>${esc(h.n)}</span></div></button></li>`).join('')}</ol></div>` : ''}
           ${d.red ? `<div class="vv-sec"><h3>REDACTIONS</h3><p class="vv-red">${esc(d.red)}</p></div>` : ''}
-          <div class="vv-sec vv-src"><h3>OFFICIAL SOURCE</h3>${d.src ? `<a href="${esc(d.src.url)}" target="_blank" rel="noopener">${esc(d.src.label)} ↗</a>` : ''}<small>${esc(d.lic || '')}${d.viaUrl ? ` · Scan: <a href="${esc(d.viaUrl)}" target="_blank" rel="noopener">public-domain copy on ${esc(d.via)}</a>` : ''}</small></div>
+          <div class="vv-sec vv-src"><h3>OFFICIAL SOURCE</h3>${d.src ? `<a href="${esc(d.src.url)}" target="_blank" rel="noopener">${esc(d.src.label)}${PSI('ext','vault', 'psi-after')}</a>` : ''}<small>${esc(d.lic || '')}${d.viaUrl ? ` · Scan: <a href="${esc(d.viaUrl)}" target="_blank" rel="noopener">public-domain copy on ${esc(d.via)}</a>` : ''}</small></div>
           ${(d.tags || []).length ? `<div class="vv-sec"><h3>MOTIFS</h3><div class="vv-tags">${d.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div></div>` : ''}
           ${links ? `<div class="vv-sec"><h3>CONNECTIONS</h3><div class="vv-links">${links}</div></div>` : ''}
         </aside></div>`;
@@ -266,7 +266,7 @@
   let va = null, arcI = 0;
   function openArc(i) {
     va = shell.querySelector('.va'); sfx.drawer();
-    va.innerHTML = `<div class="va-rail">${D.arc.map(() => '<i></i>').join('')}</div><header class="vv-head" style="border:none"><div class="t"><span>THE DISCLOSURE ARC</span><b>How the government handled UFOs, 1947 → today</b></div><button class="vs-x" type="button" data-ax aria-label="Close the Disclosure Arc">✕</button></header>
+    va.innerHTML = `<div class="va-rail">${D.arc.map(() => '<i></i>').join('')}</div><header class="vv-head" style="border:none"><div class="t"><span>THE DISCLOSURE ARC</span><b>How the government handled UFOs, 1947 → today</b></div><button class="vs-x" type="button" data-ax aria-label="Close the Disclosure Arc">${PSI('close','vault')}</button></header>
       <div class="va-stage">${D.arc.map((c, k) => `<article class="va-card" aria-hidden="true"><div class="va-in"><span class="va-k">CHAPTER ${k + 1} / ${D.arc.length}</span><div class="va-y">${esc(c.y)}</div><h2 class="va-h">${esc(c.h)}</h2>${c.p.map(p => `<p class="va-p">${esc(p)}</p>`).join('')}<div class="va-docs">${(c.docs || []).filter(id => BY[id]).map(id => `<button type="button" data-doc="${id}"><small>${esc(BY[id].agency)} · ${BY[id].year}</small>${esc(BY[id].t)}</button>`).join('')}</div></div></article>`).join('')}</div>
       <nav class="va-nav"><button class="vv-btn" type="button" data-aprev>‹ PREV</button><span class="vv-pg"></span><button class="vv-btn" type="button" data-anext>NEXT ›</button></nav>`;
     va.hidden = false; va.onclick = e => { const t = e.target; if (t.closest('[data-ax]')) closeArc(); else if (t.closest('[data-aprev]')) arcGo(arcI - 1); else if (t.closest('[data-anext]')) { if (arcI === D.arc.length - 1) closeArc(); else arcGo(arcI + 1); } else { const d = t.closest('[data-doc]'); if (d) openDoc(d.dataset.doc); } };
@@ -277,7 +277,7 @@
     if (!va || i < 0 || i >= D.arc.length) return; const cards = va.querySelectorAll('.va-card');
     cards.forEach((c, k) => { c.classList.toggle('on', k === i); c.classList.toggle('out', k < i); c.setAttribute('aria-hidden', String(k !== i)); });
     va.querySelectorAll('.va-rail i').forEach((r, k) => r.classList.toggle('on', k <= i));
-    va.querySelector('.vv-pg').textContent = `${i + 1} / ${D.arc.length}`; va.querySelector('[data-aprev]').disabled = i === 0; va.querySelector('[data-anext]').textContent = i === D.arc.length - 1 ? 'FINISH ✓' : 'NEXT ›';
+    va.querySelector('.vv-pg').textContent = `${i + 1} / ${D.arc.length}`; va.querySelector('[data-aprev]').disabled = i === 0; va.querySelector('[data-anext]').innerHTML = i === D.arc.length - 1 ? 'FINISH' + PSI('check', 'vault', 'psi-after') : 'NEXT ›';
     if (arcI !== -1) sfx.page(); arcI = i; cards[i].scrollTop = 0;
   }
   function closeArc(silent) { if (!va || va.hidden) return; va.hidden = true; va.innerHTML = ''; if (!silent) sfx.drawer(); }

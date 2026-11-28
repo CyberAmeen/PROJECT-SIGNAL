@@ -69,7 +69,7 @@
       <div class="lw-scroll" tabindex="-1"><div class="lw-track">
         <svg class="lw-threads" aria-hidden="true"></svg>
         <section class="lw-prologue"><div>
-          <div class="k">Project Signal Chronology</div>
+          <div class="k">Watch Deck · Project Signal Chronology</div>
           <h1>THE LONG WATCH<span>Ten thousand years of looking up</span></h1>
           <p>What people said they saw in the sky, from carved rock to declassified files. Scroll to travel forward through time. Tap any entry to open its record.</p>
           <p class="lw-integrity">Reports are presented as reported. Every entry carries its sources, a status badge, and what skeptics say. Whether anyone was watching back is a question, not a claim.</p>
@@ -85,7 +85,7 @@
           <p class="lw-sources-note">Every entry links to its sources. Images: Wikimedia Commons, public domain or free licence, credited in each record.</p>
         </section>
       </div></div>
-      <div class="lw-fx" aria-hidden="true"><i class="vig"></i><i class="grain"></i><i class="scan"></i><i class="track"></i><i class="hud"></i><i class="osd">PLAY ▶ <span></span></i></div>
+      <div class="lw-fx" aria-hidden="true"><i class="vig"></i><i class="grain"></i><i class="scan"></i><i class="track"></i><i class="hud"></i><i class="osd">PLAY ${PSI('play','watch', 'psi-gap')}<span></span></i></div>
       <header class="lw-hud">
         <button class="lw-iconbtn lw-x" type="button" aria-label="Leave the Long Watch">${svgIcon('M6 6l12 12M18 6L6 18')}</button>
         <div class="lw-odo" role="button" tabindex="0" aria-label="Jump to an era"><div class="lw-odo-row" aria-hidden="true"><span class="lw-digits"></span><span class="lw-sfx"></span></div><div class="lw-odo-era" aria-live="polite"></div></div>
@@ -114,7 +114,7 @@
     return `<div class="lw-item" data-i="${i}"><button class="lw-card" type="button" data-i="${i}" aria-label="${esc(e.title)}, ${esc(e.date)}. ${esc(b.label)}. Open record">
       <span class="lw-card-media" style="--lq:url('${v.lqip}')">${pic(v, 640)}<span class="kind${v.real ? '' : ' rend'}">${esc(v.real ? v.kind : "Artist's rendering")}</span></span>
       <span class="lw-card-body"><span class="lw-card-date">${esc(e.date)}</span><span class="lw-card-title">${esc(e.title)}</span><span class="lw-card-hook">${esc(e.hook)}</span>
-      <span class="lw-card-meta"><b class="lw-badge lw-badge--${e.badge}">${esc(b.label)}</b><span>${esc(e.place)}${e.region && !e.place.includes(e.region) ? ' · ' + esc(e.region) : ''}</span><span class="lw-card-more" aria-hidden="true">Open ↗</span></span></span></button></div>`;
+      <span class="lw-card-meta"><b class="lw-badge lw-badge--${e.badge}">${esc(b.label)}</b><span>${esc(e.place)}${e.region && !e.place.includes(e.region) ? ' · ' + esc(e.region) : ''}</span><span class="lw-card-more" aria-hidden="true">Open${PSI('ext','watch', 'psi-after')}</span></span></span></button></div>`;
   }
 
   /* ================================================================ ODOMETER */
@@ -401,7 +401,7 @@
           <div class="lw-tip" role="status" hidden></div>
           <button type="button" class="lw-hero-zoom" aria-label="View image full screen">${svgIcon('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button>
         </div>${tag}</div>
-      <p class="lw-hero-cap"><b>${esc(v.real ? v.kind : "Artist's rendering")}</b> ${esc(v.caption)} <small>${esc(v.credit)} · ${esc(v.license)}${v.page ? ` · <a href="${esc(v.page)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</small></p>
+      <p class="lw-hero-cap"><b>${esc(v.real ? v.kind : "Artist's rendering")}</b> ${esc(v.caption)} <small>${esc(v.credit)} · ${esc(v.license)}${v.page ? ` · <a href="${esc(v.page)}" target="_blank" rel="noopener noreferrer">Source${PSI('ext','watch', 'psi-after')}</a>` : ''}</small></p>
       ${all.length > 1 ? `<div class="lw-gal" role="tablist" aria-label="Visuals for this entry">${all.map((x, k) => `<button type="button" role="tab" class="lw-gal-i${x === v ? ' on' : ''}" data-vis="${k}" aria-selected="${x === v}" aria-label="${esc((x.real ? x.kind : "Artist's rendering") + ': ' + x.caption)}" style="--lq:url('${x.lqip}')">${pic(x, 640, false)}<span>${x.real ? 'Real' : 'Rendering'}</span></button>`).join('')}</div>` : ''}</div>`;
   }
   function setSheetYear(y) {
@@ -452,7 +452,7 @@
     const prev = EV[i - 1], next = EV[i + 1];
     sheet.querySelector('.lw-sheet-body').innerHTML = `
       <h3 id="lw-sheet-title">${esc(e.title)}</h3>
-      <div class="when"><span>◷ ${esc(e.date)}</span><span>⌖ ${esc(e.place)}${e.region && !e.place.includes(e.region) ? ', ' + esc(e.region) : ''}</span><span>${esc(e.continent)}</span></div>
+      <div class="when"><span>${PSI('clock','watch', 'psi-gap')}${esc(e.date)}</span><span>${PSI('pin','watch', 'psi-gap')}${esc(e.place)}${e.region && !e.place.includes(e.region) ? ', ' + esc(e.region) : ''}</span><span>${esc(e.continent)}</span></div>
       <div class="badgebox"><b class="lw-badge lw-badge--${e.badge}">${esc(b.label)}</b><span>${esc(b.note)}</span></div>
       <h4>What was reported</h4><p>${esc(e.reported)}</p>
       ${e.text ? `<blockquote><q>${esc(e.text.quote)}</q><cite>${esc(e.text.translation)}</cite></blockquote>` : ''}
@@ -460,8 +460,8 @@
       <h4>What skeptics say</h4><p>${esc(e.skeptics)}</p>
       <h4>Why it endures</h4><p>${esc(e.endures)}</p>
       <h4>Sources</h4><ul class="src">${e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>
-      ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}${WORLD[e.id] ? `<button class="lw-atlas" type="button" data-world="${WORLD[e.id]}">◎ View on the Global Atlas</button>` : ''}
-      <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>← Earlier</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Later →</small>${next ? esc(next.title) : ''}</button></div>`;
+      ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}${WORLD[e.id] ? `<button class="lw-atlas" type="button" data-world="${WORLD[e.id]}">${PSI('globe','watch','psi-gap')}View on the Global Atlas</button>` : ''}
+      <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>${PSI('left','watch','psi-gap')}Earlier</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Later →</small>${next ? esc(next.title) : ''}</button></div>`;
     renderHero(e, 0, true);
     sheet.querySelector('.lw-sheet-body').scrollTop = 0;
     setSheetYear(e.year);
@@ -494,7 +494,7 @@
     const tag = v => v.real ? `◉ ${esc(v.kind)}` : esc(v.label || "ARTIST'S RENDERING — based on the recorded account");
     const side = (E, v, c, src, cls) => { const b = BAD[E.badge]; return `<article class="lw-mm-card ${cls}"><div class="when">${esc(yr(E.year))} · ${esc(E.place)}</div><b>${esc(E.title)}</b>
       <span class="lw-badge lw-badge--${E.badge}">${esc(b.label)}</span><p>${esc(c)}</p><cite>${esc(src)}</cite>
-      <div class="acts"><button type="button" class="lw-mm-open" data-mm-open="${EVI[E.id]}">Open record</button>${E.sources[0] ? `<a href="${esc(E.sources[0].url)}" target="_blank" rel="noopener noreferrer">${esc(E.sources[0].label)} ↗</a>` : ''}</div>
+      <div class="acts"><button type="button" class="lw-mm-open" data-mm-open="${EVI[E.id]}">Open record</button>${E.sources[0] ? `<a href="${esc(E.sources[0].url)}" target="_blank" rel="noopener noreferrer">${esc(E.sources[0].label)}${PSI('ext','watch', 'psi-after')}</a>` : ''}</div>
       <small class="vis">${v.real ? 'Image: ' + esc(v.credit) + ' · ' + esc(v.license) : "Artist's rendering — based on the recorded account"}</small></article>`; };
     return `<section class="lw-mirror" data-mm="${k}" aria-label="Mirror moment: ${esc(A.title)} and ${esc(B.title)}">
       <div class="lw-mm-head"><span class="k">◈ Mirror moment · time folds</span><h3>${esc(m.line)}</h3><p>Matching detail: ${esc(m.match)}</p></div>
@@ -504,7 +504,7 @@
         <span class="lw-mm-tag a${va.real ? ' real' : ''}">${tag(va)}</span><span class="lw-mm-tag b${vb.real ? ' real' : ''}">${tag(vb)}</span>
         <span class="lw-mm-yr a">${esc(yr(A.year))}</span><span class="lw-mm-yr b">${esc(yr(B.year))}</span>
         <div class="lw-mm-seam" role="slider" tabindex="0" aria-label="Sweep between ${esc(yr(A.year))} and ${esc(yr(B.year))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
-        <button type="button" class="lw-mm-replay" aria-label="Play the fold again">↺</button>
+        <button type="button" class="lw-mm-replay" aria-label="Play the fold again">${PSI('replay','watch')}</button>
       </div>
       <div class="lw-mm-cards">${side(A, va, m.ca, m.sa, 'a')}${side(B, vb, m.cb, m.sb, 'b')}</div>
       <p class="lw-mm-honest">Pairing shows similar descriptions across time, not a proven link.</p></section>`;
@@ -626,7 +626,7 @@ gl_FragColor=vec4(c,1.);}`;
     if (lb) closeLightbox();
     lb = document.createElement('div'); lb.className = 'lw-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Image viewer');
     lb.innerHTML = `<div class="lw-lb-stage"><div class="lw-lb-img">${pic(v, 1280, false)}</div></div>
-      <div class="lw-lb-bar"><div class="lw-lb-txt">${v.real ? `<b>${esc(v.kind)}</b>` : `<b class="rend">${esc(v.label || "ARTIST'S RENDERING — based on the recorded account")}</b>`}<span>${esc(v.caption)}</span><small>${esc(v.credit)} · ${v.licenseUrl ? `<a href="${esc(v.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.license)}</a>` : esc(v.license)}${v.page ? ` · <a href="${esc(v.page)}" target="_blank" rel="noopener noreferrer">Original on Wikimedia Commons ↗</a>` : ''}${v.real ? ' · resized for this site' : ''}</small></div>
+      <div class="lw-lb-bar"><div class="lw-lb-txt">${v.real ? `<b>${esc(v.kind)}</b>` : `<b class="rend">${esc(v.label || "ARTIST'S RENDERING — based on the recorded account")}</b>`}<span>${esc(v.caption)}</span><small>${esc(v.credit)} · ${v.licenseUrl ? `<a href="${esc(v.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.license)}</a>` : esc(v.license)}${v.page ? ` · <a href="${esc(v.page)}" target="_blank" rel="noopener noreferrer">Original on Wikimedia Commons${PSI('ext','watch', 'psi-after')}</a>` : ''}${v.real ? ' · resized for this site' : ''}</small></div>
       <button type="button" class="lw-iconbtn lw-lb-x" aria-label="Close viewer">${svgIcon('M6 6l12 12M18 6L6 18')}</button></div><div class="lw-lb-hint">${matchMedia('(pointer:coarse)').matches ? 'Pinch or double-tap to zoom' : 'Scroll or double-click to zoom'}</div>`;
     shell.appendChild(lb); requestAnimationFrame(() => lb.classList.add('on'));
     const stage = lb.querySelector('.lw-lb-stage'), el = lb.querySelector('.lw-lb-img'), st = { s: 1, x: 0, y: 0 }, P = new Map();

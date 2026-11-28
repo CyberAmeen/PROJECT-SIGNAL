@@ -39,7 +39,7 @@
   function build() {
     el = document.createElement('div'); el.className = 'hk-modal hk-dc-modal'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'hk-dc-h');
     el.innerHTML = `<div class="hk-scrim" data-x></div><section class="hk-sheet hk-term">
-      <header class="hk-head"><div><span class="hk-kick">◈ DAILY DECRYPT</span><h2 id="hk-dc-h"></h2></div><div class="hk-stats"></div><button class="hk-x" type="button" data-x aria-label="Close">✕</button></header>
+      <header class="hk-head"><div><span class="hk-kick">◈ DAILY DECRYPT</span><h2 id="hk-dc-h"></h2></div><div class="hk-stats"></div><button class="hk-x" type="button" data-x aria-label="Close">${PSI('close','decrypt')}</button></header>
       <div class="hk-scroll">
         <figure class="hk-doc"><div class="hk-page"><img class="hk-img" alt=""><div class="hk-burns"></div></div><figcaption class="hk-line"></figcaption></figure>
         <p class="hk-brief">Recover the redacted word. <b class="t-c">EMERALD</b> right spot · <b class="t-p">VIOLET</b> in the word · <b class="t-a">DIM</b> not in it.</p>
@@ -50,7 +50,7 @@
       <div class="hk-kb" aria-label="Keyboard"></div></section>`;
     document.body.appendChild(el);
     const kb = el.querySelector('.hk-kb');
-    ['QWERTYUIOP', 'ASDFGHJKL', '⏎ZXCVBNM⌫'].forEach(r => { const row = document.createElement('div'); row.className = 'r'; [...r].forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k === '⏎' ? 'Enter' : k === '⌫' ? 'Backspace' : k; b.textContent = k === '⏎' ? 'ENTER' : k; if (k === '⏎' || k === '⌫') b.className = 'w'; b.setAttribute('aria-label', k === '⏎' ? 'Enter' : k === '⌫' ? 'Delete' : k); row.appendChild(b); }); kb.appendChild(row); });
+    [['Q','W','E','R','T','Y','U','I','O','P'], ['A','S','D','F','G','H','J','K','L'], ['Enter','Z','X','C','V','B','N','M','Backspace']].forEach(r => { const row = document.createElement('div'); row.className = 'r'; r.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; if (k === 'Enter') b.textContent = 'ENTER'; else if (k === 'Backspace') b.innerHTML = PSI('backspace', 'decrypt', 'psi-lg'); else b.textContent = k; if (k.length > 1) b.className = 'w'; b.setAttribute('aria-label', k === 'Backspace' ? 'Delete' : k); row.appendChild(b); }); kb.appendChild(row); });
     kb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) key(b.dataset.k); });
     el.addEventListener('click', e => { if (e.target.closest('[data-x]')) close(); const sh = e.target.closest('[data-share]'); if (sh) share();
       if (e.target.closest('[data-vault]') && window.__vaultOpen) { const n = st.n; Promise.resolve(window.__vaultLoad && window.__vaultLoad()).then(() => { const doc = window.PSVaultData && window.PSVaultData.docs.find(x => (x.decrypt || []).includes(n)); close(); window.__vaultOpen(doc ? { doc: doc.id } : undefined); }); } });
@@ -146,7 +146,7 @@
     msg(won ? `DECRYPTED IN ${rec.g.length}/${MAXG}` : `THE ARCHIVE KEPT ITS SECRET — THE WORD WAS ${ans.toUpperCase()}`, won ? 'ok' : 'warn');
     const af = el.querySelector('.hk-after'); af.hidden = false;
     af.innerHTML = `<div class="hk-src"><span class="k">SOURCE DOCUMENT</span><b>${esc(s.title)}</b><span>${esc(s.agency)} · ${esc(s.date)} · PDF page ${s.page}</span><p>${esc(s.note)}</p>
-        <span class="hk-srcl"><button type="button" class="hk-btn" data-vault>OPEN IN THE VAULT</button><a href="${esc(s.url)}" target="_blank" rel="noopener">Full document ↗</a></span><small>Public-domain record, reproduced as scanned. A line in an archive is a record of what was written — not proof of what it describes.</small></div>
+        <span class="hk-srcl"><button type="button" class="hk-btn" data-vault>OPEN IN THE VAULT</button><a href="${esc(s.url)}" target="_blank" rel="noopener">Full document${PSI('ext','decrypt', 'psi-after')}</a></span><small>Public-domain record, reproduced as scanned. A line in an archive is a record of what was written — not proof of what it describes.</small></div>
       <div class="hk-row"><button type="button" class="hk-btn hk-primary" data-share>SHARE RESULT</button><span class="hk-next"></span></div>${won ? '<p class="hk-filed">◈ Filed to your Agent File · Declassified Files</p>' : ''}`;
     tickNext();
     if (window.PSAgent && window.PSAgent.render) window.PSAgent.render();

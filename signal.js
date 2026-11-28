@@ -42,7 +42,7 @@
   let el = null, cur = 0, lastFocus = null;
   function build() {
     el = document.createElement('div'); el.className = 'hk-modal sg-modal'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'sg-h');
-    el.innerHTML = `<div class="hk-scrim" data-x></div><section class="hk-sheet sg-sheet"><header class="hk-head"><div><span class="sg-label">${esc(D.label)}</span><h2 id="sg-h"></h2></div><button class="hk-x" type="button" data-x aria-label="Close">✕</button></header><div class="hk-scroll sg-body"></div><footer class="sg-foot"><button type="button" class="hk-btn" data-prev>‹ PREV</button><button type="button" class="hk-btn" data-log>TRANSMISSION LOG</button><button type="button" class="hk-btn" data-next>NEXT ›</button></footer></section>`;
+    el.innerHTML = `<div class="hk-scrim" data-x></div><section class="hk-sheet sg-sheet"><header class="hk-head"><div><span class="sg-label">${esc(D.label)}</span><h2 id="sg-h"></h2></div><button class="hk-x" type="button" data-x aria-label="Close">${PSI('close','signal')}</button></header><div class="hk-scroll sg-body"></div><footer class="sg-foot"><button type="button" class="hk-btn" data-prev>‹ PREV</button><button type="button" class="hk-btn" data-log>TRANSMISSION LOG</button><button type="button" class="hk-btn" data-next>NEXT ›</button></footer></section>`;
     document.body.appendChild(el);
     el.addEventListener('click', e => {
       const t = e.target;
@@ -79,7 +79,7 @@
     el.querySelector('#sg-h').textContent = got(n) ? f.t : `FRAGMENT ${n}`;
     const b = el.querySelector('.sg-body'); b.scrollTop = 0;
     if (got(n)) b.innerHTML = frag(f);
-    else if (n <= avail()) b.innerHTML = `<div class="sg-wait"><b>◈ FRAGMENT ${n} IS WAITING</b><p>${esc(f.loc.hint || 'Open the hub transmission tile.')}</p><p class="s">A small ultraviolet beacon appears when you get there.</p>${f.loc.k !== 'hub' ? `<button type="button" class="hk-btn hk-primary" data-go="${n}">GO THERE</button>` : ''}</div>`;
+    else if (n <= avail()) b.innerHTML = `<div class="sg-wait"><b>◈ FRAGMENT ${n} IS WAITING</b><p>${esc(f.loc.hint || 'Open the transmission tile in Mission Control.')}</p><p class="s">A small ultraviolet beacon appears when you get there.</p>${f.loc.k !== 'hub' ? `<button type="button" class="hk-btn hk-primary" data-go="${n}">GO THERE</button>` : ''}</div>`;
     else b.innerHTML = `<div class="sg-wait"><b>◈ NOT YET RECEIVED</b><p>Fragment ${n} arrives on day ${n}.</p></div>`;
     el.querySelector('[data-prev]').disabled = n <= 1; el.querySelector('[data-next]').disabled = n >= avail();
     const w = b.querySelector('.sg-wave .sw'); if (w && !RM()) w.classList.add('go');

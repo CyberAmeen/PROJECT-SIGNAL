@@ -155,7 +155,7 @@
      Each slide is lit by a region: scene hue/saturation, background, glows, accent lines and a decorative HUD.
      Pure gold is reserved for Gold Signal. Colour is atmosphere only — credibility and verification badges keep
      their own colours. Accent colours were checked for WCAG AA (≥4.5:1) against each region's panel and HUD chip. */
-  const ORDER_UI = { top: { icon: '★', label: 'Top stories', text: 'top stories first' }, latest: { icon: '⇣', label: 'Latest first', text: 'latest first' }, shuffle: { icon: '⤨', label: 'Shuffled', text: 'shuffled' } };
+  const ORDER_UI = { top: { icon: 'star', label: 'Top stories', text: 'top stories first' }, latest: { icon: 'latest', label: 'Latest first', text: 'latest first' }, shuffle: { icon: 'shuffle', label: 'Shuffled', text: 'shuffled' } };
   const REGIONS = [
     { name: 'Emerald Core', code: 'EC', hue: -62, sat: 1.05, bri: 1.00, a: '#0b4a39', b: '#3dffb2', c: '#8affd9', acc: '#7dffc8', pan: '#03120e' },
     { name: 'Rose Nebula', code: 'RN', hue: 112, sat: 1.10, bri: 1.02, a: '#57123f', b: '#ff6fb5', c: '#ffb3d9', acc: '#ffa3d1', pan: '#14040e' },
@@ -255,7 +255,7 @@
     const brief = c.desc ? `<p class="ix-brief">${h(c.desc)}</p>` : `<p class="ix-brief ix-brief-thin">Headline only — the feed didn't include article details. Open a report below for the full story.</p>`;
     if (c.kind === 'community') return communityHTML(c, i, total);
     const SHOW = 3;
-    const chip = (o, k) => `<a class="ix-chip c-${h(o.tier || 'web')}${k >= SHOW ? ' ix-extra' : ''}" href="${h(o.url)}" target="_blank" rel="noopener noreferrer" title="${h(tierText(o.tier))}"><i class="ix-dot" aria-hidden="true"></i>${h(o.name)} ↗</a>`;
+    const chip = (o, k) => `<a class="ix-chip c-${h(o.tier || 'web')}${k >= SHOW ? ' ix-extra' : ''}" href="${h(o.url)}" target="_blank" rel="noopener noreferrer" title="${h(tierText(o.tier))}"><i class="ix-dot" aria-hidden="true"></i>${h(o.name)}${PSI('ext','intel', 'psi-after')}</a>`;
     const chips = c.outlets.map(chip).join('') + (c.outlets.length > SHOW ? `<button type="button" class="ix-chip ix-more" data-ix-more aria-expanded="false">+${c.outlets.length - SHOW} more</button>` : '');
     const cred = `<span class="ix-cred c-${h(c.tier || 'web')}" title="Credibility describes the publisher, not whether the claim is true">◇ ${h(tierText(c.tier))}${c.topTier && c.topTier !== c.tier && C.TIERS && C.TIERS[c.topTier] && C.TIERS[c.topTier].rank > C.TIERS[c.tier || 'web'].rank ? ` · also ${h(tierText(c.topTier))}` : ''}</span>`;
     return `<article ${rgAttr(i)} class="stream-slide${c.echoes && c.echoes.length ? ' has-echo' : ''} ix-slide${sotd ? ' ix-sotd' : ''}" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Transmission ${i + 1} of ${total}">
@@ -273,9 +273,9 @@
         <div class="ix-chips" aria-label="Outlets reporting">${chips}</div>
         ${echoHTML(c)}
         <div class="ix-actions">
-          <a class="ix-btn ix-primary" href="${h(c.url)}" target="_blank" rel="noopener noreferrer">↗ Full report</a>
-          <button class="ix-btn" type="button" data-ix-save="${h(c.id)}" aria-pressed="${isSaved(c.id)}">${isSaved(c.id) ? '★ Saved' : '☆ Save'}</button>
-          <button class="ix-btn" type="button" data-ix-share="${h(c.id)}">⇪ Share</button>
+          <a class="ix-btn ix-primary" href="${h(c.url)}" target="_blank" rel="noopener noreferrer">${PSI('ext','intel', 'psi-gap')}Full report</a>
+          <button class="ix-btn" type="button" data-ix-save="${h(c.id)}" aria-pressed="${isSaved(c.id)}">${isSaved(c.id) ? PSI('star', 'intel', 'psi-gap') + 'Saved' : PSI('star-o', 'intel', 'psi-gap') + 'Save'}</button>
+          <button class="ix-btn" type="button" data-ix-share="${h(c.id)}">${PSI('share','intel', 'psi-gap')}Share</button>
           ${at ? `<button class="ix-btn ix-atlas" type="button" data-ix-atlas="${h(at.id)}">◈ ${h(at.label)} on Atlas</button>` : ''}
         </div>
         ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
@@ -296,8 +296,8 @@
   function communityHTML(c, i, total) {
     const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n || 0);
     const rows = c.posts.map(p => {
-      const thumb = /^https:\/\/[a-z0-9.-]*(?:redditmedia\.com|redd\.it)\//i.test(p.thumbnail || '') ? `<img class="ix-cc-thumb" src="${h(p.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ix-cc-thumb ix-cc-none" aria-hidden="true">◎</span>';
-      return `<li><a class="ix-cc-post" href="${h(p.url)}" target="_blank" rel="noopener noreferrer">${thumb}<span class="ix-cc-body"><small>${h(p.subreddit || '')} · ▲ ${fmt(p.upvotes)} · ${fmt(p.comments)} comments · ${h(ago(Date.parse(p.date) || Date.now()))}</small><b>${h(p.title)}</b></span><span class="ix-cc-go" aria-hidden="true">↗</span></a></li>`;
+      const thumb = /^https:\/\/[a-z0-9.-]*(?:redditmedia\.com|redd\.it)\//i.test(p.thumbnail || '') ? `<img class="ix-cc-thumb" src="${h(p.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ix-cc-thumb ix-cc-none" aria-hidden="true">${PSI('target','intel')}</span>`;
+      return `<li><a class="ix-cc-post" href="${h(p.url)}" target="_blank" rel="noopener noreferrer">${thumb}<span class="ix-cc-body"><small>${h(p.subreddit || '')} · ▲ ${fmt(p.upvotes)} · ${fmt(p.comments)} comments · ${h(ago(Date.parse(p.date) || Date.now()))}</small><b>${h(p.title)}</b></span><span class="ix-cc-go" aria-hidden="true">${PSI('ext','intel')}</span></a></li>`;
     }).join('');
     return `<article ${rgAttr(i)} class="stream-slide ix-slide ix-community" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Community chatter, unverified. Transmission ${i + 1} of ${total}">
       <div class="ix-scene-slot" data-slot="${i}"></div>
@@ -329,7 +329,7 @@
           <small class="ix-rank-next">${next ? `${next[1] - rank.n} more transmissions to ${next[0]}` : 'Highest rank reached'}</small></div>
         ${model.filtered ? `<p class="ix-end-note">${model.filtered} off-topic ${model.filtered === 1 ? 'item was' : 'items were'} filtered out of this scan.</p>` : ''}
         <p class="ix-end-note">${h(document.getElementById('snapshot-state')?.textContent || '')}</p>
-        <div class="ix-end-actions"><button class="ix-btn ix-primary" type="button" data-ix-top>↑ Back to first signal</button><button class="ix-btn" type="button" data-ix-saved>★ Saved (<span class="ix-saved-count">${saved.length}</span>)</button><button class="ix-btn" type="button" data-ix-atlas-open>◈ Open the Atlas</button></div>
+        <div class="ix-end-actions"><button class="ix-btn ix-primary" type="button" data-ix-top>${PSI('up','intel','psi-gap')}Back to first signal</button><button class="ix-btn" type="button" data-ix-saved>${PSI('star','intel', 'psi-gap')}Saved (<span class="ix-saved-count">${saved.length}</span>)</button><button class="ix-btn" type="button" data-ix-atlas-open>◈ Open the Atlas</button></div>
       </div></article>`;
   }
 
@@ -339,16 +339,16 @@
     if (chrome) return; chrome = true;
     shell.classList.add('ix');
     const top = $('.stream-top', shell), controls = $('.stream-controls', shell), brand = $('.stream-brand', shell);
-    if (brand) brand.innerHTML = '<small>PS // INTEL UPLINK</small><span class="ix-brand">THE SIGNAL</span><span class="ix-live"><i></i>LIVE</span>';
+    if (brand) brand.innerHTML = '<small>PS // INTEL UPLINK</small><span class="ix-brand">INTEL DECK</span><span class="ix-live"><i></i>LIVE</span>';
     const btns = document.createElement('div'); btns.className = 'ix-tools';
     btns.innerHTML = `
       <button type="button" class="ix-tool ix-badge" data-ix-rank aria-label="Observer rank"><span class="ix-chev"></span><span class="ix-badge-name"></span><span class="ix-badge-txt"></span></button>
       <button type="button" class="ix-tool" data-ix-order aria-label="Change order"></button>
       <button type="button" class="ix-tool" data-ix-sound aria-label="Sound effects" aria-pressed="false"></button>
-      <button type="button" class="ix-tool" data-ix-tilt aria-label="Tilt parallax" hidden>◎</button>
-      <button type="button" class="ix-tool" data-ix-saved aria-label="Saved transmissions">★<span class="ix-saved-n"></span></button>`;
+      <button type="button" class="ix-tool" data-ix-tilt aria-label="Tilt parallax" hidden>${PSI('target','intel')}</button>
+      <button type="button" class="ix-tool" data-ix-saved aria-label="Saved transmissions">${PSI('star','intel')}<span class="ix-saved-n"></span></button>`;
     controls.insertBefore(btns, $('#stream-close', controls));
-    const close = $('#stream-close', controls); if (close) { close.innerHTML = '✕<span class="ix-hide-sm">&nbsp;HUB</span>'; close.setAttribute('aria-label', 'Close and return to hub'); }
+    const close = $('#stream-close', controls); if (close) { close.innerHTML = PSI('home', 'intel') + '<span class="ix-hide-sm">&nbsp;HUB</span>'; close.setAttribute('aria-label', 'Close and return to Mission Control'); }
     badge = $('.ix-badge', btns);
     rail = document.createElement('nav'); rail.className = 'ix-rail'; rail.setAttribute('aria-label', 'Transmissions'); shell.append(rail);
     warp = document.createElement('canvas'); warp.className = 'ix-warp'; warp.setAttribute('aria-hidden', 'true'); shell.append(warp);
@@ -359,8 +359,8 @@
     shell.addEventListener('click', onClick);
   }
   function refreshTools() {
-    const s = $('[data-ix-sound]', shell); if (s) { s.textContent = Sound.on ? '🔊' : '🔈'; s.setAttribute('aria-pressed', String(Sound.on)); s.title = Sound.on ? 'Sound on' : 'Sound off'; }
-    const o = $('[data-ix-order]', shell); if (o) { o.textContent = ORDER_UI[order].icon; o.title = 'Order: ' + ORDER_UI[order].text; }
+    const s = $('[data-ix-sound]', shell); if (s) { s.innerHTML = PSI(Sound.on ? 'sound-on' : 'sound-off', 'intel'); s.setAttribute('aria-pressed', String(Sound.on)); s.title = Sound.on ? 'Sound on' : 'Sound off'; }
+    const o = $('[data-ix-order]', shell); if (o) { o.innerHTML = PSI(ORDER_UI[order].icon, 'intel'); o.title = 'Order: ' + ORDER_UI[order].text; }
     $$('.ix-saved-n', shell).forEach(n => { n.textContent = saved.length ? String(saved.length) : ''; }); $$('.ix-saved-count', shell).forEach(n => { n.textContent = String(saved.length); });
     if (badge) { const r = rankOf(rank.n); const todayRead = list.filter(c => rank.today.includes(c.id)).length; $('.ix-chev', badge).textContent = '▲'.repeat(r + 1); $('.ix-badge-name', badge).textContent = RANKS[r][0]; $('.ix-badge-txt', badge).textContent = `${todayRead}/${list.length}`; badge.title = `Observer rank: ${RANKS[r][0]}`; }
   }
@@ -375,9 +375,9 @@
     const n = $('.ix-rail-n b', rail); if (n) n.textContent = pad(Math.min(idx + 1, list.length));
   }
   function renderSheet() {
-    sheet.innerHTML = `<div class="ix-sheet-head"><b>★ SAVED TRANSMISSIONS</b><button type="button" data-ix-sheet-close aria-label="Close saved">✕</button></div>` +
-      (saved.length ? `<ul>${saved.map(s => `<li><a href="${h(s.url)}" target="_blank" rel="noopener noreferrer"><small>${h(s.label || '')} · ${h(s.outlet || '')}</small>${h(s.title)}</a><button type="button" data-ix-unsave="${h(s.id)}" aria-label="Remove">✕</button></li>`).join('')}</ul>`
-        : `<p class="ix-sheet-empty">Nothing saved yet. Tap <b>☆ Save</b> on any transmission and it'll be kept here on this device.</p>`);
+    sheet.innerHTML = `<div class="ix-sheet-head"><b>${PSI('star','intel', 'psi-gap')}SAVED TRANSMISSIONS</b><button type="button" data-ix-sheet-close aria-label="Close saved">${PSI('close','intel')}</button></div>` +
+      (saved.length ? `<ul>${saved.map(s => `<li><a href="${h(s.url)}" target="_blank" rel="noopener noreferrer"><small>${h(s.label || '')} · ${h(s.outlet || '')}</small>${h(s.title)}</a><button type="button" data-ix-unsave="${h(s.id)}" aria-label="Remove">${PSI('close','intel')}</button></li>`).join('')}</ul>`
+        : `<p class="ix-sheet-empty">Nothing saved yet. Tap <b>${PSI('star-o','intel', 'psi-gap')}Save</b> on any transmission and it'll be kept here on this device.</p>`);
   }
   function openSheet() { renderSheet(); sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('open')); $('[data-ix-sheet-close]', sheet)?.focus(); }
   function closeSheet() { sheet.classList.remove('open'); setTimeout(() => { sheet.hidden = true; }, 260); }
@@ -394,7 +394,7 @@
     return `<div class="ix-echoes" role="group" aria-label="Echoes: historical reports with similar descriptions">
       <div class="ix-echo-h"><b>◈ ECHOES</b><small>Similar descriptions in history, not a proven link</small></div>
       <div class="ix-echo-row n${c.echoes.length}">${c.echoes.map((e, k) => `<button type="button" class="ix-echo" data-ix-echo="${h(e.k)}" style="--k:${k}" aria-label="${h(e.when)}, ${h(e.title)}, ${h(e.place)}. ${h(e.why)}. Opens the ${e.k.startsWith('lw:') ? 'Long Watch entry' : 'Atlas dossier'}.">
-        <span class="ix-echo-th">${e.thumb ? `<img alt="" decoding="async" referrerpolicy="no-referrer" data-slide="${i}" data-src="${h(e.thumb)}">` : ''}<i aria-hidden="true">◎</i></span>
+        <span class="ix-echo-th">${e.thumb ? `<img alt="" decoding="async" referrerpolicy="no-referrer" data-slide="${i}" data-src="${h(e.thumb)}">` : ''}<i aria-hidden="true">${PSI('target','intel')}</i></span>
         <span class="ix-echo-tx"><b>${h(e.when)}</b><span class="ix-echo-pl">${h(e.place)}</span><small>${h(e.why)}</small></span></button>`).join('')}</div></div>`;
   }
   let echoBusy = false;
@@ -419,7 +419,7 @@
     const t = e.target.closest('button,a'); if (!t || !shell.contains(t)) return;
     if (t.matches('[data-ix-go]')) return go(Number(t.dataset.ixGo));
     if (t.matches('[data-ix-top]')) return go(0);
-    if (t.matches('[data-ix-sound]')) { const on = Sound.toggle(); refreshTools(); toast(on ? '🔊 Audio on' : '🔈 Audio off'); return; }
+    if (t.matches('[data-ix-sound]')) { const on = Sound.toggle(); refreshTools(); toast(on ? PSI('sound-on', 'intel', 'psi-gap') + 'Audio on' : PSI('sound-off', 'intel', 'psi-gap') + 'Audio off'); return; }
     if (t.matches('[data-ix-order]')) { order = { top: 'latest', latest: 'shuffle', shuffle: 'top' }[order]; store.set('ps-intel-order2', order); renderStream(); go(0, true); refreshTools(); toast(ORDER_UI[order].icon + ' ' + ORDER_UI[order].label); return; }
     if (t.matches('[data-ix-rank]')) { const r = rankOf(rank.n), next = RANKS[r + 1]; toast(`<b>${RANKS[r][0]}</b> · ${rank.n} transmissions reviewed${next ? `<br>${next[1] - rank.n} more to ${next[0]}` : ''}`); return; }
     if (t.matches('[data-ix-saved]')) return openSheet();
@@ -433,7 +433,7 @@
     const c = list.find(x => x.id === (t.dataset.ixSave || t.dataset.ixShare));
     if (t.matches('[data-ix-save]') && c) {
       if (isSaved(c.id)) saved = saved.filter(s => s.id !== c.id);
-      else { saved.unshift({ id: c.id, title: c.title, url: c.url, outlet: c.outlet, date: c.newest, label: c.label.text }); toast('★ Saved to this device'); }
+      else { saved.unshift({ id: c.id, title: c.title, url: c.url, outlet: c.outlet, date: c.newest, label: c.label.text }); toast(PSI('star', 'intel', 'psi-gap') + 'Saved to this device'); }
       persistSaved(); syncSaveButtons(); refreshTools(); return;
     }
     if (t.matches('[data-ix-share]') && c) {
@@ -443,7 +443,7 @@
       return;
     }
   }
-  function syncSaveButtons() { $$('[data-ix-save]', view).forEach(b => { const on = isSaved(b.dataset.ixSave); b.textContent = on ? '★ Saved' : '☆ Save'; b.setAttribute('aria-pressed', String(on)); }); $$('.ix-saved-n', shell).forEach(n => { n.textContent = saved.length ? String(saved.length) : ''; }); $$('.ix-saved-count', shell).forEach(n => { n.textContent = String(saved.length); }); }
+  function syncSaveButtons() { $$('[data-ix-save]', view).forEach(b => { const on = isSaved(b.dataset.ixSave); b.innerHTML = on ? PSI('star', 'intel', 'psi-gap') + 'Saved' : PSI('star-o', 'intel', 'psi-gap') + 'Save'; b.setAttribute('aria-pressed', String(on)); }); $$('.ix-saved-n', shell).forEach(n => { n.textContent = saved.length ? String(saved.length) : ''; }); $$('.ix-saved-count', shell).forEach(n => { n.textContent = String(saved.length); }); }
 
   /* ---------------------------------------------------------------- ORDER, RENDER, NAVIGATION */
   /* "Top stories" blend: coverage (how many outlets) + who published (official/major press above web/tabloid)
@@ -473,7 +473,7 @@
     computeEchoes(list);
     try { reading = list; } catch {}
     if (!list.length) {
-      view.innerHTML = '<div class="stream-empty ix-empty"><div class="ix-empty-orb">◎</div><h2>No signals received.</h2><p>The public snapshot is unavailable and nothing is saved on this device yet. Try another scan in a few minutes.</p><button type="button" id="stream-go-scan">Return to scanner</button></div>';
+      view.innerHTML = '<div class="stream-empty ix-empty"><div class="ix-empty-orb">' + PSI('target', 'intel') + '</div><h2>No signals received.</h2><p>The public snapshot is unavailable and nothing is saved on this device yet. Try another scan in a few minutes.</p><button type="button" id="stream-go-scan">Return to scanner</button></div>';
       if (rail) rail.innerHTML = ''; idx = -1; return;
     }
     regionSeq = buildRegions(list.length + 1); regionSeq[list.length] = 0;
@@ -613,7 +613,7 @@
   function onOrient(e) { if (shell.hidden) return; const g = e.gamma || 0, b = (e.beta || 0) - 45; foilAim(g / 25, b / 25); tx = Math.max(-1, Math.min(1, g / 25)) * 14; ty = Math.max(-1, Math.min(1, b / 25)) * 14; queue(); }
   function enableTilt(fromTap, already) {
     const D = window.DeviceOrientationEvent;
-    const start = () => { if (tiltOn) return; tiltOn = true; try { window.PSMotion && window.PSMotion.markGranted(); } catch {} addEventListener('deviceorientation', onOrient); store.set('ps-intel-tilt', true); const b = $('[data-ix-tilt]', shell); if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); } if (fromTap) toast('◎ Tilt parallax on'); };
+    const start = () => { if (tiltOn) return; tiltOn = true; try { window.PSMotion && window.PSMotion.markGranted(); } catch {} addEventListener('deviceorientation', onOrient); store.set('ps-intel-tilt', true); const b = $('[data-ix-tilt]', shell); if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); } if (fromTap) toast(PSI('target', 'intel', 'psi-gap') + 'Tilt parallax on'); };
     if (D && typeof D.requestPermission === 'function' && !already) { if (!fromTap) return; D.requestPermission().then(s => { if (s === 'granted') start(); else toast('Motion access was declined'); }).catch(() => toast('Motion access unavailable')); }
     else start();
   }
@@ -854,7 +854,7 @@
     openIntel();
     let k = list.findIndex(c => c.id === r.id); if (k < 0) k = Math.min(r.idx || 0, list.length);
     if (k > 0) { go(k, true); }
-    toast('◎ Signal restored — back where you left off');
+    toast(PSI('target', 'intel', 'psi-gap') + 'Signal restored — back where you left off');
   }
   new MutationObserver(() => { if (shell.hidden) clearResume(); }).observe(shell, { attributes: true, attributeFilter: ['hidden'] });
   const pendingResume = readResume();

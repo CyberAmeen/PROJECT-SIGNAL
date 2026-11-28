@@ -128,7 +128,7 @@
   /* ---------- wave captions */
   let capT = 0;
   function showWave(w) {
-    cap.innerHTML = `<div class="k">◈ WAVE · ${w.y}</div><b>${esc(w.k)}</b><p>${esc(w.t)}</p><a href="${esc(w.src.url)}" target="_blank" rel="noopener noreferrer">${esc(w.src.label)} ↗</a>`;
+    cap.innerHTML = `<div class="k">◈ WAVE · ${w.y}</div><b>${esc(w.k)}</b><p>${esc(w.t)}</p><a href="${esc(w.src.url)}" target="_blank" rel="noopener noreferrer">${esc(w.src.label)}${PSI('ext','atlas', 'psi-after')}</a>`;
     cap.classList.remove('on'); void cap.offsetWidth; cap.classList.add('on');
     clearTimeout(capT); capT = setTimeout(() => cap.classList.remove('on'), 5200);
   }

@@ -150,7 +150,7 @@
         const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
         const off = Math.min(60, len * 0.16), cx = mx - dy / len * off, cy = my + dx / len * off;
         const p = svgEl('path', { d: `M${x1},${y1}Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2},${y2}`, stroke: color, class: 'ax-link', pathLength: '1', style: `--i:${constG.childElementCount}`, 'data-a': a, 'data-b': b }, constG);
-        const t = svgEl('title', {}, p); t.textContent = `${cityById[a].name} ↔ ${cityById[b].name} — ${CRITERIA[layerState.criterion].label}: ${key}`;
+        const t = svgEl('title', {}, p); t.textContent = `${cityById[a].name} ${PSI('link','atlas', 'psi-gap')}${cityById[b].name} — ${CRITERIA[layerState.criterion].label}: ${key}`;
       }
     });
     return groups;
@@ -158,7 +158,7 @@
   const layerBar = document.createElement('div');
   layerBar.className = 'ax-layers';
   layerBar.setAttribute('role', 'toolbar'); layerBar.setAttribute('aria-label', 'Map views and layers');
-  layerBar.innerHTML = `<button type="button" data-layer="density" aria-pressed="false">◉ Encounter density</button><button type="button" data-layer="constellations" aria-pressed="false">✦ Signal constellations</button><select aria-label="Constellation connection criterion" hidden>${Object.entries(CRITERIA).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select>`;
+  layerBar.innerHTML = `<button type="button" data-layer="density" aria-pressed="false">${PSI('density','atlas','psi-gap')}Encounter density</button><button type="button" data-layer="constellations" aria-pressed="false">${PSI('spark','atlas', 'psi-gap')}Signal constellations</button><select aria-label="Constellation connection criterion" hidden>${Object.entries(CRITERIA).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select>`;
   svg.after(layerBar);
   const legendBox = document.createElement('div');
   legendBox.className = 'ax-legend'; legendBox.hidden = true; legendBox.setAttribute('role', 'note');
@@ -230,12 +230,12 @@
     dossier.innerHTML = `
       <div class="ax-dossier-head">
         <div class="ax-kicker">◈ CLASSIFIED ENCOUNTER DOSSIER</div>
-        <button type="button" class="ax-close" aria-label="Close dossier">✕</button>
+        <button type="button" class="ax-close" aria-label="Close dossier">${PSI('close','atlas')}</button>
       </div>
       <div class="ax-stamp" aria-hidden="true">DECLASSIFIED · ARCHIVE COPY</div>
       <div class="ax-caseid">${esc(caseId)}</div>
       <h3 id="ax-dossier-title">${esc(r.title)}</h3>
-      ${a && a.image ? `<figure class="ax-hero"><a href="${esc(a.image.page)}" target="_blank" rel="noopener noreferrer" aria-label="Open image on Wikimedia Commons"><img src="${esc(a.image.full)}" alt="${esc(a.image.caption)}" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><span class="ax-hero-kind">${esc(a.image.kind)}</span>${esc(a.image.caption)}<small>${esc(a.image.credit)} · <a href="${esc(a.image.page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a></small></figcaption></figure>` : ''}
+      ${a && a.image ? `<figure class="ax-hero"><a href="${esc(a.image.page)}" target="_blank" rel="noopener noreferrer" aria-label="Open image on Wikimedia Commons"><img src="${esc(a.image.full)}" alt="${esc(a.image.caption)}" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><span class="ax-hero-kind">${esc(a.image.kind)}</span>${esc(a.image.caption)}<small>${esc(a.image.credit)} · <a href="${esc(a.image.page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons${PSI('ext','atlas', 'psi-after')}</a></small></figcaption></figure>` : ''}
       <dl class="ax-fields">
         ${field('Date', r.date)}
         ${field('Location', r.place)}
@@ -248,7 +248,7 @@
         ${field(a ? 'Report summary' : 'Report excerpt', a ? a.summary : `“${n.excerpt}”`)}
         ${a && a.legacyIds?.length ? field('Archive lineage', `Consolidates original index entries ${a.legacyIds.join(', ')}.`) : ''}
       </dl>
-      <div class="ax-sources"><h4>Source references</h4>${sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join('')}</div>
+      <div class="ax-sources"><h4>Source references</h4>${sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}</div>
       <p class="ax-dossier-note">Archive dossiers describe reports, allegations and investigations. Inclusion does not establish extraterrestrial activity.</p>`;
     $$('.ax-field', dossier).forEach((f, i) => f.style.setProperty('--d', `${120 + i * 70}ms`));
     lastFocus = document.activeElement;

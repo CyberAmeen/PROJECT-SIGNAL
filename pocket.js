@@ -106,7 +106,7 @@
   function installHint(force) {
     if (!force && (standalone || !iOSSafari || store.get('ps-install-hint', null))) return;
     store.set('ps-install-hint', { shown: Date.now() }); // shown once — never nags
-    const h = el('div', 'ps-hint', `<button type="button" class="h-x" aria-label="Dismiss">✕</button>
+    const h = el('div', 'ps-hint', `<button type="button" class="h-x" aria-label="Dismiss">${PSI('close','hub')}</button>
       <div class="h-top"><img src="${ICON}" alt=""><div><h3>Install Project Signal</h3><p>Full-screen, opens instantly, works offline — and can alert you when a Gold Signal comes in.</p></div></div>
       <ol><li><em>1</em>Tap ${SHARE_SVG}<span><strong>Share</strong> in the Safari toolbar</span></li><li><em>2</em>${ADD_SVG}<span>Choose <strong>Add to Home Screen</strong></span></li></ol>
       <button type="button" class="h-ok">GOT IT</button><i class="h-arrow"></i>`);

@@ -139,3 +139,6 @@
 
 /* gradient headline: let the box grow to the widest word so no letter falls outside the gradient (was clipping the last N) */
 .cosmic-bridge .bridge-content h2{width:fit-content;max-width:none}
+
+/* DECKS: the deck name above each Mission Control tile's action */
+.bridge-console .ps-portal .ps-portal-text .ps-deck-tag{display:block;font:700 max(8px,.58em)/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.24em;opacity:.62;margin-bottom:3px;white-space:nowrap}

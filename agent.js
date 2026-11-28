@@ -79,7 +79,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261128v1', loaded = {};
+  const V = '20261128e1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -128,7 +128,7 @@
     const n = PSClock.day(), d = A.decrypt.days[n] || {}, cur = A.decrypt.cur;
     const dc = strip.querySelector('.hk-dc'), tx = strip.querySelector('.hk-tx');
     dc.querySelector('.t').textContent = n >= 1 ? `DECRYPT #${n}` : 'DECRYPT';
-    dc.querySelector('.s').textContent = d.ok ? `SOLVED${cur ? ` · 🔥 ${cur}` : ''}` : d.done ? 'ATTEMPTED · NEW ONE AT MIDNIGHT' : `UNSOLVED${cur ? ` · 🔥 ${cur}` : ''}`;
+    dc.querySelector('.s').innerHTML = d.ok ? `SOLVED${cur ? ` · ${PSI('flame', 'agent')} ${cur}` : ''}` : d.done ? 'ATTEMPTED · NEW ONE AT MIDNIGHT' : `UNSOLVED${cur ? ` · ${PSI('flame', 'agent')} ${cur}` : ''}`;
     dc.classList.toggle('done', !!(d.ok || d.done));
     const avail = signalAvailable(), got = Object.keys(A.log).filter(k => +k <= avail).length, fresh = avail > 0 && !A.log[avail] && !A.seen['tx' + avail];
     tx.querySelector('.t').textContent = avail ? `FRAGMENT ${avail} OF ${SIGNAL_TOTAL}` : 'NO SIGNAL YET';

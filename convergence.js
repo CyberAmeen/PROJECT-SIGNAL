@@ -11,7 +11,7 @@
   function showChip(on) {
     if (on && !chip) {
       chip = document.createElement('button'); chip.type = 'button'; chip.className = 'ps-return';
-      chip.innerHTML = '<span aria-hidden="true">◂</span> Back to transmission';
+      chip.innerHTML = PSI('back', 'intel', 'psi-gap') + 'Back to transmission';
       chip.addEventListener('click', () => {
         if (window.LongWatch && window.LongWatch.isOpen) window.LongWatch.close({ fast: true });
         else if (atlasShell && !atlasShell.hidden) document.getElementById('atlas-exit')?.click();
