@@ -43,7 +43,7 @@
   function build() {
     el = document.createElement('div'); el.className = 'wx'; el.hidden = true; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Global encounter atlas');
     el.innerHTML = `<canvas class="wx-cv" aria-hidden="true"></canvas>
-      <header class="wx-top"><div class="wx-mark"><span>◈ ATLAS DECK · GLOBAL ENCOUNTER ATLAS</span><b>THE WHOLE WATCH</b></div><button type="button" class="wx-us" data-us>${PSI('map','atlas','psi-gap')}U.S. MAP</button></header>
+      <header class="wx-top"><div class="wx-mark"><span>◈ ATLAS DECK · WORLD</span><b>THE WHOLE WATCH</b></div><button type="button" class="wx-us" data-us>${PSI('map','atlas','psi-gap')}U.S. MAP</button></header>
       <nav class="wx-regions" aria-label="Fly to a region">${REGIONS.map((r, i) => `<button type="button" data-reg="${i}">${r[0]}</button>`).join('')}</nav>
       <div class="wx-tools"><div class="wx-layers" role="group" aria-label="Layers"><button type="button" data-layer="density" aria-pressed="false">DENSITY</button><button type="button" data-layer="lines" aria-pressed="false">CONSTELLATIONS</button><button type="button" data-layer="lights" aria-pressed="true">CITY LIGHTS</button></div>
         <label class="wx-time"><span>FROM <b class="f"></b> TO <b class="t"></b></span><input type="range" min="0" max="100" value="0" data-yr="0" aria-label="Earliest year"><input type="range" min="0" max="100" value="100" data-yr="1" aria-label="Latest year"></label>
