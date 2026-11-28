@@ -10,6 +10,7 @@
  */
 
 import { pushCheck, handlePush } from './push.js';
+import { handlePoll } from './poll.js';
 
 const VERSION = '5.2';
 const ORIGIN = 'https://cyberameen.github.io';
@@ -619,7 +620,7 @@ async function manualPushCheck(request, env) {
 function response(body, status = 200, request) {
  const origin = request?.headers.get('Origin');
  const path = request ? new URL(request.url).pathname : '';
- const headers = new Headers({'Content-Type':'application/json; charset=utf-8', 'Cache-Control': path.startsWith('/admin/') || path.startsWith('/v1/push') ? 'no-store' : 'public, max-age=120', 'X-Content-Type-Options':'nosniff', Vary:'Origin'});
+ const headers = new Headers({'Content-Type':'application/json; charset=utf-8', 'Cache-Control': path.startsWith('/admin/') || path.startsWith('/v1/push') || path.startsWith('/v1/poll') ? 'no-store' : 'public, max-age=120', 'X-Content-Type-Options':'nosniff', Vary:'Origin'});
  if (origin === ORIGIN || extraOrigins.includes(origin)) headers.set('Access-Control-Allow-Origin', origin);
  return new Response(JSON.stringify(body), {status, headers});
 }
@@ -641,6 +642,12 @@ export default {
    if (!env.SENTINEL_KV) return response({error:'Missing SENTINEL_KV binding'}, 503, request);
    try { return await handlePush(request, env, url, (b, st = 200) => response(b, st, request)); }
    catch (e) { console.error('push route failed', e?.message || e); return response({error:'Alert service error'}, 500, request); }
+  }
+  if (url.pathname === '/v1/poll/fc') {
+   if (!env.SENTINEL_KV) return response({error:'Missing SENTINEL_KV binding'}, 503, request);
+   const o = request.headers.get('Origin');
+   try { return await handlePoll(request, env, (b, st = 200) => response(b, st, request), {originOk: o === ORIGIN || extraOrigins.includes(o)}); }
+   catch (e) { console.error('poll route failed', e?.message || e); return response({error:'Poll service error'}, 500, request); }
   }
   if (request.method !== 'GET') return response({error:'Method not allowed'}, 405, request);
   if (url.pathname === '/' || url.pathname === '/health') return response({service:'SENTINEL NETWORK', status:'ONLINE', mode:'READ ONLY', version: VERSION}, 200, request);

@@ -21,7 +21,7 @@ jobs:
         with: { node-version: 20 }
       - name: Offline tests
         working-directory: sentinel
-        run: node test/unit.mjs && node test/run.mjs > /dev/null
+        run: node test/unit.mjs && node test/poll.mjs && node test/run.mjs > /dev/null
       - name: Guard — staging only
         run: |
           grep -q 'name = "project-signal-sentinel-staging"' sentinel/wrangler.toml || { echo "::error::no staging env"; exit 1; }

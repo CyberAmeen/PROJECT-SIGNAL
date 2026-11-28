@@ -1,0 +1,22 @@
+// Offline tests for the FIRST CONTACT live poll (mock KV).
+import assert from 'node:assert/strict';
+import { handlePoll, OPTIONS } from '../src/poll.js';
+const store = new Map();
+const kv = { async get(k, t) { const v = store.get(k); return v == null ? null : t === 'json' ? JSON.parse(v) : v; }, async put(k, v) { store.set(k, v); } };
+const env = { SENTINEL_KV: kv };
+const reply = (b, st = 200) => ({ st, b });
+const post = (body, ip = '1.2.3.4') => new Request('https://x/v1/poll/fc', { method: 'POST', body: JSON.stringify(body), headers: { 'CF-Connecting-IP': ip } });
+const V1 = 'a'.repeat(32), V2 = 'b'.repeat(40);
+let r = await handlePoll(new Request('https://x/v1/poll/fc'), env, reply, { originOk: true });
+assert.equal(r.b.total, 0); assert.deepEqual(Object.keys(r.b.counts), OPTIONS);
+r = await handlePoll(post({ vote: 'mostly', voter: V1 }), env, reply, { originOk: false }); assert.equal(r.st, 403, 'foreign origin refused');
+r = await handlePoll(post({ vote: 'aliens', voter: V1 }), env, reply, { originOk: true }); assert.equal(r.st, 400, 'unknown option refused');
+r = await handlePoll(post({ vote: 'mostly', voter: 'zz' }), env, reply, { originOk: true }); assert.equal(r.st, 400, 'bad voter refused');
+r = await handlePoll(post({ vote: 'mostly', voter: V1 }), env, reply, { originOk: true }); assert.equal(r.b.counts.mostly, 1);
+r = await handlePoll(post({ vote: 'mostly', voter: V1 }), env, reply, { originOk: true }); assert.equal(r.b.counts.mostly, 1, 'repeat vote not counted'); assert.ok(r.b.unchanged);
+r = await handlePoll(post({ vote: 'unknown', voter: V1 }), env, reply, { originOk: true }); assert.equal(r.b.counts.mostly, 0); assert.equal(r.b.counts.unknown, 1, 'changed vote moves the count');
+r = await handlePoll(post({ vote: 'nothing', voter: V2 }), env, reply, { originOk: true }); assert.equal(r.b.total, 2);
+for (let i = 0; i < 30; i++) await handlePoll(post({ vote: 'visited', voter: (i.toString(16).padStart(2, '0')).repeat(16) }, '9.9.9.9'), env, reply, { originOk: true });
+r = await handlePoll(post({ vote: 'visited', voter: 'c'.repeat(32) }, '9.9.9.9'), env, reply, { originOk: true }); assert.equal(r.st, 429, 'rate limited');
+r = await handlePoll(new Request('https://x/v1/poll/fc', { method: 'POST', body: 'x'.repeat(600) }), env, reply, { originOk: true }); assert.equal(r.st, 413);
+console.log('✓ poll: GET tally, origin gate, validation, one vote per voter, vote change, rate limit, size cap');
