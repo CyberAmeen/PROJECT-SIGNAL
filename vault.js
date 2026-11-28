@@ -26,6 +26,7 @@
   };
 
   /* ---------------------------------------------------------------- shell */
+  let dio = null;
   let shell = null, room = null, opened = false, pushed = false, lastFocus = null;
   const F = { q: '', agency: '', decade: '', motif: '', status: '' };
   function build() {
@@ -33,8 +34,9 @@
     shell.innerHTML = `<div class="vs-room"><header class="vs-top"><div class="vs-mark"><span>◈ DECLASSIFIED ARCHIVE</span><b>THE VAULT</b></div><span class="vs-count"></span><button class="vs-x" type="button" data-x aria-label="Close the Vault">✕</button></header>
       <div class="vs-scroll"><div class="vs-wrap">
         <section class="vs-hero"><h1>Real files. <em>Plain English.</em></h1><p>${esc(D.intro)}</p>
+          <div class="vs-stats">${(() => { const pages = DOCS.reduce((n, d) => n + (d.pages ? d.pages.length : 0), 0), ys = DOCS.map(d => d.year); return [[DOCS.length, 'FILES'], [D.drawers.length, 'DRAWERS'], [pages, 'PAGES SCANNED'], [Math.min(...ys) + '–' + Math.max(...ys), 'SPAN']].map(([v, k]) => `<span><b>${v}</b>${k}</span>`).join(''); })()}</div>
           <button type="button" class="vs-arcbtn" data-arc><i>▶</i><div><b>THE DISCLOSURE ARC</b><span>${D.arc.length} chapters, 1947 → today: how the government handled UFOs, in the documents themselves.</span></div></button></section>
-        <div class="vs-tools"><label class="vs-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search files, places, years…" aria-label="Search the Vault" autocomplete="off"></label><div class="vs-chips" role="toolbar" aria-label="Filters"></div></div>
+        <div class="vs-tools"><label class="vs-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search files, places, years…" aria-label="Search the Vault" autocomplete="off"></label><div class="vs-chips" role="toolbar" aria-label="Filters"></div><details class="vs-legend"><summary>What the badges mean</summary><p><span class="vs-st record">OFFICIAL RECORD</span> a primary document. <span class="vs-st explained">EXPLAINED</span> the document itself attributes the reports to known causes. <span class="vs-st unresolved">UNRESOLVED</span> the case stayed unexplained. <span class="vs-st contested">CONTESTED</span> its conclusion is publicly disputed. <span class="vs-st claim">UNVERIFIED CLAIM</span> it relays an assertion nobody confirmed. Badges describe the record — not a verdict on what people saw.</p></details></div>
         <div class="vs-drawers"></div>
         <p class="vs-foot">${esc(D.footer)}</p>
       </div></div></div>
@@ -61,14 +63,17 @@
   }
   function card(d, solved) {
     const st = solved[d.id];
-    return `<button type="button" class="vs-file" data-doc="${d.id}" data-year="${d.year}"><span class="ag">${esc(d.agency)}</span><b>${esc(d.t)}</b><p>${esc(d.short)}</p><span class="row"><span class="vs-st ${d.status}">${STATUS[d.status]}</span>${d.cls ? `<span class="vs-cls">${esc(d.cls)}</span>` : ''}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''}` : 'SUMMARY · LINK'}</span></span>${st ? `<span class="vs-stamp">DECRYPTED BY<br>${esc(agentId())}</span>` : ''}</button>`;
+    const th = d.pages && d.pages[0] ? `<span class="vs-thumb" aria-hidden="true" style="background-image:url(${d.pages[0].lq})"></span>` : '';
+    return `<button type="button" class="vs-file${th ? ' has-th' : ''}" data-doc="${d.id}" data-year="${d.year}">${th}<span class="ag">${esc(d.agency)}</span><b>${esc(d.t)}</b><p>${esc(d.short)}</p><span class="row"><span class="vs-st ${d.status}">${STATUS[d.status]}</span>${d.cls ? `<span class="vs-cls">${esc(d.cls)}</span>` : ''}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''}` : 'SUMMARY · LINK'}</span></span>${st ? `<span class="vs-stamp">DECRYPTED BY<br>${esc(agentId())}</span>` : ''}</button>`;
   }
   function renderList() {
     paintChips(); const solved = solvedDocs(); let n = 0;
-    const html = D.drawers.map(dr => { const list = DOCS.filter(d => d.drawer === dr.id && match(d)).sort((a, b) => a.year - b.year || a.t.localeCompare(b.t)); n += list.length; if (!list.length) return '';
+    const html = D.drawers.map(dr => { const list = DOCS.filter(d => d.drawer === dr.id && match(d)).sort((a, b) => (a.sort || a.year * 100) - (b.sort || b.year * 100) || a.t.localeCompare(b.t)); n += list.length; if (!list.length) return '';
       return `<section class="vs-drawer"><header class="vs-dh"><b>${esc(dr.label)}</b><span>${esc(dr.sub || '')}</span><em>${list.length} FILE${list.length > 1 ? 'S' : ''}</em></header><div class="vs-files">${list.map(d => card(d, solved)).join('')}</div></section>`; }).join('');
     shell.querySelector('.vs-drawers').innerHTML = html || '<p class="vs-empty">No files match. Clear a filter to see more.</p>';
     shell.querySelector('.vs-count').textContent = `${n} / ${DOCS.length} FILES`;
+    if (!RM() && 'IntersectionObserver' in window) { if (!dio) dio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); dio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }); shell.querySelectorAll('.vs-drawer').forEach(d => dio.observe(d)); }
+    else shell.querySelectorAll('.vs-drawer').forEach(d => d.classList.add('in'));
   }
   function onClick(e) {
     const t = e.target;
@@ -106,12 +111,12 @@
       let done = false; const timers = [], T = (ms, f) => timers.push(setTimeout(f, ms));
       const finish = () => { if (done) return; done = true; timers.forEach(clearTimeout); stopDust(); el.classList.add('open', 'done'); setTimeout(() => el.remove(), 800); res(); };
       el.querySelector('.vx-skip').addEventListener('click', finish);
-      if (reduced) { el.classList.add('bio', 'ok'); el.querySelector('.vx-id span').textContent = 'CLEARANCE VERIFIED'; T(900, finish); return; }
+      if (reduced) { el.classList.add('bio', 'ok'); el.querySelector('.vx-id span').textContent = '— CLEARANCE VERIFIED —'; T(900, finish); return; }
       const bolts = [...el.querySelectorAll('.vx-bolt')];
       bolts.forEach((b, i) => T(250 + i * 160, () => { b.style.transform = 'translate(0,-42px)'; b.classList.add('out'); sfx.bolt(i); }));
       T(1650, () => { el.classList.add('spin'); sfx.tumbler(); });
       T(2600, () => { el.classList.add('bio'); sfx.scan(); });
-      T(3550, () => { el.classList.add('ok'); el.querySelector('.vx-id span').textContent = 'CLEARANCE VERIFIED'; });
+      T(3550, () => { el.classList.add('ok'); el.querySelector('.vx-id span').textContent = '— CLEARANCE VERIFIED —'; });
       T(4100, () => { el.classList.add('hiss'); sfx.hiss(); });
       T(4600, () => { el.classList.add('open'); sfx.open(); startDust(el.querySelector('.vx-dust')); });
       T(6400, finish);
@@ -164,7 +169,7 @@
     const facts = [['AGENCY', d.agency], ['WRITTEN', d.written], ['CLASSIFICATION', d.cls || '—'], ['DECLASSIFIED', d.decl], ['RELEASED VIA', d.route], d.place && ['PLACE', d.place]].filter(Boolean);
     const links = (d.links || []).map(l => `<button type="button" data-link="${esc(l.k)}" data-id="${esc(l.id)}"><b>${esc(l.k === 'atlas' ? 'ATLAS' : l.k === 'lw' ? 'LONG WATCH' : l.k === 'doc' ? 'VAULT FILE' : l.k.toUpperCase())}</b><span>${esc(l.label)}</span></button>`).join('');
     vv.innerHTML = `<header class="vv-head"><button class="vs-x" type="button" data-close aria-label="Back to the archive">‹</button><div class="t"><span>${esc(d.agency)} · ${esc(d.year)}</span><b>${esc(d.t)}</b></div></header>
-      <div class="vv-body"><div class="vv-stagewrap">${d.pages && d.pages.length ? `<div class="vv-stage" aria-label="Page scan. Pinch or scroll to zoom, drag to pan."><div class="vv-pan"><div class="vv-sheet"><img class="vv-lq" alt=""><img class="vv-full" alt=""><div class="vv-hls"></div><i class="vv-scan"></i></div></div><span class="vv-hint">Pinch or double-tap to zoom</span></div>
+      <div class="vv-body"><div class="vv-stagewrap">${d.pages && d.pages.length ? `<div class="vv-stage" aria-label="Page scan. Pinch or scroll to zoom, drag to pan."><div class="vv-pan"><div class="vv-sheet"><img class="vv-lq" alt=""><img class="vv-full" alt="" decoding="async"><div class="vv-hls"></div><i class="vv-scan"></i></div></div><span class="vv-hint">Pinch or double-tap to zoom</span></div>
         <div class="vv-bar"><button class="vv-btn" type="button" data-pp aria-label="Previous page">‹</button><span class="vv-pg"></span><button class="vv-btn" type="button" data-np aria-label="Next page">›</button><button class="vv-btn" type="button" data-zf aria-label="Fit page">FIT</button></div>`
         : `<div class="vv-nopage"><div><b>NO SCAN HOSTED HERE</b><p>${esc(d.noScan || 'This file is not public domain or openly licensed, so Project Signal shows a summary and links to the official copy.')}</p>${d.src ? `<p><a href="${esc(d.src.url)}" target="_blank" rel="noopener">Open it at ${esc(d.src.label)} ↗</a></p>` : ''}</div></div>`}</div>
         <aside class="vv-side">${solved ? `<span class="vv-dec">DECRYPTED BY ${esc(agentId())} · #${solved.join(', #')}</span>` : ''}<h2>${esc(d.t)}</h2>
@@ -174,7 +179,7 @@
           <div class="vv-sec why"><h3>WHY IT MATTERS</h3><p>${esc(d.why)}</p></div>
           ${d.hl && d.hl.length ? `<div class="vv-sec"><h3>KEY LINES</h3><ol class="vv-notes">${d.hl.map((h, i) => `<li><button type="button" data-note="${i}"><i>${i + 1}</i><div>${h.q ? `<q>${esc(h.q)}</q>` : ''}<span>${esc(h.n)}</span></div></button></li>`).join('')}</ol></div>` : ''}
           ${d.red ? `<div class="vv-sec"><h3>REDACTIONS</h3><p class="vv-red">${esc(d.red)}</p></div>` : ''}
-          <div class="vv-sec vv-src"><h3>OFFICIAL SOURCE</h3>${d.src ? `<a href="${esc(d.src.url)}" target="_blank" rel="noopener">${esc(d.src.label)} ↗</a>` : ''}<small>${esc(d.lic || '')}${d.via ? ` · Scan via ${esc(d.via)}` : ''}</small></div>
+          <div class="vv-sec vv-src"><h3>OFFICIAL SOURCE</h3>${d.src ? `<a href="${esc(d.src.url)}" target="_blank" rel="noopener">${esc(d.src.label)} ↗</a>` : ''}<small>${esc(d.lic || '')}${d.viaUrl ? ` · Scan: <a href="${esc(d.viaUrl)}" target="_blank" rel="noopener">public-domain copy on ${esc(d.via)}</a>` : ''}</small></div>
           ${(d.tags || []).length ? `<div class="vv-sec"><h3>MOTIFS</h3><div class="vv-tags">${d.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div></div>` : ''}
           ${links ? `<div class="vv-sec"><h3>CONNECTIONS</h3><div class="vv-links">${links}</div></div>` : ''}
         </aside></div>`;
@@ -195,7 +200,7 @@
   function goPage(i) { if (!doc || !doc.pages || i < 0 || i >= doc.pages.length || i === pg) return; showPage(i); sfx.page(); }
   function showPage(i) {
     pg = i; const p = doc.pages[i], sheet = vv.querySelector('.vv-sheet'), full = vv.querySelector('.vv-full'), lq = vv.querySelector('.vv-lq');
-    vv.querySelector('.vv-pg').textContent = `PAGE ${i + 1} / ${doc.pages.length}${p.n ? ' · p.' + p.n : ''}`;
+    vv.querySelector('.vv-pg').textContent = p.name ? `${p.name} · ${i + 1}/${doc.pages.length}` : `PAGE ${i + 1} / ${doc.pages.length}${p.n ? ' · p.' + p.n : ''}`;
     vv.querySelector('[data-pp]').disabled = i === 0; vv.querySelector('[data-np]').disabled = i === doc.pages.length - 1;
     Z.w = p.w; Z.h = p.h; sheet.style.width = p.w + 'px'; sheet.style.height = p.h + 'px';
     sheet.classList.remove('ok', 'scan'); lq.src = p.lq; full.removeAttribute('src');
@@ -244,7 +249,8 @@
       const s = Math.max(Z.fit * 0.9, Math.min(Z.fit * 6, start.s * d / d0)), mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top, mx0 = (a0.x + b0.x) / 2 - r.left, my0 = (a0.y + b0.y) / 2 - r.top;
       Z.s = s; Z.x = mx - (mx0 - start.x) * (s / start.s); Z.y = my - (my0 - start.y) * (s / start.s); clamp(); req(); }
   }
-  function pu(e) { pts.delete(e.pointerId); start = { s: Z.s, x: Z.x, y: Z.y, pts: new Map(pts) }; if (!pts.size) stage.classList.remove('drag'); }
+  function pu(e) { if (pts.size === 1 && start && start.pts.size === 1 && Z.s <= Z.fit * 1.05) { const [q] = start.pts.values(), dx = e.clientX - q.x, dy = e.clientY - q.y; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { pts.delete(e.pointerId); stage.classList.remove('drag'); goPage(pg + (dx < 0 ? 1 : -1)); return; } }
+    pts.delete(e.pointerId); start = { s: Z.s, x: Z.x, y: Z.y, pts: new Map(pts) }; if (!pts.size) stage.classList.remove('drag'); }
   function wh(e) { e.preventDefault(); const r = stage.getBoundingClientRect(); if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) zoomAt(e.clientX - r.left, e.clientY - r.top, Z.s * Math.exp(-e.deltaY * 0.0022)); else { Z.x -= e.deltaX; clamp(); req(); } }
 
   /* ---------------------------------------------------------------- connections */

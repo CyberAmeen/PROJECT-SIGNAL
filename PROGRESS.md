@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-PHASE 1 VAULT: built (38 docs, vault/ scans, vault-data.js, vault.js/.css, portal 2×2, audio zone, Decrypt/Agent File links). NEXT: headless test → critic pass ×2 → stamps → PR/merge/deploy. Sources: /home/claude/hk-src, /home/claude/vsrc2, /home/claude/vsrc3 (branches hooked-research-results, vault-research-results, vault-research-results2); tools in tools/vault/.
+PHASE 1 shipped → live-verify (Chrome needs a user approval; skip if unanswered). Then PHASE 2 GLOBAL ATLAS: design doc here, then research international cases via runner.
 
 ## Mission queue
 - [x] **HOOKED** — merged PR #29 (e4ff558), deployed. Live Chrome check pending (Chrome approval prompt unanswered overnight).
@@ -14,7 +14,7 @@ PHASE 1 VAULT: built (38 docs, vault/ scans, vault-data.js, vault.js/.css, porta
   - [x] Long Watch own theme (`watchTheme` in sound-barrier.js) + `lwRustle`/`lwTick`/`lwRecord` cues; `lw:era` event in long-watch.js
   - [ ] headless tests for signal/anomalies/agent file; live verify; PR + merge
   - Worker (sentinel/) untouched — deploys automatically on merge if changed; alert prefs stored locally only.
-- [ ] **Phase 1 — THE VAULT** (branch `vault`)
+- [x] **Phase 1 — THE VAULT** (branch `vault`) — 39 docs, critic passes ×2 done (see HANDOFF-VAULT.md)
 ### Vault design doc
 **Shape.** Lazy section like the Long Watch: `vault-boot.js` (eager, tiny: portal button + loader) → `vault.css`, `vault-data.js`, `vault.js`. Page scans in `vault/<id>/p<N>-{900,1600}.webp` + 24px blur-up LQIP inline. No PDFs shipped.
 **Entrance (5–7 s, once per session, skippable; reduced motion = 1 s crossfade).** Full-screen gunmetal blast door (SVG + CSS transforms only): 8 emerald lock bolts retract one by one (staggered translate), two tumbler rings spin opposite ways, a biometric sweep line crosses a reticle reading `AGENT XX-00 — CLEARANCE VERIFIED`, pressure-hiss (audio: filtered noise burst), dust motes (canvas, 40 particles, stops after open), door rotates open (rotateY on a 3D hinge) onto the dim archive. Audio cues through SignalAudio (`vaultBolt`, `vaultHiss`, `vaultOpen`) + its own room-tone zone (`vault`).
