@@ -14,7 +14,7 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P4 FIRST CONTACT shipped. Next:
   - [x] Reconstructions: Shag Harbour, Westall, Betty & Barney Hill, JAL 1628, Ariel School (+7 shipped 2026-11-28 morning = 12)
   - [ ] Vault: +30 documents (→ ~70), more highlights/notes, Arc extended
   - [ ] Watch: +20 entries (→ 60+), 4+ Mirror Moments, dioramas for every era
-  - [ ] Intel: +10 story scenes, Intel Archive, deeper Echoes
+  - [ ] Intel: +10 story scenes (todo), Intel Archive (done), deeper Echoes (todo)
   - [ ] Games: Decrypt queue → 180 days; +15 Anomalies across decks
   - [x] Keep-exploring rails; Random Signal; hub totals line (ps-nav.js + generated signal-index.js — rerun `node tools/index/build-index.mjs` after any data change)
 - [x] P4 First Contact deck (Cadets): featured tile, entrance, 8 chapters, Cadet rank + promotion ceremony
@@ -67,4 +67,4 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P4 FIRST CONTACT shipped. Next:
 
 ## INTEL ARCHIVE (in progress)
 - .github/workflows/intel-archive.yml: daily read-only GET of SENTINEL /intel → data/intel-archive.json (26 weeks; title, outlet, link, date, heat), then dispatches the Pages deploy (GITHUB_TOKEN pushes don't trigger push workflows).
-- Next: client "journey back" on the Intel end card (weeks from the archive + this device's own history).
+- Client shipped: JOURNEY BACK on the end card, a clock tool in the Intel toolbar, and a link from the empty state; week tabs (This week / Last week / N weeks ago), Further back; merges the daily archive with this device's scan history (localStorage, 800 items). Headlines are stripped of publisher emoji (Intel + legacy renderers).

@@ -330,6 +330,7 @@
         ${model.filtered ? `<p class="ix-end-note">${model.filtered} off-topic ${model.filtered === 1 ? 'item was' : 'items were'} filtered out of this scan.</p>` : ''}
         <p class="ix-end-note">${h(document.getElementById('snapshot-state')?.textContent || '')}</p>
         <div class="ix-end-actions"><button class="ix-btn ix-primary" type="button" data-ix-top>${PSI('up','intel','psi-gap')}Back to first signal</button><button class="ix-btn" type="button" data-ix-saved>${PSI('star','intel', 'psi-gap')}Saved (<span class="ix-saved-count">${saved.length}</span>)</button><button class="ix-btn" type="button" data-ix-atlas-open>◈ Open the Atlas</button></div>
+        <div class="ix-journey"><div class="ix-end-kicker">${PSI('clock','intel','psi-gap')}THE INTEL ARCHIVE</div><p>You’re caught up. The feed never really ends — travel back through past weeks of transmissions.</p><button class="ix-btn ix-primary" type="button" data-ix-archive>${PSI('replay','intel','psi-gap')}Journey back</button></div>
       </div></article>`;
   }
 
@@ -346,7 +347,8 @@
       <button type="button" class="ix-tool" data-ix-order aria-label="Change order"></button>
       <button type="button" class="ix-tool" data-ix-sound aria-label="Sound effects" aria-pressed="false"></button>
       <button type="button" class="ix-tool" data-ix-tilt aria-label="Tilt parallax" hidden>${PSI('target','intel')}</button>
-      <button type="button" class="ix-tool" data-ix-saved aria-label="Saved transmissions">${PSI('star','intel')}<span class="ix-saved-n"></span></button>`;
+      <button type="button" class="ix-tool" data-ix-saved aria-label="Saved transmissions">${PSI('star','intel')}<span class="ix-saved-n"></span></button>
+      <button type="button" class="ix-tool" data-ix-archive aria-label="The Intel Archive: past weeks">${PSI('clock','intel')}</button>`;
     controls.insertBefore(btns, $('#stream-close', controls));
     const close = $('#stream-close', controls); if (close) { close.innerHTML = PSI('home', 'intel') + '<span class="ix-hide-sm">&nbsp;HUB</span>'; close.setAttribute('aria-label', 'Close and return to Mission Control'); }
     badge = $('.ix-badge', btns);
@@ -378,6 +380,38 @@
     sheet.innerHTML = `<div class="ix-sheet-head"><b>${PSI('star','intel', 'psi-gap')}SAVED TRANSMISSIONS</b><button type="button" data-ix-sheet-close aria-label="Close saved">${PSI('close','intel')}</button></div>` +
       (saved.length ? `<ul>${saved.map(s => `<li><a href="${h(s.url)}" target="_blank" rel="noopener noreferrer"><small>${h(s.label || '')} · ${h(s.outlet || '')}</small>${h(s.title)}</a><button type="button" data-ix-unsave="${h(s.id)}" aria-label="Remove">${PSI('close','intel')}</button></li>`).join('')}</ul>`
         : `<p class="ix-sheet-empty">Nothing saved yet. Tap <b>${PSI('star-o','intel', 'psi-gap')}Save</b> on any transmission and it'll be kept here on this device.</p>`);
+  }
+  /* ---------------------------------------------------------------- INTEL ARCHIVE: past weeks (daily snapshot file + this device's own history) */
+  let arcData = null, arcWeek = 0;
+  const wkStart = d => { const x = new Date(d); if (isNaN(x)) return null; const day = (x.getUTCDay() + 6) % 7; x.setUTCHours(0, 0, 0, 0); x.setUTCDate(x.getUTCDate() - day); return x.getTime(); };
+  function rememberHistory(items) {
+    try { const H = store.get('ps-intel-hist-v1', []), seen = new Set(H.map(x => x.u));
+      for (const c of items) if (c.url && c.title && c.newest && !seen.has(c.url) && c.kind !== 'community') { H.push({ t: c.title, u: c.url, o: c.outlet || '', d: c.newest, l: c.label && c.label.text }); seen.add(c.url); }
+      H.sort((a, b) => String(b.d).localeCompare(String(a.d))); store.set('ps-intel-hist-v1', H.slice(0, 800)); } catch {}
+  }
+  async function loadArchive() {
+    if (arcData) return arcData;
+    let items = []; try { const r = await fetch('data/intel-archive.json', { cache: 'no-cache' }); const j = await r.json(); items = (j.items || []).map(x => ({ t: noEmoji(x.t), u: x.u, o: x.o, d: x.d, l: '' })); } catch {}
+    const mine = store.get('ps-intel-hist-v1', []), by = new Map();
+    for (const x of [...items, ...mine]) if (x.u && x.d && !by.has(x.u)) by.set(x.u, x);
+    const weeks = new Map(); for (const x of by.values()) { const k = wkStart(x.d); if (k == null) continue; if (!weeks.has(k)) weeks.set(k, []); weeks.get(k).push(x); }
+    arcData = [...weeks.entries()].sort((a, b) => b[0] - a[0]).map(([k, v]) => ({ k, items: v.sort((a, b) => String(b.d).localeCompare(String(a.d))) }));
+    return arcData;
+  }
+  const wkLabel = k => { const now = wkStart(Date.now()), n = Math.round((now - k) / 6048e5); return n <= 0 ? 'This week' : n === 1 ? 'Last week' : `${n} weeks ago`; };
+  async function openArchive() {
+    sheet.innerHTML = `<div class="ix-sheet-head"><b>${PSI('clock','intel','psi-gap')}THE INTEL ARCHIVE</b><button type="button" data-ix-sheet-close aria-label="Close archive">${PSI('close','intel')}</button></div><p class="ix-sheet-empty">Opening the archive…</p>`;
+    sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('open'));
+    const W = await loadArchive(); arcWeek = Math.min(arcWeek, Math.max(0, W.length - 1)); renderArchive();
+  }
+  function renderArchive() {
+    const W = arcData || []; sheet.scrollTop = 0;
+    if (!W.length) { sheet.innerHTML = `<div class="ix-sheet-head"><b>${PSI('clock','intel','psi-gap')}THE INTEL ARCHIVE</b><button type="button" data-ix-sheet-close aria-label="Close archive">${PSI('close','intel')}</button></div><p class="ix-sheet-empty">The archive is still filling: it grows every day, and every scan you run adds to this device’s own history.</p>`; return; }
+    const w = W[arcWeek], fmt = k => new Date(k).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    sheet.innerHTML = `<div class="ix-sheet-head"><b>${PSI('clock','intel','psi-gap')}THE INTEL ARCHIVE</b><button type="button" data-ix-sheet-close aria-label="Close archive">${PSI('close','intel')}</button></div>
+      <div class="ix-weeks" role="tablist">${W.map((x, i) => `<button type="button" role="tab" aria-selected="${i === arcWeek}" class="${i === arcWeek ? 'on' : ''}" data-ix-week="${i}"><b>${wkLabel(x.k)}</b><small>${fmt(x.k)} · ${x.items.length}</small></button>`).join('')}</div>
+      <ul>${w.items.map(s => `<li><a href="${h(s.u)}" target="_blank" rel="noopener noreferrer"><small>${h(new Date(s.d).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }))} · ${h(s.o || '')}</small>${h(s.t)}</a></li>`).join('')}</ul>
+      <div class="ix-arc-nav">${arcWeek + 1 < W.length ? `<button type="button" class="ix-btn" data-ix-week="${arcWeek + 1}">${PSI('left','intel','psi-gap')}Further back</button>` : '<span class="ix-sheet-empty">The earliest week on record.</span>'}</div>`;
   }
   function openSheet() { renderSheet(); sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('open')); $('[data-ix-sheet-close]', sheet)?.focus(); }
   function closeSheet() { sheet.classList.remove('open'); setTimeout(() => { sheet.hidden = true; }, 260); }
@@ -423,6 +457,8 @@
     if (t.matches('[data-ix-order]')) { order = { top: 'latest', latest: 'shuffle', shuffle: 'top' }[order]; store.set('ps-intel-order2', order); renderStream(); go(0, true); refreshTools(); toast(ORDER_UI[order].icon + ' ' + ORDER_UI[order].label); return; }
     if (t.matches('[data-ix-rank]')) { const r = rankOf(rank.n), next = RANKS[r + 1]; toast(`<b>${RANKS[r][0]}</b> · ${rank.n} transmissions reviewed${next ? `<br>${next[1] - rank.n} more to ${next[0]}` : ''}`); return; }
     if (t.matches('[data-ix-saved]')) return openSheet();
+    if (t.closest('[data-ix-archive]')) return openArchive();
+    const wk = t.closest('[data-ix-week]'); if (wk) { arcWeek = +wk.dataset.ixWeek; renderArchive(); sheet.scrollTop = 0; return; }
     if (t.matches('[data-ix-sheet-close]')) return closeSheet();
     if (t.matches('[data-ix-unsave]')) { saved = saved.filter(s => s.id !== t.dataset.ixUnsave); persistSaved(); renderSheet(); syncSaveButtons(); refreshTools(); return; }
     if (t.matches('[data-ix-tilt]')) return enableTilt(true);
@@ -467,13 +503,17 @@
     if (cc) out.splice(Math.min(3, out.length), 0, cc);
     return out;
   }
+  // headlines arrive with emoji from publishers; the site renders none (iOS colour glyphs clash with the deck icons)
+  const noEmoji = t => String(t || '').replace(/[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{231A}\u{231B}\u{23E9}-\u{23FA}\u{25B6}\u{25C0}\u{2194}-\u{2199}\u{FE0F}\u{200D}\u{20E3}]/gu, '').replace(/\s{2,}/g, ' ').trim();
   function renderStream() {
+    if (Array.isArray(data.stories)) for (const st of data.stories) { if (st && st.title) st.title = noEmoji(st.title); if (st && st.description) st.description = noEmoji(st.description); }
     model = C.build(Array.isArray(data.stories) ? data.stories : []);
     list = arrange();
     computeEchoes(list);
+    rememberHistory(list);
     try { reading = list; } catch {}
     if (!list.length) {
-      view.innerHTML = '<div class="stream-empty ix-empty"><div class="ix-empty-orb">' + PSI('target', 'intel') + '</div><h2>No signals received.</h2><p>The public snapshot is unavailable and nothing is saved on this device yet. Try another scan in a few minutes.</p><button type="button" id="stream-go-scan">Return to scanner</button></div>';
+      view.innerHTML = '<div class="stream-empty ix-empty"><div class="ix-empty-orb">' + PSI('target', 'intel') + '</div><h2>No signals received.</h2><p>The public snapshot is unavailable and nothing is saved on this device yet. Try another scan in a few minutes.</p><button type="button" id="stream-go-scan">Return to scanner</button><button type="button" class="ix-btn" data-ix-archive>' + PSI('clock', 'intel', 'psi-gap') + 'Browse the Intel Archive</button></div>';
       if (rail) rail.innerHTML = ''; idx = -1; return;
     }
     regionSeq = buildRegions(list.length + 1); regionSeq[list.length] = 0;
