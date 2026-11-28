@@ -1,37 +1,44 @@
-# Research only (HOOKED): find public-domain U.S. government UFO/UAP PDFs on Wikimedia Commons (with licence metadata). Never deploys.
+# Research only (VAULT): fetch public-domain / openly licensed UFO-UAP government documents and render preview pages. Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - run: |
-          sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
-          mkdir -p out/docs && cd out
+          sudo apt-get install -y -qq poppler-utils ffmpeg >/dev/null 2>&1 || true
+          mkdir -p out/v && cd out
           cat > find.mjs <<'JS'
-          const Q = ["Preliminary Assessment Unidentified Aerial Phenomena","Annual Report on Unidentified Aerial Phenomena","Unidentified Anomalous Phenomena annual report","All-domain Anomaly Resolution Office report","Report on the Historical Record of U.S. Government Involvement with Unidentified Anomalous Phenomena","Robertson panel report","Project Blue Book pdf","Project Blue Book report","Project Grudge report","Project Sign report","Hottel memo","Twining memo flying discs","flying saucers FBI","Unidentified flying objects Air Force report pdf","Blue Book Special Report","UAP Independent Study Team","Estimate of the Situation UFO","UFO CIA memorandum","flying saucer memorandum 1952","Unidentified aerial phenomena congressional hearing"];
-          const UA = { 'User-Agent': 'ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL; research bot)' }, seen = new Map(); const nap = ms => new Promise(r => setTimeout(r, ms));
-          const J = async u => { for (let t = 0; t < 5; t++) { const r = await fetch(u, { headers: UA }); const x = await r.text(); try { return JSON.parse(x); } catch { await nap(4000 * (t + 1)); } } return {}; };
-          for (const q of Q) {
-            const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=20&srsearch=' + encodeURIComponent(q + ' filetype:pdf');
-            await nap(1500); const j = await J(u); for (const r of (j.query?.search || [])) if (!seen.has(r.title)) seen.set(r.title, q);
+          const Q = JSON.parse(process.env.Q);
+          const UA = { 'User-Agent': 'ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL; research bot)' }; const nap = ms => new Promise(r => setTimeout(r, ms));
+          const J = async u => { for (let t = 0; t < 6; t++) { try { const r = await fetch(u, { headers: UA }); const x = await r.text(); return JSON.parse(x); } catch { await nap(5000 * (t + 1)); } } return {}; };
+          const out = [];
+          for (const [key, q, n] of Q) {
+            await nap(2500);
+            const s = await J('https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&format=json&srlimit=' + (n || 3) + '&srsearch=' + encodeURIComponent(q));
+            const titles = (s.query?.search || []).map(r => r.title); if (!titles.length) { out.push({ key, q, none: true }); continue; }
+            await nap(1500);
+            const j = await J('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&format=json&titles=' + encodeURIComponent(titles.join('|')));
+            for (const p of Object.values(j.query?.pages || {})) { const ii = p.imageinfo?.[0]; if (!ii) continue; const m = ii.extmetadata || {}; out.push({ key, q, title: p.title, url: ii.url, page: ii.descriptionurl, size: ii.size, mime: ii.mime, license: m.LicenseShortName?.value, date: m.DateTimeOriginal?.value, artist: m.Artist?.value, credit: m.Credit?.value, desc: (m.ImageDescription?.value || '').slice(0, 600) }); }
           }
-          const titles = [...seen.keys()], out = [];
-          for (let i = 0; i < titles.length; i += 40) {
-            const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|size|extmetadata|mime&titles=' + encodeURIComponent(titles.slice(i, i + 40).join('|'));
-            await nap(1500); const j = await J(u); if (!j.query) continue;
-            for (const p of Object.values(j.query.pages)) { const ii = p.imageinfo?.[0]; if (!ii) continue; const m = ii.extmetadata || {};
-              out.push({ title: p.title, url: ii.url, page: ii.descriptionurl, size: ii.size, mime: ii.mime, license: m.LicenseShortName?.value, artist: (m.Artist?.value || '').replace(/<[^>]+>/g, '').slice(0, 120), credit: (m.Credit?.value || '').replace(/<[^>]+>/g, '').slice(0, 160), date: (m.DateTimeOriginal?.value || '').replace(/<[^>]+>/g, '').slice(0, 40), q: seen.get(p.title) }); }
-          }
-          (await import('fs')).writeFileSync('docs/commons.json', JSON.stringify(out, null, 1)); console.log(out.length, 'files');
+          (await import('fs')).writeFileSync('v/commons.json', JSON.stringify(out, null, 1));
           JS
-          node find.mjs
+          Q='[["twining","Twining memo AMC Opinion Concerning Flying Discs",4],["hottel","Hottel memo FBI flying saucers 1950",4],["halt","Halt Memorandum Unexplained Lights",3],["roswell95","Report of Air Force Research Regarding the Roswell Incident",3],["roswell97","Roswell Report Case Closed",3],["socorro","Project Blue Book report 1964-04 Socorro",3],["exeter","Project Blue Book report 1965-09 Exeter",3],["dc52","Project Blue Book report 1952-07 Washington",4],["grudge","Project Grudge Report 1949",2],["chadwell","CIA memorandum flying saucers 1952 Chadwell",3],["condon","Scientific Study of Unidentified Flying Objects Condon",3],["hasc66","Committee on Armed Forces Unidentified Flying Objects 1966 hearing",2],["flir","FLIR1 Navy video unidentified aerial phenomena",3],["gimbal","Gimbal Navy video UAP",3],["gofast","GoFast Navy video UAP",3],["roswellfbi","FBI teletype Roswell 1947 disc balloon",3],["fbi47","FBI flying disc 1947 Hoover memo",3],["estimate","Estimate of the Situation 1948",3],["seamans","Blue Book termination 1969 Seamans",3],["tehran","Iran UFO 1976 Defense Attache report",3],["condign","Condign report Unidentified Aerial Phenomena UK Air Defence Region",3],["blue_book_14","Project Blue Book Special Report No. 14",3]]' node find.mjs
           node -e '
-            const L=require("./docs/commons.json").filter(f=>f.mime==="application/pdf"&&/public domain|PD/i.test(f.license||"")&&f.size<40e6);
-            require("fs").writeFileSync("docs/dl.txt",L.map((f,i)=>`d${String(i).padStart(2,"0")}\t${f.url}`).join("\n")); console.log(L.length,"to download")'
-          while IFS=$'\t' read -r k u; do sleep 2; curl -sL -A "ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)" --max-time 120 -o "docs/$k.pdf" "$u"; if head -c 5 "docs/$k.pdf" | grep -q "%PDF"; then pdftotext -layout "docs/$k.pdf" "docs/$k.txt" 2>/dev/null; echo "$k $(pdfinfo docs/$k.pdf | grep Pages) $(wc -w < docs/$k.txt) words" >> docs/manifest.txt; else rm -f "docs/$k.pdf"; echo "$k FAILED" >> docs/manifest.txt; fi; done < docs/dl.txt
-          curl -sL -o docs/nasa2023.pdf https://smd-cms.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf && pdftotext -layout docs/nasa2023.pdf docs/nasa2023.txt
-          curl -sL -o enable.txt https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt
-          cat docs/manifest.txt
-          git init -q . && git checkout -q -b hooked-research-results && git add . && git -c user.name=bot -c user.email=bot@example.com commit -qm "HOOKED docs" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" hooked-research-results
+            const c=require("./v/commons.json"); const L=[]; const seen=new Set();
+            for(const f of c){ if(!f.url||seen.has(f.url)) continue; seen.add(f.url); if(/pdf|jpeg|png|tiff|webm|ogg|mp4|djvu/.test(f.mime||"") && f.size<500e6) L.push(f.key+"__"+L.length+"\t"+f.url+"\t"+f.mime); }
+            L.push("nsa_iran__x\thttps://www.nsa.gov/news-features/declassified-documents/ufo/assets/files/us_gov_iran_case.pdf\tapplication/pdf");
+            L.push("twining_dc__x\thttps://s3.documentcloud.org/documents/20797978/twining-memo.pdf\tapplication/pdf");
+            require("fs").writeFileSync("v/dl.txt",L.join("\n"))'
+          while IFS=$'\t' read -r k u m; do
+            sleep 2; f="v/$k.bin"; curl -sL -A "ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)" --max-time 600 -o "$f" "$u" || true
+            if head -c 5 "$f" | grep -q "%PDF"; then mv "$f" "v/$k.pdf"; n=$(pdfinfo "v/$k.pdf" | sed -n 's/^Pages: *//p'); pdftotext -layout -l 40 "v/$k.pdf" "v/$k.txt" 2>/dev/null; pdftoppm -r 110 -l 8 -jpeg -jpegopt quality=80 "v/$k.pdf" "v/$k-p" 2>/dev/null; echo "$k PDF $n pages $u" >> v/manifest.txt; [ $(stat -c%s "v/$k.pdf") -gt 30000000 ] && rm "v/$k.pdf";
+            elif [[ "$m" == video/* || "$m" == *webm* || "$m" == *ogg* ]]; then mv "$f" "v/$k.vid"; ffmpeg -loglevel error -i "v/$k.vid" -vf "fps=1/3,scale=960:-2" -q:v 3 "v/$k-f%02d.jpg" || true; ffprobe -v error -show_entries format=duration -of csv=p=0 "v/$k.vid" >> v/manifest.txt; echo "$k VIDEO $u" >> v/manifest.txt; rm -f "v/$k.vid";
+            elif [[ "$m" == image/* ]]; then mv "$f" "v/$k.img"; echo "$k IMAGE $m $u" >> v/manifest.txt;
+            else echo "$k FAILED $(head -c 60 "$f" | tr -dc '[:print:]') $u" >> v/manifest.txt; rm -f "$f"; fi
+          done < v/dl.txt
+          curl -sL -A "Mozilla/5.0 ProjectSignalResearch" --max-time 60 https://www.war.gov/ufo -o v/wargov.html || true; curl -sL -A "Mozilla/5.0" --max-time 60 "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104590/unidentified-flying-objects-and-air-force-project-blue-book/" -o v/afmil.html || true
+          ls -la v | head -100; cat v/manifest.txt
+          cd v && git init -q && git checkout -q -b vault-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vault-research-results
