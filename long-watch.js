@@ -463,6 +463,7 @@
       ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}${WORLD[e.id] ? `<button class="lw-atlas" type="button" data-world="${WORLD[e.id]}">${PSI('globe','watch','psi-gap')}View on the Global Atlas</button>` : ''}
       <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>${PSI('left','watch','psi-gap')}Earlier</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Later →</small>${next ? esc(next.title) : ''}</button></div>`;
     renderHero(e, 0, true);
+    { const sb = sheet.querySelector('.lw-sheet-body'); try { window.PSNav && window.PSNav.rail(sb, 'watch', e.id, sb.querySelector('.lw-sheet-nav')); } catch {} }
     sheet.querySelector('.lw-sheet-body').scrollTop = 0;
     setSheetYear(e.year);
     const wasOpen = sheetOpen;
