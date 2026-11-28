@@ -68,3 +68,9 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P4 FIRST CONTACT shipped. Next:
 ## INTEL ARCHIVE (in progress)
 - .github/workflows/intel-archive.yml: daily read-only GET of SENTINEL /intel → data/intel-archive.json (26 weeks; title, outlet, link, date, heat), then dispatches the Pages deploy (GITHUB_TOKEN pushes don't trigger push workflows).
 - Client shipped: JOURNEY BACK on the end card, a clock tool in the Intel toolbar, and a link from the empty state; week tabs (This week / Last week / N weeks ago), Further back; merges the daily archive with this device's scan history (localStorage, 800 items). Headlines are stripped of publisher emoji (Intel + legacy renderers).
+
+## P3 · Watch Deck +20 — DONE (PR pending)
+- 67 entries (was 47) across 8 eras; continents now Europe 21 · N. America 24 · Asia 9 · Africa 4 · Oceania 4 · S. America 4 · Antarctica 1.
+- Real Commons hero for every new entry (WATCH2-SOURCES.md), Echo thumbnails rebuilt (101 targets), 16 globe ↔ Watch links, +4 Mirror Moments (10 total). All 8 eras already had dioramas.
+- Headless: 20/20 sheets open with loaded images, no console errors.
+- NEXT STEP: Vault +30 docs (tools/vault + runner), then Decrypt queue to 180, coverage ≥50%, deeper Echoes, P5.

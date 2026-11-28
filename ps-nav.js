@@ -6,7 +6,7 @@
    Totals for Mission Control's status line come from the same generated index (signal-index.js, lazy). */
 (() => {
   'use strict';
-  const V = '20261128n2';
+  const V = '20261128n3';
   let idx = null, idxP = null;
   const load = () => idx ? Promise.resolve(idx) : idxP || (idxP = new Promise((res, rej) => {
     const s = document.createElement('script'); s.src = 'signal-index.js?v=' + V; s.onload = () => { idx = window.PSIndex; res(idx); }; s.onerror = () => { idxP = null; rej(); }; document.head.appendChild(s);

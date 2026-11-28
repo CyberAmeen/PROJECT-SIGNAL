@@ -17,6 +17,9 @@ TAXONOMY = [  # id, label, short label used in "Same pattern: …", weight for e
  ('vehicle',   'Vehicle effects',             'engines or lights failing',   3),
 ]
 LW = {
+    # OPERATION BEEF UP entries
+    'clonmacnoise': ["vehicle", "beings"], 'stralsund': ["disc", "formation"], 'bonilla': ["formation"], 'minmin': ["orb"], 'florence': ["cylinder", "mass"], 'leadmasks': ["missing"], 'tully': ["disc"], 'pori': ["formation", "military", "radar"], 'cussac': ["beings", "orb", "official"], 'pokhara': ["crash", "official"], 'fortbeaufort': ["orb"], 'berwyn': ["crash"], 'canary': ["mass", "military", "official"], 'emilcin': ["beings"], 'manises': ["military", "radar"], 'taylor': ["disc"], 'brazil1986': ["radar", "military", "official", "formation"], 'hangzhou': ["military"], 'naga': ["orb", "mass"], 'yukon': ["military", "official"],
+
  'valcamonica': [], 'nebra': [], 'tulli': ['orb','military'], 'ezekiel': ['disc','beings'],
  'livy': ['formation'], 'obsequens': ['disc'], 'sigiburg': ['disc','military'], 'shenkuo': ['orb'],
  'azuma': ['orb','formation'], 'nuremberg': ['orb','cylinder','mass'], 'basel': ['orb','mass'],
