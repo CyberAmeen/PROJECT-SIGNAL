@@ -1,14 +1,15 @@
-# Research only (RECONSTRUCTIONS 2): full Wikipedia article text for cited beats. Never deploys.
+# Live check only (RECONSTRUCTIONS 2). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
 jobs:
-  fetch:
+  check:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p out && cd out
-          for t in Rendlesham_Forest_incident 1976_Tehran_UFO_incident Lubbock_Lights Exeter_incident Belgian_UFO_wave Kecksburg_UFO_incident "2006_O'Hare_International_Airport_UFO_sighting"; do
-            curl -s -A "ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)" "https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids&explaintext=1&format=json&redirects=1&titles=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$t")" -o "$(echo $t | tr -dc 'A-Za-z0-9_').json"; sleep 1; done
-          ls -la
-          git init -q && git checkout -q -b recon-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" recon-research-results
+          sleep 150; mkdir out; cd out; B=https://cyberameen.github.io/PROJECT-SIGNAL
+          for f in "" atlas-recon.js atlas-recon2.js atlas-recon.css; do echo "$f $(curl -s -o /dev/null -w '%{http_code}' "$B/$f?x=$RANDOM")"; done > live.txt
+          curl -s "$B/?x=$RANDOM" | grep -o 'atlas-recon2.js?v=[a-z0-9]*' >> live.txt
+          curl -s "$B/atlas-recon2.js?x=$RANDOM" | grep -c "R.add('" >> live.txt
+          cat live.txt
+          git init -q && git checkout -q -b recon-live && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm live && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" recon-live
