@@ -1,44 +1,13 @@
-# Research only (VAULT): fetch public-domain / openly licensed UFO-UAP government documents and render preview pages. Never deploys.
+# Research only: live checks of the deployed site. Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
-  fetch:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
     steps:
       - run: |
-          set +e; sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq poppler-utils ffmpeg >/dev/null 2>&1; which pdfinfo ffmpeg
-          mkdir -p out/v && cd out
-          cat > find.mjs <<'JS'
-          const Q = JSON.parse(process.env.Q);
-          const UA = { 'User-Agent': 'ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL; research bot)' }; const nap = ms => new Promise(r => setTimeout(r, ms));
-          const J = async u => { for (let t = 0; t < 6; t++) { try { const r = await fetch(u, { headers: UA }); const x = await r.text(); return JSON.parse(x); } catch { await nap(5000 * (t + 1)); } } return {}; };
-          const out = [];
-          for (const [key, q, n] of Q) {
-            await nap(2500);
-            const s = await J('https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&format=json&srlimit=' + (n || 3) + '&srsearch=' + encodeURIComponent(q));
-            const titles = (s.query?.search || []).map(r => r.title); if (!titles.length) { out.push({ key, q, none: true }); continue; }
-            await nap(1500);
-            const j = await J('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&format=json&titles=' + encodeURIComponent(titles.join('|')));
-            for (const p of Object.values(j.query?.pages || {})) { const ii = p.imageinfo?.[0]; if (!ii) continue; const m = ii.extmetadata || {}; out.push({ key, q, title: p.title, url: ii.url, page: ii.descriptionurl, size: ii.size, mime: ii.mime, license: m.LicenseShortName?.value, date: m.DateTimeOriginal?.value, artist: m.Artist?.value, credit: m.Credit?.value, desc: (m.ImageDescription?.value || '').slice(0, 600) }); }
-          }
-          (await import('fs')).writeFileSync('v/commons.json', JSON.stringify(out, null, 1));
-          JS
-          Q='[["twining3","1947 Twining memo pdf",3]]' node find.mjs
-          node -e '
-            const c=require("./v/commons.json"); const L=[]; const seen=new Set();
-            for(const f of c){ if(!f.url||seen.has(f.url)) continue; seen.add(f.url); if(/pdf|jpeg|png|tiff|webm|ogg|mp4|djvu/.test(f.mime||"") && f.size<500e6) L.push(f.key+"__"+L.length+"\t"+f.url+"\t"+f.mime); }
-            L.push("twn1__x\thttps://www.nicap.org/docs/1947_Twining_memo.pdf\tapplication/pdf");L.push("twn2__x\thttps://isgp-studies.com/misc/UFOs/documents/1947-09-23-gen-nathan-twining-memo-on-ufos.pdf\tapplication/pdf");L.push("twn3__x\thttps://s3.documentcloud.org/documents/20797978/twining-memo.pdf\tapplication/pdf");//\thttps://upload.wikimedia.org/wikipedia/commons/3/39/Project_GRUDGE_Report_1949.pdf\tapplication/pdf");L.push("caseclosed__x\thttps://upload.wikimedia.org/wikipedia/commons/1/10/McAndrew_-_The_Roswell_report.pdf\tapplication/pdf");L.push("hasc__x\thttps://upload.wikimedia.org/wikipedia/commons/5/5d/Committee_on_Armed_Forces_of_the_House_of_Representatives_-_Unidentified_Flying_Objects_.pdf\tapplication/pdf");L.push("nsa_iran__x\thttps://www.nsa.gov/news-features/declassified-documents/ufo/assets/files/us_gov_iran_case.pdf\tapplication/pdf");
-            L.push("twining_dc__x\thttps://s3.documentcloud.org/documents/20797978/twining-memo.pdf\tapplication/pdf");
-            require("fs").writeFileSync("v/dl.txt",L.join("\n"))'
-          while IFS=$'\t' read -r k u m; do
-            sleep 2; f="v/$k.bin"; curl -sL -A "ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)" --max-time 600 -o "$f" "$u" || true
-            if head -c 5 "$f" | grep -q "%PDF"; then mv "$f" "v/$k.pdf"; n=$(pdfinfo "v/$k.pdf" | sed -n 's/^Pages: *//p'); pdftotext -layout -l 40 "v/$k.pdf" "v/$k.txt" 2>/dev/null; pdftoppm -r 150 -l 14 -jpeg -jpegopt quality=85 "v/$k.pdf" "v/$k-p" 2>/dev/null; echo "$k PDF $n pages $u" >> v/manifest.txt; if [ $(stat -c%s "v/$k.pdf") -gt 30000000 ]; then pdftoppm -r 150 -f 15 -l 60 -jpeg -jpegopt quality=85 "v/$k.pdf" "v/$k-p" 2>/dev/null; pdftotext -layout -l 120 "v/$k.pdf" "v/$k.txt"; rm "v/$k.pdf"; fi;
-            elif [[ "$m" == video/* || "$m" == *webm* || "$m" == *ogg* ]]; then mv "$f" "v/$k.vid"; ffmpeg -loglevel error -i "v/$k.vid" -vf "fps=1/3,scale=960:-2" -q:v 3 "v/$k-f%02d.jpg" || true; ffprobe -v error -show_entries format=duration -of csv=p=0 "v/$k.vid" >> v/manifest.txt; echo "$k VIDEO $u" >> v/manifest.txt; rm -f "v/$k.vid";
-            elif [[ "$m" == image/* ]]; then mv "$f" "v/$k.img"; echo "$k IMAGE $m $u" >> v/manifest.txt;
-            else echo "$k FAILED $(head -c 60 "$f" | tr -dc '[:print:]') $u" >> v/manifest.txt; rm -f "$f"; fi
-          done < v/dl.txt
-          curl -sL -A "Mozilla/5.0 ProjectSignalResearch" --max-time 60 https://www.war.gov/ufo -o v/wargov.html || true; curl -sL -A "Mozilla/5.0" --max-time 60 "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104590/unidentified-flying-objects-and-air-force-project-blue-book/" -o v/afmil.html || true
-          ls -la v | head -100; cat v/manifest.txt
-          cd v && git init -q && git checkout -q -b vault-research-results3 && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vault-research-results3
+          B=https://cyberameen.github.io/PROJECT-SIGNAL
+          curl -s "$B/?x=$RANDOM" -o i.html; echo "index $(wc -c < i.html) bytes"; grep -o 'vault-launch\|vault-boot.js?v=[0-9a-z]*\|agent.js?v=[0-9a-z]*\|sound-barrier.js?v=[0-9a-z]*' i.html | sort | uniq -c
+          for f in vault.js vault.css vault-data.js vault-boot.js vault-portal.css agent.js decrypt.js signal.js anomalies.js hooked.css dc/words.txt dc/001.webp vault/twining-1947/p0-900.webp vault/cia-haines-1997/p1-1600.webp long-watch.js sw.js; do echo "$(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$B/$f?v=20261128v1") $f"; done
+          curl -s "$B/long-watch.js?v=20261128v1" | grep -c "lw:era"; curl -s "$B/sound-barrier.js?v=20261128v1" | grep -c "watchTheme\|vault(g)"
