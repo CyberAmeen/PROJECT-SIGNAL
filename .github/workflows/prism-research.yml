@@ -1,4 +1,4 @@
-# Research only (FIRST CONTACT). Never deploys.
+# Research only (FIRST CONTACT media: public-domain Navy video from Wikimedia Commons). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
@@ -7,27 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p out && cd out
-          python3 - <<'PY'
-          import json,urllib.request,urllib.parse,time
-          UA={'User-Agent':'ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)'}
-          T=["USS Nimitz UFO incident", "Pentagon UFO videos", "David Fravor", "Ryan Graves", "J. Allen Hynek", "Harry Reid", "UAP Disclosure Act", "Kirsten Gillibrand", "All-domain Anomaly Resolution Office", "Sean Kirkpatrick", "Christopher K. Mellon", "Luis Elizondo", "Avi Loeb", "Galileo Project", "Advanced Aerospace Threat Identification Program", "Kenneth Arnold UFO sighting", "Roswell incident", "Project Blue Book", "Unidentified anomalous phenomena", "Preliminary Assessment: Unidentified Aerial Phenomena", "David Grusch UFO whistleblower claims", "2023 Congressional hearings on UAP", "Unidentified Aerial Phenomena Task Force", "Condon Committee", "Robertson Panel", "Gimbal (video)", "Ross Coulthart", "UFO", "Alien abduction", "Close encounter", "Starlink", "Marco Rubio", "Tim Burchett", "Mick West", "Leslie Kean", "Helene Cooper", "Ralph Blumenthal", "Jimmy Carter UFO incident", "Project Sign", "Project Grudge", "Majestic 12", "Area 51", "Mantell UFO incident", "1952 Washington, D.C., UFO incident"]
-          def get(params):
-              u='https://en.wikipedia.org/w/api.php?'+urllib.parse.urlencode({**params,'format':'json'})
-              for k in range(3):
-                  try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40))
-                  except Exception: time.sleep(2)
-          out={}
-          for t in T:
-              r=get({'action':'query','prop':'extracts|revisions|info','inprop':'url','rvprop':'ids','explaintext':1,'titles':t,'redirects':1})
-              if not r: continue
-              for p in r['query']['pages'].values():
-                  out[t]={'title':p.get('title'),'missing':'missing' in p,'text':p.get('extract',''),'rev':(p.get('revisions') or [{}])[0].get('revid'),'url':p.get('fullurl')}
-              time.sleep(.25)
-          json.dump(out,open('fc.json','w'),indent=1,ensure_ascii=False)
-          print(len(out))
-          PY
-          # public-domain DoD/Navy videos (released 27 Apr 2020)
-          for f in FLIR GIMBAL GOFAST; do curl -sL -A "Mozilla/5.0" -o "$f.mp4" "https://www.navair.navy.mil/foia/sites/g/files/jejdrs566/files/2020-04/$f.mp4"; echo "$f $(stat -c %s $f.mp4) $(file -b $f.mp4 | cut -c1-40)"; done
-          curl -sL -A "Mozilla/5.0" "https://www.navair.navy.mil/foia/documents" | grep -o 'href="[^"]*\.mp4"' | head > navair-links.txt; cat navair-links.txt
-          git init -q && git checkout -q -b fc-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fc-research-results
+          mkdir -p out && cd out; UA="ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)"
+          curl -sL -A "$UA" -o flir1.webm "https://commons.wikimedia.org/wiki/Special:FilePath/FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm"
+          curl -s -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&titles=File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm&prop=imageinfo&iiprop=url|size|mime|extmetadata&format=json" -o flir1-info.json
+          ls -la; file flir1.webm
+          git init -q && git checkout -q -b fcmedia-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fcmedia-results
