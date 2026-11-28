@@ -1,0 +1,19 @@
+/* PROJECT SIGNAL — THE VAULT portal (eager, tiny): gunmetal steel + classified crimson. Gold stays reserved for Gold Signal. */
+.bridge-console .ps-portal.ps-portal--vault{--pp-grad:linear-gradient(110deg,#9aa3ad 0%,#6b737d 18%,#3d434b 42%,#2a2e35 60%,#5a1f2b 84%,#8e2236 100%);--pp-ink:#f3f5f7;--pp-edge:#c9d0d8;--pp-glow:230,70,95;--pp-glow2:160,175,190;--pp-chip:rgba(255,255,255,.14);--pp-delay:7.2s}
+.ps-portal--vault .vault-launch-right{color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+.ps-portal--vault .vault-glyph{color:#e9edf1;filter:drop-shadow(0 0 5px rgba(255,90,110,.45))!important}
+.ps-portal--vault .vault-glyph-dial{transform-origin:20px 20px;animation:vaultDial 9s cubic-bezier(.6,0,.3,1) infinite}
+.ps-portal--vault .vault-glyph-led{fill:#ff4d6a;animation:vaultLed 2.4s ease-in-out infinite}
+.ps-portal--vault .vault-glyph-bolts{transform-origin:20px 20px;transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+.ps-portal--vault:hover .vault-glyph-bolts,.ps-portal--vault.is-loading .vault-glyph-bolts{transform:scale(1.12)}
+.ps-portal--vault.is-loading .vault-glyph-dial{animation-duration:1.2s}
+.ps-portal--vault .ps-portal-text b{color:#f6f8fa;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.ps-portal--vault .ps-portal-text b:last-child{letter-spacing:.2em}
+/* signature: a crimson CLASSIFIED stripe glint that sweeps the steel */
+.ps-portal--vault .vault-sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.ps-portal--vault .vault-sheen:before{content:'';position:absolute;top:-40%;bottom:-40%;width:34%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28) 45%,rgba(255,80,105,.35) 55%,transparent);transform:translate3d(0,0,0) skewX(-18deg);animation:vaultGlint 6.5s cubic-bezier(.5,0,.3,1) 1.5s infinite}
+.ps-portal--vault .vault-sheen:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+@keyframes vaultDial{0%,12%{transform:rotate(0)}30%{transform:rotate(-120deg)}42%{transform:rotate(-95deg)}64%,100%{transform:rotate(-200deg)}}
+@keyframes vaultLed{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes vaultGlint{0%{transform:translate3d(0,0,0) skewX(-18deg)}40%,100%{transform:translate3d(460%,0,0) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.ps-portal--vault .vault-glyph-dial,.ps-portal--vault .vault-glyph-led,.ps-portal--vault .vault-sheen:before{animation:none}}

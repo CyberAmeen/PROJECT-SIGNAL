@@ -22,7 +22,7 @@
 .hk-dc.done .t:after{content:' ✓';color:#7dffc8}
 .hk-tx{border-color:rgba(196,150,255,.3);background:linear-gradient(150deg,rgba(34,16,52,.55),rgba(12,8,22,.66))}
 .hk-tx .k{color:#d9c2ff}
-.hk-tx .pulse{position:absolute;right:12px;top:12px;width:9px;height:9px;border-radius:50%;background:#c496ff;opacity:0}
+.hk-tx .pulse{position:absolute;right:12px;bottom:12px;width:9px;height:9px;border-radius:50%;background:#c496ff;opacity:0}
 .hk-tx.new{border-color:rgba(206,170,255,.75)}
 .hk-tx.new .pulse{opacity:1;animation:hkPulse 1.6s ease-out infinite}
 .hk-tx.new .s{color:#ecdcff}

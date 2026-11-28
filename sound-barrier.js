@@ -224,6 +224,15 @@
   const ZONES = {
     hub(g) { return hubTheme(g); },
     watch(g) { return watchTheme(g); },
+    vault(g) { // the archive: deep ventilation, a steel room breathing, the odd drip and relay click far away
+      const b = bed(g, 0.4);
+      const lp = b.filter('lowpass', 260, 0.9); b.lfo(lp.frequency, 0.03, 60);
+      [[A1 / 2 * 1.5, 'sine', 0.06], [A1 * 0.75, 'triangle', 0.03], [D, 'sine', 0.012]].forEach(([f, t, v]) => b.osc(f, t, v, lp));
+      const air = b.noise('bandpass', 520, 0.6, 0.035); b.lfo(air.fl.frequency, 0.05, 180);
+      b.every(6, 13, () => { const pan = rnd(-0.8, 0.8); T({ f: rnd(1400, 2200), to: rnd(700, 1100), dur: 0.35, gain: 0.012, a: 0.002, pan, rev: 0.9, dly: 0.3 }, g); });
+      b.every(14, 26, () => { const pan = rnd(-0.6, 0.6); SA.clicks(3, 0.12, { gain: 0.014, pan }, g); T({ at: 0.1, f: 92, dur: 0.6, gain: 0.03, type: 'triangle', a: 0.01, pan, rev: 0.5 }, g); });
+      return b;
+    },
     stream(g) {
       const b = bed(g, 0.45);
       const lp = b.filter('lowpass', 420, 1.6); b.lfo(lp.frequency, 0.06, 120);
@@ -249,6 +258,7 @@
     if (document.querySelector('.pg-gate:not(.pg-opening)') || document.querySelector('.ixl:not(.ixl-out)') || document.querySelector('.ax-boot:not(.ax-leave)')) return 'loader';
     if (streamShell && !streamShell.hidden) return 'stream';
     if (atlasShell && !atlasShell.hidden) return 'atlas';
+    if (document.body.classList.contains('vault-open')) { const v = document.getElementById('vault-shell'); if (v && !v.hidden) return 'vault'; }
     if (document.body.classList.contains('lw-open')) { const lw = document.getElementById('lw-shell'); if (lw && !lw.hidden) return 'watch'; }
     return 'hub';
   }
@@ -257,7 +267,7 @@
     const prev = Z.name; Z.name = z;
     if (Z.bed) { Z.bed.stop(1.4); const g = Z.g; setTimeout(() => g.kill(0.5), 2500); Z.bed = null; Z.g = null; }
     if (!live()) return;
-    if (z === 'hub' && (prev === 'stream' || prev === 'atlas' || prev === 'watch')) SA.ui('home');
+    if (z === 'hub' && (prev === 'stream' || prev === 'atlas' || prev === 'watch' || prev === 'vault')) SA.ui('home');
     if (ZONES[z]) { Z.g = SA.group(); Z.bed = ZONES[z](Z.g); }
     if (z !== 'stream') Scene.stop();
   }

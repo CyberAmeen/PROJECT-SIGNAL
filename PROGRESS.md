@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-PHASE 1 VAULT: (a) collect docs from `vault-research-results` branch + hk-src docs → build `vault/` page images + `vault-data.js`; (b) build vault.js/.css (entrance, archive, viewer, arc); (c) hub 2×2; (d) critic pass ×2; (e) ship.
+PHASE 1 VAULT: built (38 docs, vault/ scans, vault-data.js, vault.js/.css, portal 2×2, audio zone, Decrypt/Agent File links). NEXT: headless test → critic pass ×2 → stamps → PR/merge/deploy. Sources: /home/claude/hk-src, /home/claude/vsrc2, /home/claude/vsrc3 (branches hooked-research-results, vault-research-results, vault-research-results2); tools in tools/vault/.
 
 ## Mission queue
 - [x] **HOOKED** — merged PR #29 (e4ff558), deployed. Live Chrome check pending (Chrome approval prompt unanswered overnight).
