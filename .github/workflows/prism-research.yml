@@ -1,15 +1,35 @@
-# Live check only (RECONSTRUCTIONS 2). Never deploys.
+# Research only (BEEF UP: world hubs). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
 jobs:
-  check:
+  fetch:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          sleep 200; mkdir out; cd out; B=https://cyberameen.github.io/PROJECT-SIGNAL
-          for f in "" atlas-recon.js atlas-recon2.js atlas-recon.css; do echo "$f $(curl -s -o /dev/null -w '%{http_code}' "$B/$f?x=$RANDOM")"; done > live.txt
-          curl -s "$B/?x=$RANDOM" | grep -o 'atlas-recon2.js?v=[a-z0-9]*' >> live.txt
-          curl -s "$B/atlas-recon2.js?x=$RANDOM" | grep -c "R.add('" >> live.txt
-          cat live.txt
-          git init -q && git checkout -q -b recon-live && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm live && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" recon-live
+          mkdir -p out && cd out; UA="ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)"; API=https://en.wikipedia.org/w/api.php
+          curl -s -A "$UA" "$API?action=query&prop=extracts&explaintext=1&format=json&titles=List_of_reported_UFO_sightings" -o list.json
+          curl -s -A "$UA" "$API?action=parse&page=List_of_reported_UFO_sightings&prop=links&format=json" -o listlinks.json
+          python3 - <<'PY'
+          import json,urllib.request,urllib.parse,time
+          UA={'User-Agent':'ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)'}
+          def get(params):
+              u='https://en.wikipedia.org/w/api.php?'+urllib.parse.urlencode({**params,'format':'json'})
+              return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA)))
+          seen=set(); pages=set(); queue=[('Category:UFO sightings',0)]
+          while queue:
+              c,d=queue.pop(0)
+              if c in seen: continue
+              seen.add(c); cont={}
+              while True:
+                  r=get({'action':'query','list':'categorymembers','cmtitle':c,'cmlimit':500,**cont})
+                  for m in r['query']['categorymembers']:
+                      if m['ns']==14 and d<3: queue.append((m['title'],d+1))
+                      elif m['ns']==0: pages.add(m['title'])
+                  if 'continue' in r: cont=r['continue']
+                  else: break
+              time.sleep(.2)
+          json.dump({'cats':sorted(seen),'pages':sorted(pages)},open('cats.json','w'),indent=1)
+          print(len(seen),'cats',len(pages),'pages')
+          PY
+          git init -q && git checkout -q -b world2-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" world2-research-results
