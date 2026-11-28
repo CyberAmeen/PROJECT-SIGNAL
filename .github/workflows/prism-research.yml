@@ -1,4 +1,4 @@
-# Research only (BEEF UP: world hubs). Never deploys.
+# Research only (BEEF UP: world hubs, part 2). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
@@ -7,29 +7,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p out && cd out; UA="ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)"; API=https://en.wikipedia.org/w/api.php
-          curl -s -A "$UA" "$API?action=query&prop=extracts&explaintext=1&format=json&titles=List_of_reported_UFO_sightings" -o list.json
-          curl -s -A "$UA" "$API?action=parse&page=List_of_reported_UFO_sightings&prop=links&format=json" -o listlinks.json
+          mkdir -p out && cd out
           python3 - <<'PY'
           import json,urllib.request,urllib.parse,time
           UA={'User-Agent':'ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)'}
           def get(params):
               u='https://en.wikipedia.org/w/api.php?'+urllib.parse.urlencode({**params,'format':'json'})
-              return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA)))
-          seen=set(); pages=set(); queue=[('Category:UFO sightings',0)]
-          while queue:
-              c,d=queue.pop(0)
-              if c in seen: continue
-              seen.add(c); cont={}
-              while True:
-                  r=get({'action':'query','list':'categorymembers','cmtitle':c,'cmlimit':500,**cont})
-                  for m in r['query']['categorymembers']:
-                      if m['ns']==14 and d<3: queue.append((m['title'],d+1))
-                      elif m['ns']==0: pages.add(m['title'])
-                  if 'continue' in r: cont=r['continue']
-                  else: break
+              for k in range(3):
+                  try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30))
+                  except Exception: time.sleep(2)
+          C=['Africa','Asia','Australia','Belgium','Brazil','Canada','China','England','Europe','France','Germany','Iran','Italy','Mexico','New Zealand','Norway','Oceania','Poland','Russia','Scotland','South Africa','South America','Spain','Sweden','Wales','the United Kingdom']
+          mem={}
+          for c in C:
+              r=get({'action':'query','list':'categorymembers','cmtitle':'Category:UFO sightings in '+c,'cmlimit':500})
+              for m in r['query']['categorymembers']:
+                  if m['ns']==0: mem.setdefault(m['title'],[]).append(c)
               time.sleep(.2)
-          json.dump({'cats':sorted(seen),'pages':sorted(pages)},open('cats.json','w'),indent=1)
-          print(len(seen),'cats',len(pages),'pages')
+          for c in ['Alleged UFO-related aviation incidents','Aviation incidents involving UFOs and military aircraft','Collective UFO sightings','UFO crashes','Atmospheric ghost lights']:
+              r=get({'action':'query','list':'categorymembers','cmtitle':'Category:'+c,'cmlimit':500})
+              for m in r['query']['categorymembers']:
+                  if m['ns']==0: mem.setdefault(m['title'],[]).append(c)
+          titles=sorted(mem); out={}
+          for i in range(0,len(titles),20):
+              b=titles[i:i+20]
+              r=get({'action':'query','prop':'extracts|coordinates|revisions|categories','rvprop':'ids','exintro':1,'explaintext':1,'exlimit':20,'cllimit':500,'titles':'|'.join(b),'redirects':1})
+              for p in r['query']['pages'].values():
+                  out[p['title']]={'cats':mem.get(p['title'],[]),'intro':p.get('extract',''),'coords':p.get('coordinates'),'rev':(p.get('revisions') or [{}])[0].get('revid'),'allcats':[x['title'] for x in p.get('categories',[])]}
+              time.sleep(.3)
+          json.dump(out,open('pages.json','w'),indent=1)
+          print(len(out))
           PY
-          git init -q && git checkout -q -b world2-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" world2-research-results
+          git init -q && git checkout -q -b world3-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" world3-research-results
