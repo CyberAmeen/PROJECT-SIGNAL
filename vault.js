@@ -189,6 +189,7 @@
           ${(d.tags || []).length ? `<div class="vv-sec"><h3>MOTIFS</h3><div class="vv-tags">${d.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div></div>` : ''}
           ${links ? `<div class="vv-sec"><h3>CONNECTIONS</h3><div class="vv-links">${links}</div></div>` : ''}
         </aside></div>`;
+    try { const host = vv.querySelector('.vv-sheet') || vv.querySelector('.vv-body'); window.PSNav && window.PSNav.rail(host, 'vault', d.id); } catch {}
     vv.hidden = false; vv.classList.remove('in'); void vv.offsetWidth; vv.classList.add('in');
     vv.onclick = onViewer; bindStage(); if (d.pages && d.pages.length) showPage(0);
     vv.querySelector('[data-close]').focus({ preventScroll: true });
