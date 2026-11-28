@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-P1, P2, P3a (nav), P3b (+50 world hubs) shipped. Next: P3c reconstructions (Shag Harbour, Westall, Betty & Barney Hill, JAL 1628, Ariel School — texts already in /home/claude/tx/texts.json via runner branch texts-research-results), then P4 First Contact, then remaining P3 content. Wake-ups scheduled hourly through 2026-11-29T04:05Z — add more before they run out.
+P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P3c shipped (12 new reconstructions in total this mission). Next: P4 FIRST CONTACT (design below), then remaining P3 content (Vault +30 docs, Watch +20, Intel +10 scenes + Archive, Decrypt 180, Anomalies +15, coverage log). Wake-ups scheduled hourly through 2026-11-29T04:05Z — add more before they run out.
 
 ## Mission: "OPERATION BEEF UP" → "FIRST CONTACT" (started 2026-11-28 ~20:00Z)
 - [x] P0 Resume system (this file + hourly wake-ups)
@@ -11,7 +11,7 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. Next: P3c reconstructions (Shag
 - [ ] P3 Operation Beef Up
   - [x] Atlas: +50 sourced world hubs (empty regions first) — WORLD2-SOURCES.md; globe now 79 international records
   - [ ] Coverage log ≥ 50% (2 stories + 2 images per hub)
-  - [ ] Reconstructions: Shag Harbour, Westall, Betty & Barney Hill, JAL 1628, Ariel School (+7 shipped 2026-11-28 morning = 12)
+  - [x] Reconstructions: Shag Harbour, Westall, Betty & Barney Hill, JAL 1628, Ariel School (+7 shipped 2026-11-28 morning = 12)
   - [ ] Vault: +30 documents (→ ~70), more highlights/notes, Arc extended
   - [ ] Watch: +20 entries (→ 60+), 4+ Mirror Moments, dioramas for every era
   - [ ] Intel: +10 story scenes, Intel Archive, deeper Echoes
@@ -51,3 +51,7 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. Next: P3c reconstructions (Shag
 - Research: Wikipedia category tree "UFO sightings by country/continent" (48 categories, 317 pages) → 75 full texts (pinned revisions). 50 chosen to fill empty regions: Africa 8, Middle East 4 (+3 existing), Asia 11, Oceania 6, Americas 14, Europe 6 (explained/official cases included).
 - Integrity: summaries paraphrase the cited article only; status uses the 4 Atlas labels — 14 "Allegation", 22 "Explanation disputed", 6 "Conventional explanation documented", 8 "Official record"; folklore lights labelled Historical testimony; Ladakh and Kongka La excluded (disputed territory).
 - Critic: region balance verified (Africa 8, ME 7, Asia 15, Oceania 10, Americas 18, Europe 21); globe header shortened to fit phones; time filter uses a representative year for traditional lights; index regenerated (152 encounters); rails from new dossiers verified.
+
+## PHASE 3c — 5 more reconstructions (shipped) — 12 total in batch 2
+- Shag Harbour (w-shag), Westall (w-westall), Betty & Barney Hill (ps-034), JAL 1628 (ps-059), Ariel School (w-ariel). Beats from pinned revisions; every skeptical explanation is its own beat (HIBAL balloon / target drogue / memory contagion; Simon's 'psychological aberration', Sagan & Soter, Hipparcos, Cannon Mountain beacon, Outer Limits; radar clutter + Jupiter/Mars + 'UFO repeater'; Zenit-2 re-entry, mass hysteria, the message appearing first in Mack's interviews).
+- Critic: Hill binocular vignette, star map with/without lines; Westall circles drawn as dashed alternatives labelled 'accounts differ'; JAL radar re-labelled 'on review: clutter / split image'; Ariel drawings labelled illustrative; portrait Moon moved below the header.
