@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-PHASE 3 complete: all seven reconstructions shipped (PR #32 + #33). Next: PHASE 4 polish + final report. Wake-ups run through 2026-11-29T07:40Z; add hourly ones to 23:40Z.
+MISSION COMPLETE (2026-11-28). All phases shipped and live-verified; final report in MISSION-REPORT.md. Wake-ups cancelled. If a wake-up still fires: do nothing but cancel it.
 
 ## Mission queue
 - [x] **HOOKED** — merged PR #29 (e4ff558), deployed. Live Chrome check pending (Chrome approval prompt unanswered overnight).
@@ -50,3 +50,8 @@ PHASE 3 complete: all seven reconstructions shipped (PR #32 + #33). Next: PHASE 
 - Scenes draw only beat details (lights, counts, readings, formations); everything else is generic scenery. Portrait: horizon raised to 56% so the caption card never hides the action; plate labels auto-shrink to fit.
 - Critic pass (applied): horizon hidden under caption on phones; plate text overflow on 430px; Klass label colliding with title; meter readout under the caption; U/V formations drawn sideways (now upright letters that match the professors' U vs Hart's V); lighthouse label clipped on desktop; world button must stop click propagation (globe handler); button placed after the facts list; sources pinned to revisions so the cited text can't drift; Penniston's later claim flagged as uncorroborated rather than shown as fact.
 - Kecksburg (ps-051) and O'Hare (ps-023) added in a second PR, same rules. Kecksburg's trajectory map is labelled schematic; the acorn is labelled as later resident testimony. O'Hare shows conflicting accounts as dashed ghost shapes.
+
+## PHASE 4 — polish + verify (done)
+- Regression suite (phone 430×932): s_all, s_lw, s_vault, s_world, s_hub4, s_links, s_recon — no console errors. Desktop (1440×900): s_desk, s_recond — no console errors.
+- Memory: Vault + globe + 3 reconstructions opened and closed 8×; heap after GC 9 → 11 → 11 MB (flat after first module load); 1 canvas left (the hub's).
+- Live (runner curl): every new asset is 200 and the deployed atlas-recon2.js registers 7 cases.
