@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-PHASE 3 batch (Rendlesham, Tehran, Belgium, Exeter, Lubbock) shipped → runner live check. Then Kecksburg + O'Hare reconstructions if they can be fully sourced, else PHASE 4 polish + final report. Wake-ups run through 2026-11-29T07:40Z; add hourly ones to 23:40Z.
+PHASE 3 complete: all seven reconstructions shipped (PR #32 + #33). Next: PHASE 4 polish + final report. Wake-ups run through 2026-11-29T07:40Z; add hourly ones to 23:40Z.
 
 ## Mission queue
 - [x] **HOOKED** — merged PR #29 (e4ff558), deployed. Live Chrome check pending (Chrome approval prompt unanswered overnight).
@@ -49,4 +49,4 @@ PHASE 3 batch (Rendlesham, Tehran, Belgium, Exeter, Lubbock) shipped → runner 
 - Sources: pinned Wikipedia revisions (oldid links), fetched in full by the research runner; every beat paraphrases that text only. Official explanations and sceptic analyses are their own beats (OFFICIAL / ACCOUNTS CONFLICT).
 - Scenes draw only beat details (lights, counts, readings, formations); everything else is generic scenery. Portrait: horizon raised to 56% so the caption card never hides the action; plate labels auto-shrink to fit.
 - Critic pass (applied): horizon hidden under caption on phones; plate text overflow on 430px; Klass label colliding with title; meter readout under the caption; U/V formations drawn sideways (now upright letters that match the professors' U vs Hart's V); lighthouse label clipped on desktop; world button must stop click propagation (globe handler); button placed after the facts list; sources pinned to revisions so the cited text can't drift; Penniston's later claim flagged as uncorroborated rather than shown as fact.
-- Not built: Kecksburg, O'Hare (pending full sourcing; never ship half-done).
+- Kecksburg (ps-051) and O'Hare (ps-023) added in a second PR, same rules. Kecksburg's trajectory map is labelled schematic; the acorn is labelled as later resident testimony. O'Hare shows conflicting accounts as dashed ghost shapes.

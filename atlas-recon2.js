@@ -1,7 +1,7 @@
 /* PROJECT SIGNAL — RECONSTRUCTIONS batch 2.
-   Registers five more cases with the player in atlas-recon.js (PSRecon.add):
+   Registers seven more cases with the player in atlas-recon.js (PSRecon.add):
    Rendlesham 1980, Tehran 1976, Belgium 1990 (opened from the Global Atlas dossier),
-   Exeter 1965 and Lubbock 1951 (opened from the U.S. Atlas dossier).
+   Exeter 1965, Lubbock 1951, Kecksburg 1965 and O'Hare 2006 (opened from the U.S. Atlas dossier).
    Integrity rules: every beat cites a source (pinned Wikipedia revisions — the exact text
    that was read), conflicting accounts and official explanations are shown as their own
    beats, and the player labels everything "RECONSTRUCTION — based on cited accounts;
@@ -272,6 +272,98 @@
     plate(ctx, w, h, pulse(p, .71, .8), 'PROJECT BLUE BOOK · RUPPELT', 'PLOVERS UNDER NEW VAPOR STREET LIGHTS');
     plate(ctx, w, h, pulse(p, .8, .9), 'DISPUTED', 'J.C. CROSS · GAME WARDEN · PHOTOS NOT REPRODUCED');
     plate(ctx, w, h, seg(p, .9, .94), 'OFFICIALLY: UNKNOWNS', 'HART PHOTOS NEVER PROVEN HOAX OR GENUINE');
+  });
+
+  /* ================================================================ KECKSBURG */
+  const sKeck = WP('Kecksburg_UFO_incident', 1384565772);
+  R.add('ps-051', {
+    title: 'Kecksburg incident', date: 'THURSDAY 9 DECEMBER 1965', place: 'Kecksburg, Pennsylvania · and the Great Lakes fireball',
+    status: 'DISPUTED', statusNote: NOTE, scene: 'kecksburg', sources: { wp: sKeck },
+    beats: [
+      { at: 0, time: 'THU 9 DEC · ABOUT 4:43–4:44 P.M. EST', kind: 'event', src: 'wp', text: 'A large, brilliant fireball streaks over the Detroit–Windsor area and is reported from six U.S. states and Canada. The FAA logs 23 pilot reports from 4:44 p.m.; a seismograph near Detroit records its shock waves.' },
+      { at: .11, time: 'THAT EVENING', kind: 'event', src: 'wp', text: 'Hot metal debris over Michigan and northern Ohio, grass fires and sonic booms around Pittsburgh are attributed to the fireball.' },
+      { at: .21, time: 'KECKSBURG', kind: 'witness', src: 'wp', text: 'In Kecksburg, about 30 miles southeast of Pittsburgh, some residents report wisps of blue smoke, vibrations and a “thump” — and say something from the sky has crashed in the woods.' },
+      { at: .32, time: 'THAT NIGHT', kind: 'official', src: 'wp', text: 'The Greensburg Tribune-Review reports the area sealed off on the order of U.S. Army and State Police officials, awaiting Army engineers and possibly civilian scientists.' },
+      { at: .43, time: 'THE SEARCH', kind: 'official', src: 'wp', text: 'State troopers and Air Force personnel search the woods and find “absolutely nothing”. A later edition runs the headline “Searchers Fail to Find Object”.' },
+      { at: .53, time: 'DAYS AFTER', kind: 'conflict', src: 'wp', text: 'Astronomers Paul Annear, William Bidelman and Fred Hess and geophysicist George Wetherill call it a meteor; a Defense Department spokesman says first reports point to a natural phenomenon.' },
+      { at: .63, time: '1966 – 1967', kind: 'conflict', src: 'wp', text: 'Sky & Telescope traces the path to western Lake Erie. A 1967 JRASC paper triangulates photographs of the trail: a steep descent, likely ending on Lake Erie’s northwestern shore near Windsor.' },
+      { at: .73, time: '1990 – 2003', kind: 'witness', src: 'wp', text: 'On television, residents describe an acorn-shaped object the size of a Volkswagen Beetle with hieroglyph-like writing, removed in a secret military operation; John Hays recalls a flatbed truck leaving the site.' },
+      { at: .83, time: 'DECEMBER 2005', kind: 'official', src: 'wp', text: 'NASA says experts examined fragments from the area and judged them Soviet satellite debris — but its records were lost in the 1980s. In 2007, under court order, NASA agrees to search; two boxes are missing.' },
+      { at: .92, time: 'NASA, LATER', kind: 'conflict', src: 'wp', text: 'Later NASA commentary says the path was probably too steep for an orbital re-entry, and orbit analyses rule out Kosmos 96. Reports that it landed near Kecksburg remain unconfirmed.' }
+    ]
+  }, function kecksburg(ctx, w, h, p, tw) {
+    const dusk = 1 - seg(p, .2, .32);
+    sky(ctx, w, h, '#03050c', `rgb(${14 + 30 * dusk | 0},${16 + 14 * dusk | 0},${30 + 10 * dusk | 0})`, `rgb(${30 + 60 * dusk | 0},${22 + 26 * dusk | 0},${24 + 10 * dusk | 0})`); stars(ctx, w, h, 91, 200, .55, tw);
+    const base = horizon(w, h, .76);
+    ridge(ctx, w, h, base - h * .02, h * .08, 7, '#070a0c');
+    const r = rnd(14); for (let i = 0; i < 52; i++) tree(ctx, r() * w, base + 4, h * (.06 + r() * .12), '#040607');
+    ctx.fillStyle = '#030405'; ctx.fillRect(0, base, w, h - base);
+    // fireball streak (p 0 – .12), steep, northwest to southeast across the frame
+    const f = seg(p, 0, .12); if (f > 0 && f < 1) { const x = lerp(w * .1, w * .75, f), y = lerp(h * .08, base - h * .12, f * f); const g = ctx.createLinearGradient(x - 120, y - 70, x, y); g.addColorStop(0, 'rgba(255,200,120,0)'); g.addColorStop(1, 'rgba(255,230,180,.85)'); ctx.strokeStyle = g; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 120, y - 70); ctx.lineTo(x, y); ctx.stroke(); ctx.lineWidth = 1; glow(ctx, x, y, 30, '255,230,170', .95); }
+    // the shock wave on a seismograph trace
+    const sg = pulse(p, .02, .2); if (sg > 0) { ctx.save(); ctx.globalAlpha = sg; const X = 12, Y = h * (port(w, h) ? .3 : .16), W = Math.min(w * .5, 220); ctx.fillStyle = 'rgba(4,10,8,.85)'; ctx.fillRect(X, Y, W, 44); ctx.strokeStyle = 'rgba(160,255,200,.9)'; ctx.beginPath(); for (let i = 0; i <= W; i += 2) { const t = i / W, hit = Math.exp(-Math.pow((t - .55) * 9, 2)) * (t < seg(p, .03, .1) ? 1 : 0); ctx.lineTo(X + i, Y + 22 + Math.sin(i * 1.7) * (1.5 + hit * 16)); } ctx.stroke(); ctx.fillStyle = 'rgba(190,255,220,.9)'; ctx.font = '600 9px ui-monospace,monospace'; ctx.textAlign = 'left'; ctx.fillText('SEISMOGRAPH NEAR DETROIT · AS REPORTED', X + 4, Y + 54); ctx.restore(); }
+    // blue smoke wisps over the woods (p .21 – .32)
+    const sm = pulse(p, .2, .34); if (sm > 0) for (let i = 0; i < 5; i++) { const x = w * .55 + i * 9, y = base - h * .06 - ((p * 400 + i * 20) % 60); glow(ctx, x + Math.sin(p * 90 + i) * 6, y, 14, '120,160,255', .25 * sm); }
+    // cordon: lights and rope (p .32 – .53)
+    const cd = pulse(p, .32, .54); if (cd > 0) { for (let i = 0; i < 3; i++) { const x = w * (.3 + i * .18), on = Math.sin(p * 300 + i * 2) > 0; glow(ctx, x, base + 8, 10, on ? '255,60,60' : '255,200,80', .8 * cd); } ctx.strokeStyle = `rgba(255,220,120,${.6 * cd})`; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(w * .2, base + 16); ctx.lineTo(w * .85, base + 16); ctx.stroke(); ctx.setLineDash([]);
+      if (p > .43) for (let i = 0; i < 4; i++) { const a = p * 25 + i * 1.6; ctx.fillStyle = `rgba(255,250,220,${.07 * cd})`; ctx.beginPath(); ctx.moveTo(w * (.35 + i * .12), base + 10); ctx.lineTo(w * (.35 + i * .12) + Math.cos(a) * 80, base - 40 + Math.sin(a) * 20); ctx.lineTo(w * (.35 + i * .12) + Math.cos(a + .2) * 80, base - 40 + Math.sin(a + .2) * 20); ctx.fill(); } }
+    plate(ctx, w, h, pulse(p, .44, .53), 'GREENSBURG TRIBUNE-REVIEW', '“SEARCHERS FAIL TO FIND OBJECT”');
+    // trajectory map (p .53 – .73): Detroit, western Lake Erie, Kecksburg
+    const mp = pulse(p, .53, .74); if (mp > 0) { ctx.save(); ctx.globalAlpha = mp; ctx.fillStyle = 'rgba(2,8,10,.88)'; ctx.fillRect(0, 0, w, h); const S = Math.min(w, h * .9) * .8, X0 = w / 2 - S / 2, Y0 = h * (port(w, h) ? .3 : .16), pt = (lon, lat) => [X0 + (lon + 84) / 6 * S, Y0 + (43.5 - lat) / 4 * S * .7];
+      ctx.strokeStyle = 'rgba(120,200,255,.6)'; ctx.fillStyle = 'rgba(60,120,170,.25)'; ctx.beginPath(); [[-83.5, 41.7], [-82.5, 41.4], [-81, 41.6], [-79.8, 42.3], [-79, 42.9], [-80.5, 42.6], [-82.5, 42], [-83.2, 42]].forEach(([a, b], i) => { const [x, y] = pt(a, b); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.fill(); ctx.stroke();
+      const dot = (lon, lat, t, c) => { const [x, y] = pt(lon, lat); glow(ctx, x, y, 8, c, .9); ctx.fillStyle = 'rgba(230,240,235,.95)'; ctx.font = '600 10px ui-monospace,monospace'; ctx.textAlign = 'left'; ctx.fillText(t, x + 8, y + 4); };
+      dot(-83.05, 42.33, 'DETROIT', '255,230,170'); dot(-79.5, 40.2, 'KECKSBURG', '255,90,80'); dot(-82.9, 41.9, 'END OF PATH · 1967 STUDY', '160,255,200');
+      const [ax, ay] = pt(-84, 42.6), [bx, by] = pt(-82.9, 41.9); ctx.strokeStyle = 'rgba(255,230,170,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lerp(ax, bx, seg(p, .55, .66)), lerp(ay, by, seg(p, .55, .66))); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.fillStyle = 'rgba(255,196,107,.95)'; ctx.textAlign = 'center'; fit(ctx, 'TRAJECTORY · SCHEMATIC, AFTER THE CITED STUDIES', w - 24, 10, 700); ctx.fillText('TRAJECTORY · SCHEMATIC, AFTER THE CITED STUDIES', w / 2, Y0 - 12); ctx.restore(); }
+    // the described acorn on a flatbed (p .73 – .83), labelled as testimony
+    const ac = pulse(p, .73, .84); if (ac > 0) { const x = lerp(w * .1, w * .7, seg(p, .73, .84)), y = base + 6; ctx.save(); ctx.globalAlpha = ac; ctx.fillStyle = '#1b1f26'; ctx.fillRect(x - 50, y - 6, 100, 10); ctx.fillRect(x + 50, y - 18, 22, 22); ctx.fillStyle = '#4a4235'; ctx.beginPath(); ctx.ellipse(x - 6, y - 20, 22, 14, 0, 0, 7); ctx.fill(); ctx.fillRect(x - 30, y - 16, 10, 10); ctx.fillStyle = 'rgba(255,196,107,.95)'; ctx.font = '600 10px ui-monospace,monospace'; ctx.textAlign = 'center'; ctx.fillText('AS LATER DESCRIBED BY RESIDENTS', x, y - 42); ctx.restore(); }
+    plate(ctx, w, h, pulse(p, .83, .92), 'NASA · DECEMBER 2005', 'SOVIET SATELLITE DEBRIS · RECORDS LOST');
+    plate(ctx, w, h, seg(p, .92, .95), 'NASA, LATER: TOO STEEP FOR RE-ENTRY', 'NOT KOSMOS 96 · KECKSBURG LANDING UNCONFIRMED');
+  });
+
+  /* ================================================================ O'HARE */
+  const sOh = WP("2006_O'Hare_International_Airport_UFO_sighting", 1384392823);
+  R.add('ps-023', {
+    title: 'O’Hare Airport disc report', date: 'TUESDAY 7 NOVEMBER 2006', place: 'Gate C-17, O’Hare International Airport · Chicago',
+    status: 'DISPUTED', statusNote: NOTE, scene: 'ohare', sources: { wp: sOh },
+    beats: [
+      { at: 0, time: 'TUE 7 NOV · ABOUT 4:15 P.M. CST', kind: 'witness', src: 'wp', text: 'A ramp employee pushing back United Flight 446, a 737 bound for Charlotte, sees an object above the aircraft and tells the crew.' },
+      { at: .12, time: 'GATE C-17', kind: 'witness', src: 'wp', text: 'Twelve airport employees — pilots, management, mechanics — report a metallic, saucer-shaped craft hovering over Gate C-17: silent, dark gray, 6 to 24 ft across.' },
+      { at: .24, time: 'ON THE RAMP', kind: 'witness', src: 'wp', text: 'Per the Chicago Tribune’s Jon Hilkevitch, employees heard chatter on the radio and raced outside; the disc was visible for about five minutes.' },
+      { at: .36, time: 'THE TOWER', kind: 'official', src: 'wp', text: 'No air traffic controller sees it, and it does not show up on radar.' },
+      { at: .47, time: 'OUTSIDE THE AIRPORT', kind: 'witness', src: 'wp', text: 'A witness outside the airport says a disc shot straight up at high speed, leaving a clear blue hole in the cloud layer that seemed to close soon after.' },
+      { at: .58, time: 'THE ACCOUNTS', kind: 'conflict', src: 'wp', text: 'At least four eyewitness accounts disagree on the shape, height, movement, time — even the number of objects.' },
+      { at: .68, time: 'AFTERWARD', kind: 'official', src: 'wp', text: 'United and the FAA first say they have no information. After a Tribune FOIA request, an FAA tape review turns up a United supervisor’s call to an FAA manager in the tower.' },
+      { at: .79, time: 'FAA', kind: 'official', src: 'wp', text: 'The FAA calls it a “weather phenomenon” and declines to investigate. Astronomer Mark Hammergren says conditions that day suited a hole-punch cloud.' },
+      { at: .9, time: 'DISPUTED', kind: 'conflict', src: 'wp', text: 'UFO investigators argue the refusal contradicts the FAA’s duty to look into possible airport security breaches; some witnesses tell the Tribune they are upset no one followed up.' }
+    ]
+  }, function ohare(ctx, w, h, p, tw) {
+    // overcast afternoon: low cloud deck over the terminal
+    sky(ctx, w, h, '#4a525e', '#6b7380', '#7d848c');
+    const base = horizon(w, h, .78), deck = h * (port(w, h) ? .3 : .2);
+    const r = rnd(21); for (let i = 0; i < 40; i++) { const x = r() * w, y = deck - 30 + r() * 50, s = 40 + r() * 70; ctx.fillStyle = `rgba(${140 + r() * 30 | 0},${146 + r() * 30 | 0},${156 + r() * 30 | 0},.5)`; ctx.beginPath(); ctx.ellipse(x, y, s, s * .35, 0, 0, 7); ctx.fill(); }
+    // hole in the cloud layer (p .47 – .6), then closing
+    const ox = w * .56, hole = pulse(p, .48, .66) * (1 - seg(p, .56, .66) * .9);
+    if (hole > 0) { ctx.save(); ctx.globalAlpha = hole; const g = ctx.createRadialGradient(ox, deck, 2, ox, deck, 46); g.addColorStop(0, '#6aa6e6'); g.addColorStop(.7, '#8bb6e0'); g.addColorStop(1, 'rgba(139,182,224,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(ox, deck, 46, 16, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    // terminal + tower
+    ctx.fillStyle = '#2a2f36'; ctx.fillRect(0, base - h * .06, w * .9, h * .06); ctx.fillStyle = '#3a4048'; for (let i = 0; i < 10; i++) ctx.fillRect(w * .03 + i * w * .09, base - h * .05, w * .05, h * .018);
+    const tx = w * .88; ctx.fillStyle = '#262a30'; ctx.fillRect(tx - 5, base - h * .2, 10, h * .2); ctx.fillRect(tx - 16, base - h * .23, 32, h * .035);
+    if (pulse(p, .36, .47) > 0) { ctx.fillStyle = 'rgba(20,24,30,.9)'; ctx.fillRect(tx - 70, base - h * .32, 82, 26); ctx.fillStyle = '#ffc46b'; ctx.font = '700 10px ui-monospace,monospace'; ctx.textAlign = 'center'; ctx.fillText('RADAR: NO RETURN', tx - 29, base - h * .32 + 17); }
+    ctx.fillStyle = '#1e2126'; ctx.fillRect(0, base, w, h - base);
+    ctx.fillStyle = 'rgba(230,220,120,.6)'; for (let i = 0; i < 8; i++) ctx.fillRect(i * w / 8, base + 18, w / 16, 2);
+    ctx.fillStyle = 'rgba(240,240,240,.85)'; ctx.font = '700 11px ui-monospace,monospace'; ctx.textAlign = 'left'; ctx.fillText('C17', w * .44, base - h * .065);
+    // the 737 at the gate, pushed back
+    const push = seg(p, 0, .2), px = w * .5 + push * 24, py = base + 4; ctx.save(); ctx.translate(px, py); ctx.fillStyle = '#d7dbe0'; ctx.beginPath(); ctx.ellipse(0, 0, 60, 8, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#2b4a8a'; ctx.fillRect(-60, -4, 120, 3); ctx.fillStyle = '#b9bec5'; ctx.beginPath(); ctx.moveTo(-50, -2); ctx.lineTo(-62, -22); ctx.lineTo(-54, -22); ctx.lineTo(-40, -2); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#d8c23a'; ctx.fillRect(px + 64, py - 2, 16, 8);
+    // people on the ramp (p .24 – .47)
+    const ppl = seg(p, .22, .3); for (let i = 0; i < 12 && ppl > 0; i++) { const x = w * .2 + i * w * .05 + Math.sin(i) * 6, y = base + 24 + (i % 3) * 6; ctx.fillStyle = `rgba(30,34,40,${ppl})`; ctx.fillRect(x, y - 12, 4, 12); ctx.fillStyle = `rgba(255,140,40,${ppl})`; ctx.fillRect(x, y - 10, 4, 4); }
+    // the disc: hovering under the deck, then up through it (p .47 – .52)
+    const dIn = seg(p, .02, .08), up = seg(p, .47, .52), dy = lerp(deck + 34, deck - 60, ease(up)), da = dIn * (1 - seg(p, .5, .53)) * (1 - seg(p, .86, .9));
+    if (da > 0 && up < 1) { ctx.save(); ctx.globalAlpha = da; ctx.fillStyle = '#3d4249'; ctx.beginPath(); ctx.ellipse(ox, dy, 22, 6, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#50565f'; ctx.beginPath(); ctx.ellipse(ox, dy - 3, 10, 5, 0, Math.PI, 0); ctx.fill(); ctx.restore(); }
+    // conflicting accounts: several ghost shapes at different heights (p .58 – .68)
+    const cf = pulse(p, .58, .69); if (cf > 0) { [[.3, .38, 1], [.46, .34, .6], [.7, .42, 1.4], [.62, .3, .8]].forEach(([x, y, s], i) => { ctx.strokeStyle = `rgba(255,196,107,${.8 * cf})`; ctx.setLineDash([3, 3]); ctx.beginPath(); i === 2 ? ctx.arc(w * x, h * y, 10 * s, 0, 7) : ctx.ellipse(w * x, h * y, 15 * s, 4 * s, 0, 0, 7); ctx.stroke(); }); ctx.setLineDash([]); ctx.fillStyle = `rgba(255,196,107,${cf})`; ctx.textAlign = 'center'; fit(ctx, 'ACCOUNTS DIFFER · SHAPE · HEIGHT · NUMBER', w - 24, 11, 700); ctx.fillText('ACCOUNTS DIFFER · SHAPE · HEIGHT · NUMBER', w / 2, h * .48); }
+    plate(ctx, w, h, pulse(p, .68, .79), 'CHICAGO TRIBUNE · FOIA REQUEST', 'FAA TAPE REVIEW FINDS THE SUPERVISOR’S CALL');
+    plate(ctx, w, h, pulse(p, .79, .9), 'FAA: “WEATHER PHENOMENON”', 'NOT INVESTIGATED · HOLE-PUNCH CLOUD SUGGESTED');
   });
 
   /* ================================================================ GLOBAL ATLAS HOOK
