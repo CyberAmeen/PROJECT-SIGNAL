@@ -243,7 +243,7 @@
           <div class="rc-top">
             <div><div class="rc-kicker">◈ CASE RECONSTRUCTION · ${esc(C.date)}</div><h2 class="rc-title">${esc(C.title)}</h2><div class="rc-place">${esc(C.place)}</div></div>
             <div class="rc-actions"><span class="rc-status rc-${C.status.toLowerCase()}" title="${esc(C.statusNote)}">${esc(C.status)}</span>
-              ${rm ? '' : '<button type="button" class="rc-btn rc-play" aria-label="Play">▶ Play</button>'}<button type="button" class="rc-btn rc-skip">Skip ›</button></div>
+              ${rm ? '' : `<button type="button" class="rc-btn rc-play" aria-label="Play">${PSI('play','atlas', 'psi-gap')}Play</button>`}<button type="button" class="rc-btn rc-skip">Skip ›</button></div>
             <div class="rc-meta"><div class="rc-label" role="note">RECONSTRUCTION — based on cited accounts; artistic interpretation.</div><div class="rc-clock" aria-hidden="true"></div></div>
           </div>
           <div class="rc-cap" aria-live="polite"></div>
@@ -263,7 +263,7 @@
       cap.className = `rc-cap k-${b.kind}`; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
       cap.innerHTML = `<div class="rc-cap-top"><b>${esc(b.time)}</b>${b.kind === 'conflict' ? '<span class="rc-flag">ACCOUNTS CONFLICT</span>' : b.kind === 'official' ? '<span class="rc-flag rc-off">OFFICIAL / RECORD</span>' : b.kind === 'event' ? '<span class="rc-flag rc-off">REPORTED EVENT</span>' : '<span class="rc-flag rc-wit">WITNESS ACCOUNT</span>'}</div>
         <p>${esc(b.text)}</p>${b.who ? `<div class="rc-who">— ${esc(b.who)}</div>` : ''}
-        <a class="rc-src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">SOURCE · ${esc(s.label)} ↗</a>`;
+        <a class="rc-src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">SOURCE · ${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`;
       clock.textContent = b.time;
       el.querySelectorAll('.rc-tick').forEach((t, i) => t.classList.toggle('on', i <= k));
       const cnt = el.querySelector('.rc-count'); if (cnt) cnt.textContent = `${k + 1} / ${C.beats.length}`;
@@ -283,13 +283,13 @@
       st.raf = requestAnimationFrame(loop);
       const playBtn = el.querySelector('.rc-play');
       playBtn.addEventListener('click', () => {
-        if (st.play) { cancelAnimationFrame(st.play.raf); st.play = null; playBtn.textContent = '▶ Play'; return; }
+        if (st.play) { cancelAnimationFrame(st.play.raf); st.play = null; playBtn.innerHTML = PSI('play','atlas', 'psi-gap') + 'Play'; return; }
         const max = el.scrollHeight - el.clientHeight, startP = st.p >= .995 ? 0 : st.p, D = 26000 * (1 - startP), t0 = performance.now();
-        playBtn.textContent = '❚❚ Pause';
-        const step = now => { const q = Math.min(1, (now - t0) / D); el.scrollTop = (startP + (1 - startP) * q) * max; if (q < 1 && st.play) st.play.raf = requestAnimationFrame(step); else { st.play = null; playBtn.textContent = '↺ Replay'; } };
+        playBtn.innerHTML = PSI('pause','atlas', 'psi-gap') + 'Pause';
+        const step = now => { const q = Math.min(1, (now - t0) / D); el.scrollTop = (startP + (1 - startP) * q) * max; if (q < 1 && st.play) st.play.raf = requestAnimationFrame(step); else { st.play = null; playBtn.innerHTML = PSI('replay','atlas', 'psi-gap') + 'Replay'; } };
         st.play = { raf: requestAnimationFrame(step) };
       });
-      ['wheel', 'touchstart'].forEach(ev => el.addEventListener(ev, () => { if (st.play) { cancelAnimationFrame(st.play.raf); st.play = null; playBtn.textContent = '▶ Play'; } }, { passive: true }));
+      ['wheel', 'touchstart'].forEach(ev => el.addEventListener(ev, () => { if (st.play) { cancelAnimationFrame(st.play.raf); st.play = null; playBtn.innerHTML = PSI('play','atlas', 'psi-gap') + 'Play'; } }, { passive: true }));
       el.querySelectorAll('.rc-tick').forEach((t, i) => t.addEventListener('click', () => { const max = el.scrollHeight - el.clientHeight; el.scrollTo({ top: C.beats[i].at * max + 2, behavior: 'smooth' }); }));
     } else {
       const go = k => { st.idx = Math.max(0, Math.min(C.beats.length - 1, k)); st.p = C.beats[st.idx].at + .005; draw(); };
@@ -320,7 +320,7 @@
     const d = document.querySelector('.ax-dossier'); if (!d || d.hidden || d.querySelector('.rc-open')) return;
     const id = (d.querySelector('.ax-caseid')?.textContent || '').trim().toLowerCase(); const C = CASES[id]; if (!C) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-open';
-    b.innerHTML = `<span class="rc-open-ic" aria-hidden="true">▶</span><span><b>Watch the reconstruction</b><small>${C.beats.length} sourced beats · ~25 s · scroll to scrub</small></span>`;
+    b.innerHTML = `<span class="rc-open-ic" aria-hidden="true">${PSI('play','atlas')}</span><span><b>Watch the reconstruction</b><small>${C.beats.length} sourced beats · ~25 s · scroll to scrub</small></span>`;
     b.addEventListener('click', () => open(id));
     const anchor = d.querySelector('.ax-fields'); anchor ? anchor.before(b) : d.append(b);
   };

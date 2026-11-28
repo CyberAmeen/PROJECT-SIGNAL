@@ -373,7 +373,7 @@
     const m = (d.querySelector('.wx-dh span')?.textContent || '').match(/INTL-([A-Z0-9-]+)/); if (!m) return;
     const id = 'w-' + m[1].toLowerCase(), C = R.CASES[id]; if (!C) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-open rc-open--wx';
-    b.innerHTML = `<span class="rc-open-ic" aria-hidden="true">▶</span><span><b>Watch the reconstruction</b><small>${C.beats.length} sourced beats · ~25 s · scroll to scrub</small></span>`;
+    b.innerHTML = `<span class="rc-open-ic" aria-hidden="true">${PSI('play','atlas')}</span><span><b>Watch the reconstruction</b><small>${C.beats.length} sourced beats · ~25 s · scroll to scrub</small></span>`;
     b.addEventListener('click', e => { e.stopPropagation(); R.open(id); });
     const anchor = d.querySelector('dl'); anchor ? anchor.after(b) : d.append(b);
   };

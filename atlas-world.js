@@ -43,13 +43,13 @@
   function build() {
     el = document.createElement('div'); el.className = 'wx'; el.hidden = true; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Global encounter atlas');
     el.innerHTML = `<canvas class="wx-cv" aria-hidden="true"></canvas>
-      <header class="wx-top"><div class="wx-mark"><span>◈ GLOBAL ENCOUNTER ATLAS</span><b>THE WHOLE WATCH</b></div><button type="button" class="wx-us" data-us>◉ U.S. MAP</button></header>
+      <header class="wx-top"><div class="wx-mark"><span>◈ ATLAS DECK · GLOBAL ENCOUNTER ATLAS</span><b>THE WHOLE WATCH</b></div><button type="button" class="wx-us" data-us>${PSI('map','atlas','psi-gap')}U.S. MAP</button></header>
       <nav class="wx-regions" aria-label="Fly to a region">${REGIONS.map((r, i) => `<button type="button" data-reg="${i}">${r[0]}</button>`).join('')}</nav>
       <div class="wx-tools"><div class="wx-layers" role="group" aria-label="Layers"><button type="button" data-layer="density" aria-pressed="false">DENSITY</button><button type="button" data-layer="lines" aria-pressed="false">CONSTELLATIONS</button><button type="button" data-layer="lights" aria-pressed="true">CITY LIGHTS</button></div>
         <label class="wx-time"><span>FROM <b class="f"></b> TO <b class="t"></b></span><input type="range" min="0" max="100" value="0" data-yr="0" aria-label="Earliest year"><input type="range" min="0" max="100" value="100" data-yr="1" aria-label="Latest year"></label>
         <div class="wx-legend" aria-label="Marker colours"><span><i style="--c:#9fd3ff"></i>Official record</span><span><i style="--c:#c496ff"></i>Disputed</span><span><i style="--c:#7dffc8"></i>Explained</span><span><i style="--c:#ff9b7a"></i>Unverified claim</span><span><i style="--c:#ffcf9a"></i>Historical</span></div>
         <span class="wx-count" aria-live="polite"></span></div>
-      <button type="button" class="wx-listbtn" data-listbtn aria-expanded="false">☰ CASES</button>
+      <button type="button" class="wx-listbtn" data-listbtn aria-expanded="false">${PSI('menu','atlas', 'psi-gap')}CASES</button>
       <ul class="wx-list" aria-label="International cases"></ul>
       <div class="wx-tip" aria-hidden="true"></div>
       <aside class="wx-dossier" hidden aria-live="polite"></aside>
@@ -185,13 +185,13 @@
     flyTo(k.lon, clamp(k.lat, -60, 70), Math.max(cam.z, 2.1), opts.instant ? 1 : 1300);
     const d = el.querySelector('.wx-dossier'), col = STATUS_C[k.status] || '#7dffc8';
     const links = [k.lw && `<button type="button" data-lw="${k.lw}"><b>LONG WATCH</b><span>Open the Long Watch entry</span></button>`, k.vault && `<button type="button" data-vault="${k.vault}"><b>THE VAULT</b><span>Read the original document</span></button>`].filter(Boolean).join('');
-    d.innerHTML = `<div class="wx-dh"><span>◈ INTERNATIONAL DOSSIER · ${esc(k.id.replace('w-', 'INTL-').toUpperCase())}</span><button type="button" class="wx-x" data-dx aria-label="Close dossier">✕</button></div>
+    d.innerHTML = `<div class="wx-dh"><span>◈ INTERNATIONAL DOSSIER · ${esc(k.id.replace('w-', 'INTL-').toUpperCase())}</span><button type="button" class="wx-x" data-dx aria-label="Close dossier">${PSI('close','atlas')}</button></div>
       <h3>${esc(k.title)}</h3><span class="wx-st" style="--c:${col}">${esc(k.status.toUpperCase())}</span>
       <dl><div><dt>DATE</dt><dd>${esc(k.date)}</dd></div><div><dt>LOCATION</dt><dd>${esc(k.place)}</dd></div><div><dt>CLASSIFICATION</dt><dd>${esc(k.cat)}</dd></div></dl>
       <p>${esc(k.summary)}</p>
       ${k.tags && k.tags.length ? `<div class="wx-tags">${k.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div>` : ''}
       ${links ? `<div class="wx-links">${links}</div>` : ''}
-      <div class="wx-src"><b>SOURCES</b>${k.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>`;
+      <div class="wx-src"><b>SOURCES</b>${k.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>`;
     d.hidden = false; requestAnimationFrame(() => d.classList.add('in'));
     try { const s = window.SignalAudio; s && s.ui && s.ui('atlasSelect', {}); } catch {}
   }

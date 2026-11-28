@@ -229,7 +229,7 @@
   function setupTiltChip() {
     if (!('DeviceOrientationEvent' in window) || !('ontouchstart' in window) || reduced()) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'hs-tilt'; b.setAttribute('aria-pressed', 'false');
-    b.setAttribute('aria-label', 'Tilt your phone to look around the scene'); b.innerHTML = '<i aria-hidden="true">◎</i><b>TILT</b>';
+    b.setAttribute('aria-label', 'Tilt your phone to look around the scene'); b.innerHTML = '<i aria-hidden="true">' + (window.PSI ? PSI('target', 'hub') : '') + '</i><b>TILT</b>';
     b.addEventListener('click', e => { e.stopPropagation(); tiltOn ? disableTilt(b) : enableTilt(b); });
     card.appendChild(b);
     if (ss.get('ps-hub-tilt') === '1' && typeof window.DeviceOrientationEvent.requestPermission !== 'function') enableTilt(b);

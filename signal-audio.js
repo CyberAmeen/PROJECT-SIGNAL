@@ -108,7 +108,7 @@
     ramp(param, val, tc = 0.08) { if (this.ctx) param.setTargetAtTime(val, this.ctx.currentTime, tc); },
     muteButton(className) {
       const b = document.createElement('button'); b.type = 'button'; b.className = className;
-      const paint = () => { const on = this.enabled; b.textContent = on ? '🔊 SOUND' : '🔈 MUTED'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Mute loader sound' : 'Turn loader sound on'); };
+      const paint = () => { const on = this.enabled; b.innerHTML = on ? PSI('sound-on', 'hub', 'psi-gap') + 'SOUND' : PSI('sound-off', 'hub', 'psi-gap') + 'MUTED'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Mute loader sound' : 'Turn loader sound on'); };
       b.addEventListener('click', e => { e.stopPropagation(); this.unlock(); this.enabled = !this.enabled; paint(); }); paint();
       // held weakly: a loader removed from the page takes its button with it (a per-button window listener kept every loader alive)
       b.__paint = paint; muteRefs.add(typeof WeakRef === 'function' ? new WeakRef(b) : { deref: () => (b.isConnected ? b : null) });
