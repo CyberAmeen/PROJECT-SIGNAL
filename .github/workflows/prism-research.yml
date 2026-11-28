@@ -1,4 +1,4 @@
-# Research only (BEEF UP: full texts). Never deploys.
+# Research only (FIRST CONTACT). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
@@ -11,7 +11,7 @@ jobs:
           python3 - <<'PY'
           import json,urllib.request,urllib.parse,time
           UA={'User-Agent':'ProjectSignalResearch/1.0 (https://github.com/CyberAmeen/PROJECT-SIGNAL)'}
-          T=["UFO sightings in Africa", "UFO sightings in South Africa", "UFO sightings in the Canary Islands", "UFO sightings in China", "UFO sightings in India", "UFO sightings in Indonesia", "UFO sightings in Nepal", "UFO sightings in Iran", "UFO sightings in Russia", "UFO sightings in Australia", "UFO sightings in Canada", "UFO sightings in Argentina", "UFO sightings in Mexico", "UFO sightings in New Zealand", "UFO sightings in Albania", "UFO sightings in Belarus", "UFO sightings in Greece", "List of UFO sightings in the Czech Republic", "UFO sightings in Brazil", "UFO sightings in Italy", "UFO sightings in Spain", "UFO sightings in France", "UFO sightings in Poland", "UFO sightings in Norway", "UFO sightings in Sweden", "Berwyn Mountain UFO incident", "Robert Taylor incident", "Ilkley Moor UFO incident", "Little Rissington UFO incident", "Exercise Mainbrace", "Finnish Air Force UFO sighting", "Foo fighter", "1986 Brazilian UFO incident", "Antônio Vilas-Boas", "Campo Largo case", "Lead masks case", "2023 Yukon high-altitude object", "2023 Shandong high-altitude object", "1665 celestial phenomenon over Stralsund", "Airship of Clonmacnoise", "UFOs of Pudasjärvi", "Paasselkä devils", "Close encounter of Cussac", "Marius Dewilde", "Zanfretta UFO Incident", "Stadio Artemio Franchi", "Bonilla observation", "2009 Norwegian spiral anomaly", "Emilcin Abduction", "Manises UFO incident", "Ängelholm UFO memorial", "Abu Fanous", "Chir batti", "Naga fireball", "Min Min light", "Martebo lights", "Longdendale lights", "Broad Haven", "Conisholme", "Valensole UFO incident", "Japan Air Lines Flight 1628 incident", "Mexican Air Force UFO incident", "Chilean Navy UFO", "Kongka La", "Fireship of Baie des Chaleurs", "Shag Harbour UFO incident", "Westall UFO", "Barney and Betty Hill incident", "Ariel School UFO incident", "Tully saucer nest", "Gulf Breeze UFO incident", "Mansfield UFO", "Kaikōura lights", "Operação Prato", "Varginha UFO incident", "Falcon Lake Incident"]
+          T=["USS Nimitz UFO incident", "Pentagon UFO videos", "David Fravor", "Ryan Graves", "J. Allen Hynek", "Harry Reid", "UAP Disclosure Act", "Kirsten Gillibrand", "All-domain Anomaly Resolution Office", "Sean Kirkpatrick", "Christopher K. Mellon", "Luis Elizondo", "Avi Loeb", "Galileo Project", "Advanced Aerospace Threat Identification Program", "Kenneth Arnold UFO sighting", "Roswell incident", "Project Blue Book", "Unidentified anomalous phenomena", "Preliminary Assessment: Unidentified Aerial Phenomena", "David Grusch UFO whistleblower claims", "2023 Congressional hearings on UAP", "Unidentified Aerial Phenomena Task Force", "Condon Committee", "Robertson Panel", "Gimbal (video)", "Ross Coulthart", "UFO", "Alien abduction", "Close encounter", "Starlink", "Marco Rubio", "Tim Burchett", "Mick West", "Leslie Kean", "Helene Cooper", "Ralph Blumenthal", "Jimmy Carter UFO incident", "Project Sign", "Project Grudge", "Majestic 12", "Area 51", "Mantell UFO incident", "1952 Washington, D.C., UFO incident"]
           def get(params):
               u='https://en.wikipedia.org/w/api.php?'+urllib.parse.urlencode({**params,'format':'json'})
               for k in range(3):
@@ -19,12 +19,15 @@ jobs:
                   except Exception: time.sleep(2)
           out={}
           for t in T:
-              r=get({'action':'query','prop':'extracts|coordinates|revisions|info','inprop':'url','rvprop':'ids','explaintext':1,'titles':t,'redirects':1})
+              r=get({'action':'query','prop':'extracts|revisions|info','inprop':'url','rvprop':'ids','explaintext':1,'titles':t,'redirects':1})
               if not r: continue
               for p in r['query']['pages'].values():
-                  out[t]={'title':p.get('title'),'missing':'missing' in p,'text':p.get('extract',''),'coords':p.get('coordinates'),'rev':(p.get('revisions') or [{}])[0].get('revid'),'url':p.get('fullurl')}
+                  out[t]={'title':p.get('title'),'missing':'missing' in p,'text':p.get('extract',''),'rev':(p.get('revisions') or [{}])[0].get('revid'),'url':p.get('fullurl')}
               time.sleep(.25)
-          json.dump(out,open('texts.json','w'),indent=1,ensure_ascii=False)
+          json.dump(out,open('fc.json','w'),indent=1,ensure_ascii=False)
           print(len(out))
           PY
-          git init -q && git checkout -q -b texts-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" texts-research-results
+          # public-domain DoD/Navy videos (released 27 Apr 2020)
+          for f in FLIR GIMBAL GOFAST; do curl -sL -A "Mozilla/5.0" -o "$f.mp4" "https://www.navair.navy.mil/foia/sites/g/files/jejdrs566/files/2020-04/$f.mp4"; echo "$f $(stat -c %s $f.mp4) $(file -b $f.mp4 | cut -c1-40)"; done
+          curl -sL -A "Mozilla/5.0" "https://www.navair.navy.mil/foia/documents" | grep -o 'href="[^"]*\.mp4"' | head > navair-links.txt; cat navair-links.txt
+          git init -q && git checkout -q -b fc-research-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fc-research-results
