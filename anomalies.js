@@ -1,11 +1,11 @@
-/* PROJECT SIGNAL — HOOKED: ANOMALIES. 28 playful, clearly fictional collectibles that drift across the hub, Intel,
- * the Atlas and the Long Watch. One random number per visit decides a spawn; art and styles load only when one appears.
+/* PROJECT SIGNAL — HOOKED: ANOMALIES. 44 playful, clearly fictional collectibles that drift across Mission Control, the Intel, Atlas,
+ * Watch and Vault Decks, the globe and First Contact. One random number per visit decides a spawn; art and styles load only when one appears.
  * Never evidence, never on top of a control, never in the way: the layer ignores taps except on the anomaly itself. */
 (() => {
   'use strict';
   const TIERS = { common: { odds: 12, label: 'COMMON' }, uncommon: { odds: 30, label: 'UNCOMMON' }, rare: { odds: 80, label: 'RARE' }, legendary: { odds: 200, label: 'LEGENDARY' }, mythic: { odds: 600, label: 'MYTHIC' } };
   const ORDER = ['mythic', 'legendary', 'rare', 'uncommon', 'common'];
-  // [id, name, tier, where (hub|intel|atlas|lw|decrypt|any), condition, art, line]
+  // [id, name, tier, where (hub|intel|atlas|world|lw|vault|fc|decrypt|any), condition, art, line]
   const L = [
     ['mote', 'Drift Mote', 'common', 'hub', '', 'mote', 'A speck of light that seems to be looking for something.'],
     ['moth', 'Static Moth', 'common', 'intel', '', 'moth', 'Feeds on the hiss between stations.'],
@@ -31,6 +31,22 @@
     ['jack', "Jack-o'-Light", 'rare', 'any', 'date:10-31', 'jack', 'Appears one night a year.'],
     ['cup', 'Teacup Saucer', 'rare', 'hub', 'date:06-24,07-02', 'teacup', 'Only on World UFO Day. Mind the handle.'],
     ['stag', 'Star Stag', 'legendary', 'lw', 'night', 'stag', 'Its antlers are a constellation no one has named.'],
+    ['stamp', 'Rogue Stamp', 'common', 'vault', '', 'stamp', 'An APPROVED stamp that approves of nothing in particular.'],
+    ['clip', 'Paper-Clip Drone', 'common', 'vault', '', 'clip', 'Holds three secrets together. Loosely.'],
+    ['redact', 'Redaction Bar', 'uncommon', 'vault', '', 'redact', 'Hides one word. Never says which.'],
+    ['safe', 'Pocket Safe', 'rare', 'vault', '', 'safe', 'Contains a smaller safe.'],
+    ['sat', 'Lost Satellite', 'common', 'world', '', 'sat', 'Still on its first lap of the globe.'],
+    ['aurora', 'Aurora Ribbon', 'uncommon', 'world', 'night', 'aurora', 'Ties itself around the dark side of the planet.'],
+    ['skater', 'Dusk Skater', 'rare', 'world', '', 'skater', 'Rides the line between day and night.'],
+    ['cadet', 'Cadet Spark', 'common', 'fc', '', 'cadet', 'Fresh out of training. Very eager.'],
+    ['gull', 'Holo Gull', 'uncommon', 'fc', '', 'gull', 'Flew out of the briefing projector and never went back.'],
+    ['badge', 'Spare Insignia', 'rare', 'fc', '', 'badge', 'Commander Bean’s spare badge. Do not tell him.'],
+    ['sun', 'Woodcut Sun', 'uncommon', 'lw', '', 'sun', 'Printed in 1561. Still shining.'],
+    ['trace', 'Radar Trace', 'common', 'intel', '', 'trace', 'A curve that can’t decide where it’s going.'],
+    ['keyhole', 'Keyhole Comet', 'uncommon', 'decrypt', '', 'keyhole', 'Fits exactly one missing letter.'],
+    ['gate', 'Gate Ring', 'rare', 'hub', '', 'gate', 'Opens onto a very small elsewhere.'],
+    ['frog', 'Phase Frog', 'uncommon', 'any', 'night', 'frog', 'Croaks once per orbit.'],
+    ['buoy', 'Relay Buoy', 'legendary', 'any', 'date:12-21,06-21', 'buoy', 'Surfaces only on the solstices.'],
     ['moon', 'Moon Moth', 'legendary', 'any', 'fullmoon', 'moonmoth', 'Comes only when the moon is full.'],
     ['keep', 'The Keeper', 'legendary', 'intel', 'live', 'keeper', 'Stands watch while a Gold Signal is live.'],
     ['spark', 'Lantern Spark', 'mythic', 'any', 'story:10', 'spark', 'A light that knows your callsign.'],

@@ -4,6 +4,22 @@
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 64×64 art. "c" = tier colour (currentColor); "k" = soft fill; "w" = light core
   const ART = {
+    stamp: '<rect x="14" y="36" width="36" height="10" rx="2" class="k"/><path class="k" d="M26 36V24a6 6 0 0 1 12 0v12z"/><path class="s d" d="M12 54h40"/><path class="s" d="M18 41h28"/>',
+    clip: '<path class="s" d="M24 50V18a8 8 0 0 1 16 0v28a5 5 0 0 1-10 0V22"/><path class="s d" d="M12 30h6M46 30h6"/><circle cx="32" cy="12" r="2" class="w"/>',
+    redact: '<rect x="10" y="26" width="44" height="12" rx="2" class="k"/><path class="s d" d="M12 20h40M12 44h28"/><circle cx="50" cy="44" r="2" class="w"/>',
+    safe: '<rect x="14" y="14" width="36" height="36" rx="5" class="k"/><circle cx="32" cy="32" r="9" class="s"/><path class="s" d="M32 23v4M32 37v4M23 32h4M37 32h4"/><circle cx="32" cy="32" r="2" class="w"/>',
+    sat: '<rect x="27" y="27" width="10" height="10" class="k"/><path class="k" d="M10 28h14v8H10zM40 28h14v8H40z"/><path class="s d" d="M17 28v8M47 28v8"/><circle cx="32" cy="32" r="2" class="w"/><path class="s" d="M32 27v-8"/>',
+    aurora: '<path class="s" d="M8 40c8-14 16 6 24-8s16 6 24-10"/><path class="s d" d="M8 48c8-14 16 6 24-8s16 6 24-10"/><circle cx="52" cy="18" r="2" class="w"/>',
+    skater: '<circle cx="32" cy="32" r="16" class="k"/><path class="s" d="M32 16a16 16 0 0 1 0 32"/><circle cx="32" cy="16" r="3" class="w"/><path class="s d" d="M16 54h32"/>',
+    cadet: '<path class="w" d="M32 16l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path class="s" d="M22 46l10 5 10-5"/>',
+    gull: '<path class="s" d="M10 34c8-8 14-8 22 0 8-8 14-8 22 0"/><circle cx="32" cy="35" r="2" class="w"/><path class="s d" d="M18 46h28"/>',
+    badge: '<circle cx="32" cy="30" r="14" class="k"/><path class="w" d="M32 21l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z"/><path class="s" d="M24 42l-4 12 12-6 12 6-4-12"/>',
+    sun: '<circle cx="32" cy="32" r="10" class="k"/><path class="s" d="M32 10v8M32 46v8M10 32h8M46 32h8M16 16l6 6M42 42l6 6M48 16l-6 6M16 48l6-6"/><path class="s d" d="M28 30h2M34 30h2M28 36q4 3 8 0"/>',
+    trace: '<path class="s" d="M8 40c6 0 6-16 12-16s6 22 12 22 6-28 12-28 6 14 12 14"/><circle cx="56" cy="32" r="2.5" class="w"/>',
+    keyhole: '<circle cx="28" cy="26" r="7" class="k"/><path class="k" d="M25 30h6l2 14h-10z"/><path class="s d" d="M36 20l16-8M38 26l18-2"/><circle cx="54" cy="12" r="2" class="w"/>',
+    gate: '<circle cx="32" cy="32" r="18" class="s"/><circle cx="32" cy="32" r="11" class="s d"/><circle cx="32" cy="32" r="4" class="w"/><path class="s" d="M32 10v4M32 50v4M10 32h4M50 32h4"/>',
+    frog: '<ellipse cx="32" cy="38" rx="16" ry="10" class="k"/><circle cx="24" cy="26" r="5" class="k"/><circle cx="40" cy="26" r="5" class="k"/><circle cx="24" cy="26" r="2" class="w"/><circle cx="40" cy="26" r="2" class="w"/><path class="s" d="M26 42q6 4 12 0"/>',
+    buoy: '<path class="k" d="M24 42h16l-3-18h-10z"/><path class="s" d="M32 24V12"/><circle cx="32" cy="10" r="3" class="w"/><path class="s d" d="M8 48c6-4 10 4 16 0s10 4 16 0 10 4 16 0"/>',
     mote: '<circle cx="32" cy="32" r="7" class="w"/><circle cx="32" cy="32" r="14" class="k"/><path class="s" d="M32 12v6M32 46v6M12 32h6M46 32h6"/>',
     moth: '<path class="k" d="M32 30C20 14 8 18 10 30s14 10 22 4c8 6 20 8 22-4s-10-16-22 0z"/><path class="s" d="M32 26v18M30 24l-4-6M34 24l4-6"/><path class="s d" d="M14 26h6M15 30h8M44 26h6M41 30h8"/>',
     pin: '<path class="k" d="M32 54C22 40 18 34 18 26a14 14 0 0 1 28 0c0 8-4 14-14 28z"/><circle cx="32" cy="26" r="5" class="w"/><path class="s d" d="M24 56h16"/>',
