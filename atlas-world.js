@@ -212,6 +212,7 @@
   /* ---------------------------------------------------------------- enter / leave */
   const mapEl = () => document.querySelector('#atlas-shell .atlas-inner') || document.querySelector('#atlas-shell .atlas-grid');
   function open(opts = {}) {
+    setTimeout(() => { try { window.PSAnomalies && window.PSAnomalies.visit('world'); } catch {} }, 3200);
     prep(); if (!el) build(); if (opened) { if (opts.case) select(opts.case); return; }
     opened = true; el.hidden = false; size(); sel = null; drift = true;
     const m = mapEl(); if (m) m.classList.add('wx-away');

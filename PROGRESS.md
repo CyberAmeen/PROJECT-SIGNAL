@@ -15,7 +15,7 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P4 FIRST CONTACT shipped. Next:
   - [ ] Vault: +30 documents (→ ~70), more highlights/notes, Arc extended
   - [ ] Watch: +20 entries (→ 60+), 4+ Mirror Moments, dioramas for every era
   - [ ] Intel: +10 story scenes (todo), Intel Archive (done), deeper Echoes (todo)
-  - [ ] Games: Decrypt queue → 180 days; +15 Anomalies across decks
+  - [ ] Games: Decrypt queue → 180 days (todo); +16 Anomalies across decks (done: vault ×4, globe ×3, First Contact ×3, Watch, Intel, Decrypt, Mission Control, any-night, solstice legendary; 44 total)
   - [x] Keep-exploring rails; Random Signal; hub totals line (ps-nav.js + generated signal-index.js — rerun `node tools/index/build-index.mjs` after any data change)
 - [x] P4 First Contact deck (Cadets): featured tile, entrance, 8 chapters, Cadet rank + promotion ceremony
 - [ ] P5 Final polish + verify, Cadet walkthrough
