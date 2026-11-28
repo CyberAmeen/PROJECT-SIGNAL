@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          sleep 150; mkdir out; cd out; B=https://cyberameen.github.io/PROJECT-SIGNAL
+          sleep 200; mkdir out; cd out; B=https://cyberameen.github.io/PROJECT-SIGNAL
           for f in "" atlas-recon.js atlas-recon2.js atlas-recon.css; do echo "$f $(curl -s -o /dev/null -w '%{http_code}' "$B/$f?x=$RANDOM")"; done > live.txt
           curl -s "$B/?x=$RANDOM" | grep -o 'atlas-recon2.js?v=[a-z0-9]*' >> live.txt
           curl -s "$B/atlas-recon2.js?x=$RANDOM" | grep -c "R.add('" >> live.txt
