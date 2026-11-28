@@ -1,7 +1,7 @@
 /* PROJECT SIGNAL — RECONSTRUCTIONS batch 2.
-   Registers seven more cases with the player in atlas-recon.js (PSRecon.add):
+   Registers twelve more cases with the player in atlas-recon.js (PSRecon.add):
    Rendlesham 1980, Tehran 1976, Belgium 1990 (opened from the Global Atlas dossier),
-   Exeter 1965, Lubbock 1951, Kecksburg 1965 and O'Hare 2006 (opened from the U.S. Atlas dossier).
+   Exeter 1965, Lubbock 1951, Kecksburg 1965, O'Hare 2006, Betty and Barney Hill 1961 and JAL 1628 (U.S. Atlas); Shag Harbour 1967, Westall 1966 and Ariel School 1994 (Global Atlas).
    Integrity rules: every beat cites a source (pinned Wikipedia revisions — the exact text
    that was read), conflicting accounts and official explanations are shown as their own
    beats, and the player labels everything "RECONSTRUCTION — based on cited accounts;
@@ -364,6 +364,233 @@
     const cf = pulse(p, .58, .69); if (cf > 0) { [[.3, .38, 1], [.46, .34, .6], [.7, .42, 1.4], [.62, .3, .8]].forEach(([x, y, s], i) => { ctx.strokeStyle = `rgba(255,196,107,${.8 * cf})`; ctx.setLineDash([3, 3]); ctx.beginPath(); i === 2 ? ctx.arc(w * x, h * y, 10 * s, 0, 7) : ctx.ellipse(w * x, h * y, 15 * s, 4 * s, 0, 0, 7); ctx.stroke(); }); ctx.setLineDash([]); ctx.fillStyle = `rgba(255,196,107,${cf})`; ctx.textAlign = 'center'; fit(ctx, 'ACCOUNTS DIFFER · SHAPE · HEIGHT · NUMBER', w - 24, 11, 700); ctx.fillText('ACCOUNTS DIFFER · SHAPE · HEIGHT · NUMBER', w / 2, h * .48); }
     plate(ctx, w, h, pulse(p, .68, .79), 'CHICAGO TRIBUNE · FOIA REQUEST', 'FAA TAPE REVIEW FINDS THE SUPERVISOR’S CALL');
     plate(ctx, w, h, pulse(p, .79, .9), 'FAA: “WEATHER PHENOMENON”', 'NOT INVESTIGATED · HOLE-PUNCH CLOUD SUGGESTED');
+  });
+
+  /* ================================================================ SHAG HARBOUR */
+  const sShag = WP('Shag_Harbour_UFO_incident', 1367347863);
+  R.add('w-shag', {
+    title: 'Shag Harbour incident', date: 'WEDNESDAY 4 OCTOBER 1967', place: 'Shag Harbour, Nova Scotia, Canada',
+    status: 'DISPUTED', statusNote: NOTE, scene: 'shag', sources: { wp: sShag },
+    beats: [
+      { at: 0, time: 'WED 4 OCT · 7:15 P.M.', kind: 'witness', src: 'wp', text: 'Over Quebec, the crew of Air Canada Flight 305 watch a brilliantly lit rectangular object with a string of smaller lights pace them; they see two silent explosions near it, the second fading to a blue cloud.' },
+      { at: .1, time: 'THAT EVENING', kind: 'witness', src: 'wp', text: 'Aboard the MV Nickerson, Captain Leo Mersey sees four stationary blips on his radar and four bright objects in a rough rectangle; nearly twenty fishermen watch from the deck.' },
+      { at: .2, time: 'ABOUT 10:00 P.M.', kind: 'witness', src: 'wp', text: 'Callers tell Halifax newsrooms about glowing objects flying around the city.' },
+      { at: .3, time: 'ABOUT 11:20 P.M.', kind: 'witness', src: 'wp', text: 'At least eleven people see a low-flying lit object head toward Shag Harbour. Witnesses hear a whistle “like a bomb”, a whoosh, then a loud bang.' },
+      { at: .41, time: 'MINUTES LATER', kind: 'witness', src: 'wp', text: 'Laurie Wickens and four friends see an object floating 250–300 m offshore and call the RCMP to report a plane crash.' },
+      { at: .51, time: 'WITHIN 15 MINUTES', kind: 'event', src: 'wp', text: 'Two RCMP officers arrive. Before any rescue can start, the object — lights still showing — sinks out of sight.' },
+      { at: .61, time: 'THE SEARCH', kind: 'event', src: 'wp', text: 'Fishing boats head out within half an hour, and a Coast Guard cutter arrives about an hour later. They find no survivors, bodies or debris.' },
+      { at: .71, time: 'THU 5 OCT · MORNING', kind: 'official', src: 'wp', text: 'Rescue Coordination Centre Halifax confirms no aircraft are missing, and its telex to the RCAF “Air Desk” in Ottawa labels the event a “UFO Report”. The Air Desk asks the Navy for an underwater search.' },
+      { at: .81, time: '6–9 OCT', kind: 'official', src: 'wp', text: 'Navy divers from Fleet Diving Unit Atlantic search the seafloor for three days. The final report: no trace of an object was found.' },
+      { at: .91, time: 'THE RECORD', kind: 'conflict', src: 'wp', text: 'The first call described a crashing airliner. The object was never identified, so Canadian government documents call it a UFO; the U.S. Condon Committee also investigated.' }
+    ]
+  }, function shag(ctx, w, h, p, tw) {
+    sky(ctx, w, h, '#02040a', '#071222', '#0a1418'); stars(ctx, w, h, 15, 220, .55, tw);
+    const base = horizon(w, h, .7);
+    // headland on the left, open water to the right
+    ctx.fillStyle = '#040608'; ctx.beginPath(); ctx.moveTo(0, base - h * .05); ctx.quadraticCurveTo(w * .25, base - h * .07, w * .38, base); ctx.lineTo(0, base); ctx.fill();
+    const sea = ctx.createLinearGradient(0, base, 0, h); sea.addColorStop(0, '#0a1a26'); sea.addColorStop(1, '#03070b'); ctx.fillStyle = sea; ctx.fillRect(0, base, w, h - base);
+    for (let i = 0; i < 26; i++) { const y = base + 4 + i * i * .6, a = .06 + .02 * Math.sin(i + p * 30); ctx.fillStyle = `rgba(150,190,220,${a})`; ctx.fillRect(0, y, w, 1); }
+    // village lights on the headland
+    const r0 = rnd(3); for (let i = 0; i < 14; i++) { ctx.fillStyle = `rgba(255,214,150,${.5 + r0() * .4})`; ctx.fillRect(r0() * w * .32, base - h * .02 - r0() * h * .04, 2, 2); }
+    // earlier sightings: rectangular lit object with trailing lights, explosions (p 0–.1); four lights in a rectangle (p .1–.2)
+    const a1 = pulse(p, 0, .1); if (a1 > 0) { const x = w * .3 + p * w * 2, y = h * .2; ctx.fillStyle = `rgba(255,250,230,${a1})`; ctx.fillRect(x - 14, y - 4, 28, 8); for (let i = 1; i < 7; i++) glow(ctx, x - 16 - i * 9, y, 4, '255,240,210', .6 * a1); if (p > .05) glow(ctx, x + 30, y - 10, 24, '120,170,255', .5 * a1 * (1 - seg(p, .07, .1))); }
+    const a2 = pulse(p, .1, .2); if (a2 > 0) [[.6, .16], [.7, .16], [.6, .22], [.7, .22]].forEach(([x, y]) => glow(ctx, w * x, h * y, 10, '255,255,240', .8 * a2));
+    const a3 = pulse(p, .2, .3); if (a3 > 0) { ctx.fillStyle = `rgba(255,214,150,${.5 * a3})`; fit(ctx, 'HALIFAX · CALLS TO NEWSROOMS', w - 24, 10, 700); ctx.textAlign = 'center'; ctx.fillText('HALIFAX · CALLS TO NEWSROOMS', w / 2, h * .3); }
+    // the descent (p .3–.41) and the floating object (p .41–.53)
+    const ox = w * .66, oy = base + 10;
+    const d = seg(p, .3, .4); if (d > 0 && d < 1) { const x = lerp(w * .05, ox, d), y = lerp(h * .14, oy, ease(d)); ctx.strokeStyle = `rgba(255,220,180,${.4 * (1 - d)})`; ctx.beginPath(); ctx.moveTo(x - 60, y - 30); ctx.lineTo(x, y); ctx.stroke(); glow(ctx, x, y, 14, '255,236,200', .9); }
+    if (p > .38 && p < .44) { const k = seg(p, .38, .41); glow(ctx, ox, oy, 60 * k, '255,240,210', .5 * (1 - seg(p, .41, .44))); }
+    const fl = Math.min(seg(p, .4, .42), 1 - seg(p, .5, .55)); if (fl > 0) { const sink = seg(p, .5, .55) * 10; for (let i = 0; i < 4; i++) glow(ctx, ox - 15 + i * 10, oy + sink, 6, i % 2 ? '255,120,90' : '255,240,210', .8 * fl); ctx.fillStyle = `rgba(255,240,210,${.08 * fl})`; ctx.fillRect(ox - 30, oy + 4, 60, 30); }
+    // RCMP lights on shore (p .5–.62)
+    const rc = pulse(p, .49, .62); if (rc > 0) { glow(ctx, w * .3, base - 4, 7, Math.sin(p * 400) > 0 ? '255,60,60' : '80,140,255', .9 * rc); }
+    // boats and the cutter (p .61–.72)
+    const bt = pulse(p, .6, .73); if (bt > 0) for (let i = 0; i < 6; i++) { const x = w * (.36 + i * .08) + Math.sin(p * 20 + i) * 6, y = base + 18 + (i % 2) * 14; ctx.fillStyle = `rgba(20,26,32,${bt})`; ctx.fillRect(x - 9, y - 3, 18, 5); glow(ctx, x + 6, y - 6, 5, '255,250,220', .9 * bt); ctx.fillStyle = `rgba(255,250,220,${.06 * bt})`; ctx.beginPath(); ctx.moveTo(x + 6, y - 6); ctx.lineTo(x + 70, y + 30); ctx.lineTo(x + 40, y + 40); ctx.fill(); }
+    plate(ctx, w, h, pulse(p, .71, .81), 'RCC HALIFAX → RCAF “AIR DESK”', 'LABELLED A “UFO REPORT” · NAVY SEARCH REQUESTED');
+    // divers' bubbles (p .81–.91)
+    const dv = pulse(p, .8, .92); if (dv > 0) { for (let i = 0; i < 24; i++) { const x = ox - 40 + (i * 37 % 80), y = h - ((p * 900 + i * 31) % (h - base)); ctx.strokeStyle = `rgba(180,220,255,${.4 * dv})`; ctx.beginPath(); ctx.arc(x, y, 1.5 + i % 3, 0, 7); ctx.stroke(); } ctx.fillStyle = `rgba(255,196,107,${dv})`; ctx.textAlign = 'center'; fit(ctx, 'NAVY DIVERS · THREE DAYS · NO TRACE', w - 24, 11, 700); ctx.fillText('NAVY DIVERS · THREE DAYS · NO TRACE', w / 2, base - 20); }
+    plate(ctx, w, h, seg(p, .91, .95), 'NEVER IDENTIFIED', 'GOVERNMENT OF CANADA DOCUMENTS: “UFO”');
+  });
+
+  /* ================================================================ WESTALL */
+  const sWest = WP('Westall_UFO', 1387964508);
+  R.add('w-westall', {
+    title: 'Westall school sighting', date: 'WEDNESDAY 6 APRIL 1966', place: 'Westall High School, Clayton South, Melbourne',
+    status: 'DISPUTED', statusNote: NOTE, scene: 'westall', sources: { wp: sWest },
+    beats: [
+      { at: 0, time: 'WED 6 APR · MORNING BREAK', kind: 'witness', src: 'wp', text: 'Students and a teacher at Westall High School report a flying object: round with a domed top, white, grey or silver.' },
+      { at: .11, time: 'THE GRANGE', kind: 'witness', src: 'wp', text: 'According to the students it descends behind a row of trees into the Grange, an open area south of the school. Some accounts say five unidentified aircraft were chasing it.' },
+      { at: .22, time: 'THE GRANGE', kind: 'witness', src: 'wp', text: 'Shaun Matthews, on holiday at the Grange, reports an object with a slight purple hue, about twice the size of a family car.' },
+      { at: .33, time: 'ACCOUNTS DIFFER', kind: 'conflict', src: 'wp', text: 'Some witnesses say it landed and took off again; others say it only hovered. Students who walked over describe one to three circles of grass — burnt, “boiled” or pressed down.' },
+      { at: .44, time: 'SAT 9 APR', kind: 'official', src: 'wp', text: 'Air force personnel and UFO enthusiasts visit the field and report nothing of interest. The landowner later burns the field to keep people out.' },
+      { at: .55, time: 'THU 7 APR', kind: 'official', src: 'wp', text: 'The Age suggests a weather balloon released at Laverton at 8:30 a.m. could have drifted over on the westerly wind. A later check finds no pilots reported anything unusual.' },
+      { at: .66, time: 'A LATER EXPLANATION', kind: 'conflict', src: 'wp', text: 'Researcher Keith Basterfield found records suggesting a HIBAL balloon — used to monitor radiation after British nuclear tests — came down in a paddock near the school. Its silver look and trailing parachute fit some descriptions.' },
+      { at: .77, time: 'THE CHASE', kind: 'conflict', src: 'wp', text: 'Skeptic Brian Dunning calls the balloon likely for the first half, and suggests a towed target drogue used by the local RAAF for the planes seen chasing it.' },
+      { at: .88, time: '60 YEARS ON', kind: 'conflict', src: 'wp', text: 'Researcher Richard Saunders believes “something” happened but points to memory contagion: most witnesses were only interviewed systematically in the 2000s, and early reports already disagreed.' }
+    ]
+  }, function westall(ctx, w, h, p, tw) {
+    // daylight
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5f86b0'); g.addColorStop(.6, '#a8c2d8'); g.addColorStop(1, '#c8d6c0'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    const base = horizon(w, h, .74);
+    const r = rnd(4); for (let i = 0; i < 8; i++) { ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(r() * w, h * (.08 + r() * .2), 50 + r() * 60, 12 + r() * 8, 0, 0, 7); ctx.fill(); }
+    // tree line (south, toward the Grange) and the field
+    for (let i = 0; i < 40; i++) { const x = i / 39 * w, s = 18 + (i * 37 % 14); ctx.fillStyle = i % 2 ? '#2f4a2c' : '#38573a'; ctx.beginPath(); ctx.arc(x, base - 12, s, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#7c9a5a'; ctx.fillRect(0, base, w, h - base);
+    // school building + kids (left foreground)
+    ctx.fillStyle = '#b6a48a'; ctx.fillRect(0, base - h * .09, w * .28, h * .09); ctx.fillStyle = '#8b7a62'; for (let i = 0; i < 5; i++) ctx.fillRect(w * .02 + i * w * .05, base - h * .07, w * .03, h * .03);
+    for (let i = 0; i < 18; i++) { const x = w * .05 + (i * 47 % Math.floor(w * .8)), y = base + 30 + (i % 4) * 14, look = p < .4; ctx.fillStyle = '#2a2f3a'; ctx.fillRect(x, y - 14, 4, 12); ctx.fillStyle = '#e8c9a8'; ctx.beginPath(); ctx.arc(x + 2, y - 17 - (look ? 1 : 0), 3, 0, 7); ctx.fill(); }
+    // the object: domed disc, descends behind trees (p 0–.22)
+    const ox = lerp(w * .25, w * .62, seg(p, 0, .16)), oy = lerp(h * .18, base - 10, ease(seg(p, .1, .2))) - (p > .26 && p < .33 ? seg(p, .26, .32) * h * .12 : 0);
+    if (p < .34) { ctx.save(); ctx.globalAlpha = 1 - seg(p, .3, .34); ctx.fillStyle = '#d9dde2'; ctx.beginPath(); ctx.ellipse(ox, oy, 26, 7, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#b8bec6'; ctx.beginPath(); ctx.ellipse(ox, oy - 5, 11, 8, 0, Math.PI, 0); ctx.fill(); if (p > .2 && p < .3) { ctx.globalAlpha = .35; ctx.fillStyle = '#b085ff'; ctx.beginPath(); ctx.ellipse(ox, oy, 30, 10, 0, 0, 7); ctx.fill(); } ctx.restore(); }
+    // five aircraft circling (p .11–.22)
+    const ac = pulse(p, .11, .23); if (ac > 0) for (let i = 0; i < 5; i++) { const a = p * 40 + i * 1.25; jet(ctx, ox + Math.cos(a) * 90, h * .24 + Math.sin(a) * 26, .6, a + Math.PI / 2, ac, '#3c4450'); }
+    // circles in the grass: 1–3, drawn as conflicting dashed alternatives (p .33–.44)
+    const cc = pulse(p, .33, .45); if (cc > 0) { ctx.setLineDash([4, 4]); ctx.strokeStyle = `rgba(80,50,20,${cc})`; [[.56, 0], [.64, 1], [.7, 2]].forEach(([x, k]) => { ctx.globalAlpha = k === 0 ? 1 : .55; ctx.beginPath(); ctx.ellipse(w * x, base + 12 + k * 6, 18, 5, 0, 0, 7); ctx.stroke(); }); ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.fillStyle = `rgba(60,40,20,${cc})`; ctx.textAlign = 'center'; fit(ctx, 'ONE TO THREE CIRCLES · ACCOUNTS DIFFER', w - 24, 10, 700); ctx.fillText('ONE TO THREE CIRCLES · ACCOUNTS DIFFER', w / 2, base + 52); }
+    // field burned (p .44–.55)
+    const bn = pulse(p, .44, .56); if (bn > 0) { ctx.fillStyle = `rgba(40,30,20,${.45 * bn})`; ctx.fillRect(w * .45, base, w * .55, h * .06); }
+    // weather balloon from Laverton (p .55–.66) and HIBAL balloon with parachute (p .66–.77)
+    const wb = pulse(p, .55, .67); if (wb > 0) { const x = lerp(-20, w * .55, seg(p, .55, .66)); ctx.fillStyle = `rgba(250,250,250,${wb})`; ctx.beginPath(); ctx.arc(x, h * .2, 12, 0, 7); ctx.fill(); ctx.strokeStyle = `rgba(80,80,80,${wb})`; ctx.beginPath(); ctx.moveTo(x, h * .2 + 12); ctx.lineTo(x, h * .2 + 40); ctx.stroke(); }
+    const hb = pulse(p, .66, .78); if (hb > 0) { const x = w * .6, y = lerp(h * .15, base - 30, seg(p, .66, .77)); ctx.fillStyle = `rgba(225,230,236,${hb})`; ctx.beginPath(); ctx.ellipse(x, y, 20, 14, 0, 0, 7); ctx.fill(); ctx.strokeStyle = `rgba(120,120,120,${hb})`; ctx.beginPath(); ctx.moveTo(x, y - 14); ctx.lineTo(x - 8, y - 34); ctx.moveTo(x, y - 14); ctx.lineTo(x + 8, y - 34); ctx.stroke(); ctx.fillStyle = `rgba(255,160,90,${hb})`; ctx.beginPath(); ctx.arc(x, y - 36, 10, Math.PI, 0); ctx.fill(); ctx.fillStyle = `rgba(30,40,50,${hb})`; ctx.textAlign = 'center'; fit(ctx, 'HIBAL BALLOON (PROPOSED)', w - 24, 10, 700); ctx.fillText('HIBAL BALLOON (PROPOSED)', x, y + 30); }
+    // target drogue towed by one plane (p .77–.88)
+    const dr = pulse(p, .77, .89); if (dr > 0) { const x = lerp(-40, w + 40, seg(p, .77, .88)), y = h * .2; jet(ctx, x, y, .7, 0, dr, '#3c4450'); ctx.strokeStyle = `rgba(60,60,60,${dr})`; ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x - 90, y + 6); ctx.stroke(); ctx.fillStyle = `rgba(230,120,60,${dr})`; ctx.beginPath(); ctx.moveTo(x - 90, y + 2); ctx.lineTo(x - 120, y + 6); ctx.lineTo(x - 90, y + 10); ctx.fill(); }
+    // memory: overlapping, fading versions of the object (p .88+)
+    const mm = seg(p, .88, .92); if (mm > 0) { ctx.fillStyle = `rgba(20,30,40,${.35 * mm})`; ctx.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { ctx.globalAlpha = mm * (.15 + i * .08); ctx.fillStyle = '#e8ecf0'; ctx.beginPath(); ctx.ellipse(w * (.3 + i * .1), h * (.25 + (i % 2) * .05), 14 + i * 5, 4 + i * 2, 0, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; ctx.fillStyle = `rgba(255,255,255,${mm})`; ctx.textAlign = 'center'; fit(ctx, 'ONE OBJECT, OR FIVE? MEMORIES DIVERGE', w - 24, 12, 700); ctx.fillText('ONE OBJECT, OR FIVE? MEMORIES DIVERGE', w / 2, h * .4); }
+  });
+
+  /* ================================================================ BETTY AND BARNEY HILL */
+  const sHill = WP('Barney_and_Betty_Hill_incident', 1387383621);
+  R.add('ps-034', {
+    title: 'Betty and Barney Hill', date: '19–20 SEPTEMBER 1961', place: 'U.S. Route 3, White Mountains, New Hampshire',
+    status: 'DISPUTED', statusNote: 'Matches the Atlas record: an abduction claim; explanations disputed.', scene: 'hill', sources: { wp: sHill },
+    beats: [
+      { at: 0, time: 'TUE 19 SEP · ABOUT 10:30 P.M.', kind: 'witness', src: 'wp', text: 'Driving home to Portsmouth on Route 3 south of Lancaster, Betty sees a bright point of light move up from below the Moon and Jupiter. It moves erratically and grows brighter.' },
+      { at: .1, time: 'TWIN MOUNTAIN', kind: 'witness', src: 'wp', text: 'At a picnic area, Betty’s binoculars show an odd-shaped craft with flashing multicoloured lights crossing the face of the Moon. Barney first takes it for an airliner — until it descends toward them without seeming to turn.' },
+      { at: .2, time: 'FRANCONIA NOTCH', kind: 'witness', src: 'wp', text: 'Driving slowly, they watch the silent, lit object pass near Cannon Mountain, rotating; Betty later judged it at least one and a half times the length of the Old Man of the Mountain profile.' },
+      { at: .3, time: 'SOUTH OF INDIAN HEAD', kind: 'witness', src: 'wp', text: 'The craft descends and hovers 80–100 ft above their car. Barney walks toward it and, through binoculars, says he sees eight to eleven humanoid figures at the windows; one seems to tell him to stay and keep looking.' },
+      { at: .41, time: 'THE GAP', kind: 'witness', src: 'wp', text: 'Barney runs back; they hear a beeping sound and fall into a daze. They come to near Concord. The 178-mile drive later works out at seven hours — three more than expected.' },
+      { at: .52, time: 'NEXT MORNING', kind: 'event', src: 'wp', text: 'At home: shiny concentric circles on the car’s trunk, a torn binocular strap, scraped shoes, a torn dress with pink powder. Their police-chief friend advises them to call Pease Air Force Base.' },
+      { at: .62, time: '21 OCT 1961', kind: 'event', src: 'wp', text: 'NICAP investigator Walter Webb interviews them for six hours and concludes they are telling the truth. Ten days after the drive, Betty had begun five nights of vivid dreams of being taken aboard.' },
+      { at: .72, time: '1964 · HYPNOSIS', kind: 'conflict', src: 'wp', text: 'Under hypnosis with Boston psychiatrist Benjamin Simon, both describe being taken from the car and examined. Simon’s own conclusion: a singular psychological aberration.' },
+      { at: .81, time: 'THE STAR MAP', kind: 'conflict', src: 'wp', text: 'Betty drew a “star map” she said she was shown; amateur astronomer Marjorie Fish matched it to Zeta Reticuli. Carl Sagan and Steven Soter called it a random alignment, and Hipparcos later put some of its stars much farther away.' },
+      { at: .9, time: 'THE SKEPTICS', kind: 'conflict', src: 'wp', text: 'Jim Macdonald argues they saw the aircraft-warning beacon on Cannon Mountain appear and disappear along their route; Martin Kottmeyer notes an Outer Limits alien with wraparound eyes aired about two weeks before Barney’s first session.' }
+    ]
+  }, function hill(ctx, w, h, p, tw) {
+    sky(ctx, w, h, '#02030a', '#0a0f1e', '#101418'); stars(ctx, w, h, 61, 220, .7, tw);
+    const base = horizon(w, h, .76);
+    // the Moon and Jupiter
+    const mx = w * .72, my = h * (port(w, h) ? .3 : .16); glow(ctx, mx, my, 40, '230,236,255', .5); ctx.fillStyle = '#eef2ff'; ctx.beginPath(); ctx.arc(mx, my, 13, 0, 7); ctx.fill(); glow(ctx, mx - 34, my + 18, 6, '255,250,230', .9);
+    // White Mountains: ridges, Cannon Mountain with a red beacon on top
+    const rg = ridge(ctx, w, h, base - h * .02, h * .2, 5, '#070b10'); ridge(ctx, w, h, base + h * .01, h * .08, 9, '#05080b');
+    const cx = w * .3, cy = base - h * .17; ctx.fillStyle = '#060a0e'; ctx.beginPath(); ctx.moveTo(cx - 70, base); ctx.lineTo(cx, cy); ctx.lineTo(cx + 70, base); ctx.fill();
+    const bOn = Math.sin(p * 300) > .2; if (p < .3 || p > .89) glow(ctx, cx, cy - 4, 6, '255,60,50', bOn ? .95 : .15);
+    // the road and the car
+    ctx.fillStyle = '#0c0f13'; ctx.beginPath(); ctx.moveTo(w * .3, h); ctx.lineTo(w * .48, base); ctx.lineTo(w * .52, base); ctx.lineTo(w * .7, h); ctx.fill();
+    const carY = base + (h - base) * .45; ctx.fillStyle = '#1f2630'; ctx.fillRect(w * .44, carY, w * .12, 16); ctx.fillRect(w * .46, carY - 10, w * .08, 12); if (p < .45) { ctx.fillStyle = 'rgba(255,240,200,.12)'; ctx.beginPath(); ctx.moveTo(w * .46, carY); ctx.lineTo(w * .42, base); ctx.lineTo(w * .58, base); ctx.lineTo(w * .54, carY); ctx.fill(); }
+    // the light: up from below the Moon (p 0–.1), across the Moon (p .1–.2), past Cannon Mountain (p .2–.3), over the car (p .3–.41)
+    let lx, ly, sz = 3;
+    if (p < .1) { const t = seg(p, 0, .1); lx = mx - 20 + t * 10; ly = my + 40 - t * 50; }
+    else if (p < .2) { const t = seg(p, .1, .2); lx = mx - 30 + t * 50; ly = my - 2; sz = 5; }
+    else if (p < .3) { const t = seg(p, .2, .3); lx = lerp(w * .5, cx + 20, t); ly = cy - 20 + Math.sin(t * 6) * 8; sz = 8; }
+    else { const t = ease(seg(p, .3, .38)); lx = lerp(cx + 20, w * .5, t); ly = lerp(cy - 20, carY - h * .16, t); sz = lerp(8, 40, t); }
+    const la = 1 - seg(p, .41, .45);
+    if (la > 0) { if (sz > 12) { ctx.save(); ctx.globalAlpha = la; ctx.fillStyle = '#20262e'; ctx.beginPath(); ctx.ellipse(lx, ly, sz * 1.6, sz * .42, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,240,200,.7)'; for (let i = 0; i < 8; i++) ctx.fillRect(lx - sz * 1.1 + i * sz * .3, ly - sz * .12, sz * .14, sz * .1); if (p > .34) { glow(ctx, lx - sz * 1.6, ly, 8, '255,60,60', .9); glow(ctx, lx + sz * 1.6, ly, 8, '255,60,60', .9); } ctx.restore(); } else { const cols = ['255,80,80', '120,255,160', '120,170,255']; glow(ctx, lx, ly, sz * 3, cols[Math.floor(p * 90) % 3], .9 * la); ctx.fillStyle = `rgba(255,255,255,${la})`; ctx.beginPath(); ctx.arc(lx, ly, sz * .5, 0, 7); ctx.fill(); } }
+    // binocular vignette (p .1–.2 and .3–.4)
+    const bin = Math.max(pulse(p, .1, .2), pulse(p, .32, .41)); if (bin > 0) { ctx.save(); ctx.fillStyle = `rgba(0,0,0,${.85 * bin})`; ctx.beginPath(); ctx.rect(0, 0, w, h); const bx = p < .25 ? mx : lx, by = p < .25 ? my : ly, br = Math.min(w, h) * .18; ctx.arc(bx - br * .55, by, br, 0, 7, true); ctx.arc(bx + br * .55, by, br, 0, 7, true); ctx.fill('evenodd'); ctx.restore(); }
+    // the gap: road blur and a clock jumping (p .41–.52)
+    const gp = pulse(p, .41, .53); if (gp > 0) { ctx.fillStyle = `rgba(4,6,10,${.85 * gp})`; ctx.fillRect(0, 0, w, h); ctx.fillStyle = `rgba(230,240,255,${gp})`; ctx.textAlign = 'center'; ctx.font = '700 30px ui-monospace,monospace'; const hrs = p < .47 ? '10:30' : '5:00'; ctx.fillText(hrs, w / 2, h * .4); fit(ctx, '178 MILES · ABOUT 7 HOURS · 3 UNACCOUNTED', w - 24, 11, 700); ctx.fillStyle = `rgba(255,196,107,${gp})`; ctx.fillText('178 MILES · ABOUT 7 HOURS · 3 UNACCOUNTED', w / 2, h * .4 + 26); }
+    // trunk spots with a compass (p .52–.62)
+    const tk = pulse(p, .52, .63); if (tk > 0) { ctx.fillStyle = `rgba(14,18,24,${.9 * tk})`; ctx.fillRect(0, 0, w, h); const x0 = w / 2, y0 = h * .38; ctx.fillStyle = `rgba(40,48,60,${tk})`; ctx.beginPath(); ctx.ellipse(x0, y0, w * .32, h * .08, 0, 0, 7); ctx.fill(); for (let i = 0; i < 4; i++) { ctx.strokeStyle = `rgba(220,230,240,${.5 * tk})`; ctx.beginPath(); ctx.arc(x0 - 40 + i * 26, y0, 6, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(x0 - 40 + i * 26, y0, 10, 0, 7); ctx.stroke(); } const cxp = x0 + 70, ang = p * 120; ctx.strokeStyle = `rgba(255,196,107,${tk})`; ctx.beginPath(); ctx.arc(cxp, y0 - 40, 16, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cxp, y0 - 40); ctx.lineTo(cxp + Math.cos(ang) * 13, y0 - 40 + Math.sin(ang) * 13); ctx.stroke(); }
+    plate(ctx, w, h, pulse(p, .62, .72), 'NICAP · WALTER WEBB · 21 OCT 1961', 'SIX-HOUR INTERVIEW');
+    plate(ctx, w, h, pulse(p, .72, .81), 'HYPNOSIS · DR BENJAMIN SIMON', 'HIS CONCLUSION: A PSYCHOLOGICAL ABERRATION');
+    // the star map: points, with and without lines (p .81–.9)
+    const sm = pulse(p, .81, .9); if (sm > 0) { ctx.fillStyle = `rgba(4,6,12,${.9 * sm})`; ctx.fillRect(0, 0, w, h); const r2 = rnd(77), pts = []; for (let i = 0; i < 15; i++) pts.push([w * (.2 + r2() * .6), h * (.18 + r2() * .3)]); const lines = p < .86; if (lines) { ctx.strokeStyle = `rgba(160,200,255,${.5 * sm})`; ctx.beginPath(); pts.slice(0, 8).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); } pts.forEach(([x, y], i) => glow(ctx, x, y, i < 2 ? 8 : 5, '220,230,255', .9 * sm)); ctx.fillStyle = `rgba(255,196,107,${sm})`; ctx.textAlign = 'center'; const t = lines ? 'WITH LINES: A PATTERN (FISH, 1968)' : 'WITHOUT LINES: CHANCE POINTS? (SAGAN & SOTER)'; fit(ctx, t, w - 24, 11, 700); ctx.fillText(t, w / 2, h * .56); }
+    // beacon emphasis for the skeptics' beat
+    if (p > .89) { ctx.fillStyle = 'rgba(255,196,107,.95)'; ctx.textAlign = 'center'; fit(ctx, 'CANNON MOUNTAIN BEACON (MACDONALD)', w - 24, 11, 700); ctx.fillText('CANNON MOUNTAIN BEACON (MACDONALD)', cx, cy - 22); }
+  });
+
+  /* ================================================================ JAL 1628 */
+  const sJal = WP('Japan_Air_Lines_Cargo_Flight_1628', 1371311945);
+  R.add('ps-059', {
+    title: 'Japan Air Lines Flight 1628', date: 'MONDAY 17 NOVEMBER 1986', place: 'Over eastern Alaska, en route to Anchorage',
+    status: 'DISPUTED', statusNote: NOTE, scene: 'jal', sources: { wp: sJal },
+    beats: [
+      { at: 0, time: 'MON 17 NOV · 17:11', kind: 'witness', src: 'wp', text: 'A JAL Boeing 747 cargo flight from Reykjavík to Anchorage is cruising at 35,000 ft. Captain Kenji Terauchi reports three unidentified objects flying parallel, then very close.' },
+      { at: .12, time: 'IN HIS WORDS', kind: 'witness', src: 'wp', text: 'News reports quoted him describing “the two small ships and the mother ship” — the largest “twice the size of an aircraft carrier”.' },
+      { at: .24, time: '+6 MIN', kind: 'official', src: 'wp', text: 'He radios Anchorage FAA, which advises “evasive action” after seeing returns on radar. Terauchi descends and circles, but reports the lights stay with him.' },
+      { at: .36, time: '400 MILES', kind: 'witness', src: 'wp', text: 'Terauchi says the objects followed for about 640 km, with rapid movements and sudden stops.' },
+      { at: .48, time: 'NEARBY', kind: 'conflict', src: 'wp', text: 'A United Airlines airliner and a U.S. Air Force C-130 nearby report seeing nothing, visually or on radar. Fairbanks controllers saw only Flight 1628.' },
+      { at: .59, time: 'ANCHORAGE', kind: 'official', src: 'wp', text: 'After landing, FAA investigators find the crew “normal, professional, rational” with no drug or alcohol involvement.' },
+      { at: .7, time: 'ON REVIEW', kind: 'conflict', src: 'wp', text: 'The military radar returns were later dismissed as clutter, and the FAA return as a coincidental split image of the aircraft. The FAA also noted the pilot’s accounts of whether the object stayed with him changed.' },
+      { at: .81, time: 'THE PLANETS', kind: 'conflict', src: 'wp', text: 'Philip Klass pointed out that Jupiter and Mars were where Terauchi saw two lights, and that he never mentioned seeing the planets. Jupiter, 10° above the horizon, would seem to be at his altitude.' },
+      { at: .91, time: 'JANUARY 1987', kind: 'official', src: 'wp', text: 'Terauchi reported another sighting in the same area; it was attributed to village lights diffused by ice-crystal clouds. The FAA described him as a “UFO repeater”.' }
+    ]
+  }, function jal(ctx, w, h, p, tw) {
+    sky(ctx, w, h, '#010208', '#050a18', '#0a0f1a'); stars(ctx, w, h, 23, 240, .9, tw);
+    const P = port(w, h), base = horizon(w, h, .66);
+    // snowy Alaska far below + village light points
+    const gnd = ctx.createLinearGradient(0, base, 0, h); gnd.addColorStop(0, '#0d1420'); gnd.addColorStop(1, '#05070c'); ctx.fillStyle = gnd; ctx.fillRect(0, base, w, h - base);
+    const r = rnd(9); for (let i = 0; i < 30; i++) { const a = .15 + r() * .35; ctx.fillStyle = `rgba(255,220,160,${a * (p > .9 ? 1.6 : 1)})`; ctx.fillRect(r() * w, base + r() * (h - base), 1.4, 1.4); }
+    // Jupiter and Mars low on the horizon (brighter in the planets beat)
+    const pl = .5 + .5 * seg(p, .8, .84); glow(ctx, w * .3, base - h * .06, 10 * pl, '255,245,220', .8 * pl); glow(ctx, w * .38, base - h * .045, 7 * pl, '255,160,120', .7 * pl);
+    if (p > .81 && p < .91) { ctx.fillStyle = 'rgba(255,196,107,.95)'; ctx.textAlign = 'center'; ctx.font = '700 10px ui-monospace,monospace'; ctx.fillText('JUPITER', w * .3, base - h * .06 - 16); ctx.fillText('MARS', w * .38 + 6, base - h * .045 + 22); }
+    // cockpit window frame
+    ctx.fillStyle = '#05060a'; ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.moveTo(w * .06, h * .08); ctx.lineTo(w * .94, h * .08); ctx.lineTo(w * .9, h * (P ? .78 : .8)); ctx.lineTo(w * .1, h * (P ? .78 : .8)); ctx.closePath(); ctx.fill('evenodd');
+    ctx.strokeStyle = '#1b222c'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(w * .5, h * .08); ctx.lineTo(w * .5, h * .8); ctx.stroke(); ctx.lineWidth = 1;
+    // the lights: two small + one large group, pacing (p 0–.48), fading in the review
+    const tr = 1 - seg(p, .7, .76) * .7, sway = Math.sin(p * 40) * 8, jerk = p > .36 && p < .48 ? (Math.sin(p * 160) > .7 ? 22 : 0) : 0;
+    if (p < .8) { const gx = w * .3 + sway + jerk, gy = base - h * .1; glow(ctx, gx, gy, 9, '255,220,150', .9 * tr); glow(ctx, gx + 22, gy + 4, 9, '255,220,150', .9 * tr); if (p > .1) { const bx = w * .68, by = h * .3; for (let i = 0; i < 6; i++) glow(ctx, bx - 30 + i * 12, by + Math.sin(i + p * 20) * 3, 7, '255,200,120', .7 * tr * seg(p, .1, .14)); } }
+    // radar scope (p .24–.36, then 'clutter' in review)
+    const rs = Math.max(pulse(p, .24, .37), pulse(p, .7, .8)); if (rs > 0) { const R0 = Math.min(w, h) * .12, px = w * .2, py = h * .86; ctx.globalAlpha = rs; scope(ctx, px, py, R0, p, p < .5 ? 'ANCHORAGE FAA · AS REPORTED' : 'ON REVIEW: CLUTTER / SPLIT IMAGE'); blip(ctx, px + R0 * .2, py - R0 * .3, 1); if (p < .5) blip(ctx, px + R0 * .32, py - R0 * .36, .9); ctx.globalAlpha = 1; }
+    // evasive turn: horizon tilt (p .26–.36)
+    if (p > .26 && p < .36) { const tilt = Math.sin(seg(p, .26, .36) * Math.PI) * .25; ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(tilt); ctx.strokeStyle = 'rgba(125,255,200,.6)'; ctx.beginPath(); ctx.moveTo(-60, 0); ctx.lineTo(-20, 0); ctx.moveTo(20, 0); ctx.lineTo(60, 0); ctx.stroke(); ctx.restore(); ctx.fillStyle = 'rgba(125,255,200,.9)'; ctx.font = '700 10px ui-monospace,monospace'; ctx.textAlign = 'center'; ctx.fillText('EVASIVE TURN', w / 2, h / 2 + 22); }
+    // other aircraft see nothing (p .48–.59)
+    const ot = pulse(p, .48, .6); if (ot > 0) { jet(ctx, w * .75, h * .22, .8, Math.PI, ot, '#59606c'); ctx.fillStyle = `rgba(255,196,107,${ot})`; ctx.textAlign = 'center'; fit(ctx, 'UNITED AIRLINER · USAF C-130: NOTHING SEEN', w - 24, 10, 700); ctx.fillText('UNITED AIRLINER · USAF C-130: NOTHING SEEN', w / 2, h * .14); }
+    plate(ctx, w, h, pulse(p, .59, .7), 'FAA DEBRIEF · ANCHORAGE', '“NORMAL, PROFESSIONAL, RATIONAL”');
+    if (p > .91) { ctx.fillStyle = 'rgba(255,196,107,.95)'; ctx.textAlign = 'center'; fit(ctx, 'JAN 1987: VILLAGE LIGHTS THROUGH ICE-CRYSTAL CLOUD', w - 24, 10, 700); ctx.fillText('JAN 1987: VILLAGE LIGHTS THROUGH ICE-CRYSTAL CLOUD', w / 2, base + 24); }
+  });
+
+  /* ================================================================ ARIEL SCHOOL */
+  const sAriel = WP('Ariel_School_UFO_incident', 1374889115);
+  R.add('w-ariel', {
+    title: 'Ariel School sighting', date: 'FRIDAY 16 SEPTEMBER 1994', place: 'Ariel School, Ruwa, Zimbabwe',
+    status: 'DISPUTED', statusNote: NOTE, scene: 'ariel', sources: { wp: sAriel },
+    beats: [
+      { at: 0, time: 'TWO DAYS EARLIER', kind: 'event', src: 'wp', text: 'A bright fireball crosses southern Africa at night and sets off a wave of UFO reports. Skeptic Brian Dunning identifies it as the re-entry of a Zenit-2 rocket stage from the Cosmos 2290 launch.' },
+      { at: .11, time: 'FRI 16 SEP · ABOUT 10:00 A.M.', kind: 'witness', src: 'wp', text: 'During mid-morning break, with staff inside at a meeting, pupils say one or more silver objects, usually described as discs, float down into a field of brush just outside the school.' },
+      { at: .22, time: 'FIFTEEN MINUTES', kind: 'witness', src: 'wp', text: 'Children describe one to four beings with big eyes, dressed in black, coming toward them. Many run; some, mostly older pupils, stay to watch. The only adult nearby is the woman running the tuck shop.' },
+      { at: .33, time: 'BACK IN CLASS', kind: 'event', src: 'wp', text: 'The children tell their teachers, who at first dismiss them. At home they tell their parents, and the next day many come to the school; ZBC Radio carries the story.' },
+      { at: .44, time: '19–20 SEP', kind: 'event', src: 'wp', text: 'BBC correspondent Tim Leach films interviews; researcher Cynthia Hind interviews pupils and has them draw what they saw. She reports they all told the same story.' },
+      { at: .55, time: 'NOVEMBER 1994', kind: 'event', src: 'wp', text: 'Harvard psychiatrist John Mack interviews witnesses. Sixty-two children aged six to twelve say they saw at least one UFO.' },
+      { at: .66, time: 'THE MESSAGE', kind: 'conflict', src: 'wp', text: 'In Mack’s interviews, children describe a telepathic environmental warning. Dunning notes this detail is not in Hind’s or Leach’s first reports, only Mack’s — though Hind later reported it.' },
+      { at: .77, time: 'THE SKEPTICS', kind: 'conflict', src: 'wp', text: 'Some skeptics interpret the reports as mass hysteria. Not every pupil outside that day reported seeing anything.' },
+      { at: .88, time: 'DECADES LATER', kind: 'witness', src: 'wp', text: 'Several of those who reported an encounter have maintained that their accounts were truthful.' }
+    ]
+  }, function ariel(ctx, w, h, p, tw) {
+    const night = 1 - seg(p, .08, .12);
+    if (night > 0) { sky(ctx, w, h, '#02030a', '#0a0f1e', '#141210'); stars(ctx, w, h, 33, 180, .6, tw); const t = seg(p, 0, .1); for (let i = 0; i < 5; i++) { const x = lerp(-20, w + 20, t) - i * 26, y = lerp(h * .1, h * .3, t) + i * 6; glow(ctx, x, y, 10 - i, '255,210,150', .8 * night); } }
+    if (night < 1) {
+      ctx.save(); ctx.globalAlpha = 1 - night;
+      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#6e9cc9'); g.addColorStop(.65, '#c9d8e2'); g.addColorStop(1, '#d7c79c'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      const base = horizon(w, h, .74);
+      // brush field beyond a fence, msasa trees
+      ctx.fillStyle = '#9c8a55'; ctx.fillRect(0, base, w, h - base);
+      const r = rnd(12); for (let i = 0; i < 24; i++) { const x = r() * w, s = 10 + r() * 16; ctx.fillStyle = i % 2 ? '#5d6b38' : '#6f7c42'; ctx.beginPath(); ctx.ellipse(x, base - s * .4, s * 1.2, s * .6, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#4a3a28'; ctx.fillRect(x - 1, base - s * .2, 2, s * .4); }
+      ctx.strokeStyle = '#6b5f4a'; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(i / 11 * w, base + 22); ctx.lineTo(i / 11 * w, base + 8); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(0, base + 13); ctx.lineTo(w, base + 13); ctx.stroke();
+      // children in the foreground (fleeing during the approach)
+      const flee = seg(p, .25, .33);
+      for (let i = 0; i < 16; i++) { const stay = i % 4 === 0, x0 = w * .05 + i * w * .058, x = x0 - (stay ? 0 : flee * w * .25), y = base + 46 + (i % 3) * 12; ctx.fillStyle = ['#2c4a7a', '#7a2c3a', '#2c6a4a'][i % 3]; ctx.fillRect(x, y - 12, 5, 11); ctx.fillStyle = ['#5a3a28', '#e8c9a8', '#8a5a3c'][i % 3]; ctx.beginPath(); ctx.arc(x + 2.5, y - 15, 3.2, 0, 7); ctx.fill(); }
+      // the craft (p .11–.33)
+      const cr = pulse(p, .11, .34); if (cr > 0) { const d = ease(seg(p, .11, .2)); for (let k = 0; k < 3; k++) { const x = w * (.5 + (k - 1) * .16), y = lerp(h * .12, base - 6 - k * 4, d), s = k === 1 ? 1.2 : .7; ctx.fillStyle = `rgba(210,215,222,${cr})`; ctx.beginPath(); ctx.ellipse(x, y, 22 * s, 6 * s, 0, 0, 7); ctx.fill(); ctx.fillStyle = `rgba(255,255,255,${.6 * cr})`; ctx.beginPath(); ctx.ellipse(x - 6 * s, y - 2 * s, 8 * s, 2 * s, 0, 0, 7); ctx.fill(); } }
+      // the figures in black (p .22–.33)
+      const fg = pulse(p, .22, .34); if (fg > 0) for (let k = 0; k < 2; k++) { const x = w * (.46 + k * .08) - seg(p, .22, .32) * w * .04, y = base + 10; ctx.fillStyle = `rgba(14,14,18,${fg})`; ctx.fillRect(x, y - 16, 5, 16); ctx.beginPath(); ctx.ellipse(x + 2.5, y - 21, 3.6, 4.6, 0, 0, 7); ctx.fill(); }
+      // drawings pinned up (p .44–.55)
+      const dr = pulse(p, .44, .56); if (dr > 0) { ctx.fillStyle = `rgba(30,24,18,${.75 * dr})`; ctx.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) { const W = Math.min(w * .26, 120), x = w * .06 + (i % 3) * (W + w * .04), y = h * .2 + Math.floor(i / 3) * (W * .8 + 12); ctx.fillStyle = `rgba(246,240,226,${dr})`; ctx.fillRect(x, y, W, W * .75); ctx.strokeStyle = `rgba(60,70,90,${dr})`; ctx.beginPath(); ctx.ellipse(x + W / 2, y + W * .3, W * .25, W * .07, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + W * .3, y + W * .6); ctx.lineTo(x + W * .3, y + W * .45); ctx.stroke(); ctx.beginPath(); ctx.arc(x + W * .3, y + W * .42, 3, 0, 7); ctx.stroke(); } ctx.fillStyle = `rgba(255,232,190,${dr})`; ctx.textAlign = 'center'; fit(ctx, 'PUPILS’ DRAWINGS (ILLUSTRATIVE)', w - 24, 10, 700); ctx.fillText('PUPILS’ DRAWINGS (ILLUSTRATIVE)', w / 2, h * .16); }
+      ctx.restore();
+    }
+    plate(ctx, w, h, pulse(p, .33, .44), 'ZBC RADIO', 'THE STORY REACHES RESEARCHER CYNTHIA HIND');
+    plate(ctx, w, h, pulse(p, .55, .66), 'DR JOHN MACK · NOVEMBER 1994', '62 CHILDREN · AGES 6–12');
+    plate(ctx, w, h, pulse(p, .66, .77), 'THE MESSAGE: ONLY IN MACK’S INTERVIEWS AT FIRST', 'HIND LATER REPORTED IT TOO');
+    plate(ctx, w, h, pulse(p, .77, .88), 'MASS HYSTERIA?', 'NOT EVERY PUPIL SAW SOMETHING');
+    plate(ctx, w, h, seg(p, .88, .92), 'THEY STAND BY THEIR ACCOUNTS', 'DISPUTED · UNEXPLAINED');
   });
 
   /* ================================================================ GLOBAL ATLAS HOOK
