@@ -14,6 +14,8 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => RM.matches;
   const SA = () => window.SignalAudio;
+  // GLOBAL ATLAS: Long Watch entries outside the U.S. that have a world hub
+  const WORLD = {"belgium": "w-belgium", "rendlesham": "w-rendlesham", "hessdalen": "w-hessdalen", "ghostrockets": "w-ghostrockets", "tehran": "w-tehran", "ariel": "w-ariel", "westall": "w-westall", "valentich": "w-valentich", "colares": "w-colares", "varginha": "w-varginha", "shag": "w-shag", "nuremberg": "w-nuremberg", "basel": "w-basel", "utsurobune": "w-utsuro", "azuma": "w-azuma", "shenkuo": "w-shenkuo", "joseon": "w-joseon", "livy": "w-livy", "sigiburg": "w-sigiburg", "valcamonica": "w-valcamonica"};
   const audible = () => { const s = SA(); return !!(s && s.live && s.live()); };
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -458,7 +460,7 @@
       <h4>What skeptics say</h4><p>${esc(e.skeptics)}</p>
       <h4>Why it endures</h4><p>${esc(e.endures)}</p>
       <h4>Sources</h4><ul class="src">${e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>
-      ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}
+      ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}${WORLD[e.id] ? `<button class="lw-atlas" type="button" data-world="${WORLD[e.id]}">◎ View on the Global Atlas</button>` : ''}
       <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>← Earlier</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Later →</small>${next ? esc(next.title) : ''}</button></div>`;
     renderHero(e, 0, true);
     sheet.querySelector('.lw-sheet-body').scrollTop = 0;
@@ -881,6 +883,7 @@ gl_FragColor=vec4(c,1.);}`;
       if (t.closest('.lw-sheet-x') || t === scrim) { closeSheet(); return; }
       const go = t.closest('[data-go]'); if (go) { gotoSheet(+go.dataset.go); return; }
       const at = t.closest('[data-atlas]'); if (at) { toAtlas(at.dataset.atlas); return; }
+      const wd = t.closest('[data-world]'); if (wd && window.__worldOpen) { const id = wd.dataset.world; close({ fast: true }).then(() => window.__worldOpen({ case: id })); return; }
       if (t.closest('.lw-thr')) { motifsEl.hidden ? openMotifs() : closeMotifs(); return; }
       const chip = t.closest('.lw-chip'); if (chip) { setMotif(chip.dataset.m); closeMotifs(); return; }
       if (t.closest('.lw-threadbar button')) { if (thread.motif) setMotif(thread.motif); return; }

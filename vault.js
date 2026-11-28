@@ -167,7 +167,7 @@
     vv = shell.querySelector('.vv'); doc = d; pg = 0; note = -1; sfx.folder();
     const solved = solvedDocs()[d.id];
     const facts = [['AGENCY', d.agency], ['WRITTEN', d.written], ['CLASSIFICATION', d.cls || '—'], ['DECLASSIFIED', d.decl], ['RELEASED VIA', d.route], d.place && ['PLACE', d.place]].filter(Boolean);
-    const links = (d.links || []).map(l => `<button type="button" data-link="${esc(l.k)}" data-id="${esc(l.id)}"><b>${esc(l.k === 'atlas' ? 'ATLAS' : l.k === 'lw' ? 'LONG WATCH' : l.k === 'doc' ? 'VAULT FILE' : l.k.toUpperCase())}</b><span>${esc(l.label)}</span></button>`).join('');
+    const links = (d.links || []).map(l => `<button type="button" data-link="${esc(l.k)}" data-id="${esc(l.id)}"><b>${esc(l.k === 'atlas' ? 'ATLAS' : l.k === 'lw' ? 'LONG WATCH' : l.k === 'doc' ? 'VAULT FILE' : l.k === 'world' ? 'GLOBAL ATLAS' : l.k.toUpperCase())}</b><span>${esc(l.label)}</span></button>`).join('');
     vv.innerHTML = `<header class="vv-head"><button class="vs-x" type="button" data-close aria-label="Back to the archive">‹</button><div class="t"><span>${esc(d.agency)} · ${esc(d.year)}</span><b>${esc(d.t)}</b></div></header>
       <div class="vv-body"><div class="vv-stagewrap">${d.pages && d.pages.length ? `<div class="vv-stage" aria-label="Page scan. Pinch or scroll to zoom, drag to pan."><div class="vv-pan"><div class="vv-sheet"><img class="vv-lq" alt=""><img class="vv-full" alt="" decoding="async"><div class="vv-hls"></div><i class="vv-scan"></i></div></div><span class="vv-hint">Pinch or double-tap to zoom</span></div>
         <div class="vv-bar"><button class="vv-btn" type="button" data-pp aria-label="Previous page">‹</button><span class="vv-pg"></span><button class="vv-btn" type="button" data-np aria-label="Next page">›</button><button class="vv-btn" type="button" data-zf aria-label="Fit page">FIT</button></div>`
@@ -258,7 +258,8 @@
     if (k === 'doc') { openDoc(id); return; }
     if (k === 'atlas') { close(); setTimeout(() => { const launch = document.getElementById('atlas-launch'), sh = document.getElementById('atlas-shell'); if (!launch || !sh) return; launch.click(); const t0 = performance.now(); const wait = () => { if (!sh.hidden || performance.now() - t0 > 3000) setTimeout(() => { try { window.__atlasAscension.skipBoot(); } catch {} setTimeout(() => { try { window.__atlasAscension.openDossier(id); } catch {} }, 420); }, 120); else requestAnimationFrame(wait); }; wait(); }, 250); return; }
     if (k === 'lw') { close(); setTimeout(async () => { try { if (window.__lwLoad) await window.__lwLoad(); window.LongWatch && window.LongWatch.openEntry(id); } catch {} }, 250); return; }
-    if (k === 'decrypt') { window.PSHooked && window.PSHooked.decrypt().then(d => d.open()); }
+    if (k === 'decrypt') { window.PSHooked && window.PSHooked.decrypt().then(d => d.open()); return; }
+    if (k === 'world' && window.__worldOpen) { close(); setTimeout(() => window.__worldOpen({ case: id }), 250); }
   }
 
   /* ---------------------------------------------------------------- the Disclosure Arc */
