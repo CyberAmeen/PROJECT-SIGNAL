@@ -1,4 +1,4 @@
-# Research only (WATCH +22: lead images + licences). Never deploys.
+# Research only (WATCH +20 images). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
@@ -6,33 +6,9 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
       - run: |
-          mkdir -p out && cd out
-          python3 - <<'PY'
-          import json,urllib.request,urllib.parse,time,re
-          UA={'User-Agent':'ProjectSignal-LongWatch/1.1 (https://github.com/CyberAmeen/PROJECT-SIGNAL)'}
-          T={"clonmacnoise": "Airship of Clonmacnoise", "stralsund": "1665 celestial phenomenon over Stralsund", "bonilla": "Bonilla observation", "phantom1914": "UFO sightings in South Africa", "minmin": "Min Min light", "florence": "Stadio Artemio Franchi", "vilasboas": "Antônio Vilas-Boas", "leadmasks": "Lead masks case", "tully": "Tully, Queensland", "pori": "Finnish Air Force UFO sighting", "cussac": "Close encounter of Cussac", "pokhara": "Pokhara", "berwyn": "Berwyn Mountain UFO incident", "canary": "UFO sightings in the Canary Islands", "emilcin": "Emilcin Abduction", "manises": "Manises UFO incident", "taylor": "Robert Taylor incident", "brazil1986": "1986 Brazilian UFO incident", "hangzhou": "Hangzhou Xiaoshan International Airport", "naga": "Naga fireball", "yukon": "2023 Yukon high-altitude object", "campolargo": "Campo Largo case", "pori_ap": "Pori Airport", "manises_ap": "Valencia Airport", "berwyn_mtn": "Berwyn range", "canary_isl": "Canary Islands", "niteroi": "Niterói", "dechmont": "Livingston, West Lothian", "emilcin_v": "Emilcin", "cussac_v": "Cussac, Cantal", "sjc": "São José dos Campos", "yukon_t": "Yukon", "campo": "Campo Largo", "mekong": "Mekong", "minmin_b": "Boulia", "clon": "Clonmacnoise", "stral": "Stralsund", "zac": "Zacatecas City", "fortb": "Fort Beaufort"}
-          def get(host,params):
-              u=f'https://{host}/w/api.php?'+urllib.parse.urlencode({**params,'format':'json'})
-              for k in range(3):
-                  try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40))
-                  except Exception: time.sleep(2)
-          strip=lambda s: re.sub(r'<[^>]+>','',str(s or '')).strip()
-          out={}
-          for key,t in T.items():
-              r=get('en.wikipedia.org',{'action':'query','prop':'pageimages|images','piprop':'name|original','imlimit':30,'titles':t,'redirects':1})
-              p=list(r['query']['pages'].values())[0]
-              names=[p['pageimage']] if p.get('pageimage') else []
-              names+= [i['title'][5:] for i in p.get('images',[]) if re.search(r'\.(jpe?g|png|webp|tif)$',i['title'],re.I) and not re.search(r'logo|icon|flag|map|symbol|commons-|edit|wiktionary|question|stub|coat|svg',i['title'],re.I)]
-              res=[]
-              for n in names[:6]:
-                  q=get('commons.wikimedia.org',{'action':'query','titles':'File:'+n,'prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':1600})
-                  pp=list(q['query']['pages'].values())[0]
-                  if not pp.get('imageinfo'): continue
-                  ii=pp['imageinfo'][0]; m=ii.get('extmetadata',{})
-                  res.append({'file':n,'w':ii.get('width'),'h':ii.get('height'),'lic':strip(m.get('LicenseShortName',{}).get('value')),'desc':strip(m.get('ImageDescription',{}).get('value'))[:160],'artist':strip(m.get('Artist',{}).get('value'))[:80]})
-                  time.sleep(.2)
-              out[key]={'title':t,'images':res}
-          json.dump(out,open('imgs.json','w'),indent=1,ensure_ascii=False)
-          PY
-          git init -q && git checkout -q -b lwimg-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lwimg-results
+          mkdir -p /tmp/o && cd /tmp/o && node $GITHUB_WORKSPACE/fetch.mjs; ls -la raw
+          git init -q && git checkout -q -b lwraw-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lwraw-results
