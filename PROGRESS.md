@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-PHASE 1 shipped → live-verify (Chrome needs a user approval; skip if unanswered). Then PHASE 2 GLOBAL ATLAS: design doc here, then research international cases via runner.
+PHASE 2 shipped (see HANDOFF-WORLD.md) → runner live check. Then PHASE 3 reconstructions (stretch) if time, else PHASE 4 polish + final report. Wake-ups scheduled through 2026-11-29T07:40Z; add hourly ones to 23:40Z on a later wake.
 
 ## Mission queue
 - [x] **HOOKED** — merged PR #29 (e4ff558), deployed. Live Chrome check pending (Chrome approval prompt unanswered overnight).
@@ -24,7 +24,16 @@ PHASE 1 shipped → live-verify (Chrome needs a user approval; skip if unanswere
 **Decrypt integration.** Decrypt source docs listed in a "DECRYPT SOURCES" drawer; solved ones get a red-ink `DECRYPTED BY AGENT XX-00` stamp; Agent File doc links open the Vault viewer.
 **Hub.** 4th `.ps-portal#vault-launch` "OPEN THE VAULT" — gunmetal steel + classified crimson colourway, signature anim: slow rotating dial ring + bolt glint. Existing CSS already switches to 2×2 at 4 portals (desktop) and 1 column on phones.
 **Integrity.** Only PD (US federal) / OGL / Australian PD scans hosted; everything else summary + link out. Summaries say exactly what each document says; debunk/explain stated plainly.
-- [ ] **Phase 2 — GLOBAL ATLAS** (WORLD control, globe, flights, 25–40 international hubs).
+- [x] Phase 1 live-verified from the runner (all assets 200, merge c464b60).
+- [x] **Phase 2 — GLOBAL ATLAS** (branch `world`) — 29 international records, globe explorer, LW/Vault links, critic pass done
+### Global Atlas design doc
+**Entry.** A `◎ WORLD` control in the Atlas toolbar. Pressing it pulls the US map back (scale-down + fade) as a full-screen canvas globe takes over, centred on the US and zoomed in, then flies out to the whole planet (1.4 s). `US` button flies back down and fades the map in.
+**Globe (`atlas-world.js/.css`, lazy).** Canvas 2D orthographic, same Natural Earth geometry as the opening (PSGeo). Emerald glowing coastlines, faint graticule, atmosphere rim, real-time terminator from the NOAA sun (shared with atlas-sky `__atlasSky.sun`), emerald city lights on the night side, a slow drifting cloud/haze texture. Drag to spin with inertia, pinch/wheel to zoom, tap a hub to fly to it. Renders only while moving (idle auto-drift at low rate; pauses when hidden).
+**Hubs.** 30+ international records (+ the US hubs shown as one cluster that flies back to the US map). Same dossier fields as US records: date, place, classification, status (the five existing status labels), summary, sources, motif tags, connections (Long Watch entry, Vault file). Historical Long Watch places (Nuremberg, Basel, Kamakura, the Utsuro-bune coast…) appear as amber-edged "historical" markers.
+**Layers.** Density (soft glow heat per region), Constellations (arcs linking cases that share a motif), and a time range slider (year filter) — mirroring the US Atlas.
+**Connections.** Long Watch entries outside the US get "View on the Global Atlas"; Vault international files link to their hubs (`window.__worldOpen({case})`).
+**Borders.** Coastlines only, no country borders; no labels on disputed territory.
+**Performance.** Projected coastline rings cached per frame only while moving; ≤ 3 ms/frame target on desktop; DPR capped at 2; no work when idle.
 - [ ] **Phase 3 — Reconstructions batch 2** (stretch).
 - [ ] **Phase 4 — Final polish + verify.**
 - [ ] Final report (needs-from-user at top) + cancel wake-ups.
