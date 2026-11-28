@@ -27,7 +27,7 @@
     const docs = Object.values(s.docs).sort((a, b) => b.n - a.n), p = s.prefs || {};
     el.querySelector('#af-h').textContent = A.id;
     el.querySelector('.af-body').innerHTML = `
-      <div class="af-id">${fx ? fx.foil() : ''}<div class="af-emb" aria-hidden="true"><img src="app/emblem.svg" alt=""></div><div><span class="k">CALLSIGN</span><b>${esc(A.id)}</b><span>Enlisted ${new Date(s.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · Clearance: OBSERVER</span></div></div>
+      <div class="af-id">${fx ? fx.foil() : ''}<div class="af-emb" aria-hidden="true"><img src="app/emblem.svg" alt=""></div><div><span class="k">CALLSIGN</span><b>${esc(A.id)}</b><span>Enlisted ${new Date(s.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · Rank: ${A.rank === 'cadet' ? 'CADET' : 'AGENT'}${s.fc && s.fc.briefed ? ` · <em class="af-briefed">${PSI('seal', 'fc', 'psi-gap')}BRIEFED</em>` : ''}</span>${A.rank === 'cadet' ? '<button type="button" class="hk-btn af-fc" data-fc>START CADET TRAINING</button>' : ''}</div></div>
       <section class="af-sec"><h3>DAILY DECRYPT</h3><div class="af-nums"><span><b>${s.decrypt.cur}</b>CURRENT STREAK</span><span><b>${s.decrypt.best}</b>BEST</span><span><b>${st.won}</b>SOLVED</span><span><b>${st.played ? Math.round(st.won / st.played * 100) : 0}%</b>WIN RATE</span></div>
         <div class="af-dist" aria-label="Guess distribution">${st.dist.map((v, i) => `<div><span>${i + 1}</span><i style="--w:${Math.max(6, v / max * 100)}%">${v}</i></div>`).join('')}</div>
         <button type="button" class="hk-btn hk-primary" data-dc>${s.decrypt.days[day] && s.decrypt.days[day].done ? 'REVIEW TODAY\'S DECRYPT' : `PLAY DECRYPT #${Math.max(1, day)}`}</button></section>
@@ -53,6 +53,7 @@
     const t = e.target;
     if (t.closest('[data-x]')) return close();
     if (t.closest('[data-dc]')) { (await H.decrypt()).open(); return; }
+    if (t.closest('[data-fc]')) { close(); setTimeout(() => window.__fcOpen && window.__fcOpen(), 260); return; }
     if (t.closest('[data-log]')) { (await H.signal()).log(); return; }
     const vl = t.closest('[data-vault]'); if (vl && window.__vaultOpen) { const n = +vl.dataset.vault; await (window.__vaultLoad && window.__vaultLoad()); const doc = window.PSVaultData && window.PSVaultData.docs.find(x => (x.decrypt || []).includes(n)); close(); window.__vaultOpen(doc ? { doc: doc.id } : undefined); return; }
     const cx = t.closest('[data-cx]'); if (cx) { const a = window.PSAnomalies.list.find(x => x.id === cx.dataset.cx), c = A.state.codex[a.id]; msg(`${a.name} — captured ${new Date(c.at).toLocaleDateString()} in ${WHERE[c.where] || c.where}${c.n > 1 ? ` · seen ${c.n} times` : ''}. ${a.line}`); return; }

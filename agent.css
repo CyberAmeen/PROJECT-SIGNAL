@@ -38,3 +38,6 @@
 @keyframes hkInt{0%{background:rgba(10,4,20,.55);opacity:1}10%{background:rgba(10,4,20,.2)}20%{background:rgba(10,4,20,.6)}70%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes hkBar{0%{transform:translate3d(-30%,0,0)}50%{transform:translate3d(25%,0,0) scaleY(.4)}100%{transform:translate3d(-5%,0,0)}}
 @media (prefers-reduced-motion:reduce){.hk-interrupt,.hk-interrupt i{animation:none}.hk-interrupt{background:rgba(10,4,20,.5);transition:opacity .4s}.hk-tx.new .pulse{animation:none}}
+
+.af-briefed{font-style:normal;color:#7dffc8;display:inline-flex;align-items:center}
+.af-fc{margin-top:10px}

@@ -22,7 +22,12 @@
   const newId = () => { const r = crypto.getRandomValues(new Uint8Array(4)); return ALPHA[r[0] % ALPHA.length] + ALPHA[r[1] % ALPHA.length] + '-' + String(r[2] % 10) + String(r[3] % 10); };
   const blank = () => ({ v: 1, id: newId(), created: Date.now(), t: Date.now(), decrypt: { days: {}, cur: 0, best: 0, last: 0 }, codex: {}, log: {}, docs: {}, seen: {}, prefs: {} });
   const readLS = () => { try { const v = JSON.parse(localStorage.getItem(LS) || 'null'); return v && v.v === 1 ? v : null; } catch { return null; } };
+  const existed = !!readLS();
   let A = readLS() || blank(), db = null;
+  // FIRST CONTACT ranks: visitors who already had an agent file before First Contact launched keep AGENT; new visitors start as CADET
+  const FC_T = Date.parse('2026-11-28T21:30:00Z');
+  const rankOf = a => a.rank || ((a.created || Date.now()) < FC_T ? 'agent' : 'cadet');
+  if (!A.rank) { A.rank = existed ? rankOf(A) : 'cadet'; }
   const idb = () => new Promise(res => { try { const r = indexedDB.open('ps-agent', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch { res(null); } });
   const idbGet = () => new Promise(res => { if (!db) return res(null); try { const q = db.transaction('kv').objectStore('kv').get('agent'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch { res(null); } });
   const idbPut = v => { if (!db) return; try { db.transaction('kv', 'readwrite').objectStore('kv').put(v, 'agent'); } catch {} };
@@ -39,6 +44,8 @@
     for (const [d, v] of Object.entries(b.decrypt?.days || {})) if (v.ok && !(m.decrypt.days[d] || {}).ok) m.decrypt.days[d] = v;
     m.decrypt.best = Math.max(a.decrypt?.best || 0, b.decrypt?.best || 0);
     m.prefs = { ...(b.prefs || {}), ...(a.prefs || {}) };
+    m.rank = (rankOf(a) === 'agent' || rankOf(b) === 'agent') ? 'agent' : 'cadet';
+    m.fc = { ...(b.fc || {}), ...(a.fc || {}), ch: { ...((b.fc || {}).ch || {}), ...((a.fc || {}).ch || {}) } }; if ((a.fc || {}).briefed || (b.fc || {}).briefed) m.fc.briefed = (a.fc || {}).briefed || (b.fc || {}).briefed;
     recount(m); return m;
   }
   function recount(m) { // streak from the solved days, ending today or yesterday
@@ -68,7 +75,10 @@
   /* ---------------------------------------------------------------- public API */
   const PSAgent = {
     get state() { return A; },
-    get id() { return 'AGENT ' + A.id; },
+    get id() { return (rankOf(A) === 'cadet' ? 'CADET ' : 'AGENT ') + A.id; },
+    get rank() { return rankOf(A); },
+    get fc() { return A.fc || (A.fc = { ch: {} }); },
+    promote() { A.rank = 'agent'; A.fc = A.fc || { ch: {} }; A.fc.briefed = A.fc.briefed || Date.now(); save(); },
     update(fn) { fn(A); save(); },
     on(f) { subs.add(f); return () => subs.delete(f); },
     recount() { recount(A); save(); },
@@ -79,7 +89,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261128e1', loaded = {};
+  const V = '20261128f1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -110,7 +120,8 @@
   function pill() {
     const head = document.querySelector('.sb-head') || document.querySelector('header .status')?.parentNode; if (!head || head.querySelector('.ag-pill')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'ag-pill'; b.setAttribute('aria-label', 'Open your Agent File');
-    b.innerHTML = '<i aria-hidden="true"></i><span>AGENT</span>';
+    const paint = () => { b.innerHTML = `<i aria-hidden="true"></i><span>${rankOf(A) === 'cadet' ? 'CADET' : 'AGENT'}</span>`; b.classList.toggle('is-cadet', rankOf(A) === 'cadet'); };
+    paint(); subs.add(paint);
     b.addEventListener('click', async () => { b.classList.add('is-loading'); try { (await PSHooked.file()).open(); } finally { b.classList.remove('is-loading'); } });
     head.insertBefore(b, head.firstChild);
   }
