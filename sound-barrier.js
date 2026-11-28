@@ -152,8 +152,78 @@
     };
   }
 
+  /* ---------------------------------------------------------------- "THE LONG WATCH" — the archive's own theme
+     Original composition, D Phrygian dominant (D Eb F# G A Bb C — the old-world, candle-lit mode), 56 BPM.
+     A tanpura-like drone plucked every beat, a ghost choir moving D → Eb → Cm → D, a lone reed flute that
+     sings from far down the corridor, a pocket watch ticking under everything, a tolling bell every eight bars,
+     and now and then a music box from another room. 16-bar cycle (~69 s). */
+  function watchTheme(g) {
+    const c = SA.ctx, mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+    const BEAT = 60 / 56, S8 = BEAT / 2;
+    const CH = [[50, 54, 57], [51, 55, 58], [48, 51, 55], [50, 54, 57]]; // D, Eb, Cm, D (one chord per 4 bars)
+    const PHR = {
+      4: [[69, 0, 2], [70, 2, 1], [69, 3, 1], [67, 4, 2], [66, 6, 2], [67, 8, 4], [69, 12, 4]],
+      6: [[74, 0, 3], [72, 3, 1], [70, 4, 2], [69, 6, 2], [70, 8, 1], [69, 9, 1], [67, 10, 2], [66, 12, 4]],
+      12: [[62, 0, 2], [63, 2, 2], [66, 4, 2], [67, 6, 1], [69, 7, 1], [70, 8, 4], [69, 12, 4]],
+      14: [[72, 0, 2], [70, 2, 2], [69, 4, 4], [63, 8, 4], [62, 12, 6]]
+    };
+    const mix = { dry: g.dry.gain, rev: g.rev.gain, dly: g.dly.gain }, now0 = c.currentTime;
+    Object.values(mix).forEach(p => { p.setValueAtTime(0.0001, now0); p.linearRampToValueAtTime(1, now0 + 3); });
+    // ghost choir: saws through two vowel formants ("ah")
+    const choir = c.createGain(), f1 = c.createBiquadFilter(), f2 = c.createBiquadFilter(), cv = c.createGain();
+    f1.type = f2.type = 'bandpass'; f1.frequency.value = 720; f2.frequency.value = 1150; f1.Q.value = 5; f2.Q.value = 7; cv.gain.value = 0.9;
+    choir.connect(f1); choir.connect(f2); f1.connect(cv); f2.connect(cv); SA.route(cv, { rev: 0.85 }, g);
+    // drone bed: open fifth, breathing slowly
+    const dr = c.createGain(), dlp = c.createBiquadFilter(); dlp.type = 'lowpass'; dlp.frequency.value = 380; dr.gain.value = 0.0001; dlp.connect(dr); SA.route(dr, { rev: 0.4 }, g);
+    const nodes = [];
+    [[73.42, 'triangle', 0.07], [110, 'sine', 0.035], [146.83, 'sine', 0.012]].forEach(([f, t, v]) => { const o = c.createOscillator(), k = c.createGain(); o.type = t; o.frequency.value = f; k.gain.value = v; o.connect(k); k.connect(dlp); o.start(); nodes.push(o); });
+    const lfo = c.createOscillator(), ld = c.createGain(); lfo.frequency.value = 0.045; ld.gain.value = 140; lfo.connect(ld); ld.connect(dlp.frequency); lfo.start(); nodes.push(lfo);
+    SA.ramp(dr.gain, 1, 1.5);
+    const at = t => Math.max(0, t - c.currentTime);
+    function pluck(t, m, gain) { const f = mtof(m); SA.tone({ at: at(t), f, dur: 2.6, gain, type: 'triangle', lp: f * 6, lpTo: f * 1.5, a: 0.004, rev: 0.45, pan: -0.25 }, g); SA.tone({ at: at(t), f: f * 2.01, dur: 1.4, gain: gain * 0.35, a: 0.004, rev: 0.5, pan: 0.2 }, g); }
+    function voice(t, m, lenS) {
+      [-9, 0, 8].forEach((dt, k) => { const o = c.createOscillator(), e = c.createGain(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = dt;
+        e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(0.012, t + 2.2); e.gain.setValueAtTime(0.012, t + lenS - 1.6); e.gain.exponentialRampToValueAtTime(0.0001, t + lenS + 1.4);
+        o.connect(e); e.connect(choir); o.start(t); o.stop(t + lenS + 1.5); });
+    }
+    function ney(t, m, lenS, gain, pan) {
+      const f = mtof(m), o = c.createOscillator(), v = c.createOscillator(), vd = c.createGain(), e = c.createGain();
+      o.frequency.value = f; v.frequency.value = 5.1; vd.gain.setValueAtTime(0, t); vd.gain.linearRampToValueAtTime(f * 0.007, t + Math.min(0.5, lenS * 0.6));
+      v.connect(vd); vd.connect(o.frequency); o.connect(e);
+      e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(gain, t + 0.09); e.gain.setValueAtTime(gain * 0.85, t + Math.max(0.1, lenS - 0.05)); e.gain.exponentialRampToValueAtTime(0.0001, t + lenS + 0.5);
+      SA.route(e, { pan, rev: 0.75, dly: 0.32 }, g); o.start(t); v.start(t); o.stop(t + lenS + 0.6); v.stop(t + lenS + 0.6);
+      SA.noise({ at: at(t), f, q: 9, dur: lenS + 0.3, gain: gain * 0.5, a: 0.06, pan, rev: 0.6 }, g);
+    }
+    function tick(t, hi) { SA.tone({ at: at(t), f: hi ? 3400 : 2700, dur: 0.025, gain: 0.006, type: 'square', lp: 5000, a: 0.001, pan: 0.35 }, g); SA.noise({ at: at(t), f: hi ? 5200 : 4200, q: 8, dur: 0.02, gain: 0.01, a: 0.001, pan: 0.35 }, g); }
+    function toll(t) { SA.bell(mtof(38), { at: at(t), dur: 7, gain: 0.05, rev: 0.95, pan: -0.1 }, g); SA.bell(mtof(50), { at: at(t) + 0.01, dur: 5, gain: 0.018, rev: 0.95 }, g); }
+    function musicBox(t) { const base = [86, 82, 81, 79, 78][Math.floor(rnd(0, 5))]; [0, -4, -7, -1].forEach((iv, k) => SA.tone({ at: at(t) + k * 0.34, f: mtof(base + iv), detune: -18, dur: 1.4, gain: 0.011, type: 'triangle', a: 0.002, pan: 0.6, rev: 0.9, dly: 0.4 }, g)); }
+    function wind(t) { SA.noise({ at: at(t), f: rnd(300, 600), to: rnd(1400, 2400), q: 2.2, dur: rnd(4, 7), gain: 0.02, swell: true, pan: rnd(-0.7, 0.7), rev: 0.7 }, g); }
+    let step = 0, next = c.currentTime + 0.2, stopped = false, timer = 0, lastBox = 0;
+    function play(s, t) { // s counts eighth notes; 8 per bar
+      const bar = Math.floor(s / 8), e8 = s % 8, cyc = bar % 16;
+      if (e8 % 2 === 0) { const b = e8 / 2; pluck(t, [45, 50, 50, 38][b], b === 3 ? 0.05 : 0.032); tick(t, b % 2 === 0); }
+      if (e8 === 0 && cyc % 4 === 0) { const ch = CH[cyc / 4]; ch.forEach(m => voice(t, m, BEAT * 16)); voice(t, ch[0] - 12, BEAT * 16); }
+      if (e8 === 0 && cyc % 8 === 0 && bar > 0) toll(t);
+      if (e8 === 0 && PHR[cyc] && bar >= 4) PHR[cyc].forEach(([m, st, len], k) => ney(t + st * S8, m, len * S8 * 0.96, 0.045, k % 2 ? 0.15 : -0.1));
+      if (e8 === 4 && (cyc === 9 || cyc === 2) && Math.random() < 0.6) wind(t);
+      if (e8 === 6 && cyc >= 8 && cyc < 12 && t - lastBox > 25 && Math.random() < 0.35) { lastBox = t; musicBox(t); }
+    }
+    function pump() {
+      if (stopped) return; const now = c.currentTime;
+      if (document.hidden) { next = now + 0.1; return; }
+      if (next < now - 0.05) next = now + 0.06;
+      while (next < now + 0.35) { try { play(step, next); } catch (e) { console.warn(e); } step++; next += S8; }
+    }
+    timer = setInterval(pump, 50); pump();
+    return {
+      stop(fade = 1.6) { stopped = true; clearInterval(timer); const t = c.currentTime; Object.values(mix).forEach(p => { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(0, t + fade); }); SA.ramp(dr.gain, 0.0001, fade / 4); setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch {} }), fade * 1000 + 400); },
+      get step() { return step; }
+    };
+  }
+
   const ZONES = {
     hub(g) { return hubTheme(g); },
+    watch(g) { return watchTheme(g); },
     stream(g) {
       const b = bed(g, 0.45);
       const lp = b.filter('lowpass', 420, 1.6); b.lfo(lp.frequency, 0.06, 120);
@@ -179,6 +249,7 @@
     if (document.querySelector('.pg-gate:not(.pg-opening)') || document.querySelector('.ixl:not(.ixl-out)') || document.querySelector('.ax-boot:not(.ax-leave)')) return 'loader';
     if (streamShell && !streamShell.hidden) return 'stream';
     if (atlasShell && !atlasShell.hidden) return 'atlas';
+    if (document.body.classList.contains('lw-open')) { const lw = document.getElementById('lw-shell'); if (lw && !lw.hidden) return 'watch'; }
     return 'hub';
   }
   function setZone(force) {
@@ -186,13 +257,13 @@
     const prev = Z.name; Z.name = z;
     if (Z.bed) { Z.bed.stop(1.4); const g = Z.g; setTimeout(() => g.kill(0.5), 2500); Z.bed = null; Z.g = null; }
     if (!live()) return;
-    if (z === 'hub' && (prev === 'stream' || prev === 'atlas')) SA.ui('home');
+    if (z === 'hub' && (prev === 'stream' || prev === 'atlas' || prev === 'watch')) SA.ui('home');
     if (ZONES[z]) { Z.g = SA.group(); Z.bed = ZONES[z](Z.g); }
     if (z !== 'stream') Scene.stop();
   }
   const zoneObs = new MutationObserver(() => setZone());
   [streamShell, atlasShell].forEach(el => el && zoneObs.observe(el, { attributes: true, attributeFilter: ['hidden'], childList: true }));
-  zoneObs.observe(document.body, { childList: true });
+  zoneObs.observe(document.body, { childList: true, attributes: true, attributeFilter: ['class'] });
   document.addEventListener('animationstart', e => { if (e.target.classList && (e.target.classList.contains('ax-leave'))) setZone(); }, true);
   setInterval(() => { if (SA.ctx) setZone(); }, 1500); // safety net for class-only changes (loader ending)
 
@@ -264,6 +335,16 @@
       case 'info': T({ f: 1174.7, dur: 0.2, gain: 0.02, pan, rev: 0.5 }); T({ at: 0.09, f: 1567.98, dur: 0.3, gain: 0.02, pan, rev: 0.5 }); break;
       case 'close': N({ f: 3000, to: 150, ft: 'lowpass', dur: 0.6, gain: 0.08, a: 0.01, rev: 0.4 }); T({ f: 660, to: 110, dur: 0.55, gain: 0.03, type: 'triangle', a: 0.01, rev: 0.4 }); break;
       case 'toggleOn': T({ f: 1046.5, dur: 0.09, gain: 0.03, pan, rev: 0.3 }); T({ at: 0.07, f: 1567.98, dur: 0.2, gain: 0.03, pan, rev: 0.4 }); break;
+      // long watch
+      case 'lwRustle': N({ f: (o.dir || 1) > 0 ? 900 : 2600, to: (o.dir || 1) > 0 ? 2600 : 900, q: 0.9, dur: 0.42, gain: 0.022, a: 0.05, pan: 0.2, rev: 0.5 }); T({ f: 146.83, dur: 0.6, gain: 0.012, type: 'triangle', a: 0.04, rev: 0.6 }); break;
+      case 'lwTick': { const up = (o.dir || 1) > 0, v = o.v == null ? 0.5 : o.v; T({ f: up ? 2794 : 2349, dur: 0.03, gain: 0.008 + v * 0.008, type: 'square', lp: 5200, a: 0.001, pan: rnd(-0.25, 0.25) }); N({ f: up ? 4600 : 3800, q: 7, dur: 0.025, gain: 0.014 + v * 0.01, a: 0.001 }); T({ at: 0.01, f: up ? 587.33 : 440, dur: 0.5, gain: 0.006, a: 0.004, rev: 0.7 }); break; }
+      case 'lwRecord': { // a wax seal breaks, the parchment unrolls, a far bell answers (D + a ghostly Eb)
+        T({ f: 120, to: 62, dur: 0.32, gain: 0.07, type: 'triangle', a: 0.002, pan });
+        N({ f: 1800, ft: 'lowpass', dur: 0.06, gain: 0.06, a: 0.001, pan });
+        N({ at: 0.06, f: 500, to: 3200, q: 0.9, dur: 0.55, gain: 0.04, a: 0.04, pan, rev: 0.4 });
+        SA.bell(587.33, { at: 0.18, dur: 3.2, gain: 0.022, pan, rev: 0.9, dly: 0.3 }, SA.ui.g());
+        SA.bell(622.25, { at: 0.42, dur: 2.6, gain: 0.008, pan: -pan, rev: 0.95 }, SA.ui.g());
+        break; }
       // atlas
       case 'atlasHover': T({ f: o.f || 1760, dur: 0.05, gain: 0.008, type: 'triangle', a: 0.002, pan, rev: 0.2 }); break;
       case 'atlasTap': T({ f: 1396.9, dur: 0.7, gain: 0.018, a: 0.003, pan, rev: 0.6, dly: 0.2 }); break;
@@ -449,6 +530,26 @@
     }, true);
     atlasShell.addEventListener('change', e => { if (e.target.matches('select')) SA.ui('select', { pan: panEl(e.target) }); }, true);
   }
+
+  /* ---------------------------------------------------------------- LONG WATCH wiring: every scroll and every record */
+  (() => {
+    let acc = 0, lastTop = null, lastTick = 0, idleT = 0, moving = false;
+    document.addEventListener('scroll', e => {
+      const el = e.target; if (!el || !el.classList || !el.classList.contains('lw-scroll') || !live()) return;
+      const top = el.scrollTop; if (lastTop === null) { lastTop = top; return; }
+      const d = top - lastTop; lastTop = top; if (!d) return;
+      if (!moving) { moving = true; SA.ui('lwRustle', { dir: d > 0 ? 1 : -1 }); }
+      clearTimeout(idleT); idleT = setTimeout(() => { moving = false; }, 380);
+      acc += Math.abs(d); const n = performance.now();
+      if (acc >= 150 && n - lastTick > 70) { acc = 0; lastTick = n; SA.ui('lwTick', { dir: d > 0 ? 1 : -1, v: Math.min(1, Math.abs(d) / 60) }); }
+    }, { capture: true, passive: true });
+    document.addEventListener('click', e => {
+      if (!document.body.classList.contains('lw-open')) return;
+      const t = e.target.closest && e.target.closest('.lw-card,[data-go],[data-mm-open]'); if (!t) return;
+      SA.ui('lwRecord', { pan: panEl(t) });
+    }, true);
+    window.addEventListener('lw:closed', () => { lastTop = null; });
+  })();
 
   SA.zone = setZone; SA.scene = Scene; SA._z = Z;
 })();

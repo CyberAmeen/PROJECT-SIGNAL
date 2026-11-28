@@ -1,0 +1,104 @@
+d43|20|This characteristic problem of radar|radar
+d73|2|These sources include military and civilian pilots|pilots
+d43|16|near the site under similar weather|weather
+d43|13|the USN Photo Interpretation|photo
+d43|14|and variation in light intensity|light
+d43|5|Fireball phenomena, nocturnal lights|lights
+d43|13|cases and in others the time of sighting|sighting
+d73|7|scientists know about the stars|stars
+d73|12|How long after seeing the meteor|meteor
+d42|34|farther away from the observer|observer
+d08|4|many observers silent|silent
+d08|5|processed radio frequency|radio
+d76|14|The pilot sighted the object|pilot
+d10|5|The Deputy Secretary of Defense|deputy
+d10|10|or drones of unknown origin|unknown
+d42|39|crew reported excellent visibility|crew
+d14|13|state of the local earth, ocean|ocean
+d76|38|crackling noise which trailed|noise
+d14|17|represents the expected signal|signal
+d42|38|called to the attention of the tower|tower
+d14|30|elevation angle of the camera|camera
+d42|31|investigate the unknown target|target
+d139|3|A fairly bright red light|bright
+d121|1|circular in shape|circular
+d117|55|circling the orbit of the earth|orbit
+d42|29|On the night of 13 May 1952|night
+d204|49|which are strange to the untrained|strange
+d42|9|all flying saucer reports|saucer
+d42|6|actual track of the balloon|balloon
+d220|20|overhead to the horizon|horizon
+d153|53|two big clouds over Western Tiers|clouds
+d151|4|rocket and guided missile|missile
+d204|56|red trail, Daunia|trail
+d151|6|trail, or exhaust|exhaust
+d76|58|golden object was observed to be hovering|hovering
+d204|36|or as secret tests|secret
+d76|34|One round, unidentified object|round
+d76|28|probably were not jets|jets
+d139|29|yellowish glow surrounding|glow
+d220|14|pairs of soft glowing lights|glowing
+d76|43|observed an orange glowing object|orange
+d117|47|investigation of flying discs|discs
+d117|60|that the disc had dropped|disc
+d139|22|whether any sound came|sound
+d76|51|three oval shaped|shaped
+d204|55|Two silvery solid oval|oval
+d139|55|crescent moon and the planet|planet
+d42|34|saw the moon and the ceilometer|moon
+d220|26|round and silver in color|silver
+d121|17|they saw the saucers|saucers
+d42|10|their radar, fighter aircraft|fighter
+d76|20|lights, vapor trails|vapor
+d76|20|exhaust smoke although he chased|smoke
+d220|13|natural light and flash|flash
+d220|15|an Air Force Captain|captain
+d119|25|Colonel|colonel
+d148|7|Problem of witness|witness
+d98|54|meteor or fireball is reported|fireball
+d153|7|account for blinking|blinking
+d100|30|astronomy on the evening of 25|evening
+d127|27|vicinity of Lake Pontchartrain|lake
+d148|23|several of them police officers|police
+d100|40|possibility of hoax|hoax
+d100|23|swooped silently over the highway|highway
+d153|21|around the cigar shaped|cigar
+d139|20|upon arrival at the farm|farm
+d43|15|the objects appeared much less bright|appeared
+d43|10|phenomena sighted by aircraft pilots|aircraft
+d43|14|not birds, balloons or aircraft|balloons
+d43|10|there 1vas no evidence|evidence
+d43|11|such as space travel|space
+d43|13|Kodachrome motion picture|motion
+d73|3|Space Detection and Tracking System|tracking
+d148|16|intelligently operated craft|craft
+d139|12|returning to the patrol vehicle|vehicle
+d148|28|southwestern desert areas|desert
+d08|2|Various forms of sensors|sensors
+d08|4|relative size, shape|shape
+d08|4|more accurate velocity|velocity
+d10|7|operators to adjust flight|flight
+d10|12|that are observed to transition|observed
+d14|9|have been spotted worldwide|spotted
+d76|14|the south finally sinking|south
+d220|22|disappeared to the east|east
+d76|25|Observation was visual|visual
+d76|49|estimated altitude of 600|altitude
+d76|51|six feet in diameter|feet
+d76|54|approximately 9 miles away|miles
+d42|36|an AF major and lieutenant|major
+d42|12|shutter speed and distance|distance
+d43|16|The Panel believed strongly|panel
+d223|34|outdates rocket and jet|rocket
+d153|12|of dull metallic|metallic
+d134|17|was quite erratic|erratic
+d119|10|this coded message|message
+d119|12|in his code|code
+d42|40|were visible until the aircraft|visible
+d139|54|red, green, and|green
+d42|38|extremely dim and yellow|yellow
+d226|46|beneath the cloud cover|cloud
+d204|21|request made has been that an officer|officer
+d148|42|aircraft echoes|echoes
+d226|46|disappeared rapidly|rapidly
+d42|34|meter beam to split|beam

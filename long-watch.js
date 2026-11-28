@@ -342,6 +342,7 @@
   /* ================================================================ ERA SOUND (only if site audio is live) */
   let lastEraSound = -1, sfxGroup = null;
   function eraChanged() {
+    try { window.dispatchEvent(new CustomEvent('lw:era', { detail: { era: ERAS[curEra] && ERAS[curEra].id } })); } catch {}
     if (!audible() || curEra === lastEraSound || !opened) return; lastEraSound = curEra;
     const S = SA(); try { if (sfxGroup) sfxGroup.kill(.3); sfxGroup = S.group(); const g = sfxGroup;
       ({
