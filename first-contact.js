@@ -1,0 +1,321 @@
+/* PROJECT SIGNAL — FIRST CONTACT (lazy). Cadet training: a cinematic, interactive briefing in 8 short chapters.
+   Entrance (briefing room powers on, holographic projector ignites, "Welcome, Cadet.") → chapter map with a progress
+   ring → chapters (swipe game, story cards, case walk-through, cockpit scene, drag timeline, flip cards, weigh-the-
+   evidence, vote) → promotion ceremony (CADET → AGENT [ID], BRIEFED) → personalised launch into the other decks.
+   Progress lives in the agent file (PSAgent.fc), so it resumes and transfers with the Agent File export. */
+(() => {
+  'use strict';
+  const D = window.PSFirstContactData; if (!D) return;
+  const CH = D.chapters;
+  const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const I = (n, c = '') => window.PSI ? PSI(n, 'fc', c) : '';
+  const A = () => window.PSAgent;
+  const fc = () => (A() ? A().fc : (window.__fcLocal || (window.__fcLocal = { ch: {} })));
+  const save = fn => { if (A()) A().update(s => { s.fc = s.fc || { ch: {} }; s.fc.ch = s.fc.ch || {}; fn(s.fc); }); else fn(fc()); };
+  const sfx = k => { try { const S = window.SignalAudio; if (!S) return; if (S.ui) S.ui(k, {}); } catch {} };
+  const tone = (f, d = .08, g = .02, type = 'sine') => { try { const S = window.SignalAudio; S && S.live && S.live() && S.tone({ f, dur: d, gain: g, type }); } catch {} };
+  const srcHTML = list => (list && list.length) ? `<div class="fc-src">${list.map(s => s.vault ? `<button type="button" class="fc-srcl" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}${esc(s.label)}</button>` : `<a class="fc-srcl" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}${I('ext', 'psi-after')}</a>`).join('')}</div>` : '';
+  const bean = (line, mood = '') => `<div class="fc-bean ${mood}"><div class="fc-bean-av" aria-hidden="true">${I('spark')}</div><div class="fc-bean-b"><small>COMMANDER BEAN</small><p>${line}</p></div></div>`;
+
+  let el = null, view = null, cur = -1, lastFocus = null;
+
+  /* ------------------------------------------------------------ shell */
+  function build() {
+    el = document.createElement('div'); el.className = 'fc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'fc-h');
+    el.innerHTML = `<div class="fc-bg" aria-hidden="true"><canvas class="fc-stars"></canvas></div>
+      <header class="fc-top"><button type="button" class="fc-x" data-fc-close aria-label="Leave First Contact">${I('close')}</button>
+        <div class="fc-title"><small>FIRST CONTACT · CADET TRAINING</small><b id="fc-h">Briefing</b></div>
+        <button type="button" class="fc-map" data-fc-map aria-label="All chapters"><span class="fc-pr"></span></button></header>
+      <main class="fc-view" tabindex="-1"></main>`;
+    document.body.appendChild(el); view = el.querySelector('.fc-view');
+    el.addEventListener('click', onClick);
+    starfield(el.querySelector('.fc-stars'));
+  }
+  let starRaf = 0;
+  function starfield(cv) {
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, S = [];
+    const fit = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); S = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2, a: Math.random() * .6 + .15, p: Math.random() * 6 })); draw(0); };
+    const draw = t => { ctx.clearRect(0, 0, W, H); for (const s of S) { ctx.globalAlpha = s.a * (.65 + .35 * Math.sin(t / 1300 + s.p)); ctx.fillStyle = '#cfe6ff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1; };
+    fit(); addEventListener('resize', fit);
+    if (!RM()) { let last = 0; const loop = t => { starRaf = requestAnimationFrame(loop); if (t - last > 66) { last = t; draw(t); } }; starRaf = requestAnimationFrame(loop); }
+  }
+  function progress() {
+    const n = Object.keys(fc().ch || {}).length, c = 2 * Math.PI * 13, f = Math.min(1, n / CH.length);
+    el.querySelector('.fc-pr').innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="3"/><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 16 16)"/></svg><b>${n}/${CH.length}</b>`;
+  }
+
+  /* ------------------------------------------------------------ entrance: the briefing room */
+  function entrance() {
+    return new Promise(res => {
+      const box = document.createElement('div'); box.className = 'fc-in'; box.setAttribute('aria-hidden', 'true');
+      box.innerHTML = `<canvas></canvas><div class="fc-in-line"><small>${esc(D.entrance.who)}</small><b>${esc(D.entrance.line)}</b></div><button type="button" class="fc-skip">Skip</button>`;
+      el.appendChild(box);
+      let done = false, raf = 0; const fin = () => { if (done) return; done = true; cancelAnimationFrame(raf); box.classList.add('out'); setTimeout(() => box.remove(), 600); res(); };
+      box.querySelector('.fc-skip').addEventListener('click', fin);
+      if (RM()) { box.classList.add('rm', 'say'); setTimeout(fin, 1400); return; }
+      const cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.scale(d, d);
+      const T = 5000, t0 = performance.now(), cx = W / 2, floor = H * .74;
+      const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+      let said = false;
+      const frame = now => {
+        const t = now - t0; ctx.fillStyle = '#02040a'; ctx.fillRect(0, 0, W, H);
+        // ceiling light panels power on row by row (with a flicker)
+        for (let r = 0; r < 4; r++) { const on = seg(t, 300 + r * 260, 420 + r * 260), fl = on > 0 && on < 1 ? (Math.random() > .5 ? 1 : .2) : on; const y = H * (.06 + r * .055), wR = W * (.22 + r * .14);
+          for (let k = -1; k <= 1; k += 2) { ctx.fillStyle = `rgba(190,225,255,${.12 + .55 * fl})`; ctx.fillRect(cx + k * wR - 30, y, 60, 4); const g = ctx.createRadialGradient(cx + k * wR, y, 0, cx + k * wR, y, 90); g.addColorStop(0, `rgba(120,180,255,${.18 * fl})`); g.addColorStop(1, 'rgba(120,180,255,0)'); ctx.fillStyle = g; ctx.fillRect(cx + k * wR - 90, y - 90, 180, 180); } }
+        // room: back wall panels + floor grid
+        const room = seg(t, 900, 1600); ctx.strokeStyle = `rgba(90,150,230,${.18 * room})`; for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(cx + i * W * .02, floor); ctx.lineTo(cx + i * W * .12, H); ctx.stroke(); } for (let j = 0; j < 6; j++) { const y = floor + (H - floor) * Math.pow(j / 6, 1.6); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        for (let i = -3; i <= 3; i++) { ctx.strokeStyle = `rgba(90,150,230,${.1 * room})`; ctx.strokeRect(cx + i * W * .14 - W * .06, H * .3, W * .12, floor - H * .3); }
+        // the table and projector
+        ctx.fillStyle = `rgba(14,26,52,${room})`; ctx.beginPath(); ctx.ellipse(cx, floor, W * .3, H * .04, 0, 0, 6.283); ctx.fill(); ctx.strokeStyle = `rgba(120,190,255,${.6 * room})`; ctx.stroke();
+        const ign = seg(t, 1700, 2300); if (ign > 0) { const g = ctx.createRadialGradient(cx, floor, 0, cx, floor, 22); g.addColorStop(0, `rgba(220,245,255,${ign})`); g.addColorStop(1, 'rgba(120,190,255,0)'); ctx.fillStyle = g; ctx.fillRect(cx - 22, floor - 22, 44, 44); }
+        // light cone
+        const cone = seg(t, 2100, 2700); if (cone > 0) { const top = H * .22; const g = ctx.createLinearGradient(0, floor, 0, top); g.addColorStop(0, `rgba(140,200,255,${.4 * cone})`); g.addColorStop(1, 'rgba(140,200,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(cx - 6, floor); ctx.lineTo(cx - W * .2 * cone, top); ctx.lineTo(cx + W * .2 * cone, top); ctx.lineTo(cx + 6, floor); ctx.fill(); }
+        // hologram: rings forming the cadet insignia
+        const holo = seg(t, 2500, 3600), hy = H * .4, R = Math.min(W, H) * .16;
+        if (holo > 0) { for (let k = 0; k < 3; k++) { ctx.save(); ctx.translate(cx, hy); ctx.rotate(t / (1400 + k * 700) * (k % 2 ? -1 : 1)); ctx.scale(1, .38 + k * .05); ctx.strokeStyle = `rgba(170,220,255,${(.5 - k * .12) * holo})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, R * (1 - k * .18) * (.6 + .4 * holo), 0, 6.283 * holo); ctx.stroke(); ctx.restore(); }
+          ctx.save(); ctx.translate(cx, hy); ctx.globalAlpha = holo * (.8 + .2 * Math.sin(t / 90)); ctx.fillStyle = '#dff1ff'; ctx.shadowColor = '#7fc4ff'; ctx.shadowBlur = 24; const s = R * .32; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? s * .45 : s; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.restore();
+          for (let y = hy - R; y < hy + R; y += 4) { ctx.fillStyle = `rgba(200,235,255,${.04 * holo})`; ctx.fillRect(cx - R, y, R * 2, 1); } }
+        if (t > 3400 && !said) { said = true; box.classList.add('say'); tone(523, .25, .02); setTimeout(() => tone(784, .4, .018), 180); }
+        if (t < T) raf = requestAnimationFrame(frame); else fin();
+      };
+      sfx('warp'); raf = requestAnimationFrame(frame);
+    });
+  }
+
+  /* ------------------------------------------------------------ chapter map */
+  function map() {
+    cur = -1; el.querySelector('#fc-h').textContent = 'Your briefing'; progress();
+    const f = fc(), done = f.ch || {}, next = CH.findIndex(c => !done[c.n]);
+    const total = CH.reduce((s, c) => s + c.mins, 0);
+    view.innerHTML = `${bean(f.briefed ? 'Welcome back, Agent. Revisit any chapter — the records keep growing.' : next <= 0 && !Object.keys(done).length ? 'You don’t have to believe anything. You only have to look at what’s on the record. Eight short chapters — about ' + total + ' minutes. Ready, Cadet?' : 'Good to see you again, Cadet. Pick up where you left off.')}
+      <ol class="fc-chapters">${CH.map((c, i) => `<li><button type="button" class="fc-chap${done[c.n] ? ' is-done' : ''}${i === next ? ' is-next' : ''}" data-ch="${i}"><span class="fc-n">${done[c.n] ? I('check') : String(c.n).padStart(2, '0')}</span><span class="fc-ct"><small>${esc(c.kicker)}</small><b>${esc(c.title)}</b></span><span class="fc-m">${c.mins} min</span></button></li>`).join('')}</ol>
+      <div class="fc-foot">${next >= 0 ? `<button type="button" class="fc-cta" data-ch="${next}">${Object.keys(done).length ? 'Resume' : 'Begin'} · Chapter ${CH[next].n}${I('ext', 'psi-after')}</button>` : `<button type="button" class="fc-cta" data-ch="0">Start again from Chapter 1</button>`}</div>`;
+    view.scrollTop = 0; view.focus({ preventScroll: true });
+  }
+
+  /* ------------------------------------------------------------ chapter frame */
+  function chapter(i) {
+    cur = i; const c = CH[i]; el.querySelector('#fc-h').textContent = `${c.n}. ${c.title}`; progress();
+    view.innerHTML = `<article class="fc-chapter fc-ch-${c.id}"><header class="fc-ch-h"><small>CHAPTER ${c.n} OF ${CH.length} · ${esc(c.kicker)}</small><h2>${esc(c.title)}</h2></header>${bean(esc(c.intro))}<div class="fc-body"></div></article>`;
+    view.scrollTop = 0; view.focus({ preventScroll: true });
+    const body = view.querySelector('.fc-body');
+    ({ skeptic: chSkeptic, origins: chOrigins, hill: chHill, tictac: chTicTac, receipts: chReceipts, people: chPeople, fight: chFight, verdict: chVerdict })[c.id](body, c);
+    sfx('select');
+  }
+  function complete(c, body, extra = '') {
+    const first = !(fc().ch || {})[c.n];
+    save(f => { f.ch[c.n] = f.ch[c.n] || Date.now(); });
+    const next = CH[CH.indexOf(c) + 1];
+    const box = document.createElement('div'); box.className = 'fc-done';
+    box.innerHTML = `${c.outro ? bean(esc(c.outro), 'is-outro') : ''}${extra}<div class="fc-done-badge${first && !RM() ? ' burst' : ''}"><span>${I('seal')}</span><b>CHAPTER ${c.n} COMPLETE</b></div>
+      <div class="fc-next">${next ? `<button type="button" class="fc-cta" data-ch="${CH.indexOf(next)}">Next · ${esc(next.title)}${I('ext', 'psi-after')}</button>` : ''}<button type="button" class="fc-ghost" data-fc-map>All chapters</button></div>`;
+    body.appendChild(box); progress();
+    if (first) { tone(660, .12, .02, 'triangle'); setTimeout(() => tone(990, .2, .016, 'triangle'), 120); }
+    setTimeout(() => box.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }), 120);
+  }
+
+  /* ------------------------------------------------------------ 1 · MYTH OR FACT (swipe game) */
+  function chSkeptic(body, c) {
+    let k = 0, right = 0;
+    const deck = document.createElement('div'); deck.className = 'fc-swipe'; body.appendChild(deck);
+    const show = () => {
+      if (k >= c.cards.length) { deck.innerHTML = `<div class="fc-score"><b>${right} / ${c.cards.length}</b><span>${right >= 7 ? 'Sharp instincts, Cadet.' : right >= 4 ? 'Not bad — the record surprises everyone.' : 'The record surprises almost everyone. That’s the point.'}</span></div>`; complete(c, body); return; }
+      const q = c.cards[k];
+      deck.innerHTML = `<div class="fc-count">${k + 1} / ${c.cards.length}</div><div class="fc-card" tabindex="0"><span class="fc-hint l">MYTH</span><span class="fc-hint r">FACT</span><p>${esc(q.q)}</p></div><div class="fc-btns"><button type="button" class="fc-ans m" data-a="myth">MYTH</button><button type="button" class="fc-ans f" data-a="fact">FACT</button></div><div class="fc-reveal" aria-live="polite"></div>`;
+      const card = deck.querySelector('.fc-card'); let x0 = 0, dx = 0, drag = false;
+      const answer = a => {
+        if (deck.dataset.lock) return; deck.dataset.lock = 1; const ok = a === q.a; if (ok) right++;
+        card.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s'; card.style.transform = `translateX(${a === 'fact' ? 140 : -140}%) rotate(${a === 'fact' ? 12 : -12}deg)`; card.style.opacity = '0';
+        tone(ok ? 880 : 220, .12, .02, ok ? 'sine' : 'square');
+        const r = deck.querySelector('.fc-reveal'); r.className = 'fc-reveal on ' + (ok ? 'ok' : 'no');
+        r.innerHTML = `<b>${q.a === 'fact' ? 'FACT' : 'MYTH'}${ok ? ' — you got it' : ' — not quite'}</b><p>${esc(q.why)}</p>${srcHTML(q.src)}<button type="button" class="fc-cta" data-fc-nextcard>${k + 1 < c.cards.length ? 'Next card' : 'See your score'}</button>`;
+        deck.querySelector('.fc-btns').remove();
+        r.querySelector('[data-fc-nextcard]').addEventListener('click', () => { k++; delete deck.dataset.lock; show(); });
+      };
+      deck.querySelectorAll('.fc-ans').forEach(b => b.addEventListener('click', () => answer(b.dataset.a)));
+      card.addEventListener('pointerdown', e => { drag = true; x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
+      card.addEventListener('pointermove', e => { if (!drag) return; dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; card.classList.toggle('to-r', dx > 40); card.classList.toggle('to-l', dx < -40); });
+      const up = () => { if (!drag) return; drag = false; if (Math.abs(dx) > 90) answer(dx > 0 ? 'fact' : 'myth'); else { card.style.transition = 'transform .3s'; card.style.transform = ''; card.classList.remove('to-r', 'to-l'); } };
+      card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+      card.addEventListener('keydown', e => { if (e.key === 'ArrowRight') answer('fact'); if (e.key === 'ArrowLeft') answer('myth'); });
+    };
+    show();
+  }
+
+  /* ------------------------------------------------------------ 2 · HOW IT STARTED (swipeable story cards) */
+  function chOrigins(body, c) {
+    body.insertAdjacentHTML('beforeend', `<div class="fc-rail" tabindex="0" aria-label="Story cards — swipe">${c.cards.map((s, i) => `<section class="fc-story"><small>${esc(s.y)}</small><h3>${esc(s.t)}</h3><p>${esc(s.body)}</p>${srcHTML(s.src)}<div class="fc-go">${s.vault ? `<button type="button" class="fc-ghost" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}Read the document</button>` : ''}${s.go ? `<button type="button" class="fc-ghost" data-go="${s.go[0]}" data-id="${esc(s.go[1])}">${I('clock', 'psi-gap')}Watch Deck entry</button>` : ''}${s.atlas ? `<button type="button" class="fc-ghost" data-go="atlas" data-id="${esc(s.atlas)}">${I('map', 'psi-gap')}Atlas dossier</button>` : ''}</div><span class="fc-pg">${i + 1} / ${c.cards.length}</span></section>`).join('')}</div><div class="fc-dots">${c.cards.map(() => '<i></i>').join('')}</div>`);
+    const rail = body.querySelector('.fc-rail'), dots = [...body.querySelectorAll('.fc-dots i')]; let seen = new Set([0]), fired = false;
+    const onScroll = () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); dots.forEach((d, k) => d.classList.toggle('on', k === i)); seen.add(i); if (!fired && seen.size >= c.cards.length) { fired = true; complete(c, body); } };
+    rail.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    body.insertAdjacentHTML('beforeend', `<p class="fc-tip">Swipe through all ${c.cards.length} cards to complete the chapter.</p>`);
+  }
+
+  /* ------------------------------------------------------------ 3 · BETTY AND BARNEY HILL */
+  function chHill(body, c) {
+    const K = { documented: ['DOCUMENTED', 'doc'], claimed: ['CLAIMED', 'claim'], skeptic: ['SKEPTICS SAY', 'skep'] };
+    body.insertAdjacentHTML('beforeend', `<div class="fc-route"><svg viewBox="0 0 320 120" class="fc-route-map" aria-hidden="true"><path d="M20 100 C 70 90, 90 40, 140 46 S 230 90, 300 18" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/>${c.stops.map((s, i) => { const t = i / (c.stops.length - 1), x = 20 + t * 280, y = 100 - 82 * t + 30 * Math.sin(t * 3.14); return `<g class="fc-rs" data-stop="${i}" tabindex="0" role="button" aria-label="${esc(s.t)}"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9"/><text x="${x.toFixed(0)}" y="${(y + 3.5).toFixed(0)}" text-anchor="middle">${i + 1}</text></g>`; }).join('')}</svg>
+      <div class="fc-stop" aria-live="polite"><p class="fc-tip">Tap the six stops along Route 3.</p></div></div>
+      <div class="fc-clock"><h4>The missing time</h4><input type="range" min="0" max="100" value="0" aria-label="Drag through the night"><div class="fc-clock-bar"><i class="exp" style="width:${c.clock.expect / c.clock.took * 100}%"></i><i class="took"></i></div><div class="fc-clock-t"><span>Expected: ${c.clock.expect} h</span><b class="fc-hrs">0.0 h</b><span>Took: ${c.clock.took} h</span></div><p class="fc-clock-n" hidden>${esc(c.clock.note)}</p></div>
+      <div class="fc-star"><h4>The star map</h4><svg viewBox="0 0 300 160" class="fc-star-svg" aria-hidden="true"></svg><div class="fc-tabs"><button type="button" class="on" data-lines="1">With lines (Fish)</button><button type="button" data-lines="0">Without lines (Sagan)</button></div><p class="fc-star-t">${esc(c.starmap.fish)}</p></div>
+      <div class="fc-verdict3"><div class="doc"><small>DOCUMENTED</small><p>${esc(c.verdict.doc)}</p></div><div class="open"><small>STILL OPEN</small><p>${esc(c.verdict.open)}</p></div><div class="skep"><small>SKEPTICS</small><p>${esc(c.verdict.skeptic)}</p></div></div>
+      ${srcHTML(c.src)}<div class="fc-go"><button type="button" class="fc-cta" data-recon="${c.recon}">${I('play', 'psi-gap')}Watch the reconstruction</button><button type="button" class="fc-ghost" data-go="atlas" data-id="${c.atlas}">${I('map', 'psi-gap')}Open the Atlas dossier</button></div>`);
+    const seen = new Set(); let clockDone = false, starDone = false, fired = false;
+    const check = () => { if (!fired && seen.size >= c.stops.length && clockDone && starDone) { fired = true; complete(c, body); } };
+    body.querySelectorAll('.fc-rs').forEach(g => { const go = () => { const i = +g.dataset.stop, s = c.stops[i]; body.querySelectorAll('.fc-rs').forEach(x => x.classList.toggle('on', x === g)); g.classList.add('seen'); seen.add(i); body.querySelector('.fc-stop').innerHTML = `<span class="fc-tag ${K[s.k][1]}">${K[s.k][0]}</span><h4>${i + 1}. ${esc(s.t)}</h4><p>${esc(s.body)}</p><p class="fc-tip">${seen.size < c.stops.length ? `${c.stops.length - seen.size} stops left` : 'All stops visited.'}</p>`; tone(500 + i * 60, .07, .015); check(); }; g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
+    const rng = body.querySelector('.fc-clock input'), took = body.querySelector('.fc-clock .took'), hrs = body.querySelector('.fc-hrs');
+    rng.addEventListener('input', () => { const v = rng.value / 100, h = v * c.clock.took; took.style.width = v * 100 + '%'; took.classList.toggle('over', h > c.clock.expect); hrs.textContent = h.toFixed(1) + ' h'; if (v > .98 && !clockDone) { clockDone = true; body.querySelector('.fc-clock-n').hidden = false; tone(300, .3, .02, 'triangle'); check(); } });
+    // star map: 15 points from a fixed seed, with and without connecting lines
+    const svg = body.querySelector('.fc-star-svg'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const P = Array.from({ length: 15 }, () => [20 + r() * 260, 16 + r() * 128]);
+    const drawMap = lines => { svg.innerHTML = (lines ? `<path d="M${P.slice(0, 9).map(p => p.map(v => v.toFixed(0)).join(' ')).join(' L')}" fill="none" stroke="#8cc8ff" stroke-width="1.2" opacity=".75"/><path d="M${P[2].join(' ')} L${P[10].join(' ')} L${P[11].join(' ')}" fill="none" stroke="#8cc8ff" stroke-width="1.2" opacity=".55"/>` : '') + P.map((p, i) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${i < 2 ? 4.2 : 2.6}" fill="${i < 2 ? '#fff6c8' : '#dbeaff'}"/>`).join(''); };
+    drawMap(true); const tried = new Set([1]);
+    body.querySelectorAll('.fc-star .fc-tabs button').forEach(b => b.addEventListener('click', () => { const l = b.dataset.lines === '1'; body.querySelectorAll('.fc-star .fc-tabs button').forEach(x => x.classList.toggle('on', x === b)); drawMap(l); body.querySelector('.fc-star-t').textContent = l ? c.starmap.fish : c.starmap.sagan; tried.add(l ? 1 : 0); if (tried.size === 2 && !starDone) { starDone = true; check(); } }));
+  }
+
+  /* ------------------------------------------------------------ 4 · THE TIC TAC (cockpit) */
+  function chTicTac(body, c) {
+    body.insertAdjacentHTML('beforeend', `<figure class="fc-video"><div class="fc-hud" aria-hidden="true"><span>F/A-18F · ATFLIR</span><span class="fc-rec">REC</span></div><video src="${c.video.src}" poster="${c.video.poster}" playsinline muted controls preload="none" aria-label="FLIR1 Navy infrared video"></video><figcaption>${esc(c.video.label)} <a href="${esc(c.video.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.video.credit)}${I('ext', 'psi-after')}</a></figcaption></figure>
+      <div class="fc-radar"><h4>The radar timeline</h4><canvas class="fc-man" aria-hidden="true"></canvas><input type="range" min="0" max="${c.timeline.length - 1}" step="1" value="0" aria-label="Step through the encounter"><div class="fc-tl-steps">${c.timeline.map((s, i) => `<i data-i="${i}"></i>`).join('')}</div><div class="fc-tl" aria-live="polite"></div><p class="fc-tip">Drag through all five moments. The diagram is an illustration of the reported manoeuvres, not data.</p></div>
+      <blockquote class="fc-q"><q>${esc(c.quote.q)}</q><cite>— ${esc(c.quote.who)}</cite></blockquote>
+      <div class="fc-hard"><h4>Why this one is hard to explain</h4><ul>${c.hard.map(h => `<li>${I('check', 'psi-gap')}${esc(h)}</li>`).join('')}</ul><div class="fc-skep"><small>SKEPTICS SAY</small><p>${esc(c.skeptic)}</p></div></div>
+      ${srcHTML(c.src)}<div class="fc-go"><button type="button" class="fc-cta" data-recon="ps-018">${I('play', 'psi-gap')}Watch the Nimitz reconstruction</button><button type="button" class="fc-ghost" data-go="atlas" data-id="${c.atlas}">${I('map', 'psi-gap')}Atlas dossier</button><button type="button" class="fc-ghost" data-go="watch" data-id="nimitz">${I('clock', 'psi-gap')}Watch Deck entry</button></div>`);
+    const rng = body.querySelector('.fc-radar input'), tl = body.querySelector('.fc-tl'), ticks = [...body.querySelectorAll('.fc-tl-steps i')], seen = new Set(); let fired = false, target = 0, shown = 0;
+    const cv = body.querySelector('.fc-man'), ctx = cv.getContext('2d'); let W = 0, H = 0, raf = 0;
+    const fit = () => { const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const draw = now => {
+      shown += (target - shown) * (RM() ? 1 : .08); const p = shown, t = now / 1000;
+      ctx.clearRect(0, 0, W, H); const sea = H * .82;
+      ctx.fillStyle = 'rgba(40,90,140,.25)'; ctx.fillRect(0, sea, W, H - sea); ctx.strokeStyle = 'rgba(140,200,255,.25)'; ctx.setLineDash([3, 5]); [0.12, .5].forEach((f, i) => { const y = sea - (sea - 14) * (i ? .25 : 1); ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(W, y); ctx.stroke(); ctx.fillStyle = 'rgba(180,220,255,.7)'; ctx.font = '600 9px ui-monospace,monospace'; ctx.fillText(i ? '20,000 FT' : '80,000 FT', 2, y + 3); }); ctx.setLineDash([]);
+      // object: 0 → drops from 80k to 20k and hovers; 1–2 → low over the water, then mirrors Fravor's spiral; 3 → infrared track; 4 → radar contacts
+      const ox = W * .62; let oy;
+      if (p < 1) oy = sea - (sea - 14) * (1 - .75 * Math.min(1, p * 1.4)); else if (p < 2) oy = lerp(sea - (sea - 14) * .25, sea - 16, p - 1); else oy = sea - 16 - Math.min(1, p - 2) * (sea * .55);
+      const fp = Math.max(0, Math.min(1, p - 1)); const fa = t * 2.2, fr = 40 * (1 - fp * .5), fx = ox + Math.cos(fa) * fr, fy = lerp(28, sea - 40, fp) + Math.sin(fa) * 10;
+      if (p > .9 && p < 2.6) { ctx.fillStyle = '#c9d6e6'; ctx.save(); ctx.translate(fx, fy); ctx.rotate(Math.cos(fa) > 0 ? .3 : -.3); ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-7, -5); ctx.lineTo(-4, 0); ctx.lineTo(-7, 5); ctx.closePath(); ctx.fill(); ctx.restore(); ctx.fillStyle = 'rgba(200,220,240,.8)'; ctx.font = '600 9px ui-monospace,monospace'; ctx.fillText('FRAVOR', fx + 10, fy - 6); }
+      if (p > .9 && p < 2.2) { ctx.strokeStyle = 'rgba(180,220,255,.35)'; ctx.beginPath(); ctx.ellipse(ox, sea + 4, 28, 5, 0, 0, 6.283); ctx.stroke(); }
+      const vis = p < 2.9 ? 1 : 1 - (p - 2.9) * 2; if (vis > 0) { ctx.save(); ctx.globalAlpha = Math.max(0, vis); ctx.fillStyle = '#f2f8ff'; ctx.shadowColor = '#9fd2ff'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.ellipse(ox, oy, 11, 4.5, 0, 0, 6.283); ctx.fill(); ctx.restore(); }
+      if (p > 2.6) { ctx.strokeStyle = `rgba(255,200,120,${Math.min(1, p - 2.6)})`; ctx.strokeRect(ox - 18, oy - 12, 36, 24); ctx.fillStyle = 'rgba(255,200,120,.9)'; ctx.font = '700 9px ui-monospace,monospace'; ctx.fillText('IR TRACK', ox + 22, oy + 3); }
+      if (p > 3.5) { for (let i = 0; i < 5; i++) { const x = 30 + ((i * 97 + t * 30) % (W - 40)), y = 20 + (i * 53 % (sea - 40)); ctx.fillStyle = 'rgba(120,255,180,.8)'; ctx.fillRect(x, y, 3, 3); } ctx.fillStyle = 'rgba(160,255,200,.9)'; ctx.font = '700 9px ui-monospace,monospace'; ctx.fillText('SPY-1B / E-2 CONTACTS (ILLUSTRATIVE)', 30, 14); }
+      if (Math.abs(target - shown) > .002 || (!RM() && el && el.isConnected && view.contains(cv))) raf = requestAnimationFrame(draw);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const step = () => { const i = +rng.value; target = i; seen.add(i); ticks.forEach((tk, k) => tk.classList.toggle('on', k <= i)); const s = c.timeline[i]; tl.innerHTML = `<small>${esc(s.t)}</small><p>${esc(s.body)}</p>`; tone(400 + i * 90, .06, .014); if (!fired && seen.size >= c.timeline.length) { fired = true; complete(c, body); } };
+    rng.addEventListener('input', step); ticks.forEach(tk => tk.addEventListener('click', () => { rng.value = tk.dataset.i; step(); }));
+    requestAnimationFrame(() => { fit(); step(); raf = requestAnimationFrame(draw); });
+    addEventListener('resize', fit);
+    const v = body.querySelector('video'); v.addEventListener('play', () => body.querySelector('.fc-video').classList.add('is-playing'));
+  }
+
+  /* ------------------------------------------------------------ 5 · THE RECEIPTS (drag timeline) */
+  function chReceipts(body, c) {
+    const y0 = 2007, y1 = 2026;
+    body.insertAdjacentHTML('beforeend', `<div class="fc-tline"><div class="fc-axis">${c.steps.map((s, i) => `<button type="button" class="fc-dot" style="left:${((s.y - y0) / (y1 - y0) * 100).toFixed(1)}%" data-i="${i}" aria-label="${esc(s.d)}: ${esc(s.t)}"></button>`).join('')}<i class="fc-fill"></i></div><input type="range" min="0" max="${c.steps.length - 1}" step="1" value="0" aria-label="Drag through the official record"><div class="fc-years"><span>${y0}</span><span>${y1}</span></div></div><div class="fc-receipt" aria-live="polite"></div><p class="fc-tip">Drag to ${c.steps[c.steps.length - 1].d} to complete the chapter.</p>`);
+    const rng = body.querySelector('input'), card = body.querySelector('.fc-receipt'), fill = body.querySelector('.fc-fill'), dots = [...body.querySelectorAll('.fc-dot')]; let fired = false;
+    const show = () => { const i = +rng.value, s = c.steps[i]; dots.forEach((d, k) => d.classList.toggle('on', k <= i)); fill.style.width = ((s.y - y0) / (y1 - y0) * 100) + '%';
+      card.innerHTML = `<div class="fc-stamp">${I('seal', 'psi-gap')}OFFICIAL RECORD</div><small>${esc(s.d)}</small><h3>${esc(s.t)}</h3><p>${esc(s.body)}</p>${srcHTML(s.src)}${s.vault ? `<button type="button" class="fc-ghost" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}Open the original in the Vault Deck</button>` : ''}`;
+      card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); tone(420 + i * 40, .06, .014);
+      if (!fired && i === c.steps.length - 1) { fired = true; complete(c, body); } };
+    rng.addEventListener('input', show); dots.forEach(d => d.addEventListener('click', () => { rng.value = d.dataset.i; show(); })); show();
+  }
+
+  /* ------------------------------------------------------------ 6 · WHO TAKES THIS SERIOUSLY (flip cards) */
+  function chPeople(body, c) {
+    body.insertAdjacentHTML('beforeend', `<div class="fc-people">${c.people.map((p, i) => `<button type="button" class="fc-person" data-p="${i}" aria-expanded="false"><span class="fc-mono" aria-hidden="true">${esc(p.n.split(/[ &]+/).filter(Boolean).map(w => w[0]).slice(0, 2).join(''))}</span><span class="fc-pn"><b>${esc(p.n)}</b><small>${esc(p.r)}</small></span><span class="fc-pd"><p>${esc(p.did)}</p></span></button>`).join('')}</div><div class="fc-psrc"></div><p class="fc-tip">Tap every card. Typographic cards only — no portraits.</p>`);
+    const seen = new Set(); let fired = false;
+    body.querySelectorAll('.fc-person').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.p, open = b.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); seen.add(i); tone(520 + i * 30, .05, .012); body.querySelector('.fc-psrc').innerHTML = open ? srcHTML(c.people[i].src) : ''; if (!fired && seen.size >= c.people.length) { fired = true; complete(c, body); } }));
+  }
+
+  /* ------------------------------------------------------------ 7 · THE FAIR FIGHT (swipe to weigh) */
+  function chFight(body, c) {
+    let k = 0; const votes = [];
+    const box = document.createElement('div'); box.className = 'fc-fight'; body.appendChild(box);
+    const show = () => {
+      if (k >= c.rounds.length) { const closed = votes.filter(Boolean).length; box.innerHTML = `<div class="fc-scale"><div class="pan l"><b>${closed}</b><small>closed by the explanation</small></div><div class="beam" style="--tilt:${(closed - (c.rounds.length - closed)) * 3}deg"></div><div class="pan r"><b>${c.rounds.length - closed}</b><small>left something open</small></div></div>`; complete(c, body); return; }
+      const r = c.rounds[k];
+      box.innerHTML = `<div class="fc-count">ROUND ${k + 1} / ${c.rounds.length}</div><div class="fc-round"><small>SKEPTIC’S EXPLANATION</small><h3>${esc(r.s)}</h3><p>${esc(r.sx)}</p></div><div class="fc-btns"><button type="button" class="fc-ans m" data-v="1">Explains it</button><button type="button" class="fc-ans f" data-v="0">Doesn’t close the case</button></div><div class="fc-reveal"></div>`;
+      box.querySelectorAll('.fc-ans').forEach(b => b.addEventListener('click', () => { votes.push(b.dataset.v === '1'); box.querySelector('.fc-btns').remove(); const rv = box.querySelector('.fc-reveal'); rv.className = 'fc-reveal on'; rv.innerHTML = `<b>WHAT REMAINS</b><p>${esc(r.r)}</p>${srcHTML(r.src)}<button type="button" class="fc-cta">${k + 1 < c.rounds.length ? 'Next round' : 'Weigh it all'}</button>`; tone(b.dataset.v === '1' ? 330 : 660, .1, .016, 'triangle'); rv.querySelector('.fc-cta').addEventListener('click', () => { k++; show(); }); }));
+    };
+    show();
+  }
+
+  /* ------------------------------------------------------------ 8 · YOUR VERDICT + promotion */
+  function chVerdict(body, c) {
+    const prev = fc().vote;
+    body.insertAdjacentHTML('beforeend', `<div class="fc-poll" role="radiogroup" aria-label="Your verdict">${c.options.map(o => `<button type="button" role="radio" aria-checked="${prev === o.id}" class="fc-opt${prev === o.id ? ' on' : ''}" data-v="${o.id}">${esc(o.t)}</button>`).join('')}</div><div class="fc-results" hidden></div>`);
+    body.querySelectorAll('.fc-opt').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('.fc-opt').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+      save(f => { f.vote = b.dataset.v; });
+      const res = body.querySelector('.fc-results'); res.hidden = false;
+      res.innerHTML = `<h4>How the public answered</h4><div class="fc-stats">${c.public.map(p => `<div><b>${esc(p.k)}</b><span>${esc(p.t)}</span><small>${esc(p.w)}</small></div>`).join('')}</div>${srcHTML(c.publicSrc)}<p class="fc-note">A live tally of Project Signal cadets will appear here once the shared poll is switched on. Until then, your vote is saved on this device only.</p><button type="button" class="fc-cta fc-promote">${A() && A().rank === 'agent' && fc().briefed ? 'Renew your briefing' : 'Complete your training'}</button>`;
+      tone(700, .1, .016);
+      res.querySelector('.fc-promote').addEventListener('click', () => { save(f => { f.ch[c.n] = f.ch[c.n] || Date.now(); }); ceremony(); });
+      res.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' });
+    }));
+  }
+  function launches() {
+    const f = fc(), ch = f.ch || {}, v = f.vote;
+    const L = [['atlas', 'Start with the Atlas', 'Every case on a living map — 150+ encounters on every continent.', 'map'], ['vault', 'Open the Vault', 'The original government documents, highlighted and explained.', 'archive'], ['watch', 'Take the Long Watch', 'Ten thousand years of people looking up.', 'clock']];
+    const w = { atlas: 0, vault: 0, watch: 0 };
+    if (v === 'nothing' || v === 'mostly') w.vault += 2; if (v === 'unknown' || v === 'visited') w.atlas += 2; if (ch[2]) w.watch++; if (ch[5]) w.vault++; if (ch[4]) w.atlas++;
+    return L.sort((a, b) => w[b[0]] - w[a[0]]);
+  }
+  function ceremony() {
+    const wasCadet = !A() || A().rank === 'cadet';
+    const id = A() ? A().state.id : '';
+    if (A()) A().promote(); else save(f => { f.briefed = Date.now(); });
+    const box = document.createElement('div'); box.className = 'fc-cer' + (RM() ? ' rm' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Promotion');
+    box.innerHTML = `<canvas aria-hidden="true"></canvas><div class="fc-cer-in"><div class="fc-cer-badge">${I('seal')}</div><small>${wasCadet ? 'PROMOTION' : 'BRIEFING RENEWED'}</small><div class="fc-cer-rank"><span class="from">CADET</span><span class="arrow">${I('ext')}</span><span class="to">AGENT ${esc(id)}</span></div><b class="fc-briefed-tag">${I('seal', 'psi-gap')}BRIEFED</b><p class="fc-land">${esc(CH[CH.length - 1].landing)}</p><div class="fc-launch">${launches().map((l, i) => `<button type="button" class="${i ? 'fc-ghost' : 'fc-cta'}" data-launch="${l[0]}">${I(l[3], 'psi-gap')}<span><b>${esc(l[1])}</b><small>${esc(l[2])}</small></span></button>`).join('')}</div><button type="button" class="fc-ghost fc-cer-x" data-cer-close>Back to the briefing</button></div>`;
+    el.appendChild(box);
+    requestAnimationFrame(() => box.classList.add('in'));
+    tone(523, .2, .02); setTimeout(() => tone(659, .2, .02), 160); setTimeout(() => tone(784, .2, .02), 320); setTimeout(() => tone(1046, .6, .018), 480);
+    if (!RM()) confetti(box.querySelector('canvas'));
+    box.addEventListener('click', e => {
+      const l = e.target.closest('[data-launch]'); if (l) { const k = l.dataset.launch; close(); setTimeout(() => { if (k === 'atlas') document.getElementById('atlas-launch')?.click(); else if (k === 'vault') window.__vaultOpen && window.__vaultOpen(); else document.getElementById('lw-launch')?.click(); }, 320); return; }
+      if (e.target.closest('[data-cer-close]')) { box.classList.remove('in'); setTimeout(() => box.remove(), 400); map(); }
+    });
+    progress();
+  }
+  function confetti(cv) {
+    const ctx = cv.getContext('2d'), d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.scale(d, d);
+    const P = Array.from({ length: 140 }, () => ({ x: W / 2, y: H * .38, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: Math.random() * 3 + 1.5, c: ['#bfe3ff', '#ffffff', '#7fc4ff', '#7dffc8', '#ffd98a'][Math.floor(Math.random() * 5)], a: Math.random() * 6 }));
+    const t0 = performance.now(); const f = now => { const t = now - t0; ctx.clearRect(0, 0, W, H); for (const p of P) { p.x += p.vx; p.y += p.vy; p.vy += .18; p.vx *= .99; p.a += .1; ctx.globalAlpha = Math.max(0, 1 - t / 2600); ctx.fillStyle = p.c; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore(); } if (t < 2600) requestAnimationFrame(f); else ctx.clearRect(0, 0, W, H); }; requestAnimationFrame(f);
+  }
+
+  /* ------------------------------------------------------------ routing */
+  function leaveTo(fn) { close(); setTimeout(fn, 300); }
+  function onClick(e) {
+    const t = e.target;
+    if (t.closest('[data-fc-close]')) return close();
+    if (t.closest('[data-fc-map]')) return map();
+    const ch = t.closest('[data-ch]'); if (ch && !t.closest('.fc-cer')) return chapter(+ch.dataset.ch);
+    const vt = t.closest('[data-vault]'); if (vt) return leaveTo(() => window.__vaultOpen && window.__vaultOpen({ doc: vt.dataset.vault }));
+    const go = t.closest('[data-go]'); if (go) return leaveTo(() => window.PSNav && window.PSNav.go(go.dataset.go, go.dataset.id));
+    const rc = t.closest('[data-recon]'); if (rc && window.PSRecon) { window.PSRecon.open(rc.dataset.recon); return; }
+  }
+  function onKey(e) { if (e.key !== 'Escape' || !el || el.hidden) return; if (document.querySelector('.rc-ui, .rc-wrap')) return; e.preventDefault(); const cer = el.querySelector('.fc-cer'); if (cer) { cer.remove(); return map(); } if (cur >= 0) map(); else close(); }
+
+  /* ------------------------------------------------------------ open / close */
+  async function open(opts = {}) {
+    if (!el) build();
+    lastFocus = document.activeElement; el.hidden = false; document.documentElement.classList.add('fc-open');
+    requestAnimationFrame(() => el.classList.add('on'));
+    addEventListener('keydown', onKey, true);
+    try { history.pushState({ fc: 1 }, '', location.pathname + location.search + '#first-contact'); } catch {}
+    addEventListener('popstate', onPop);
+    let first = true; try { first = !sessionStorage.getItem('ps-fc-in'); sessionStorage.setItem('ps-fc-in', '1'); } catch {}
+    map();
+    if (first && !opts.ch) await entrance();
+    if (opts.ch) chapter(opts.ch - 1);
+    try { window.PSAnomalies && window.PSAnomalies.visit('fc'); } catch {}
+  }
+  function onPop() { if (el && !el.hidden) close(true); }
+  function close(fromPop) {
+    if (!el || el.hidden) return;
+    el.classList.remove('on'); document.documentElement.classList.remove('fc-open'); removeEventListener('keydown', onKey, true); removeEventListener('popstate', onPop);
+    view.querySelectorAll('video').forEach(v => { try { v.pause(); } catch {} });
+    setTimeout(() => { if (!el.classList.contains('on')) { el.hidden = true; view.innerHTML = ''; } }, 420);
+    if (!fromPop) { try { if (location.hash === '#first-contact') history.back(); } catch {} }
+    try { lastFocus && lastFocus.focus({ preventScroll: true }); } catch {}
+  }
+  window.PSFirstContact = { open, close, chapter: n => { open({ ch: n }); } };
+})();

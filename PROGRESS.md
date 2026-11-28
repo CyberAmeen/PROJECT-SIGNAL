@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P3c shipped (12 new reconstructions in total this mission). Next: P4 FIRST CONTACT (design below), then remaining P3 content (Vault +30 docs, Watch +20, Intel +10 scenes + Archive, Decrypt 180, Anomalies +15, coverage log). Wake-ups scheduled hourly through 2026-11-29T04:05Z — add more before they run out.
+P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P4 FIRST CONTACT shipped. Next: remaining P3 content (Vault +30 docs, Watch +20, Intel +10 scenes + Archive, Decrypt 180, Anomalies +15, coverage log). Wake-ups scheduled hourly through 2026-11-29T04:05Z — add more before they run out.
 
 ## Mission: "OPERATION BEEF UP" → "FIRST CONTACT" (started 2026-11-28 ~20:00Z)
 - [x] P0 Resume system (this file + hourly wake-ups)
@@ -17,7 +17,7 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P3c shipped (12 new reconstruct
   - [ ] Intel: +10 story scenes, Intel Archive, deeper Echoes
   - [ ] Games: Decrypt queue → 180 days; +15 Anomalies across decks
   - [x] Keep-exploring rails; Random Signal; hub totals line (ps-nav.js + generated signal-index.js — rerun `node tools/index/build-index.mjs` after any data change)
-- [ ] P4 First Contact deck (Cadets): featured tile, entrance, 8 chapters, Cadet rank + promotion ceremony
+- [x] P4 First Contact deck (Cadets): featured tile, entrance, 8 chapters, Cadet rank + promotion ceremony
 - [ ] P5 Final polish + verify, Cadet walkthrough
 - [ ] Final report; cancel wake-ups
 
@@ -55,3 +55,12 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P3c shipped (12 new reconstruct
 ## PHASE 3c — 5 more reconstructions (shipped) — 12 total in batch 2
 - Shag Harbour (w-shag), Westall (w-westall), Betty & Barney Hill (ps-034), JAL 1628 (ps-059), Ariel School (w-ariel). Beats from pinned revisions; every skeptical explanation is its own beat (HIBAL balloon / target drogue / memory contagion; Simon's 'psychological aberration', Sagan & Soter, Hipparcos, Cannon Mountain beacon, Outer Limits; radar clutter + Jupiter/Mars + 'UFO repeater'; Zenit-2 re-entry, mass hysteria, the message appearing first in Mack's interviews).
 - Critic: Hill binocular vignette, star map with/without lines; Westall circles drawn as dashed alternatives labelled 'accounts differ'; JAL radar re-labelled 'on review: clutter / split image'; Ariel drawings labelled illustrative; portrait Moon moved below the header.
+
+## PHASE 4 — FIRST CONTACT (design → shipped)
+- Placement: first deck in Mission Control — full-width featured tile above the identical 2×2 (FIRST CONTACT · CADET TRAINING, "New to all this? Start here, Cadet."). Academy colourway (midnight navy → electric blue → starlight), orbiting cadet insignia + holographic scan line; first-visit glow; progress ring (n/8) while in progress; BRIEFED seal after completion.
+- Ranks: new visitors start as CADET (agent file created after launch); existing agent files keep AGENT. Pill + Agent File show rank; Agent File offers START CADET TRAINING to cadets; promotion sets rank AGENT + BRIEFED (merged on import/export).
+- Entrance: briefing room powers on (ceiling panels flicker on, floor grid, table), projector ignites, light cone, hologram rings + insignia, "Welcome, Cadet." — Commander Bean. 5 s, skippable, once per session; reduced motion 1.4 s.
+- 8 chapters (~21 min): 1 Myth or Fact swipe game (9 cards, instant reveals with sources); 2 story-card rail 1947→1969 with Vault documents; 3 Betty & Barney Hill route-map walk, missing-time slider, star map with/without lines, documented / open / skeptics; 4 Tic Tac cockpit: real FLIR1 video (public domain), radar timeline + illustrated manoeuvre canvas, Underwood quote, why it's hard + skeptics; 5 receipts drag timeline 2007→2026 opening Vault originals; 6 typographic people cards (no portraits); 7 fair fight — weigh 6 skeptic explanations, scale result; 8 verdict poll + sourced public polls, promotion ceremony (confetti, CADET → AGENT [ID], BRIEFED, landing line) + personalised launch into Atlas / Vault / Watch.
+- Integrity: FIRST-CONTACT-SOURCES.md; corrections made during review (press-conference wording, Robertson recommendation, 1990s Air Force reports, Rubio quote, JAL planets wording).
+- Critic (implemented): ceremony backdrop opaque; tile subtitle sentence case; chapter completion requires real interaction; resumable from the map; Escape walks back (ceremony → map → close); video preload none; star canvas throttled to 15 fps; links close the deck before navigating; reduced-motion paths everywhere; live tally honestly marked as pending.
+- BLOCKED (needs user): live cadet vote tally needs a shared endpoint — Worker changes require authorization.
