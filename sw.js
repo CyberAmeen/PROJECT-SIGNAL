@@ -26,6 +26,8 @@ self.addEventListener('install', event => {
     if (stamp) { urls.add('intel-scenes-x.js?v=' + stamp); urls.add('intel-scenes-x.css?v=' + stamp); }
     const lw = (html.match(/long-watch-boot\.js\?v=([^"&]+)/) || [])[1]; // THE LONG WATCH loads lazily with the boot stamp
     if (lw) for (const f of ['long-watch.css', 'long-watch.js', 'long-watch-data.js', 'long-watch-visuals.js']) urls.add(f + '?v=' + lw);
+    const vt = (html.match(/vault-boot\.js\?v=([^"&]+)/) || [])[1]; // THE VAULT loads lazily with its boot stamp (page scans load on demand)
+    if (vt) for (const f of ['vault.css', 'vault.js', 'vault-data.js']) urls.add(f + '?v=' + vt);
     const hk = (html.match(/agent\.js\?v=([^"&]+)/) || [])[1]; // HOOKED modules load lazily with the agent stamp
     if (hk) for (const f of ['hooked.css', 'decrypt.js', 'decrypt-data.js', 'dc/words.txt', 'signal.js', 'signal-data.js', 'agent-file.js', 'anomalies.css', 'anomalies-fx.js']) urls.add(f + '?v=' + hk);
     await Promise.all([...urls].map(async u => {

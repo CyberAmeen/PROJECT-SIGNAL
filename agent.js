@@ -79,7 +79,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261128h1', loaded = {};
+  const V = '20261128v1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -120,7 +120,7 @@
     if (!strip) {
       strip = document.createElement('div'); strip.className = 'hk-daily'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Daily');
       strip.innerHTML = `<button type="button" class="hk-tile hk-dc"><span class="k">◈ DAILY DECRYPT</span><b class="t"></b><span class="s"></span><span class="c" aria-live="off"></span></button>
-        <button type="button" class="hk-tile hk-tx"><span class="k">◈ TRANSMISSION <em>FICTION</em></span><b class="t"></b><span class="s"></span><i class="pulse" aria-hidden="true"></i></button>`;
+        <button type="button" class="hk-tile hk-tx"><span class="k">◈ THE SIGNAL <em>FICTION</em></span><b class="t"></b><span class="s"></span><i class="pulse" aria-hidden="true"></i></button>`;
       const anchor = document.getElementById('scan-console'); con.insertBefore(strip, anchor || null);
       strip.querySelector('.hk-dc').addEventListener('click', async () => (await PSHooked.decrypt()).open());
       strip.querySelector('.hk-tx').addEventListener('click', async () => (await PSHooked.signal()).openLatest());

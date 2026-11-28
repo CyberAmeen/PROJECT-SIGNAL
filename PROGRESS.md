@@ -2,10 +2,11 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-HOOKED: finish tests (signal fragments, anomalies, agent file, export/restore, multi-day clock), stamps, PR → merge → deploy → live verify, send report. Then start Phase 1 (The Vault).
+PHASE 1 shipped → live-verify (Chrome needs a user approval; skip if unanswered). Then PHASE 2 GLOBAL ATLAS: design doc here, then research international cases via runner.
 
 ## Mission queue
-- [ ] **HOOKED** (branch `hooked`) — Agent identity, Daily Decrypt (93 puzzles), Anomalies (28), THE SIGNAL S1 (30 fragments), DAILY strip, Long Watch theme + scroll/entry SFX (user request)
+- [x] **HOOKED** — merged PR #29 (e4ff558), deployed. Live Chrome check pending (Chrome approval prompt unanswered overnight).
+- [ ] ~~HOOKED~~ (branch `hooked`) — Agent identity, Daily Decrypt (93 puzzles), Anomalies (28), THE SIGNAL S1 (30 fragments), DAILY strip, Long Watch theme + scroll/entry SFX (user request)
   - [x] agent.js/.css (ID, store, export/restore, AGENT pill, DAILY strip, interrupt)
   - [x] Decrypt content: 93 verified crops in `dc/`, `decrypt-data.js`, word list (tools in /home/claude/hk-tools — regenerate via build_dc.py)
   - [x] decrypt.js game (tested headless: win flow, burn reveal, share text, streak)
@@ -13,7 +14,16 @@ HOOKED: finish tests (signal fragments, anomalies, agent file, export/restore, m
   - [x] Long Watch own theme (`watchTheme` in sound-barrier.js) + `lwRustle`/`lwTick`/`lwRecord` cues; `lw:era` event in long-watch.js
   - [ ] headless tests for signal/anomalies/agent file; live verify; PR + merge
   - Worker (sentinel/) untouched — deploys automatically on merge if changed; alert prefs stored locally only.
-- [ ] **Phase 1 — THE VAULT** (4th section, blast-door entrance, drawers, viewer, Disclosure Arc, Decrypt stamps, 2×2 hub). Design doc goes here before building. Two critic passes.
+- [x] **Phase 1 — THE VAULT** (branch `vault`) — 39 docs, critic passes ×2 done (see HANDOFF-VAULT.md)
+### Vault design doc
+**Shape.** Lazy section like the Long Watch: `vault-boot.js` (eager, tiny: portal button + loader) → `vault.css`, `vault-data.js`, `vault.js`. Page scans in `vault/<id>/p<N>-{900,1600}.webp` + 24px blur-up LQIP inline. No PDFs shipped.
+**Entrance (5–7 s, once per session, skippable; reduced motion = 1 s crossfade).** Full-screen gunmetal blast door (SVG + CSS transforms only): 8 emerald lock bolts retract one by one (staggered translate), two tumbler rings spin opposite ways, a biometric sweep line crosses a reticle reading `AGENT XX-00 — CLEARANCE VERIFIED`, pressure-hiss (audio: filtered noise burst), dust motes (canvas, 40 particles, stops after open), door rotates open (rotateY on a 3D hinge) onto the dim archive. Audio cues through SignalAudio (`vaultBolt`, `vaultHiss`, `vaultOpen`) + its own room-tone zone (`vault`).
+**Archive.** Header: VAULT // DECLASSIFIED ARCHIVE, counts, search box, filter chips (agency, decade, motif, status). Drawers = agency groups (USAF · FBI · CIA · US Navy · ODNI/AARO · Congress · NASA · International). Each drawer is a steel cabinet row; files are manila folder tabs with year, title, status badge, classification stamp. Disclosure Arc button at top.
+**Viewer.** Folder slides up, file slides out, scanner line sweeps, page resolves (blur-up → crisp). Pinch-zoom/pan (pointer events, transform-only), pager for multi-page. Emerald highlight boxes on key lines with numbered margin notes (side column on desktop, cards under page on phone). Original redactions noted. Facts panel: agency, written, classification, declassified, release route, summary (3–5 sentences), Why it matters, status badge (CONFIRMED RECORD / EXPLAINED / UNRESOLVED / DISPUTED), official source link, licence line, motif tags + connections (Atlas dossier / Long Watch / Echoes).
+**Disclosure Arc.** 10 chapters 1947→2026, each a full-screen card with year, headline, 2–3 sentence narrative, and 1–3 linked documents (opens viewer), progress rail.
+**Decrypt integration.** Decrypt source docs listed in a "DECRYPT SOURCES" drawer; solved ones get a red-ink `DECRYPTED BY AGENT XX-00` stamp; Agent File doc links open the Vault viewer.
+**Hub.** 4th `.ps-portal#vault-launch` "OPEN THE VAULT" — gunmetal steel + classified crimson colourway, signature anim: slow rotating dial ring + bolt glint. Existing CSS already switches to 2×2 at 4 portals (desktop) and 1 column on phones.
+**Integrity.** Only PD (US federal) / OGL / Australian PD scans hosted; everything else summary + link out. Summaries say exactly what each document says; debunk/explain stated plainly.
 - [ ] **Phase 2 — GLOBAL ATLAS** (WORLD control, globe, flights, 25–40 international hubs).
 - [ ] **Phase 3 — Reconstructions batch 2** (stretch).
 - [ ] **Phase 4 — Final polish + verify.**
