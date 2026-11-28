@@ -25,11 +25,11 @@ jobs:
           }
           (await import('fs')).writeFileSync('v/commons.json', JSON.stringify(out, null, 1));
           JS
-          Q='[["twining","Twining",6],["twining2","AMC Opinion Concerning Flying Discs",4],["hottel","Hottel",6],["hottel2","Guy Hottel FBI memo",4],["tehran","1976 Tehran UFO incident",6],["tehran2","Iran UFO 1976 DIA",4],["dc52","Blue Book 1952-07 Washington DC",6],["dc52b","Project Blue Book report 1952-07 WASHINGTONDC",6],["flir","FLIR Official USG Footage of UAP for Public Release",3],["condon","Condon Report final report Scientific Study Unidentified Flying Objects 1968",4],["blue14","Project Blue Book Special Report 14",4],["halt2","Halt memo Rendlesham",4]]' node find.mjs
+          Q='[["twining3","1947 Twining memo pdf",3]]' node find.mjs
           node -e '
             const c=require("./v/commons.json"); const L=[]; const seen=new Set();
             for(const f of c){ if(!f.url||seen.has(f.url)) continue; seen.add(f.url); if(/pdf|jpeg|png|tiff|webm|ogg|mp4|djvu/.test(f.mime||"") && f.size<500e6) L.push(f.key+"__"+L.length+"\t"+f.url+"\t"+f.mime); }
-            L.push("grudgeB__x\thttps://upload.wikimedia.org/wikipedia/commons/3/39/Project_GRUDGE_Report_1949.pdf\tapplication/pdf");L.push("caseclosed__x\thttps://upload.wikimedia.org/wikipedia/commons/1/10/McAndrew_-_The_Roswell_report.pdf\tapplication/pdf");L.push("hasc__x\thttps://upload.wikimedia.org/wikipedia/commons/5/5d/Committee_on_Armed_Forces_of_the_House_of_Representatives_-_Unidentified_Flying_Objects_.pdf\tapplication/pdf");L.push("nsa_iran__x\thttps://www.nsa.gov/news-features/declassified-documents/ufo/assets/files/us_gov_iran_case.pdf\tapplication/pdf");
+            L.push("twn1__x\thttps://www.nicap.org/docs/1947_Twining_memo.pdf\tapplication/pdf");L.push("twn2__x\thttps://isgp-studies.com/misc/UFOs/documents/1947-09-23-gen-nathan-twining-memo-on-ufos.pdf\tapplication/pdf");L.push("twn3__x\thttps://s3.documentcloud.org/documents/20797978/twining-memo.pdf\tapplication/pdf");//\thttps://upload.wikimedia.org/wikipedia/commons/3/39/Project_GRUDGE_Report_1949.pdf\tapplication/pdf");L.push("caseclosed__x\thttps://upload.wikimedia.org/wikipedia/commons/1/10/McAndrew_-_The_Roswell_report.pdf\tapplication/pdf");L.push("hasc__x\thttps://upload.wikimedia.org/wikipedia/commons/5/5d/Committee_on_Armed_Forces_of_the_House_of_Representatives_-_Unidentified_Flying_Objects_.pdf\tapplication/pdf");L.push("nsa_iran__x\thttps://www.nsa.gov/news-features/declassified-documents/ufo/assets/files/us_gov_iran_case.pdf\tapplication/pdf");
             L.push("twining_dc__x\thttps://s3.documentcloud.org/documents/20797978/twining-memo.pdf\tapplication/pdf");
             require("fs").writeFileSync("v/dl.txt",L.join("\n"))'
           while IFS=$'\t' read -r k u m; do
@@ -41,4 +41,4 @@ jobs:
           done < v/dl.txt
           curl -sL -A "Mozilla/5.0 ProjectSignalResearch" --max-time 60 https://www.war.gov/ufo -o v/wargov.html || true; curl -sL -A "Mozilla/5.0" --max-time 60 "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104590/unidentified-flying-objects-and-air-force-project-blue-book/" -o v/afmil.html || true
           ls -la v | head -100; cat v/manifest.txt
-          cd v && git init -q && git checkout -q -b vault-research-results2 && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vault-research-results2
+          cd v && git init -q && git checkout -q -b vault-research-results3 && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vault-research-results3
