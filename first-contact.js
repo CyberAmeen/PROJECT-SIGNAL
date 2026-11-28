@@ -246,11 +246,22 @@
       body.querySelectorAll('.fc-opt').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
       save(f => { f.vote = b.dataset.v; });
       const res = body.querySelector('.fc-results'); res.hidden = false;
-      res.innerHTML = `<h4>How the public answered</h4><div class="fc-stats">${c.public.map(p => `<div><b>${esc(p.k)}</b><span>${esc(p.t)}</span><small>${esc(p.w)}</small></div>`).join('')}</div>${srcHTML(c.publicSrc)}<p class="fc-note">A live tally of Project Signal cadets will appear here once the shared poll is switched on. Until then, your vote is saved on this device only.</p><button type="button" class="fc-cta fc-promote">${A() && A().rank === 'agent' && fc().briefed ? 'Renew your briefing' : 'Complete your training'}</button>`;
-      tone(700, .1, .016);
+      res.innerHTML = `<h4>Project Signal cadets</h4><div class="fc-live" aria-live="polite"><p class="fc-note">Counting the votes…</p></div><h4>How the public answered</h4><div class="fc-stats">${c.public.map(p => `<div><b>${esc(p.k)}</b><span>${esc(p.t)}</span><small>${esc(p.w)}</small></div>`).join('')}</div>${srcHTML(c.publicSrc)}<button type="button" class="fc-cta fc-promote">${A() && A().rank === 'agent' && fc().briefed ? 'Renew your briefing' : 'Complete your training'}</button>`;
+      tone(700, .1, .016); live(res.querySelector('.fc-live'), b.dataset.v, c);
       res.querySelector('.fc-promote').addEventListener('click', () => { save(f => { f.ch[c.n] = f.ch[c.n] || Date.now(); }); ceremony(); });
       res.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' });
     }));
+  }
+  // live cadet tally (SENTINEL /v1/poll/fc): one anonymous vote per device; the device token is random, not the agent ID
+  const SENT = /[?&]sentinel=staging\b/.test(location.search) ? 'https://project-signal-sentinel-staging.aminhersi10.workers.dev' : 'https://project-signal-sentinel.aminhersi10.workers.dev';
+  function voter() { let v = ''; try { v = localStorage.getItem('ps-fc-voter') || ''; } catch {} if (!/^[a-f0-9]{32}$/.test(v)) { v = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); try { localStorage.setItem('ps-fc-voter', v); } catch {} } return v; }
+  async function live(box, vote, c) {
+    const paint = d => { const t = Math.max(1, d.total); box.innerHTML = `<div class="fc-bars">${c.options.map(o => { const n = d.counts[o.id] || 0, p = Math.round(n / t * 100); return `<div class="fc-bar${o.id === vote ? ' me' : ''}"><span>${esc(o.t)}${o.id === vote ? ' · you' : ''}</span><b>${p}%</b><i style="--w:${p}%"></i></div>`; }).join('')}</div><p class="fc-note">${d.total} cadet${d.total === 1 ? '' : 's'} have voted. One anonymous vote per device — change it any time.</p>`; };
+    try {
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 9000);
+      const r = await fetch(SENT + '/v1/poll/fc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ vote, voter: voter() }), signal: ctl.signal });
+      const d = await r.json(); if (!d.counts) throw new Error(d.error || 'poll'); paint(d);
+    } catch { box.innerHTML = '<p class="fc-note">The live tally is out of reach right now — your vote is saved on this device and will count next time.</p>'; save(f => { f.votePending = 1; }); }
   }
   function launches() {
     const f = fc(), ch = f.ch || {}, v = f.vote;

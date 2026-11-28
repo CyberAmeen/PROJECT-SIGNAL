@@ -1,0 +1,39 @@
+# INTEL ARCHIVE — a read-only daily snapshot of the public Sentinel /intel feed (GET only; the Worker is never touched).
+# Keeps 26 weeks of stories (title, outlet, link, date, heat) in data/intel-archive.json for the Intel Deck's "journey back".
+name: intel-archive
+on:
+  schedule: [{ cron: '17 6 * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: write, actions: write }
+concurrency: { group: intel-archive, cancel-in-progress: false }
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Snapshot /intel into the archive
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, os
+          url = 'https://project-signal-sentinel.aminhersi10.workers.dev/intel'
+          data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'ProjectSignalArchive/1.0'}), timeout=40))
+          path = 'data/intel-archive.json'
+          arc = json.load(open(path)) if os.path.exists(path) else {'v': 1, 'items': []}
+          seen = {i['u'] for i in arc['items']}
+          keep = lambda s: {'id': s.get('id'), 't': (s.get('title') or '')[:220], 'o': s.get('source') or s.get('outlet') or '', 'u': s.get('url'), 'd': s.get('date'), 'h': s.get('score'), 'c': s.get('category')}
+          added = 0
+          for s in data.get('stories', []):
+              if s.get('url') and s['url'] not in seen and s.get('title') and s.get('date'):
+                  arc['items'].append(keep(s)); seen.add(s['url']); added += 1
+          cutoff = (datetime.datetime.utcnow() - datetime.timedelta(weeks=26)).isoformat()
+          arc['items'] = sorted([i for i in arc['items'] if (i.get('d') or '') >= cutoff], key=lambda i: i['d'], reverse=True)[:4000]
+          arc['updated'] = datetime.datetime.utcnow().replace(microsecond=0).isoformat() + 'Z'
+          json.dump(arc, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
+          print('added', added, 'total', len(arc['items']))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "project-signal-archive"; git config user.email "archive@users.noreply.github.com"
+          git add data/intel-archive.json
+          if ! git diff --cached --quiet; then git commit -m "Intel archive: daily snapshot" && git push && gh workflow run static.yml --ref main; fi
+        env: { GH_TOKEN: "${{ github.token }}" }

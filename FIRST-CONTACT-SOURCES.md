@@ -4,7 +4,7 @@ Every claim in first-contact-data.js is paraphrased from these Wikipedia revisio
 
 Video: FLIR1 (U.S. Navy, 2004; released by DoD 27 Apr 2020), public domain, via Wikimedia Commons; transcoded to H.264 at fc/flir1.mp4.
 
-Public-opinion figures (Gallup 2021: 41%; Pew: 51%) are quoted from the Wikipedia UFO article. The live cadet tally is not enabled: it needs a shared endpoint (the Worker), which is off-limits without authorization.
+Public-opinion figures (Gallup 2021: 41%; Pew: 51%) are quoted from the Wikipedia UFO article. The live cadet tally uses SENTINEL `/v1/poll/fc` (added with the user's authorization, 2026-11-28): one anonymous vote per device token, origin-gated, rate-limited, no personal data.
 
 | Article | Revision | URL |
 |---|---|---|
