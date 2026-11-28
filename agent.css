@@ -1,0 +1,40 @@
+/* PROJECT SIGNAL — HOOKED (eager): AGENT pill, DAILY strip, signal interrupt */
+.ag-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:30px;border:1px solid #5fdcae66;background:linear-gradient(135deg,rgba(16,70,52,.55),rgba(8,40,34,.5));color:#dfffee;font:700 10.5px 'Oxanium',sans-serif;letter-spacing:1.6px;cursor:pointer;white-space:nowrap;box-shadow:0 0 18px rgba(60,255,170,.12);transition:transform .2s cubic-bezier(.2,.9,.3,1),box-shadow .2s}
+.ag-pill:hover{box-shadow:0 0 22px rgba(80,255,180,.3)}
+.ag-pill:active{transform:scale(.95)}
+.ag-pill:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
+.ag-pill i{width:9px;height:9px;border-radius:2px;background:#7dffc8;box-shadow:0 0 8px #7dffc8;transform:rotate(45deg)}
+.ag-pill.is-loading i{animation:agSpin .8s linear infinite}
+@keyframes agSpin{to{transform:rotate(405deg)}}
+
+/* DAILY strip: slim, under the portals; the portals stay the stars */
+.hk-daily{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 2px}
+.hk-tile{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1fr;grid-template-areas:"k" "t" "s" "c";align-content:start;gap:4px;min-height:62px;padding:10px 14px;border-radius:14px;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(110,255,190,.22);background:linear-gradient(150deg,rgba(6,34,26,.6),rgba(4,16,14,.66));color:#dfffee;transition:border-color .25s,transform .2s cubic-bezier(.2,.9,.3,1);-webkit-tap-highlight-color:transparent}
+.hk-tile:hover{border-color:rgba(140,255,205,.55)}
+.hk-tile:active{transform:scale(.985)}
+.hk-tile:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
+.hk-tile .k{grid-area:k;font:700 8.5px/1 'Oxanium',sans-serif;letter-spacing:.13em;color:#7dffc8;white-space:nowrap;overflow:hidden}
+.hk-tile .k em{font-style:normal;margin-left:4px;padding:1px 4px;border-radius:4px;border:1px solid rgba(196,150,255,.6);color:#d9c2ff;font-size:8px;letter-spacing:.14em}
+.hk-tile .t{grid-area:t;font:700 15px/1.1 'Oxanium',sans-serif;letter-spacing:.06em;color:#fff}
+.hk-tile .s{grid-area:s;font:600 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.06em;color:rgba(220,255,238,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-tile .c{grid-area:c;font:600 9px/1 'Oxanium',sans-serif;letter-spacing:.12em;color:rgba(200,255,228,.6)}
+.hk-dc.done .t:after{content:' ✓';color:#7dffc8}
+.hk-tx{border-color:rgba(196,150,255,.3);background:linear-gradient(150deg,rgba(34,16,52,.55),rgba(12,8,22,.66))}
+.hk-tx .k{color:#d9c2ff}
+.hk-tx .pulse{position:absolute;right:12px;top:12px;width:9px;height:9px;border-radius:50%;background:#c496ff;opacity:0}
+.hk-tx.new{border-color:rgba(206,170,255,.75)}
+.hk-tx.new .pulse{opacity:1;animation:hkPulse 1.6s ease-out infinite}
+.hk-tx.new .s{color:#ecdcff}
+@keyframes hkPulse{0%{box-shadow:0 0 0 0 rgba(196,150,255,.7)}100%{box-shadow:0 0 0 12px rgba(196,150,255,0)}}
+@media (max-width:420px){.hk-daily{gap:8px}.hk-tile{padding:10px 11px;min-height:58px}.hk-tile .t{font-size:14px}}
+
+/* the signal interrupt: a one-off glitch over the hub (compositor-only) */
+.hk-interrupt{position:fixed;inset:0;z-index:900;display:grid;place-content:center;gap:8px;text-align:center;pointer-events:auto;background:rgba(10,4,20,.0);animation:hkInt 1.5s steps(1) forwards}
+.hk-interrupt i{position:absolute;left:0;right:0;height:14%;background:linear-gradient(90deg,transparent,rgba(196,150,255,.35),rgba(120,255,220,.25),transparent);mix-blend-mode:screen;animation:hkBar .5s steps(4) 3}
+.hk-interrupt i:nth-child(1){top:18%}.hk-interrupt i:nth-child(2){top:46%;animation-delay:.12s}.hk-interrupt i:nth-child(3){top:74%;animation-delay:.24s}
+.hk-interrupt b{font:700 clamp(18px,4vw,30px)/1 'Oxanium',sans-serif;letter-spacing:.24em;color:#f1e6ff;text-shadow:3px 0 rgba(255,60,140,.6),-3px 0 rgba(80,255,220,.6)}
+.hk-interrupt small{font:700 10px/1 'Oxanium',sans-serif;letter-spacing:.2em;color:#d9c2ff}
+@keyframes hkInt{0%{background:rgba(10,4,20,.55);opacity:1}10%{background:rgba(10,4,20,.2)}20%{background:rgba(10,4,20,.6)}70%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes hkBar{0%{transform:translate3d(-30%,0,0)}50%{transform:translate3d(25%,0,0) scaleY(.4)}100%{transform:translate3d(-5%,0,0)}}
+@media (prefers-reduced-motion:reduce){.hk-interrupt,.hk-interrupt i{animation:none}.hk-interrupt{background:rgba(10,4,20,.5);transition:opacity .4s}.hk-tx.new .pulse{animation:none}}

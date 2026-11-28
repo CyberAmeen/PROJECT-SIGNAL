@@ -1,0 +1,160 @@
+/* PROJECT SIGNAL — HOOKED: agent identity, local progress store, the AGENT pill and the hub's DAILY strip (eager, small).
+ * No accounts: one generated callsign per device, kept in IndexedDB with a localStorage mirror (whichever is newer
+ * wins), exportable as a short transfer code or a file. The Agent File, Decrypt and the Signal load on demand. */
+(() => {
+  'use strict';
+  /* ---------------------------------------------------------------- clock + day numbering (local midnight) */
+  const LAUNCH = [2026, 10, 28]; // 28 Nov 2026 (month is 0-based) = DECRYPT #1 = Fragment 1
+  let over = null;
+  try { const q = new URLSearchParams(location.search).get('now'); if (q) { const d = new Date(q); if (!isNaN(d)) over = d.getTime() - Date.now(); } } catch {}
+  const PSClock = {
+    now: () => new Date(Date.now() + (over || 0)),
+    set(d) { over = d ? new Date(d).getTime() - Date.now() : null; window.dispatchEvent(new CustomEvent('ps:day')); },
+    day(d = PSClock.now()) { return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(...LAUNCH)) / 864e5) + 1; },
+    nextMidnight(d = PSClock.now()) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); },
+    launch: LAUNCH,
+  };
+  window.PSClock = PSClock;
+
+  /* ---------------------------------------------------------------- store: IndexedDB + localStorage mirror */
+  const LS = 'ps-agent-v1';
+  const ALPHA = 'ACDEFHJKLMNPQRTUVWXY3479'; // no lookalikes
+  const newId = () => { const r = crypto.getRandomValues(new Uint8Array(4)); return ALPHA[r[0] % ALPHA.length] + ALPHA[r[1] % ALPHA.length] + '-' + String(r[2] % 10) + String(r[3] % 10); };
+  const blank = () => ({ v: 1, id: newId(), created: Date.now(), t: Date.now(), decrypt: { days: {}, cur: 0, best: 0, last: 0 }, codex: {}, log: {}, docs: {}, seen: {}, prefs: {} });
+  const readLS = () => { try { const v = JSON.parse(localStorage.getItem(LS) || 'null'); return v && v.v === 1 ? v : null; } catch { return null; } };
+  let A = readLS() || blank(), db = null;
+  const idb = () => new Promise(res => { try { const r = indexedDB.open('ps-agent', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch { res(null); } });
+  const idbGet = () => new Promise(res => { if (!db) return res(null); try { const q = db.transaction('kv').objectStore('kv').get('agent'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch { res(null); } });
+  const idbPut = v => { if (!db) return; try { db.transaction('kv', 'readwrite').objectStore('kv').put(v, 'agent'); } catch {} };
+  const subs = new Set();
+  function save() { A.t = Date.now(); try { localStorage.setItem(LS, JSON.stringify(A)); } catch {} idbPut(A); for (const f of subs) { try { f(A); } catch {} } }
+  idb().then(async d => { db = d; const v = await idbGet(); if (v && v.v === 1 && (v.t || 0) > (A.t || 0)) { A = v; try { localStorage.setItem(LS, JSON.stringify(A)); } catch {} for (const f of subs) f(A); } else save(); });
+
+  /* merge for restore: union of everything, never lose progress */
+  function merge(a, b) {
+    const m = JSON.parse(JSON.stringify(a));
+    m.id = b.id || a.id; m.created = Math.min(a.created || Date.now(), b.created || Date.now());
+    for (const k of ['codex', 'log', 'docs', 'seen']) m[k] = { ...(b[k] || {}), ...(a[k] || {}) };
+    m.decrypt.days = { ...(b.decrypt?.days || {}), ...(a.decrypt?.days || {}) };
+    for (const [d, v] of Object.entries(b.decrypt?.days || {})) if (v.ok && !(m.decrypt.days[d] || {}).ok) m.decrypt.days[d] = v;
+    m.decrypt.best = Math.max(a.decrypt?.best || 0, b.decrypt?.best || 0);
+    m.prefs = { ...(b.prefs || {}), ...(a.prefs || {}) };
+    recount(m); return m;
+  }
+  function recount(m) { // streak from the solved days, ending today or yesterday
+    const today = PSClock.day(), ok = d => (m.decrypt.days[d] || {}).ok; let d = ok(today) ? today : today - 1, n = 0;
+    while (d >= 1 && ok(d)) { n++; d--; } m.decrypt.cur = n; m.decrypt.best = Math.max(m.decrypt.best || 0, n);
+  }
+
+  /* transfer code: PSA1-<base64url(deflate(json))>-<checksum> (falls back to plain JSON when CompressionStream is absent) */
+  const b64u = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const ub64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const sum = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36).slice(0, 4).toUpperCase(); };
+  async function pipe(bytes, Stream, fmt) { const s = new Blob([bytes]).stream().pipeThrough(new Stream(fmt)); return new Uint8Array(await new Response(s).arrayBuffer()); }
+  async function exportCode() {
+    const json = new TextEncoder().encode(JSON.stringify(A));
+    let body, tag;
+    try { body = b64u(await pipe(json, CompressionStream, 'deflate-raw')); tag = 'Z'; } catch { body = b64u(json); tag = 'J'; }
+    return `PSA1${tag}-${body}-${sum(body)}`;
+  }
+  async function importCode(code) {
+    const m = String(code || '').trim().replace(/\s+/g, '').match(/^PSA1([ZJ])-([A-Za-z0-9_-]+)-([A-Z0-9]{1,4})$/);
+    if (!m || sum(m[2]) !== m[3]) throw new Error('That code is incomplete or mistyped.');
+    let bytes = ub64u(m[2]); if (m[1] === 'Z') bytes = await pipe(bytes, DecompressionStream, 'deflate-raw');
+    const v = JSON.parse(new TextDecoder().decode(bytes)); if (!v || v.v !== 1) throw new Error('That code is not an agent file.');
+    A = merge(A, v); save(); return A;
+  }
+
+  /* ---------------------------------------------------------------- public API */
+  const PSAgent = {
+    get state() { return A; },
+    get id() { return 'AGENT ' + A.id; },
+    update(fn) { fn(A); save(); },
+    on(f) { subs.add(f); return () => subs.delete(f); },
+    recount() { recount(A); save(); },
+    exportCode, importCode,
+    exportFile() { const b = new Blob([JSON.stringify(A, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `project-signal-agent-${A.id}.psagent`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); },
+    async importFile(file) { const v = JSON.parse(await file.text()); if (!v || v.v !== 1) throw new Error('Not an agent file.'); A = merge(A, v); save(); return A; },
+  };
+  window.PSAgent = PSAgent;
+
+  /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
+  const V = '20261128h1', loaded = {};
+  const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
+  const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
+  window.PSHooked = {
+    V, js, css,
+    async decrypt() { css('hooked.css'); await js('decrypt-data.js'); await js('decrypt.js'); return window.PSDecrypt; },
+    async signal() { css('hooked.css'); await js('signal-data.js'); await js('signal.js'); return window.PSSignal; },
+    async file() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },
+    // a fragment of THE SIGNAL may be waiting at this location: load the story engine only when that's possible
+    async at(k, id) { if (PSClock.day() < 1) return; const S = await window.PSHooked.signal(); S && S.beacon(k, id); },
+    leave() { try { window.PSSignal && window.PSSignal.hideBeacon(); } catch {} },
+  };
+  /* location watchers (cheap: events that already fire, plus a 1 s poll only while the Atlas is open) */
+  addEventListener('intel:slide', e => { const d = e.detail || {}; if (d.end) PSHooked.at('intel'); else PSHooked.leave(); });
+  addEventListener('lw:era', e => { const era = e.detail && e.detail.era; if (era) PSHooked.at('lw', era); });
+  addEventListener('lw:closed', () => PSHooked.leave());
+  (() => {
+    const sh = () => document.getElementById('atlas-shell'), ss = () => document.getElementById('stream-shell');
+    let t = 0, last = null;
+    const poll = () => { const a = sh(); if (!a || a.hidden) { clearInterval(t); t = 0; last = null; PSHooked.leave(); return; } const act = (window.__atlas && window.__atlas.active) || ''; if (act !== last) { last = act; PSHooked.at('atlas', act); } };
+    const watch = () => { const a = sh(); if (a && !a.hidden && !t) { t = setInterval(poll, 1000); poll(); } };
+    const boot = () => { const a = sh(); if (a) new MutationObserver(watch).observe(a, { attributes: true, attributeFilter: ['hidden'] }); const s = ss(); if (s) new MutationObserver(() => { if (s.hidden) PSHooked.leave(); }).observe(s, { attributes: true, attributeFilter: ['hidden'] }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  })();
+
+  /* ---------------------------------------------------------------- hub: AGENT pill + DAILY strip */
+  const SIGNAL_TOTAL = 30;
+  function signalAvailable() { return Math.max(0, Math.min(SIGNAL_TOTAL, PSClock.day())); }
+  function pill() {
+    const head = document.querySelector('.sb-head') || document.querySelector('header .status')?.parentNode; if (!head || head.querySelector('.ag-pill')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ag-pill'; b.setAttribute('aria-label', 'Open your Agent File');
+    b.innerHTML = '<i aria-hidden="true"></i><span>AGENT</span>';
+    b.addEventListener('click', async () => { b.classList.add('is-loading'); try { (await PSHooked.file()).open(); } finally { b.classList.remove('is-loading'); } });
+    head.insertBefore(b, head.firstChild);
+  }
+  let strip = null, cdT = 0;
+  function renderStrip() {
+    const con = document.querySelector('.bridge-console'); if (!con) return;
+    if (!strip) {
+      strip = document.createElement('div'); strip.className = 'hk-daily'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Daily');
+      strip.innerHTML = `<button type="button" class="hk-tile hk-dc"><span class="k">◈ DAILY DECRYPT</span><b class="t"></b><span class="s"></span><span class="c" aria-live="off"></span></button>
+        <button type="button" class="hk-tile hk-tx"><span class="k">◈ TRANSMISSION <em>FICTION</em></span><b class="t"></b><span class="s"></span><i class="pulse" aria-hidden="true"></i></button>`;
+      const anchor = document.getElementById('scan-console'); con.insertBefore(strip, anchor || null);
+      strip.querySelector('.hk-dc').addEventListener('click', async () => (await PSHooked.decrypt()).open());
+      strip.querySelector('.hk-tx').addEventListener('click', async () => (await PSHooked.signal()).openLatest());
+    }
+    const n = PSClock.day(), d = A.decrypt.days[n] || {}, cur = A.decrypt.cur;
+    const dc = strip.querySelector('.hk-dc'), tx = strip.querySelector('.hk-tx');
+    dc.querySelector('.t').textContent = n >= 1 ? `DECRYPT #${n}` : 'DECRYPT';
+    dc.querySelector('.s').textContent = d.ok ? `SOLVED${cur ? ` · 🔥 ${cur}` : ''}` : d.done ? 'ATTEMPTED · NEW ONE AT MIDNIGHT' : `UNSOLVED${cur ? ` · 🔥 ${cur}` : ''}`;
+    dc.classList.toggle('done', !!(d.ok || d.done));
+    const avail = signalAvailable(), got = Object.keys(A.log).filter(k => +k <= avail).length, fresh = avail > 0 && !A.log[avail] && !A.seen['tx' + avail];
+    tx.querySelector('.t').textContent = avail ? `FRAGMENT ${avail} OF ${SIGNAL_TOTAL}` : 'NO SIGNAL YET';
+    tx.querySelector('.s').textContent = avail ? (fresh ? 'INCOMING — TAP TO RECEIVE' : `${got} of ${avail} in your log`) : '';
+    tx.classList.toggle('new', fresh);
+    tickCountdown();
+  }
+  function tickCountdown() {
+    clearTimeout(cdT); if (!strip) return;
+    const ms = PSClock.nextMidnight() - PSClock.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60;
+    strip.querySelector('.hk-dc .c').textContent = `NEXT IN ${h}H ${String(m).padStart(2, '0')}M`;
+    if (ms < 61000) { cdT = setTimeout(() => { recount(A); save(); renderStrip(); window.dispatchEvent(new CustomEvent('ps:day')); }, ms + 500); }
+    else cdT = setTimeout(tickCountdown, 30000);
+  }
+  // the hub plays a signal-interrupt glitch the first time a new fragment is seen today
+  function interrupt() {
+    const avail = signalAvailable(); if (!avail || A.seen['glitch' + avail] || document.documentElement.classList.contains('pg-lock')) return;
+    A.seen['glitch' + avail] = Date.now(); save();
+    const g = document.createElement('div'); g.className = 'hk-interrupt'; g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<i></i><i></i><i></i><b>◈ INCOMING TRANSMISSION</b><small>THE SIGNAL — AN ORIGINAL STORY (FICTION)</small>';
+    document.body.appendChild(g); try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui('decode'); } catch {}
+    g.addEventListener('click', () => g.remove()); setTimeout(() => g.remove(), 1500);
+  }
+  PSAgent.on(() => strip && renderStrip());
+  window.addEventListener('ps:day', () => { recount(A); renderStrip(); });
+  function boot() { recount(A); pill(); renderStrip(); setTimeout(interrupt, 900); try { window.PSAnomalies && window.PSAnomalies.visit('hub'); } catch {} }
+  if (document.getElementById('power-gate')) window.addEventListener('pg:done', boot, { once: true }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  PSAgent.render = renderStrip;
+})();
