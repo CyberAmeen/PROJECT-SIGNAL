@@ -2,7 +2,7 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-PHASE 2 shipped (see HANDOFF-WORLD.md) → runner live check. Then PHASE 3 reconstructions (stretch) if time, else PHASE 4 polish + final report. Wake-ups scheduled through 2026-11-29T07:40Z; add hourly ones to 23:40Z on a later wake.
+PHASE 3 batch (Rendlesham, Tehran, Belgium, Exeter, Lubbock) shipped → runner live check. Then Kecksburg + O'Hare reconstructions if they can be fully sourced, else PHASE 4 polish + final report. Wake-ups run through 2026-11-29T07:40Z; add hourly ones to 23:40Z.
 
 ## Mission queue
 - [x] **HOOKED** — merged PR #29 (e4ff558), deployed. Live Chrome check pending (Chrome approval prompt unanswered overnight).
@@ -42,3 +42,11 @@ PHASE 2 shipped (see HANDOFF-WORLD.md) → runner live check. Then PHASE 3 recon
 - Deploy: push to main → `static.yml` (GitHub Pages). PRs via `gh api`. Live: https://cyberameen.github.io/PROJECT-SIGNAL/
 - Research fetching from the runner: `prism-research` branch workflow → results branch (sandbox can't reach most sites).
 - Headless test harness: /home/claude/hk-test/t2.mjs `<scenario.mjs>` (local static server on :8788, `NOW=` env sets clock).
+
+## PHASE 3 — RECONSTRUCTIONS batch 2 (design)
+- Reuse the existing player (atlas-recon.js). New `PSRecon.add(id, case, scene)` lets a second file register cases; helpers exposed as `PSRecon.h`.
+- atlas-recon2.js: five cases. U.S. ones keyed to Atlas ids (ps-035 Exeter, ps-038 Lubbock) so the existing dossier hook shows the button; international ones keyed to Global Atlas ids (w-rendlesham, w-tehran, w-belgium) with a second hook on `.wx-dossier`.
+- Sources: pinned Wikipedia revisions (oldid links), fetched in full by the research runner; every beat paraphrases that text only. Official explanations and sceptic analyses are their own beats (OFFICIAL / ACCOUNTS CONFLICT).
+- Scenes draw only beat details (lights, counts, readings, formations); everything else is generic scenery. Portrait: horizon raised to 56% so the caption card never hides the action; plate labels auto-shrink to fit.
+- Critic pass (applied): horizon hidden under caption on phones; plate text overflow on 430px; Klass label colliding with title; meter readout under the caption; U/V formations drawn sideways (now upright letters that match the professors' U vs Hart's V); lighthouse label clipped on desktop; world button must stop click propagation (globe handler); button placed after the facts list; sources pinned to revisions so the cited text can't drift; Penniston's later claim flagged as uncorroborated rather than shown as fact.
+- Not built: Kecksburg, O'Hare (pending full sourcing; never ship half-done).

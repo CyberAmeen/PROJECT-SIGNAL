@@ -325,5 +325,6 @@
     const anchor = d.querySelector('.ax-fields'); anchor ? anchor.before(b) : d.append(b);
   };
   new MutationObserver(addButton).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-  window.PSRecon = { open, close, cases: Object.keys(CASES), CASES };
+  // RECONSTRUCTIONS batch 2+: other files register cases and scenes through add(); the dossier hook picks them up.
+  window.PSRecon = { open, close, cases: Object.keys(CASES), CASES, add(id, C, scene) { CASES[id] = C; if (scene) SCENES[C.scene] = scene; this.cases = Object.keys(CASES); addButton(); }, h: { stars, glow, ridge, ease, lerp, seg, clamp01, rnd } };
 })();

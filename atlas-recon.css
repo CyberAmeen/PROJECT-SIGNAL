@@ -50,3 +50,6 @@ html.rc-lock,html.rc-lock body{overflow:hidden!important}
 
 .rc::-webkit-scrollbar{display:none}
 @media (max-width:640px){.rc-top{grid-template-columns:1fr;padding-bottom:18px}.rc-actions{justify-content:flex-start}.rc-title{font-size:clamp(20px,6.4vw,28px)}}
+
+/* RECONSTRUCTIONS batch 2: the button inside the Global Atlas dossier */
+.wx-dossier .rc-open--wx{margin:10px 0 4px;width:100%}
