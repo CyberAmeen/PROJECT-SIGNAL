@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - run: |
-          sudo apt-get install -y -qq poppler-utils ffmpeg >/dev/null 2>&1 || true
+          set +e; sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq poppler-utils ffmpeg >/dev/null 2>&1; which pdfinfo ffmpeg
           mkdir -p out/v && cd out
           cat > find.mjs <<'JS'
           const Q = JSON.parse(process.env.Q);
