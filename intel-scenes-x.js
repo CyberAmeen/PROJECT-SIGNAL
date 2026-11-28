@@ -19,6 +19,57 @@
 
   /* ---------------- the 15 scenes */
   const SCENES = {
+    // ---------------- OPERATION BEEF UP: 10 more scenes
+    aurora: {
+      name: 'CURTAIN', desc: 'Aurora curtains ripple over a frozen horizon while a lone observatory light holds steady below.',
+      family: 'planet', tone: 'dark', ship: 'none', best: 'Emerald Core, Pulsar Ice, Violet Deep',
+      html: r => `<div class="nx-aur">${arr(4, i => `<i class="nx-au-c" style="--x:${f(-10 + i * 28 + r() * 8)}%;--d:${f(i * 1.7)}s;--h:${f(40 + r() * 25)}%"></i>`)}<div class="nx-au-ice"></div><i class="nx-au-hut"></i></div>`
+    },
+    comet: {
+      name: 'TAIL', desc: 'A comet slides across the frame trailing a straight blue ion tail and a curved golden dust tail.',
+      family: 'star', tone: 'bright', ship: 'none', best: 'Solar Wind, Cobalt Drift, Andromeda Dusk',
+      html: r => `<div class="nx-comet"><div class="nx-cm-body"><i class="nx-cm-ion"></i><i class="nx-cm-dust"></i><i class="nx-cm-head"></i></div>${arr(14, i => `<b style="--x:${f(r() * 100)}%;--y:${f(r() * 100)}%;--d:${f(r() * 4)}s"></b>`)}</div>`
+    },
+    ringfall: {
+      name: 'RINGFALL', desc: 'A ringed giant seen almost edge-on; a small moon drags its shadow slowly across the ring plane.',
+      family: 'planet', tone: 'bright', ship: 'disc · far', best: 'Andromeda Dusk, Rose Nebula, Solar Wind',
+      html: r => `<div class="nx-ringf"><div class="nx-rf-planet"><i></i></div><div class="nx-rf-ring"></div><i class="nx-rf-moon"></i></div>${ship('disc', 'far', 22, 30, .45)}`
+    },
+    horizon: {
+      name: 'EVENT HORIZON', desc: 'A black hole bends its own accretion disk into a halo; light streaks circle the shadow and never leave.',
+      family: 'deep', tone: 'dark', ship: 'none', best: 'Violet Deep, Red Giant, Emerald Core',
+      html: r => `<div class="nx-bh"><div class="nx-bh-disk"></div><div class="nx-bh-lens"></div><div class="nx-bh-shadow"></div>${arr(10, i => `<i class="nx-bh-st" style="--a:${f(i * 36)}deg;--d:${f(i * .37)}s"></i>`)}</div>`
+    },
+    stratos: {
+      name: 'STRATOS', desc: 'Slender towers ride the cloud tops of a gas giant, their beacons blinking through slow-moving weather bands.',
+      family: 'planet', tone: 'bright', ship: 'dart · pass', best: 'Solar Wind, Rose Nebula, Cobalt Drift',
+      html: r => `<div class="nx-strat">${arr(3, i => `<i class="nx-st-band" style="--y:${f(48 + i * 14)}%;--d:${f(i * 3)}s"></i>`)}${arr(4, i => `<div class="nx-st-tower" style="--x:${f(14 + i * 22 + r() * 6)}%;--h:${f(22 + r() * 18)}%"><i></i></div>`)}</div>${ship('dart', 'pass', 60, 18, .6)}`
+    },
+    rover: {
+      name: 'TRAILBLAZER', desc: 'A rover crawls across a dusty plain under two small moons, leaving a long double track behind it.',
+      family: 'earth', tone: 'dark', ship: 'none', best: 'Red Giant, Andromeda Dusk, Solar Wind',
+      html: r => `<div class="nx-rover"><i class="nx-rv-moon a"></i><i class="nx-rv-moon b"></i><div class="nx-rv-ground"></div><svg class="nx-rv-tracks" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 56 C 60 40, 110 34, 150 30"/><path d="M0 60 C 60 44, 112 37, 152 33"/></svg><div class="nx-rv-bot"><i></i></div></div>`
+    },
+    drydock: {
+      name: 'DRYDOCK', desc: 'A ring station turns slowly in orbit while a docking light pulses at its hub.',
+      family: 'holo', tone: 'bright', ship: 'trident · hover', best: 'Pulsar Ice, Cobalt Drift, Emerald Core',
+      html: r => `<div class="nx-dock"><div class="nx-dk-ring">${arr(12, i => `<i style="--a:${i * 30}deg"></i>`)}</div><i class="nx-dk-hub"></i><i class="nx-dk-beam"></i></div>${ship('trident', 'hover', 74, 64, .5)}`
+    },
+    lanternsea: {
+      name: 'LANTERN SEA', desc: 'Night on an ocean world: bioluminescent swells roll toward a dark shore under a faint ringed sky.',
+      family: 'planet', tone: 'dark', ship: 'none', best: 'Emerald Core, Pulsar Ice, Violet Deep',
+      html: r => `<div class="nx-sea">${arr(5, i => `<i class="nx-sea-w" style="--y:${f(58 + i * 8)}%;--d:${f(i * .9)}s"></i>`)}<i class="nx-sea-arc"></i>${arr(18, i => `<b style="--x:${f(r() * 100)}%;--y:${f(60 + r() * 38)}%;--d:${f(r() * 5)}s"></b>`)}</div>`
+    },
+    murmur: {
+      name: 'MURMURATION', desc: 'A swarm of small lights folds and unfolds against the night like starlings, never quite the same shape twice.',
+      family: 'hud', tone: 'dark', ship: 'none', best: 'Violet Deep, Cobalt Drift, Rose Nebula',
+      html: r => `<div class="nx-murm"><div class="nx-mm-flock">${arr(70, i => `<i style="--x:${f(-30 + r() * 60)}vmin;--y:${f(-14 + r() * 28)}vmin;--d:${f(r() * -6)}s;--s:${f(.7 + r() * .9)}"></i>`)}</div></div>`
+    },
+    firstlight: {
+      name: 'FIRST LIGHT', desc: 'An observatory dome opens on a mountain ridge as star trails wheel around the celestial pole.',
+      family: 'dish', tone: 'dark', ship: 'none', best: 'Cobalt Drift, Violet Deep, Pulsar Ice',
+      html: r => `<div class="nx-obs"><div class="nx-ob-trails">${arr(16, i => `<i style="--r:${f(6 + i * 4.2)};--a:${f(r() * 360)}deg"></i>`)}</div><div class="nx-ob-ridge"></div><div class="nx-ob-dome"><i class="slit"></i></div></div>`
+    },
     pulsar: {
       name: 'LIGHTHOUSE', desc: 'A pulsar spins at the heart of a gas cloud; twin beams sweep through it, lighting the wisps as they pass.',
       family: 'star', tone: 'bright', ship: 'none', best: 'Pulsar Ice, Violet Deep, Cobalt Drift',
