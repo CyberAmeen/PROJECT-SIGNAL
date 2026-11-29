@@ -96,8 +96,11 @@ Wake-ups must continue through both. Each gets its own design doc + checklist se
 
 # MISSION "CLEAN SIGNAL + BEAM ME UP" — IN PROGRESS (brief: uploads/8cb8739c-attachment.txt)
 - [x] Part 1 glitches (PR pending): 1 warped hub (bitmap sized once; card grows later → ResizeObserver+sync redraw; 0/184 stretched vs 129/184 before) · 2 Vault tile (FC tile inserted after first paint shifted grid mid-intro → static tile + paint containment; 0 escapes in 12 loads + 10 deck round-trips) · 3 top bar (one capsule, icon controls, status light; fits 320–440) · 4 duplicate label removed from top bar · 5 FC chapter header (site-wide header{flex} leaked → block) · 6 sweep clean (all decks, 375/430) + SW precache fix
-- [ ] Part 2 Beam-up entrance (6–8 s, skippable, once/session, reduced motion, audio)
-- [ ] Part 3 FC generative theme music (Web Audio, crossfades, swells, promotion flourish)
-- [ ] Part 4 Living space background in Cadet training (one canvas, capped, pauses, calm during swipes)
-- [ ] Critic pass (10+), recordings, final report
-- NEXT STEP: Part 2 — FC beam-up entrance (fc-beam.js, lazy with first-contact boot), then Part 3 music, Part 4 living space.
+- [x] Part 2 Beam-up entrance — fc-beam.js
+- [x] Part 3 First Light theme (sound-barrier fcTheme, zones beam/fc)
+- [x] Part 4 Living space (first-contact.js starfield)
+- [x] Critic pass (14), recordings, HANDOFF-CLEAN-SIGNAL.md
+- CLEAN SIGNAL COMPLETE after this PR.
+
+# MISSION "OTHER EARTHS" — NEXT (brief: uploads/f75435d0-attachment.txt)
+- NEXT STEP: research the 10 worlds (NASA Exoplanet Archive / PHL HWC via runner), write the design doc here, then build.

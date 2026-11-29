@@ -221,9 +221,72 @@
     };
   }
 
+
+  /* ---------------------------------------------------------------- FIRST CONTACT — "First Light" (CLEAN SIGNAL part 3)
+     Original generative score: wondrous, curious, a little mysterious, welcoming. E Lydian (the raised 4th, A#, is the
+     "floating for the first time" colour), 66 BPM, 16-bar cycle (~58 s): Emaj9 → F#/E → C#m9 → Amaj9, four bars each.
+     Breathing pads, a soft triangle arpeggio through the echo, a bell melody every other half-cycle, a deep sine root,
+     and signal textures (distant pings, telemetry chirps, filtered breaths). No drums. Quiet under the content.
+     swell(): a chapter is complete — the filter opens, a bell cascade, a lift. flourish(): Cadet → Agent. */
+  function fcTheme(g) {
+    const c = SA.ctx, mtof = m => 440 * Math.pow(2, (m - 69) / 12), rnd = (a, b) => a + Math.random() * (b - a);
+    const BEAT = 60 / 66, S8 = BEAT / 2;
+    const CH = [ // pad voicing, arp tones, root
+      { pad: [52, 56, 59, 63, 66], arp: [64, 66, 68, 71, 75, 78], root: 40 },  // Emaj9
+      { pad: [52, 54, 58, 61, 66], arp: [66, 70, 73, 76, 78, 82], root: 40 },  // F#/E (the Lydian lift)
+      { pad: [49, 52, 56, 59, 63], arp: [61, 64, 68, 71, 75, 76], root: 37 },  // C#m9
+      { pad: [45, 52, 56, 59, 63], arp: [57, 61, 64, 68, 70, 75], root: 33 }   // Amaj9(#11)
+    ];
+    const ARP = [0, 2, 4, 1, 3, 5, 2, 4];
+    const MOT = [
+      [[71, 0, 3], [73, 3, 1], [75, 4, 2], [70, 6, 2], [71, 8, 4], [78, 12, 4]],
+      [[78, 0, 2], [76, 2, 1], [75, 3, 1], [73, 4, 4], [70, 8, 2], [71, 10, 6]]
+    ];
+    const out = c.createGain(); out.gain.value = 0.0001; // master of this theme (fades in; swells lift it)
+    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1800; tone.Q.value = 0.5; tone.connect(out);
+    SA.route(out, { rev: 0.55, dly: 0.25 }, g);
+    const t00 = c.currentTime; out.gain.setValueAtTime(0.0001, t00); out.gain.linearRampToValueAtTime(0.62, t00 + 3.5);
+    const lfo = c.createOscillator(), ld = c.createGain(); lfo.frequency.value = 0.03; ld.gain.value = 500; lfo.connect(ld); ld.connect(tone.frequency); lfo.start();
+    const live = [lfo];
+    function pad(t, notes, dur) {
+      notes.forEach((m, i) => { [-6, 6].forEach(det => { const o = c.createOscillator(), v = c.createGain(); o.type = i === 0 ? 'sine' : 'triangle'; o.frequency.value = mtof(m); o.detune.value = det + rnd(-2, 2);
+        v.gain.setValueAtTime(0.0001, t); v.gain.linearRampToValueAtTime(i === 0 ? 0.03 : 0.011, t + 2.4); v.gain.setValueAtTime(i === 0 ? 0.03 : 0.011, t + dur - 0.2); v.gain.linearRampToValueAtTime(0.0001, t + dur + 2.6);
+        o.connect(v); v.connect(tone); o.start(t); o.stop(t + dur + 2.7); }); });
+    }
+    function pluck(t, m, gain, pan) { SA.tone({ at: t - c.currentTime, f: mtof(m), dur: 0.9, gain, type: 'triangle', a: 0.006, lp: 2600, pan, rev: 0.5, dly: 0.5 }, g); }
+    function bell(t, m, len, gain, pan) { const at = t - c.currentTime; SA.tone({ at, f: mtof(m), dur: Math.max(1.2, len * S8 * 1.6), gain, a: 0.004, pan, rev: 0.85, dly: 0.35 }, g); SA.tone({ at, f: mtof(m) * 2.01, dur: 0.8, gain: gain * 0.25, a: 0.002, pan, rev: 0.9 }, g); }
+    function root(t, m, dur) { SA.tone({ at: t - c.currentTime, f: mtof(m), dur, gain: 0.045, a: 0.4, type: 'sine', rev: 0.2 }, g); }
+    function ping(t) { SA.tone({ at: t - c.currentTime, f: rnd(2300, 3900), dur: 0.5, gain: 0.006, a: 0.002, pan: rnd(-0.9, 0.9), rev: 0.95, dly: 0.7 }, g); }
+    function chirp(t) { const pan = rnd(-0.6, 0.6); for (let k = 0; k < 3; k++) SA.tone({ at: t - c.currentTime + k * 0.09, f: 1800 + k * 340, to: 2400 + k * 300, dur: 0.06, gain: 0.005, a: 0.002, type: 'sine', pan, rev: 0.7 }, g); }
+    function breath(t) { SA.noise({ at: t - c.currentTime, f: rnd(500, 900), to: rnd(1800, 2600), q: 1.6, dur: rnd(3, 5), gain: 0.012, swell: true, pan: rnd(-0.6, 0.6), rev: 0.8 }, g); }
+    let step = 0, next = c.currentTime + 0.25, stopped = false, timer = 0, lastChirp = 0;
+    function play(s, t) { // s counts eighth notes; 8 per bar
+      const bar = Math.floor(s / 8), e8 = s % 8, cyc = bar % 16, ch = CH[Math.floor(cyc / 4)], intro = bar < 4;
+      if (e8 === 0 && cyc % 4 === 0) { pad(t, ch.pad, BEAT * 16); }
+      if (e8 === 0 && !intro && cyc % 2 === 0) root(t, ch.root, BEAT * 7.6);
+      pluck(t, ch.arp[ARP[e8]] + (e8 >= 4 && bar % 4 === 3 ? 12 : 0), intro ? 0.006 + bar * 0.0015 : 0.011, Math.sin(s * 0.7) * 0.45);
+      if (e8 === 0 && !intro && (cyc === 4 || cyc === 12) && Math.floor(bar / 16) % 2 === 0) MOT[cyc === 4 ? 0 : 1].forEach(([m, st, len], k) => bell(t + st * S8, m, len, 0.022, k % 2 ? 0.2 : -0.2));
+      if (e8 === 4 && Math.random() < 0.18) ping(t + rnd(0, 0.4));
+      if (e8 === 2 && cyc % 2 === 1 && Math.random() < 0.5) breath(t);
+      if (e8 === 6 && t - lastChirp > 14 && Math.random() < 0.25) { lastChirp = t; chirp(t); }
+    }
+    function pump() { if (stopped) return; const now = c.currentTime; if (document.hidden) { next = now + 0.1; return; } if (next < now - 0.05) next = now + 0.06; while (next < now + 0.35) { try { play(step, next); } catch (e) { console.warn(e); } step++; next += S8; } }
+    timer = setInterval(pump, 50); pump();
+    const lift = (to, hold, back) => { const t = c.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(to, t + 0.6); out.gain.setValueAtTime(to, t + hold); out.gain.linearRampToValueAtTime(0.62, t + hold + back);
+      tone.frequency.cancelScheduledValues(t); tone.frequency.setValueAtTime(tone.frequency.value, t); tone.frequency.linearRampToValueAtTime(5200, t + 0.8); tone.frequency.linearRampToValueAtTime(1800, t + hold + back); };
+    return {
+      stop(fade = 1.6) { stopped = true; clearInterval(timer); const t = c.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0.0001, t + fade); setTimeout(() => { try { live.forEach(o => o.stop()); } catch {} }, (fade + 0.5) * 1000); },
+      swell() { if (stopped) return; lift(1.05, 1.6, 2.4); const ch = CH[Math.floor((Math.floor(step / 8) % 16) / 4)], t = c.currentTime + 0.05; ch.arp.concat(ch.arp.slice(0, 3).map(m => m + 12)).forEach((m, i) => bell(t + i * 0.11, m, 2, 0.016, (i % 2 ? 0.35 : -0.35))); },
+      flourish() { if (stopped) return; lift(1.15, 3, 3); const t = c.currentTime + 0.05, run = [64, 66, 68, 70, 71, 73, 75, 76, 78, 80, 82, 83, 85, 87, 88];
+        run.forEach((m, i) => pluck(t + i * 0.085, m, 0.016, (i / run.length - 0.5) * 1.2)); pad(t + 1.2, [40, 52, 56, 59, 63, 66, 70], BEAT * 8); [76, 80, 83, 87, 88].forEach((m, i) => bell(t + 1.3 + i * 0.06, m, 6, 0.02, (i - 2) * 0.25)); },
+      get step() { return step; }
+    };
+  }
+
   const ZONES = {
     hub(g) { return hubTheme(g); },
     watch(g) { return watchTheme(g); },
+    fc(g) { return fcTheme(g); },
     vault(g) { // the archive: deep ventilation, a steel room breathing, the odd drip and relay click far away
       const b = bed(g, 0.4);
       const lp = b.filter('lowpass', 260, 0.9); b.lfo(lp.frequency, 0.03, 60);
@@ -258,6 +321,9 @@
     if (document.querySelector('.pg-gate:not(.pg-opening)') || document.querySelector('.ixl:not(.ixl-out)') || document.querySelector('.ax-boot:not(.ax-leave)')) return 'loader';
     if (streamShell && !streamShell.hidden) return 'stream';
     if (atlasShell && !atlasShell.hidden) return 'atlas';
+    const H = document.documentElement;
+    if (H.classList.contains('fc-open')) return 'fc';      // the theme rises under the arrival chime (crossfade)
+    if (H.classList.contains('fc-beaming')) return 'beam'; // the hub fades out under the beam-up's own sound
     if (document.body.classList.contains('vault-open')) { const v = document.getElementById('vault-shell'); if (v && !v.hidden) return 'vault'; }
     if (document.body.classList.contains('lw-open')) { const lw = document.getElementById('lw-shell'); if (lw && !lw.hidden) return 'watch'; }
     return 'hub';
@@ -267,13 +333,14 @@
     const prev = Z.name; Z.name = z;
     if (Z.bed) { Z.bed.stop(1.4); const g = Z.g; setTimeout(() => g.kill(0.5), 2500); Z.bed = null; Z.g = null; }
     if (!live()) return;
-    if (z === 'hub' && (prev === 'stream' || prev === 'atlas' || prev === 'watch' || prev === 'vault')) SA.ui('home');
+    if (z === 'hub' && (prev === 'stream' || prev === 'atlas' || prev === 'watch' || prev === 'vault' || prev === 'fc')) SA.ui('home');
     if (ZONES[z]) { Z.g = SA.group(); Z.bed = ZONES[z](Z.g); }
     if (z !== 'stream') Scene.stop();
   }
   const zoneObs = new MutationObserver(() => setZone());
   [streamShell, atlasShell].forEach(el => el && zoneObs.observe(el, { attributes: true, attributeFilter: ['hidden'], childList: true }));
   zoneObs.observe(document.body, { childList: true, attributes: true, attributeFilter: ['class'] });
+  zoneObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); // First Contact / beam-up live on <html>
   document.addEventListener('animationstart', e => { if (e.target.classList && (e.target.classList.contains('ax-leave'))) setZone(); }, true);
   setInterval(() => { if (SA.ctx) setZone(); }, 1500); // safety net for class-only changes (loader ending)
 
@@ -565,4 +632,5 @@
   })();
 
   SA.zone = setZone; SA.scene = Scene; SA._z = Z;
+  SA.fcEvent = name => { try { if (Z.name === 'fc' && Z.bed && Z.bed[name]) Z.bed[name](); } catch {} }; // chapter swell / promotion flourish
 })();

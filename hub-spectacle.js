@@ -360,12 +360,16 @@
 
   /* ---------------------------------------------------------------- VISIBILITY: pause off-screen, release GPU when covered */
   let onScreen = true;
-  const covered = () => document.body.classList.contains('stream-active') || document.body.classList.contains('lw-open') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden) || !!document.querySelector('.ax-boot:not(.ax-leave)');
+  const H5 = document.documentElement;
+  // CLEAN SIGNAL: every full-screen deck counts as covering the hub, so its WebGL never renders unseen under them
+  const covered = () => H5.classList.contains('fc-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('hk-lock') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || !!document.querySelector('.wx:not([hidden])') || document.body.classList.contains('stream-active') || document.body.classList.contains('lw-open') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden) || !!document.querySelector('.ax-boot:not(.ax-leave)');
   const wanted = () => !document.hidden && onScreen && !covered();
   function sync() { if (covered()) { if (alive) dispose(); return; } if (wanted()) start(); else stop(); }
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; sync(); }, { threshold: 0.02 }).observe(card);
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(H5, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const atlasShell = document.getElementById('atlas-shell'); if (atlasShell) new MutationObserver(sync).observe(atlasShell, { attributes: true, attributeFilter: ['hidden'] });
   /* CLEAN SIGNAL fix (warped planet): the canvas is CSS-sized to the card, but its bitmap and the planet layout were only
      re-measured on window resize. The card grows after load (First Contact tile, Random Signal bar, daily strip, web fonts),
