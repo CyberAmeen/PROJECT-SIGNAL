@@ -44,7 +44,8 @@ html.fc-open,html.fc-open body{overflow:hidden}
 .fc-ghost:hover{background:rgba(255,255,255,.1)}
 .fc-tip{font-size:12.5px;color:var(--fc-dim);margin:10px 0 0}
 /* chapter frame */
-.fc-ch-h small{font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.22em;color:var(--fc-b2)}
+.fc-ch-h{display:block!important;padding:0!important;border:0!important;gap:0}
+.fc-ch-h small{display:block;font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.22em;color:var(--fc-b2)}
 .fc-ch-h h2{margin:6px 0 14px;font:700 clamp(24px,6.4vw,34px)/1.15 Oxanium,ui-sans-serif;letter-spacing:.01em}
 .fc-src{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .fc-srcl{display:inline-flex;align-items:center;font:600 11.5px/1.3 ui-sans-serif,system-ui;color:var(--fc-b2);background:rgba(92,180,255,.08);border:1px solid rgba(92,180,255,.22);border-radius:8px;padding:5px 9px;text-decoration:none;cursor:pointer}

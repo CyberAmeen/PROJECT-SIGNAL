@@ -191,7 +191,8 @@
   /* ---------------------------------------------------------------- LAYOUT */
   let layout = null;
   function resize() {
-    const r = card.getBoundingClientRect(); cssW = Math.max(1, Math.round(r.width)); cssH = Math.max(1, Math.round(r.height));
+    // layout size of the padding box the canvas fills (inset:0): unaffected by entrance transforms, unlike getBoundingClientRect
+    cssW = Math.max(1, card.clientWidth || Math.round(card.getBoundingClientRect().width)); cssH = Math.max(1, card.clientHeight || Math.round(card.getBoundingClientRect().height));
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     S = Math.min(dpr * quality, Math.sqrt(1.7e6 / (cssW * cssH)));
     if (canvas) { canvas.width = Math.round(cssW * S); canvas.height = Math.round(cssH * S); }
@@ -325,9 +326,10 @@
   const ease = t => 1 - Math.pow(1 - t, 3);
 
   /* ---------------------------------------------------------------- RENDER LOOP */
-  let running = false, last = 0, frames = [], tierChecked = 0;
+  let running = false, last = 0, frames = [], tierChecked = 0, needSize = true, sizeTick = 0;
   function frame(now) {
     if (!running) return; raf = requestAnimationFrame(frame);
+    if (needSize || ((++sizeTick & 15) === 0 && (card.clientWidth !== cssW || card.clientHeight !== cssH))) { needSize = false; resize(); } // CLEAN SIGNAL: always draw at the card's current size, never a stretched old bitmap
     const rm = reduced();
     if (rm && now - last < 66) return; // ~15fps is plenty for a near-still scene
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
@@ -353,7 +355,7 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (shipBox) shipBox.style.translate = `${(-par.x * 22).toFixed(1)}px ${(-par.y * 14).toFixed(1)}px`;
   }
-  function start() { if (running) return; if (!alive && !init()) return; running = true; last = 0; frames = []; tierChecked = performance.now(); raf = requestAnimationFrame(frame); scheduleEvent(true); }
+  function start() { if (running) return; if (!alive && !init()) return; needSize = true; running = true; last = 0; frames = []; tierChecked = performance.now(); raf = requestAnimationFrame(frame); scheduleEvent(true); }
   function stop() { running = false; cancelAnimationFrame(raf); clearTimeout(evTimer); }
 
   /* ---------------------------------------------------------------- VISIBILITY: pause off-screen, release GPU when covered */
@@ -365,7 +367,18 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; sync(); }, { threshold: 0.02 }).observe(card);
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   const atlasShell = document.getElementById('atlas-shell'); if (atlasShell) new MutationObserver(sync).observe(atlasShell, { attributes: true, attributeFilter: ['hidden'] });
-  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (alive) resize(); }, 120); }, { passive: true });
+  /* CLEAN SIGNAL fix (warped planet): the canvas is CSS-sized to the card, but its bitmap and the planet layout were only
+     re-measured on window resize. The card grows after load (First Contact tile, Random Signal bar, daily strip, web fonts),
+     iOS toolbars change the viewport and bfcache restores keep stale sizes, so an old bitmap was stretched into a tall oval.
+     Now any change to the card's box, the visual viewport, orientation, pixel ratio or a page restore re-measures before the next frame. */
+  // resize AND redraw before the browser paints (ResizeObserver runs after layout, before paint): no stretched frame is ever shown
+  const remeasure = () => { if (!alive) { needSize = true; return; } resize(); needSize = false; if (running) { cancelAnimationFrame(raf); last = 0; frame(performance.now()); } };
+  if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(card);
+  window.addEventListener('resize', remeasure, { passive: true });
+  window.addEventListener('orientationchange', () => { remeasure(); setTimeout(remeasure, 350); }, { passive: true });
+  if (window.visualViewport) visualViewport.addEventListener('resize', remeasure, { passive: true });
+  window.addEventListener('pageshow', e => { remeasure(); if (e.persisted) { if (alive) { dispose(); } sync(); } });
+  (function watchDpr() { try { const mq = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`); mq.addEventListener('change', () => { remeasure(); watchDpr(); }, { once: true }); } catch {} })();
   RM.addEventListener && RM.addEventListener('change', () => { if (alive) { dispose(); sync(); } });
 
   /* portal buttons: a soft light ripple from the exact press point */
