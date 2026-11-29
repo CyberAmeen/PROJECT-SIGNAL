@@ -387,3 +387,7 @@ DOCS.insert(0, dict(id='twining-1947', drawer='usaf', t='The Twining memo — "A
        dict(p=1, s='The lack of physical evidence in the shape of crash', e='existence of these objects', n='The same memo says there was no physical evidence — no crash-recovered exhibits — to prove the objects existed.'),
        dict(p=2, s='issue a directive assigning a priority', e='Code Name', n='The recommendation that created Project Sign: a priority, classified study with a code name.')],
    links=[dict(k='lw', id='arnold', label='Kenneth Arnold, June 1947'), dict(k='doc', id='sign-1949', label='Project Sign report, 1949')]))
+
+# OPERATION BEEF UP additions
+from spec2 import DOCS2 as _D2, SRC2 as _S2
+DOCS += _D2; SRC.update(_S2)

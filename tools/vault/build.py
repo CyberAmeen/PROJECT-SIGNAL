@@ -22,8 +22,10 @@ def commons_page(d):
   return None
 DEC = json.loads(re.search(r'window.PSDecryptData=(\{.*\});', open(P + '/decrypt-data.js').read()).group(1))
 only = sys.argv[1:]
+OLD = {x['id']: x for x in json.load(open('vault-built.json'))} if os.path.exists('vault-built.json') else {}
 data = []
 for d in spec.DOCS:
+  if only and d['id'] not in only and d['id'] in OLD: data.append(OLD[d['id']]); continue
   o = {k: d[k] for k in ['id', 'drawer', 't', 'year', 'written', 'agency', 'cls', 'decl', 'route', 'short', 'summary', 'why', 'status', 'tags'] if k in d}
   for k in ['links', 'red', 'noScan', 'place']:
     if d.get(k): o[k] = d[k]
