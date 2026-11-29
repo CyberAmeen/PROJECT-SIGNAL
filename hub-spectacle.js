@@ -362,7 +362,7 @@
   let onScreen = true;
   const H5 = document.documentElement;
   // CLEAN SIGNAL: every full-screen deck counts as covering the hub, so its WebGL never renders unseen under them
-  const covered = () => H5.classList.contains('fc-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('hk-lock') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || !!document.querySelector('.wx:not([hidden])') || document.body.classList.contains('stream-active') || document.body.classList.contains('lw-open') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden) || !!document.querySelector('.ax-boot:not(.ax-leave)');
+  const covered = () => H5.classList.contains('fc-open') || H5.classList.contains('oe-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('hk-lock') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || !!document.querySelector('.wx:not([hidden])') || document.body.classList.contains('stream-active') || document.body.classList.contains('lw-open') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden) || !!document.querySelector('.ax-boot:not(.ax-leave)');
   const wanted = () => !document.hidden && onScreen && !covered();
   function sync() { if (covered()) { if (alive) dispose(); return; } if (wanted()) start(); else stop(); }
   document.addEventListener('visibilitychange', sync);
