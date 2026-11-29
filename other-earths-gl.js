@@ -164,20 +164,36 @@
       vec3 sky=mix(hor,zen,pow(max(up,0.),.55));
       float fs=pow(max(0.,dot(rd,sd)),6.);vec3 warm=mix(SC,vec3(1.,.55,.3),.45);sky+=mix(warm,ATC,.45)*fs*(.03+dusk*.3)*(1.-smoothstep(.15,.6,up)*.6)+warm*pow(max(0.,dot(rd,sd)),60.)*.3;
       sky=max(mix(vec3(dot(sky,vec3(.3,.5,.2))),sky,1.45),0.);
-      col=sky+(stars(rd)+bgs(rd)*1.6)*(1.-day*.96);
+      col=sky+(stars(rd)+bgs(rd)*(2.6-AURA))*(1.-day*.96);
       if(AURA>0.){float lon=atan(rd.z,rd.x);float cur=pow(n3(vec3(lon*5.,T*.16,0.)),2.)*(.5+.5*n3(vec3(lon*40.,T*.5,1.)));float h2=smoothstep(.06,.25,up)*smoothstep(.75,.3,up)*(.6+.4*sin(lon*3.+T*.1));
-        col+=AUR*cur*h2*AURA*(1.+FLARE*4.)*(1.-day*.9)*.9;}
+        col+=AUR*cur*h2*AURA*AURA*(1.+FLARE*4.)*(1.-day*.9)*.8;}
       col+=starDisc(rd,sd,SANG)*mix(.6,1.,day);
       if(ALPHA.z>0.){vec3 ad=normalize(vec3(.6,.35,-.72));col+=vec3(1.,.95,.85)*smoothstep(.004,.0,acos(clamp(dot(rd,ad),-1.,1.)))*ALPHA.z*(1.-day*.6);}
       for(int i=0;i<7;i++){if(i>=NSIB)break;vec3 dd=normalize(SIB[i].xyz);float a=acos(clamp(dot(rd,dd),-1.,1.));float r=max(SIB[i].w*1.2*(FEAT==4?3.:1.),.004);col+=SIBC*.25*exp(-a/(r*.9))*(1.-day*.5);
         if(a<r){float k=smoothstep(r,r*.95,a);vec3 pn=normalize(rd-dd*cos(a))*a/r;vec3 nn=normalize(-dd+pn*.95);float lit=max(0.,dot(nn,sd));vec3 sc=mix(mix(SIBC,ATC,.35),vec3(.8,.7,.6),.3+.3*h3(vec3(float(i)*3.1)))*(.85+.3*n3(nn*7.+float(i)));col=mix(col,sc*(.16+lit*1.3)+NGT*.05,k*(1.-day*.15));}}
-      float az=atan(rd.x,rd.z);float ridge=(GSEA>.5?.004:.02+.06*fbm(vec3(az*2.,0.,7.),5)+.02*fbm(vec3(az*9.,1.,3.),3));
+      float az=atan(rd.x,rd.z);float daz=atan(sin(az-AZ),cos(az-AZ));
+      // per-world skyscape
+      if(up>0.){vec2 q=rd.xz/(up+.06);float cw=0.;
+        if(FEAT==2){float r=length(q);float an=atan(q.y,q.x);float sp=.5+.5*sin(2.*an+3.2*log(r+.05)-T*.08);cw=smoothstep(.45,.85,sp)*smoothstep(.15,1.2,r)*smoothstep(9.,2.,r)*(.6+.4*fbm(vec3(q*1.5,T*.02),4));}
+        else if(FEAT==10){float tw=.07+.2*pow(n3(vec3(az*2.6,3.,1.)),2.);cw=smoothstep(tw,tw-.03,up)*smoothstep(.0,.02,up)*(.55+.45*fbm(vec3(az*14.,up*30.,T*.03),4));
+          cw=max(cw,smoothstep(.55,.75,fbm(vec3(q.x*.5,q.y*3.,T*.01),4))*smoothstep(.25,.6,up));}
+        else if(FEAT==8||FEAT==3){cw=0.;}
+        else {cw=smoothstep(.62-CLOUD*.25,.82,fbm(vec3(q*.7+T*.01,2.),5))*smoothstep(.02,.25,up)*.85;}
+        vec3 cc=mix(CLC*(.08+.55*tod)*mix(SC,vec3(1.),.6),NGT*.12,1.-tod)+warm*pow(max(0.,dot(rd,sd)),4.)*.35*tod;
+        if(FEAT==2||FEAT==10){float bolt=step(.995,h3(vec3(floor(az*30.),floor(up*30.),floor(T*7.))))*(1.-day);cc+=GLW*bolt*1.5;}
+        col=mix(col,cc,cw);}
+      float ridge=GSEA>.5?.004:.02+.06*fbm(vec3(az*2.,0.,7.),5)+.02*fbm(vec3(az*9.,1.,3.),3);
+      if(FEAT==3)ridge=.05+.38*smoothstep(.18,.75,abs(daz))*(.75+.25*fbm(vec3(az*6.,0.,2.),4))+.03*fbm(vec3(az*40.,0.,5.),3); // canyon walls, open toward the star
+      if(FEAT==8)ridge=.012+.03*fbm(vec3(az*1.5,0.,4.),3);   // low dunes around a salt flat
+      if(FEAT==6||FEAT==1&&GSEA<.5)ridge=.015+.05*pow(fbm(vec3(az*7.,0.,9.),4),2.)*2.;   // jagged pressure ridges
       float g=smoothstep(ridge+.003,ridge-.003,up);
       vec3 gc;
       if(GSEA>.5){ // sea to the horizon with a glitter path toward the star
         vec2 w=rd.xz/max(.015,-rd.y);vec3 wn=normalize(vec3((n3(vec3(w*3.,T*.4))-.5)*.25,1.,(n3(vec3(w*3.+5.,T*.4))-.5)*.25));
         vec3 rr=reflect(rd,wn);float fr=.03+.97*pow(1.-max(0.,-rd.y),5.);vec3 refl=mix(hor,zen,pow(max(rr.y,0.),.55));
         float glit=pow(max(0.,dot(rr,sd)),220.)*14.+pow(max(0.,dot(rr,sd)),24.)*.35;gc=mix(mix(OCD,OCS,.35)*li*(.08+.3*tod),refl,fr*.85)+warm*glit*(.3+tod);
+        if(FEAT==1){float floe=smoothstep(.62,.66,fbm(vec3(w*.35,1.),4))*smoothstep(-.005,-.08,rd.y);gc=mix(gc,ICE*(li*(.06+.35*tod)+NGT*.2),floe);}
+        if(FEAT==4){float reef=smoothstep(.6,.64,fbm(vec3(w*.25,4.),4))*smoothstep(-.01,-.15,rd.y);gc=mix(gc,mix(OCS,LNH,.5)*li*(.1+.4*tod),reef*.6);}
         float shore=smoothstep(-.02,-.006,rd.y)*(1.-day);gc+=GLW*GLOWA*shore*(.6+.4*sin(az*40.+T*2.))*.5;
       } else {
         float fl=fbm(vec3(rd.xz/max(.02,-rd.y)*1.4,2.),4);float near=smoothstep(-.02,-.3,rd.y);fl=mix(.5,fl,near);
@@ -185,8 +201,18 @@
         float em=0.;if(GICE>.5&&FEAT==5){float k=crack(vec3(rd.xz/max(.02,-rd.y)*2.,1.));em=smoothstep(.06,.0,k)*near;base=mix(base,GLW,em*.5);}
         if(GICE>.5&&FEAT==6)base=mix(base,OCS*.6,smoothstep(.95,.99,fbm(vec3(rd.xz/max(.02,-rd.y)*2.,4.),3))*near*.4);
         float spk=GICE>.5?step(.992,h3(floor(vec3(rd.xz/max(.02,-rd.y)*60.,1.))))*near*2.:0.;
-        gc=base*(li*(.04+.3*tod)+NGT*.15*(1.-tod))+warm*spk*(.2+day)+GLW*em*.18;
+        if(FEAT==8){float flat_=smoothstep(-.02,-.04,rd.y);vec3 rr=reflect(rd,vec3(0.,1.,0.));vec3 refl=mix(hor,zen,pow(max(rr.y,0.),.55));float lake=smoothstep(.56,.6,fbm(vec3(rd.xz/max(.02,-rd.y)*.4,6.),4));
+          base=mix(base,vec3(1.,.95,.96),flat_*.85);gc=base*(li*(.04+.3*tod)+NGT*.15*(1.-tod));gc=mix(gc,refl*1.1,flat_*.45);gc=mix(gc,mix(OCS*li*(.1+.4*tod),refl,.35)+GLW*GLOWA*(1.-tod)*.25,lake*flat_);}
+        else gc=base*(li*(.04+.3*tod)+NGT*.15*(1.-tod))+warm*spk*(.2+day)+GLW*em*.18;
+        if(FEAT==3){float glow=smoothstep(.985,1.,fbm(vec3(rd.xz/max(.02,-rd.y)*1.2,8.),4)+.35)*(1.-tod);gc+=GLW*glow*.6;}
         gc=mix(gc,hor*.8,exp(-max(0.,-rd.y)*14.)*.55);}
+      if(FEAT==7||FEAT==9||FEAT==4||FEAT==5){float sh;vec3 scol;
+        if(FEAT==7){sh=.012+.05*pow(n3(vec3(az*60.,0.,1.)),3.)+.03*pow(n3(vec3(az*13.,0.,2.)),2.)+.02*step(.7,n3(vec3(az*140.,0.,3.)));scol=VEG*.6;}
+        else if(FEAT==9){float fr=pow(max(0.,sin(az*23.+n3(vec3(az*5.,0.,1.))*6.)),8.)*.16+pow(max(0.,sin(az*41.+2.)),12.)*.08;sh=.008+fr*smoothstep(.3,.9,n3(vec3(az*2.,0.,4.)));scol=VEG*.9;}
+        else if(FEAT==4){sh=.004+.03*smoothstep(.62,.78,n3(vec3(az*4.,0.,5.)))*(.6+.4*n3(vec3(az*30.,0.,1.)));scol=mix(LND,LNH,.4);}
+        else {sh=.004+.035*smoothstep(.65,.8,n3(vec3(az*3.,0.,7.)));scol=ICE*.8;}
+        float m=smoothstep(sh+.002,sh-.002,up)*step(-.002,up);vec3 lit=scol*(li*(.03+.35*tod*max(0.,dot(normalize(vec3(rd.x,0.,rd.z)),-normalize(vec3(sd.x,0.,sd.z)))*.5+.5))+NGT*.1*(1.-tod));
+        lit+=warm*exp(-abs(up-sh)*300.)*.25*tod;col=mix(mix(col,gc,g),lit,m);g=0.;}
       float rim=exp(-abs(up-ridge)*240.)*day*.3;col=mix(col,gc,g)+SC*rim*smoothstep(.0,.5,dot(normalize(vec3(rd.x,0.,rd.z)),normalize(vec3(sd.x,0.,sd.z))));
     }
     col=grade(col);

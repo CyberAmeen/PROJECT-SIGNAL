@@ -38,6 +38,24 @@
   - night skies get aurora and the world's nebula;
   - TRAPPIST-1 e's siblings hang large.
 
+## Stand Here variety (follow-up, from your note)
+Each world's surface view now has its own scene: horizon silhouettes, sky clouds and ground details.
+
+| World | Stand Here scene |
+|---|---|
+| Proxima b | Violet ice ridges under a crimson sky; ice floes on the ruby sea when you stand under the star; strong flare aurora at night |
+| Teegarden b | The vortex's spiral arms sweeping overhead; a lime sea; lightning at night |
+| Wolf 1069 b | Amber canyon walls opening toward the star; glowing geothermal seams at night |
+| TRAPPIST-1 e | Turquoise sea, low coral islands and reefs, huge sibling planets; glowing shoreline at night |
+| TRAPPIST-1 f | Pearl ice field with luminous cracks and ice mounds |
+| LHS 1140 b | Jagged pressure ridges; the cobalt sea when you stand under the star |
+| TOI-700 d | A violet-black forest skyline over an emerald sea |
+| Kepler-1649 c | A mirror-white salt flat with cyan lakes among rose dunes; no clouds |
+| Kepler-186 f | Magenta frond silhouettes on a tangerine shore |
+| Kepler-442 b | Storm towers on the horizon and cloud bands overhead over a sapphire sea |
+
+At night, aurora-signature worlds keep strong curtains; the others are led by their own nebula.
+
 ## The ten worlds
 | World | Palette | Signature feature (artistic) | At night |
 |---|---|---|---|
