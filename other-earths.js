@@ -412,7 +412,7 @@
 
   /* ---------------------------------------------------------------- world + view */
   // frame the planet to ~40% of the stage's short side (radius), whatever the aspect ratio
-  const ORBIT = () => { const st = S && S.$stage, w = st ? st.clientWidth : innerWidth, h = st ? st.clientHeight : innerHeight * .64; const k = 0.62 * (w < h ? 0.37 : 0.4) * Math.min(w, h) / h; return { yaw: 0.05, pitch: 0.24, dist: 1 / Math.sin(Math.atan(k)) }; };
+  const ORBIT = () => { const st = S && S.$stage, w = st ? st.clientWidth : innerWidth, h = st ? st.clientHeight : innerHeight * .64; const k = 0.62 * (w < h ? 0.37 : 0.4) * Math.min(w, h) / h; const lk = S && window.OEGL.look(W[S.i].id); return { yaw: lk ? lk.VIEW : 0.05, pitch: 0.24, dist: 1 / Math.sin(Math.atan(k)) }; };
   function applyWorld() {
     const w = W[S.i]; if (!S.gl) return;
     S.gl.setWorld(w, S.scen[w.id]);
