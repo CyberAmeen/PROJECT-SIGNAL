@@ -21,7 +21,7 @@ self.addEventListener('install', event => {
     const html = await res.clone().text();
     await cache.put(HTML, res);
     const urls = new Set(EXTRA);
-    for (const m of html.matchAll(/\b(?:src|href)="([^"#]+)"/g)) { const u = m[1]; if (!/^(?:[a-z]+:|\/\/)/i.test(u) && !/apple-touch-startup|splash\//.test(u)) urls.add(u.replace(/&amp;/g, '&')); }
+    for (const m of html.matchAll(/\b(?:src|href)="([^"#]+)"/g)) { const u = m[1]; if (!/^(?:[a-z]+:|\/\/)/i.test(u) && !/apple-touch-startup|splash\//.test(u) && !/\$\{|['+]/.test(u)) urls.add(u.replace(/&amp;/g, '&')); }
     const stamp = (html.match(/intel-signal\.js\?v=([^"&]+)/) || [])[1]; // the scene pack loads lazily with this stamp
     if (stamp) { urls.add('intel-scenes-x.js?v=' + stamp); urls.add('intel-scenes-x.css?v=' + stamp); }
     const lw = (html.match(/long-watch-boot\.js\?v=([^"&]+)/) || [])[1]; // THE LONG WATCH loads lazily with the boot stamp
