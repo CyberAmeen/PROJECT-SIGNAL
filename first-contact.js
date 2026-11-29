@@ -330,7 +330,8 @@
   function launches() {
     const f = fc(), ch = f.ch || {}, v = f.vote;
     const L = [['atlas', 'Start with the Atlas', 'Every case on a living map — 150+ encounters on every continent.', 'map'], ['vault', 'Open the Vault', 'The original government documents, highlighted and explained.', 'archive'], ['watch', 'Take the Long Watch', 'Ten thousand years of people looking up.', 'clock']];
-    const w = { atlas: 0, vault: 0, watch: 0 };
+    L.push(['oe', 'Voyage to Other Earths', 'Ten real worlds in their stars\u2019 habitable zones, in live 3D.', 'globe']);
+    const w = { atlas: 0, vault: 0, watch: 0, oe: -1 };
     if (v === 'nothing' || v === 'mostly') w.vault += 2; if (v === 'unknown' || v === 'visited') w.atlas += 2; if (ch[2]) w.watch++; if (ch[5]) w.vault++; if (ch[4]) w.atlas++;
     return L.sort((a, b) => w[b[0]] - w[a[0]]);
   }
@@ -346,7 +347,7 @@
     tone(523, .2, .02); setTimeout(() => tone(659, .2, .02), 160); setTimeout(() => tone(784, .2, .02), 320); setTimeout(() => tone(1046, .6, .018), 480);
     if (!RM()) confetti(box.querySelector('canvas'));
     box.addEventListener('click', e => {
-      const l = e.target.closest('[data-launch]'); if (l) { const k = l.dataset.launch; close(); setTimeout(() => { if (k === 'atlas') document.getElementById('atlas-launch')?.click(); else if (k === 'vault') window.__vaultOpen && window.__vaultOpen(); else document.getElementById('lw-launch')?.click(); }, 320); return; }
+      const l = e.target.closest('[data-launch]'); if (l) { const k = l.dataset.launch; close(); setTimeout(() => { if (k === 'atlas') document.getElementById('atlas-launch')?.click(); else if (k === 'vault') window.__vaultOpen && window.__vaultOpen(); else if (k === 'oe') window.__oeOpen && window.__oeOpen(); else document.getElementById('lw-launch')?.click(); }, 320); return; }
       if (e.target.closest('[data-cer-close]')) { box.classList.remove('in'); setTimeout(() => box.remove(), 400); map(); }
     });
     progress();

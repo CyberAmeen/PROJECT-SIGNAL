@@ -287,6 +287,15 @@
     hub(g) { return hubTheme(g); },
     watch(g) { return watchTheme(g); },
     fc(g) { return fcTheme(g); },
+    oe(g) { // OTHER EARTHS — the space between stars: open fifths far below, a slowly breathing filter, glassy far-off harmonics, pulsar-like ticks
+      const b = bed(g, 0.36);
+      const lp = b.filter('lowpass', 380, 0.8); b.lfo(lp.frequency, 0.025, 160);
+      [[55, 'sine', 0.07, 0], [82.41, 'sine', 0.034, 0], [110, 'triangle', 0.015, 4], [164.81, 'sine', 0.01, -5]].forEach(([f, t, v, d]) => b.osc(f, t, v, lp, d));
+      const air = b.noise('bandpass', 900, 0.4, 0.016); b.lfo(air.fl.frequency, 0.04, 400);
+      b.every(9, 17, () => { const pan = rnd(-0.7, 0.7); [659.25, 987.77, 1318.5].forEach((f, i) => T({ at: i * 0.2, f, dur: 3.2, gain: 0.008, a: 0.01, pan, rev: 0.9, dly: 0.4 }, g)); });
+      b.every(13, 24, () => { const pan = rnd(-0.8, 0.8); for (let k = 0; k < 4; k++) T({ at: k * 0.71, f: 1760, dur: 0.05, gain: 0.005, a: 0.001, pan, rev: 0.6 }, g); });
+      return b;
+    },
     vault(g) { // the archive: deep ventilation, a steel room breathing, the odd drip and relay click far away
       const b = bed(g, 0.4);
       const lp = b.filter('lowpass', 260, 0.9); b.lfo(lp.frequency, 0.03, 60);
@@ -322,6 +331,7 @@
     if (streamShell && !streamShell.hidden) return 'stream';
     if (atlasShell && !atlasShell.hidden) return 'atlas';
     const H = document.documentElement;
+    if (H.classList.contains('oe-open')) return 'oe';      // OTHER EARTHS: deep-space bed (only when site audio is on)
     if (H.classList.contains('fc-open')) return 'fc';      // the theme rises under the arrival chime (crossfade)
     if (H.classList.contains('fc-beaming')) return 'beam'; // the hub fades out under the beam-up's own sound
     if (document.body.classList.contains('vault-open')) { const v = document.getElementById('vault-shell'); if (v && !v.hidden) return 'vault'; }
@@ -333,7 +343,7 @@
     const prev = Z.name; Z.name = z;
     if (Z.bed) { Z.bed.stop(1.4); const g = Z.g; setTimeout(() => g.kill(0.5), 2500); Z.bed = null; Z.g = null; }
     if (!live()) return;
-    if (z === 'hub' && (prev === 'stream' || prev === 'atlas' || prev === 'watch' || prev === 'vault' || prev === 'fc')) SA.ui('home');
+    if (z === 'hub' && (prev === 'stream' || prev === 'atlas' || prev === 'watch' || prev === 'vault' || prev === 'fc' || prev === 'oe')) SA.ui('home');
     if (ZONES[z]) { Z.g = SA.group(); Z.bed = ZONES[z](Z.g); }
     if (z !== 'stream') Scene.stop();
   }
