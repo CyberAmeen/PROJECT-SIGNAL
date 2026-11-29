@@ -74,3 +74,14 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P4 FIRST CONTACT shipped. Next:
 - Real Commons hero for every new entry (WATCH2-SOURCES.md), Echo thumbnails rebuilt (101 targets), 16 globe ↔ Watch links, +4 Mirror Moments (10 total). All 8 eras already had dioramas.
 - Headless: 20/20 sheets open with loaded images, no console errors.
 - NEXT STEP: Vault +30 docs (tools/vault + runner), then Decrypt queue to 180, coverage ≥50%, deeper Echoes, P5.
+
+## QUEUE (user, 2026-11-28 15:54 PT) — after OPERATION BEEF UP → FIRST CONTACT finishes:
+1. MISSION "CLEAN SIGNAL + BEAM ME UP" (uploads/8cb8739c-attachment.txt): iPhone glitch fixes (warped hub scene, Vault tile escape, top-bar overflow, duplicate label, FC chapter header, sweep), FC beam-up entrance, FC generative theme music, living starfield in Cadet training.
+2. MISSION "OTHER EARTHS" (uploads/f75435d0-attachment.txt): 10-world 3D exoplanet deck, bottom full-width tile, entrance, surface view, dials, transit demo, overview map, compare, 3+ anomalies, two critic passes.
+Wake-ups must continue through both. Each gets its own design doc + checklist section here when started.
+
+## P3 · Vault +30 and Decrypt to 180 — DONE (PR pending)
+- Vault: 69 files (was 39): 7 CIA memos (1953–1977), 6 FBI/Air Force file parts, 2 Australian files, 1 AARO slide, 14 Blue Book case files incl. Boianai 1959 and the Phoenix 1947 photos. 21 new highlights (OCR-located). Disclosure Arc: 13 chapters (+1957–59, +1967), every new file placed. VAULT2-SOURCES.md.
+- Daily Decrypt: 180 days (was 93), appended without reordering; all 87 boxes OCR-validated; no document on consecutive days; every Vault file links its Decrypt days.
+- Headless: 30/30 new files open with scans; Decrypt days 98 and 182 (wrap) render; no console errors.
+- NEXT STEP: coverage log ≥50%, deeper Echoes, then P5 polish + Cadet walkthrough + final report. Then MISSION "CLEAN SIGNAL + BEAM ME UP", then "OTHER EARTHS".

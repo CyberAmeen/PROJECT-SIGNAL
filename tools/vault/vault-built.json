@@ -1,0 +1,4755 @@
+[
+{
+"id": "twining-1947",
+"drawer": "usaf",
+"t": "The Twining memo \u2014 \"AMC Opinion Concerning \u2018Flying Discs\u2019\"",
+"year": 1947,
+"written": "23 September 1947",
+"agency": "U.S. Army Air Forces \u2014 Air Materiel Command (Lt. Gen. Nathan F. Twining)",
+"cls": "SECRET (original marking)",
+"decl": "Declassified; held by the National Archives (RG 18, Records of the Army Air Forces)",
+"route": "Declassification / National Archives",
+"short": "The commander of Air Materiel Command tells Washington the flying discs are \"something real.\"",
+"summary": [
+"Asked by Army Air Forces intelligence for an opinion, Lt. Gen. Nathan Twining\u2019s Air Materiel Command replied on 23 September 1947.",
+"It said the phenomenon reported was something real and not visionary or fictitious, listed common features (metallic or light-reflecting surfaces, no trail, circular or elliptical shape, formation flight), and allowed that some incidents might be natural phenomena such as meteors.",
+"It noted the lack of physical evidence in the form of crash-recovered exhibits, raised the possibility that the objects were secret domestic or foreign aircraft, and recommended a priority, classified study with its own code name \u2014 which became Project Sign."
+],
+"why": "It is the founding document of official U.S. UFO investigation. Believers cite \"something real\"; skeptics point out the same memo says there were no crash-recovered exhibits.",
+"status": "record",
+"tags": [
+"official",
+"disc"
+],
+"links": [
+{
+"k": "lw",
+"id": "arnold",
+"label": "Kenneth Arnold, June 1947"
+},
+{
+"k": "doc",
+"id": "sign-1949",
+"label": "Project Sign report, 1949"
+}
+],
+"src": {
+"label": "National Archives (RG 18) \u2014 reprinted as Appendix R of the Condon Report (DTIC)",
+"url": "https://apps.dtic.mil/sti/pdfs/AD0680977.pdf"
+},
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/twining-1947/p0",
+"w": 1330,
+"h": 1239,
+"lq": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQBACdASoYABYAPu1kq06ppaQiKA1RMB2JZwDOOA3p/BsZtnXuBpy6FDaKNcHT8AD+6qk6dCZqttTikPlnGX6sm1j7soCbTMSXtD+/Mnru2BFgqGsJ2hUqC1VHB+ngYHQPf17H3XhVAAAA"
+},
+{
+"f": "vault/twining-1947/p1",
+"w": 1193,
+"h": 1754,
+"lq": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwBQCdASoYACMAPu1qrE8ppiQiKrgMATAdiWcAzjgQmVX/RFXHSQXupY0A8xLOllsv89oUPAAA/u7IPrU6atgBvo4GWYawbIq9C17/q5P0gAATigQqxV6SO4epoefTDFkvgBsl4paJYUgbBKK5rptKC3MmWX5S35o9GlCQWQTkdJHM2F44AAAA"
+},
+{
+"f": "vault/twining-1947/p2",
+"w": 1238,
+"h": 1469,
+"lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwBACdASoYABwAPu1qrE+ppiQiMBgIATAdiWcAACl5PC0bMeTe0LVSKQ3cjm+AAP7v15Lz1ArzgUWMMg0//HuaB5P0HxchV6E7VJRFORW+ca2y5x3SpDbnn9D2DRabIygVSYRz4NqwNsOzD0VVqyjFqF0AAA=="
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1446,
+0.8384,
+0.8644,
+0.8904
+],
+"n": "The famous line: AMC\u2019s opinion that the reports describe something real.",
+"raw": "a. \u2018The phenomenon revorted is something real and not or fictitious. :"
+},
+{
+"p": 1,
+"b": [
+0.2016,
+0.9357,
+0.915,
+0.9947
+],
+"n": "The same memo says there was no physical evidence \u2014 no crash-recovered exhibits \u2014 to prove the objects existed.",
+"raw": "(2) The lack of physical evidence in the shape of crash recovered exhibits which would undeniably prove the existence of these objects."
+},
+{
+"p": 2,
+"b": [
+0.0251,
+0.1305,
+0.9967,
+0.197
+],
+"n": "The recommendation that created Project Sign: a priority, classified study with a code name.",
+"raw": "ae Headquarters, Army Air Forces issue a directive assigning a priority, security classification and Code Name for a detailed study of"
+}
+]
+},
+{
+"id": "sign-1949",
+"drawer": "usaf",
+"t": "Project Sign: Unidentified Aerial Objects",
+"year": 1949,
+"written": "February 1949",
+"agency": "U.S. Air Force \u2014 Air Materiel Command",
+"cls": "SECRET (original marking)",
+"decl": "Declassified; released with the Project Blue Book records",
+"route": "Declassification / National Archives",
+"short": "The Air Force\u2019s first formal study of \"flying saucer\" reports, written at Wright Field.",
+"summary": [
+"Project Sign was the Air Force\u2019s first project to study reports of unidentified aerial objects. This technical report summarises its work through early 1949.",
+"It reviewed several hundred reports, sorted them into categories, and said most could be explained as balloons, aircraft, astronomical objects or misperception, with a residue it could not identify.",
+"Its conclusions were cautious: it said there was not yet enough evidence to prove or disprove that the objects were real aircraft of unknown design, and it recommended that collection continue."
+],
+"why": "Sign set the pattern every later programme followed: collect reports, explain most, and admit an unexplained residue. Its successor, Grudge, took a far more dismissive tone.",
+"status": "record",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "lw",
+"id": "arnold",
+"label": "Kenneth Arnold, June 1947 \u2014 the sighting that started it"
+}
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Sign_report.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/sign-1949/p0",
+"w": 1667,
+"h": 2428,
+"lq": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwBQCdASoYACMAPu1mqk4ppaOiKqwBMB2JaQAAQXF0gGDmUfFhRJzgtCQWNEdpIugp3WBf71BjhgD+62C1ywbDb0yB1LPGLXqAfeK/BGWuPCIZW/8DkyZL6n+8UR5QYk1smlcosOQBNzJ0DhqY4aGMxg/PIlaW4bGXFeF6Atgg6YdyQeDJURft6215yiOovZ0gAAAA",
+"n": 1
+},
+{
+"f": "vault/sign-1949/p1",
+"w": 1667,
+"h": 2405,
+"lq": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwBQCdASoYACMAPu1sqVAppiOiqrgMATAdiWkAAB7fiCqB3YcdhwxuBmpTe63UmclCI5EO4f4AAAD+63NuncgUVSD/6i5UShN5cI/uxr/VUlVMjIyWrQlUvACvp/wnrgb1Axno3ODCIPZnXUxo3i3/ic6O8t2IgAAAAA==",
+"n": 4
+},
+{
+"f": "vault/sign-1949/p2",
+"w": 1667,
+"h": 2394,
+"lq": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBQCdASoYACIAPu1wsFKppiSipWmZMB2JaQAAHucrdUNFPp/NLO3ePiIpt7PWDvnxYFqrAAD+4m6cJCOvT6aIBIkR+ZJsE6EetxyW/kqHtC96TAcj46HFXS5Vbz39nJjtdQ4lyYYKAW8RaDN3vLrM3cLoh3wW2sKMoSvG7qYvfTuOzAAAAA==",
+"n": 9
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1027,
+0.378,
+0.8879,
+0.4648
+],
+"n": "Sign\u2019s bottom line: not enough evidence to confirm or disprove that the objects were real aircraft of unknown types.",
+"raw": "apecifio conclusions to be made. No definite evidence is yet available to confirm or aieprove the actual existence of uniden- a tified flying objects as new and unknown types of aircraft. A"
+},
+{
+"p": 2,
+"b": [
+0.1539,
+0.1303,
+0.8762,
+0.2046
+],
+"n": "Its recommendation: keep collecting at a minimum level until enough cases are solved to show no threat.",
+"raw": "mintmum level necessary to record, summarize, and \u00e9valuate the data received on future reports and-to complete the specialized investigations now in progress. When and if a sufficient number of incidents are solved to indicate that these sightings do not represent a threat .to the security of the natioh, the assignm\u00e9nt"
+}
+]
+},
+{
+"id": "pbsr1-1951",
+"drawer": "usaf",
+"t": "Status Report No. 1 (Grudge / Blue Book series)",
+"year": 1951,
+"written": "30 November 1951",
+"agency": "U.S. Air Force \u2014 Air Technical Intelligence Center",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "The first of the periodic status reports that became Project Blue Book\u2019s routine paperwork.",
+"summary": [
+"A periodic progress report from the Air Force\u2019s UFO investigation, written as Project Grudge was being reorganised into what became Project Blue Book.",
+"It walks through individual recent sightings in plain investigator language \u2014 times, headings, what witnesses saw \u2014 and notes where the investigation fell short.",
+"Several of its case write-ups end without an explanation."
+],
+"why": "Status reports show the day-to-day reality of the programme: busy, under-resourced, and honest in places about what it could not explain.",
+"status": "record",
+"tags": [
+"official",
+"military"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book,_BBA-PBSR1-300.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+1,
+10,
+16,
+40,
+46,
+74
+],
+"pages": [
+{
+"f": "vault/pbsr1-1951/p0",
+"w": 1600,
+"h": 2350,
+"lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBgCdASoYACMAPulep02pJSOiMBqtUSAdCWkAADzP9ys7Er1cxHs5ZstWSri4L9SqeOLcdWb7XpmrznAA/tfi45GfBahy9uj+zMJL41LpwkLDLHLLGb4oapdDJ5mGFr5i+O/RbU0w7OIyZ68TzZDHtLsdQ4eswSLG19WRyltISutP/poDE2NhVaB1TEAVLUvOPftUkued3kSirjAAAA==",
+"n": 2
+},
+{
+"f": "vault/pbsr1-1951/p1",
+"w": 1615,
+"h": 2359,
+"lq": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBgCdASoYACMAPu1oqk+ppaOiKqoBMB2JaQAAPx9ZY6I9Lg3+rqnL9fNQDGLaKprKbO3U67pTeoM2WQwAAP7YWGyiuBDfVYss8kHV/LioEQy7dBsRkNDbfqjbw+Tw+bURS0lbnWPzNu8ggExPZsoh1SbhKDVd2E1vtN9riZP8bvwazgkZ67pUvnARUPO3GEh0dLvxwUgAAAAA",
+"n": 14
+},
+{
+"f": "vault/pbsr1-1951/p2",
+"w": 1613,
+"h": 2350,
+"lq": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBQCdASoYACMAPu1urlIppiQipWsxMB2JaQAOh7wABJuexoZykX0tD5q5QwjuPVprTbCWAAD+4ier0WtDT6agRQ8ca42r4USmiOvwJ0DShSO+etrQj6auSA+lQpZnIJ9lPBav9xAA+3/5U8I6hfaFPEGeqABoV/pYtDO5yZrKhLiVmAjLoOEcRVcHgAAA",
+"n": 20
+},
+{
+"f": "vault/pbsr1-1951/p3",
+"w": 1630,
+"h": 2355,
+"lq": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBgCdASoYACMAPu1gq08ppSOiMBqoATAdiWkAAD8XlbhePDrWjRgNG14uXm9YR+xUdv/+TcFG+dYAAP7Kj2oQb4YBsXaLy5YwFVpFxqiIPKOat5SRhge60Vs8CAi8vrPVBaOE98Q/ReQiOZ2H65aJOv7+EJ/8HIaAGOQUisuLZxvOJPuoBMeWMcSHpvlE+cAAAA==",
+"n": 26
+}
+],
+"hl": [
+{
+"p": 3,
+"b": [
+0.1412,
+0.4304,
+0.842,
+0.4508
+],
+"n": "A typical Blue Book description: shape, colour and behaviour, recorded plainly.",
+"raw": "The object was round and silver in color but did not reflect the sunlight."
+}
+]
+},
+{
+"id": "pbsr8-1952",
+"drawer": "usaf",
+"t": "Project Blue Book Status Report No. 8",
+"year": 1952,
+"written": "31 December 1952",
+"agency": "U.S. Air Force \u2014 Air Technical Intelligence Center",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Blue Book at the end of its busiest year, 1952 \u2014 balloons, astronomers, radar and the \"flying saucer\" problem.",
+"summary": [
+"Written at the end of 1952, the year of the largest wave of reports Blue Book ever handled, including the July radar-visual sightings over Washington, D.C.",
+"It describes the programme\u2019s methods \u2014 tracking weather-balloon releases, consulting astronomers, and working with radar sites and the Ground Observer Corps \u2014 and analyses individual cases.",
+"It reports that astronomers interviewed were mostly neither hostile nor especially interested, and felt most reports could be explained as known objects."
+],
+"why": "The report is a snapshot of the Air Force trying to turn a public panic into a technical process \u2014 the step just before the CIA convened the Robertson Panel in January 1953.",
+"status": "record",
+"tags": [
+"official",
+"radar"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-056",
+"label": "Washington, D.C. radar-visual sightings, July 1952"
+},
+{
+"k": "lw",
+"id": "dc1952",
+"label": "The Washington \"invasion\", 1952"
+}
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book,_BBA-PBSR8-300.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+3,
+9,
+11,
+15,
+17,
+19,
+26,
+31,
+36,
+44,
+54,
+58,
+61,
+78
+],
+"pages": [
+{
+"f": "vault/pbsr8-1952/p0",
+"w": 1669,
+"h": 2390,
+"lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBQCdASoYACIAPu1krlEppSQiqrgKATAdiWkAAB/6fYc7bnD6hc23+NZKLHdxFyfUCznsQtFGAAD+bQNyVXtJGpxOlgBUm1Yx04NeEf8quJX3i3JFI3CNQXx6QCXpqBaZ9gX4dUHVPXHBwaete+ytac6pesS1MgzHETmRLcdI42xmFGa46y8hv4LyNSYAzQQCmYh+Re4jFvNg2fQgAAAA",
+"n": 2
+},
+{
+"f": "vault/pbsr8-1952/p1",
+"w": 1609,
+"h": 2371,
+"lq": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBQCdASoYACMAPu1oqk4ppiQiKqwBMB2JaQAAQVjI3HaiMQbxqO+NmHphgQh5oK/RAK9RNF/gAP7rXFvrsJr4CrcHPj1HMyERiBVvuZYeoHYovmvUxH5d1hVN57pPNmRfJ0hyEC0JAAbgQ7b3sNiZiHV0G3G1y5CQiVWdy6OW9oUClBgIXblAAAA=",
+"n": 6
+},
+{
+"f": "vault/pbsr8-1952/p2",
+"w": 1692,
+"h": 2398,
+"lq": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBQCdASoYACIAPu1kqk6ppaOiMBqoATAdiWkAAD8ihNgiGdimXIhgZLLGev3ph8TXtjV3NCygAP6b+lVZm6osjzdypWzDh4PFoSkLPGSinyiwhiCFxj2QzNnh4Dq2fuUp4Lm7PBApo/0pnzJyes8nR4jUeWWikV1H5utv50GOfZWs8BXUVgTsnEIGF6czBfEcqw4AAAA=",
+"n": 9
+},
+{
+"f": "vault/pbsr8-1952/p3",
+"w": 1646,
+"h": 2382,
+"lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBgCdASoYACMAPu1oqU2ppiQiMBqqqTAdiWkAAD8ZP4QpLPWaCgIuCqrXFKsuXu51TjR2/NnqZAAA/sqSgQd+UVZhE/turPZ0kF1/ZRyKH72LFwFcbwJUpfHR2ShJRhQya94CCtHNFiVIkyX+9ld7z+YmzNwCyp47Hn8O+VSsLyn3VhAIibqJAAAAAA==",
+"n": 10
+},
+{
+"f": "vault/pbsr8-1952/p4",
+"w": 1609,
+"h": 2361,
+"lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBQCdASoYACMAPu1srFCppiQiqrgKATAdiWkAAB9J/+Kb0MIWq3mYrelY38o1snBzFwaQAP7iYf9414UZDcGOaueqQop7+ltLdN1nKCKIg5xpmtsG0xSeX75tDfoqXsymoIPOvbX9by17eHEJH7mErFqKYOtd2lj2eEDw9AAAAA==",
+"n": 29
+}
+],
+"hl": [
+{
+"p": 2,
+"b": [
+0.1342,
+0.2397,
+0.8016,
+0.2718
+],
+"n": "What the astronomers Blue Book interviewed thought: most reports were misidentified known objects.",
+"raw": "they gave one the general feeling that all flying saucer reports could be explained as misrepresentations of well-known objects and. that there was"
+},
+{
+"p": 4,
+"b": [
+0.1272,
+0.2093,
+0.8902,
+0.2417
+],
+"n": "Four amateur astronomers report a diamond formation of oval objects.",
+"raw": "On the night of 13 May 1952 at 2233 EST, four amateur astronomers observed a diamond formation of four oval-shaped objects. The objects were observed"
+}
+]
+},
+{
+"id": "pbsr10-1953",
+"drawer": "usaf",
+"t": "Project Blue Book Status Report No. 10",
+"year": 1953,
+"written": "27 February 1953",
+"agency": "U.S. Air Force \u2014 Air Technical Intelligence Center",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Case-by-case incident write-ups from early 1953, many left unidentified.",
+"summary": [
+"A routine status report written weeks after the Robertson Panel met. Most of it is short incident descriptions in a fixed format.",
+"Entries record pilots chasing objects, radar contacts, and civilian reports, each with weather data and the investigator\u2019s assessment.",
+"Some are explained (balloons, aircraft, astronomical objects); others are recorded as unknown."
+],
+"why": "It shows exactly what a \"UFO case\" looked like inside the Air Force in 1953 \u2014 and how many were simply filed without an answer.",
+"status": "record",
+"tags": [
+"official",
+"military",
+"radar"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book,_BBA-PBSR10-300.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+2,
+4,
+6,
+22,
+27,
+29,
+43,
+45,
+49,
+60,
+66,
+82,
+90,
+93
+],
+"pages": [
+{
+"f": "vault/pbsr10-1953/p0",
+"w": 1684,
+"h": 2388,
+"lq": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoYACIAPu1qrVCppaQisBVYATAdiWkAAB/wi94LJ0K+2zF8EBvIljmsjI+/ueUYhAD+uDtMm/EwE3orhbMCst/TtzkCa/J1fP9YpO6fGNbekH7vsMnbJevALlB/CEM6zBPlgygphqHVw6hjsDLRfRcUocAgpzVy8fkbKZAAAAA=",
+"n": 2
+},
+{
+"f": "vault/pbsr10-1953/p1",
+"w": 1609,
+"h": 2359,
+"lq": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwBQCdASoYACMAPu1kqlCppSOiqrgMATAdiWkAAB+H4ap4F274UVg8e77bacGoGXd/k3BpdPgA/uJqrU8xIbTzQM7ljoGDT7bc4zQa60Eb61EKTDZyw6PUMS6IU883L8r1itYcpxFmJufq9NroUq+ZKmM9j4AA",
+"n": 20
+},
+{
+"f": "vault/pbsr10-1953/p2",
+"w": 1630,
+"h": 2373,
+"lq": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoYACMAPu1wsFKppiSipWmZMB2JaQAAH1fSwErIA81QFDYKiSWS3ZlB9AD+yoiBBZ8ffQLPbmFcwWPpmo5XGtNWe4e6DS1AzlhvPY9E7J6Tx65peRtLeh61yGlDJV8Lhsz/USEpoQtu6WOBN061zjiTX+x2XmkAAAA=",
+"n": 34
+},
+{
+"f": "vault/pbsr10-1953/p3",
+"w": 1686,
+"h": 2419,
+"lq": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBQCdASoYACIAPu1yrVKppqOipWsxMB2JaQAAH1fnZzTfIDx569NRIHg2MVrPtFlA2qlNgAD+1zy6UMB23WIkNgheeodgrrTrWUEKc8Pfa41ltgTKV3ydQ8uqyoFE5gfytALyNQDokRoCo6v4HiqHgE6q0WeCwws4P+MxYNXBlF2Cqt8AAA==",
+"n": 58
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1636,
+0.1677,
+0.8866,
+0.1881
+],
+"n": "A military pilot chases an object he could not identify.",
+"raw": "An Air National Guard pilot sighted an object consisting of two shiny globes"
+},
+{
+"p": 2,
+"b": [
+0.1758,
+0.1604,
+0.9077,
+0.1814
+],
+"n": "A civilian report filed as unidentified.",
+"raw": "One round, unidentified object of undetermined size, that emitted an intense"
+}
+]
+},
+{
+"id": "afr200-2-1962",
+"drawer": "usaf",
+"t": "AFR 200-2: Unidentified Flying Objects (UFO)",
+"year": 1962,
+"written": "20 July 1962",
+"agency": "U.S. Air Force",
+"cls": "",
+"decl": "Released under FOIA",
+"route": "FOIA release",
+"short": "The regulation that told every Air Force base how to report and investigate UFOs.",
+"summary": [
+"Air Force Regulation 200-2 set out how bases should handle UFO reports: who investigates, what to record, and where to send it.",
+"It lists the details a report must contain \u2014 shape, size, colour, speed, any trail or exhaust, and the observer\u2019s location \u2014 and asks investigators to check for weather balloons, aircraft, rockets and astronomical objects.",
+"It also governed what could be said to the public and the press."
+],
+"why": "It is the procedure behind every Blue Book file: when you read a case form, this is the checklist the officer was filling in.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Air_Force_Regulations_on_reporting_UFOs,_AFD-070703-004.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+33,
+35
+],
+"pages": [
+{
+"f": "vault/afr200-2-1962/p0",
+"w": 1296,
+"h": 1660,
+"lq": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQBACdASoYAB8APuFcqE2opSQiMAwBEBwJaQAAW+oDXm0d+lGVEq4xao7gCAAA/vN8DZ4kmfGtZMDNXpxtXlHWJaonYQmCy2/BH0gAAAA=",
+"n": 2
+},
+{
+"f": "vault/afr200-2-1962/p1",
+"w": 1299,
+"h": 1664,
+"lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQBACdASoYAB8APu1qsFCppaSiqAqpMB2JaQAAL6uMvb6blDf9oXm4gueivwAA/u/LBTXg6KCiYOZuML6PSsRpa8+G3GhNAGRv+n30coxBbRD9Wn6ToHhmFLmi2LqyMV7qK0mLlAAAAA==",
+"n": 4
+},
+{
+"f": "vault/afr200-2-1962/p2",
+"w": 1276,
+"h": 1643,
+"lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoYAB8APt1apU2opSOiN/qoARAbiWkAAHDtZ1LyNK21xQo87G2C2wAA/vBOFKvAjHP7LISyXpYUAFAMXYadZTbp20Y7GhZjgC2u15aFsjp6YQCu69kKkr+cPX9RKD4gY1PgwVzCLSAeSIUnVQAAAA==",
+"n": 6
+}
+],
+"hl": []
+},
+{
+"id": "bluebook-1966",
+"drawer": "usaf",
+"t": "Project Blue Book (Air Force fact sheet)",
+"year": 1966,
+"written": "1 February 1966",
+"agency": "U.S. Air Force",
+"cls": "",
+"decl": "Public information release",
+"route": "Official public release",
+"short": "The Air Force\u2019s public explanation of Blue Book \u2014 and its three standing conclusions.",
+"summary": [
+"A public fact sheet describing how Project Blue Book worked, where reports came from, and what most sightings turned out to be.",
+"It lists common explanations \u2014 aircraft, balloons, satellites, meteors, stars and planets \u2014 and gives yearly totals of reports.",
+"It states the Air Force\u2019s conclusions: no UFO had given any indication of threat to national security, there was no evidence of technology beyond present-day scientific knowledge, and no evidence that any sightings were extraterrestrial vehicles."
+],
+"why": "These three conclusions were repeated, almost word for word, for the rest of the programme and in the 1969 announcement that closed it.",
+"status": "explained",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_summary.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+24,
+39,
+64,
+91
+],
+"pages": [
+{
+"f": "vault/bluebook-1966/p0",
+"w": 1277,
+"h": 1647,
+"lq": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoYAB8APu12s1Mpp6SiqAgBMB2JaQAALo3ImQ7XWzHmAAD+8BkiTM6fK0ETtbUE6v6HLcEfbxrThLKfwWYdCBSh0ZEAAA==",
+"n": 1
+},
+{
+"f": "vault/bluebook-1966/p1",
+"w": 1277,
+"h": 1647,
+"lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwBACdASoYAB8APt1apU2opSOiN/qoARAbiWkAAFu25Bb6dj8Sya31FOELx7kAAP70zky1v+TWtPCqhUA5BwkbYLFhkAKgRdiYkBNsOyr9w9iVNJ4h+n2tAAAAAA==",
+"n": 2
+},
+{
+"f": "vault/bluebook-1966/p2",
+"w": 1277,
+"h": 1647,
+"lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoYAB8APtVYok2oJSMiN+gBABqJaQAAiO9TLR2j0A9Tg3ek7pwVYAD+9RhlyXMIM+D2Ch/bCmNkn1RaOEGrxhLdzff7Hel2Pr5yA5DLPdzOkWWkMhJBgQ4D8BpsAAAA",
+"n": 3
+},
+{
+"f": "vault/bluebook-1966/p3",
+"w": 1277,
+"h": 1647,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYAB8APtFaok2oJaMiN+gBABoJaQAAiOYjc12k1u+Q0LMRAAD+9gW+ElZbyOEktqXENjfTZrxnyiJsjxQ208Mkf3WeCy3fdcHAAAAA",
+"n": 5
+}
+],
+"hl": [
+{
+"p": 3,
+"b": [
+0.0952,
+0.1906,
+0.9259,
+0.2427
+],
+"n": "The Air Force\u2019s standing conclusions: no threat, no advanced technology, no extraterrestrial vehicles.",
+"raw": "security; (2) there has been no evidence submitted to or discovered by the Air Force that sightings categorized as unidentified represent technological developments or principles beyond the range of present day scientific knowledge; and (3) there has been no evidence indicating that sightings categor-"
+}
+]
+},
+{
+"id": "usaf-summary-1969",
+"drawer": "usaf",
+"t": "U.S. Air Force summary of the UFO program",
+"year": 1969,
+"written": "c. 1969 (library-stamped 18 November 1969)",
+"agency": "U.S. Air Force \u2014 Office of Public Information",
+"cls": "",
+"decl": "Public information release",
+"route": "Official public release",
+"short": "The Air Force\u2019s public summary of two decades of UFO investigation, from its Office of Public Information.",
+"summary": [
+"A public summary from the Air Force Office of Public Information describing the history of its UFO investigation and the kinds of explanations it found.",
+"It explains how balloons, aircraft, reflections and astronomical objects produced many reports, and describes the difficulty of evaluating reports that lack basic data.",
+"It states that no evidence had been received indicating the United States was being observed by machines from outer space or a foreign government."
+],
+"why": "This is the official public voice of the Air Force at the end of the Blue Book era.",
+"status": "explained",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:U.S._Air_Force_summary_of_events_and_information_concerning_the_Unidentified_Flying_Object_Program.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/usaf-summary-1969/p0",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADwAgCdASoYACIAPu12s1OppySipWgBMB2JaQAAKUNt8AD+8N8yPAAA",
+"n": 3
+},
+{
+"f": "vault/usaf-summary-1969/p1",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQBACdASoYACIAPu1irk6ppSSiMBVaqTAdiWkAACcKybUrDXw60mO08Kkg8AAA/u/zTmn32Md7p89mGADht+gfeNNlNqiHQ9Nd8z2Ex/HxGt1w0lAAAA==",
+"n": 5
+},
+{
+"f": "vault/usaf-summary-1969/p2",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBQCdASoYACIAPu1erE2ppKSiMBqqqTAdiWkAAD4PuiFRSaPcaQnNYG3Ar2cK7W6AAP7x21b+CZFe7oltT7YAlowOANBBxd565TnZknQ3gAAA",
+"n": 6
+},
+{
+"f": "vault/usaf-summary-1969/p3",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwBACdASoYACIAPu1oq06ppiQiMBVaqTAdiWkAAB9HMy8T75DCNa9kHBVVuymbGoAA/u3f7/ch0QPZlnyMCL+J+bIDJFXs8p3jm90MdyOqajvgAAA=",
+"n": 7
+}
+],
+"hl": []
+},
+{
+"id": "fbi-1947",
+"drawer": "fbi",
+"t": "FBI \"Flying Discs\" file, part 1 (1947)",
+"year": 1947,
+"written": "July 1947 onward",
+"agency": "Federal Bureau of Investigation",
+"cls": "",
+"decl": "Released under FOIA; posted to the FBI Vault",
+"route": "FOIA release (FBI Vault)",
+"short": "How the FBI briefly helped the Army Air Forces chase flying-disc reports in the summer of 1947.",
+"summary": [
+"The first part of the FBI\u2019s file on \"flying discs\" covers the summer 1947 wave, when the Army Air Forces asked the Bureau to help interview witnesses.",
+"It contains memos, teletypes and newspaper clippings, including reports of discs that turned out to be hoaxes.",
+"It quotes Director J. Edgar Hoover\u2019s note that the Bureau must insist on full access to any discs recovered, because in one case the Army had taken the object and would not let the FBI examine it. The FBI later said it verified sightings for the Air Force until July 1950."
+],
+"why": "It shows that in 1947 even the FBI did not know what the Army knew \u2014 and that a lot of what reached it was hoaxes and rumours.",
+"status": "record",
+"tags": [
+"official",
+"disc"
+],
+"red": "Names of private citizens and informants are blacked out under FOIA privacy exemptions. Nothing is known about the content beyond the names.",
+"src": {
+"label": "FBI Vault \u2014 UFO",
+"url": "https://vault.fbi.gov/UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FBI_UFO_file_part_1.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/fbi-1947/p0",
+"w": 1271,
+"h": 1644,
+"lq": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBQCdASoYAB8APu1mqk4ppaOiMAgBMB2JZwDKtB6OPGSgh3vdqdeNfN3eYUS9sdxayZOTIOYAAP7KR0Iiki4Fsii/ByAy0n5AGRrC6RWoRhG9ebqerPiTdOZuyPBaQx7/zM5W8TEMHP15ddYt/IEesyFpyKN30ygi0R5zIAzpqsrTlShcI8AA",
+"n": 17
+},
+{
+"f": "vault/fbi-1947/p1",
+"w": 1284,
+"h": 1654,
+"lq": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBACdASoYAB8APuVepE2pJSMiMAwBIByJaQAAUqFRsHEvtj+BQLXCC2ijiiOQAP6bMqjH4tji0CwHmZOyeqbhbGF1g4DzbkzTCd6ZHTd+t+ak31Th7a8h0P/Lfqtza3TYtcjpBOUGUm02h1zHFLQ2NcVoJyMh4UC6uugACUhp8gMKwVrANc8k6xNBDtTCAAA=",
+"n": 38
+},
+{
+"f": "vault/fbi-1947/p2",
+"w": 1273,
+"h": 1644,
+"lq": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwBACdASoYAB8APu1orE+ppaQiMBgIATAdiWkAAC50tEUXCMKRVnmHioP7Ly1sWwAA/pvIB7QKSLH3YOt8CAQrdO3p6X2/qNrn81KwJA1pJ2gowueK7T0ujEKP1Vv1S2oJcDpCdZEUFeTDBRQAAA==",
+"n": 47
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1573,
+0.1605,
+0.9216,
+0.3182
+],
+"n": "J. Edgar Hoover\u2019s handwritten condition, quoted in the memo: the FBI would help only with full access to any discs recovered \u2014 the Army had kept one from it.",
+"raw": "would do it but before agreaing to it we mist insist upon full access to discs recovered. For instance in the la. case the Ey grabbed it and would Cm not det us have it for cursory examination.\""
+}
+]
+},
+{
+"id": "robertson-1953",
+"drawer": "cia",
+"t": "Report of the Scientific Advisory Panel on UFOs (Robertson Panel)",
+"year": 1953,
+"written": "14\u201318 January 1953",
+"agency": "Central Intelligence Agency \u2014 Office of Scientific Intelligence",
+"cls": "SECRET (original marking)",
+"decl": "Released in part 1966; fuller versions later under FOIA",
+"route": "Declassification / FOIA",
+"short": "The CIA-convened panel of scientists that reviewed UFO reports and recommended \"training and debunking\".",
+"summary": [
+"In January 1953 the CIA asked five scientists, chaired by physicist H. P. Robertson, to review the best Air Force UFO cases, including the Tremonton and Great Falls films.",
+"The panel concluded unanimously that there was no evidence of a direct threat to national security in the objects sighted, and that the reports could be explained by conventional phenomena given enough data.",
+"It did see an indirect risk: floods of reports could clog military channels during a crisis. It recommended an education programme with two aims \u2014 training and \"debunking\" \u2014 to reduce public interest."
+],
+"why": "This is the moment official policy turned from investigating UFOs to managing public interest in them. Critics have pointed to it ever since as the start of a debunking policy.",
+"status": "explained",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-019",
+"label": "Tremonton UFO film, 1952 (reviewed by the panel)"
+}
+],
+"src": {
+"label": "CIA FOIA Reading Room \u2014 Report of meetings of the Scientific Advisory Panel",
+"url": "https://www.cia.gov/readingroom/node/2011053"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Robertson_panel_report.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+7,
+13,
+21,
+37,
+41,
+51,
+57,
+63,
+73,
+75,
+77,
+84,
+86
+],
+"pages": [
+{
+"f": "vault/robertson-1953/p0",
+"w": 1276,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoYAB8APu1srVGppaQiqAqpMB2JaQAAKf0c4rSH1qfnfOmlTXgAAP7onAZSC9ttnaHMA8sJGGMJXgJvHjTRajfXq8XjvlX08N8d8wo/S5Ww471RcI4+rHJBLxIEMn8BiKwWbdGfH4b71IBqDoAAAA==",
+"n": 1
+},
+{
+"f": "vault/robertson-1953/p1",
+"w": 1276,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoYAB8APu1kqk2ppaQiMAgBMB2JaQAAYcwSOYRnZWxBSbxguAD+6KXhXUaPBOeBIADEbB2rQKdBbmpJCM9bPpli55+93ZTwyJFkXbquorlCm+pXtUef+Z/BUHqAAA==",
+"n": 10
+},
+{
+"f": "vault/robertson-1953/p2",
+"w": 1276,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoYAB8APu1grU+ppSQiMBgIATAdiWkAAC51G9RiCgQYHyKk5CGMAAD+67WaJQXhF5WX4WnS7IzQkzYSZJfd7V3mdgRwBhjfoRj3AOz7Iytn0H0U6AcpHuf40QW3zAAA",
+"n": 14
+},
+{
+"f": "vault/robertson-1953/p3",
+"w": 1285,
+"h": 1658,
+"lq": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBACdASoYAB8APulaqU2pJKQiN/VYASAdCWkAAC32YeUpAq2jNtOLOYg4GsAA/uiZtrAht6kNDm5yXOlArigklrOjJWtES8ZJbcoqUe9NTGCRD28UOaE/5cFNaEkAAAA=",
+"n": 16
+},
+{
+"f": "vault/robertson-1953/p4",
+"w": 1292,
+"h": 1663,
+"lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAB8APu1mr1AppSQisBgIATAdiWkAAC6Nz5dBdm5oCDVAvODulwAA/uu3YENKk/ZkspUVeYRn0CF5NFRpwBkfgheWWLvraGbXg0RTX+y/d54x0CgUnaoYHSCrK0mWdhdkeKgMFTRnvy50AAA=",
+"n": 20
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.17,
+0.4755,
+0.8348,
+0.5291
+],
+"n": "The panel\u2019s central finding: no evidence of a direct threat to national security.",
+"raw": "The Panel concluded unanimously that there 1vas no evidence of a direct threat to national security in the objects sighted\u2022"
+},
+{
+"p": 4,
+"b": [
+0.223,
+0.4499,
+0.8591,
+0.4732
+],
+"n": "One of the technical explanations the panel offered: radar interference effects.",
+"raw": "This characteristic problem of radar operation wherein the pulse"
+}
+]
+},
+{
+"id": "odni-2021",
+"drawer": "odni",
+"t": "Preliminary Assessment: Unidentified Aerial Phenomena",
+"year": 2021,
+"written": "25 June 2021",
+"agency": "Office of the Director of National Intelligence",
+"cls": "UNCLASSIFIED",
+"decl": "Unclassified version published 25 June 2021",
+"route": "Official release (report to Congress)",
+"short": "The first modern U.S. intelligence report on UAP: 144 reports, one explained.",
+"summary": [
+"Congress asked the intelligence community for an assessment of UAP. This unclassified version covers 144 reports from U.S. government sources between 2004 and 2021.",
+"It identified one report with high confidence \u2014 a large, deflating balloon. The others remained unexplained because the data was too limited.",
+"It proposed five likely categories of explanation (airborne clutter, natural atmospheric phenomena, U.S. development programmes, foreign adversary systems, and \"other\") and said UAP pose a flight-safety problem and possibly a national-security challenge."
+],
+"why": "It was the first time the U.S. government said publicly, in a formal report, that most military UAP reports it had reviewed were unexplained \u2014 while stressing that this reflected poor data, not evidence of anything exotic.",
+"status": "unresolved",
+"tags": [
+"official",
+"military",
+"radar"
+],
+"links": [
+{
+"k": "lw",
+"id": "odni",
+"label": "The ODNI report, 2021"
+},
+{
+"k": "atlas",
+"id": "ps-018",
+"label": "USS Nimitz \"Tic Tac\", 2004"
+}
+],
+"src": {
+"label": "ODNI \u2014 Preliminary Assessment (PDF)",
+"url": "https://www.dni.gov/files/ODNI/documents/assessments/Prelimary-Assessment-UAP-20210625.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Prelimary-Assessment-UAP-20210625(1).pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+23,
+25,
+47,
+59,
+65
+],
+"pages": [
+{
+"f": "vault/odni-2021/p0",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwBACdASoYAB8APulgq02pJaQiMBgMASAdCWkAAC50ZVxqXkqWhPTKLTSQKVgAAP7x51N3QXqsMLxpPzG4SAkw77RlVFeJvbVxlVl0AAAAAA==",
+"n": 3
+},
+{
+"f": "vault/odni-2021/p1",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoYAB8APuVgpE2pJaMiMAwBIByJZwAAW/FiPhw8G5sAml6bSTf6xgAA/vN+TarBN7vYeU4tuvqUDs10uaEgh2QEcSdAgayKYPVwvOGpqlyohoqAKd+haAAA",
+"n": 4
+},
+{
+"f": "vault/odni-2021/p2",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwBACdASoYAB8APuFcqE2opSQiMAwBEBwJaQAAW+qbv42gjDTouRBBUgAA/vN1eIBqdDow5JgJBq0M2gv0hft54CKIlqdBQCAAAA==",
+"n": 5
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1096,
+0.1119,
+0.8488,
+0.16
+],
+"n": "The report\u2019s opening line: there is too little good data to draw firm conclusions.",
+"raw": "The limited amount of high-quality reporting on unidentified aerial phenomena (UAP) hampers our ability to draw firm conclusions about the nature or intent of UAP. The"
+},
+{
+"p": 1,
+"b": [
+0.1096,
+0.3277,
+0.8697,
+0.393
+],
+"n": "Of 144 reports, one was identified with high confidence \u2014 a deflating balloon.",
+"raw": "known to the military aviation community. We were able to identify one reported UAP with high confidence. In that case, we identified the object as a large, deflating balloon. The others remain unexplained."
+}
+]
+},
+{
+"id": "odni-2022",
+"drawer": "odni",
+"t": "2022 Annual Report on Unidentified Aerial Phenomena",
+"year": 2023,
+"written": "January 2023 (covering to 30 Aug 2022)",
+"agency": "ODNI with AARO",
+"cls": "UNCLASSIFIED",
+"decl": "Unclassified version published 12 January 2023",
+"route": "Official release (report to Congress)",
+"short": "510 reports catalogued; more than half of the new ones judged unremarkable.",
+"summary": [
+"The follow-up to the 2021 assessment. It brings the catalogue to 510 UAP reports as of 30 August 2022, including 366 new reports.",
+"Of the new reports, it characterised 163 as balloon or balloon-like, 26 as drones or drone-like and 6 as clutter such as birds or plastic bags \u2014 leaving 171 uncharacterised and unattributed.",
+"It says UAP remain a hazard to flight safety and a possible intelligence-collection concern, and explains the creation of the All-domain Anomaly Resolution Office (AARO)."
+],
+"why": "It showed the pattern that later reports confirmed: with better reporting, a large share of cases resolve into ordinary objects.",
+"status": "unresolved",
+"tags": [
+"official",
+"military"
+],
+"src": {
+"label": "ODNI \u2014 2022 Annual Report (PDF)",
+"url": "https://www.dni.gov/files/ODNI/documents/assessments/Unclassified-2022-Annual-Report-UAP.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Unclassified-2022-Annual-Report-UAP.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+34,
+42,
+56,
+79
+],
+"pages": [
+{
+"f": "vault/odni-2022/p0",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQBACdASoYAB8APu1mq08ppaOiKA1RMB2JaQAALnT/lGPgFtNQgIB9+7AAAP7zdH2QH05FnFslKF1f2IjoA0wAAAA=",
+"n": 2
+},
+{
+"f": "vault/odni-2022/p1",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwBACdASoYAB8APu1ep06ppKMiMBgMATAdiWkAAC50gEZzpisMZ08ud2qTHI9AAP7x28m8dEqLxMSzXk1Ta4Lr3qzweHyXIaj11Yc1AXilXZv1elmgAAAA",
+"n": 6
+},
+{
+"f": "vault/odni-2022/p2",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACQAwCdASoYAB8APu1mqk2ppaQiMAgBMB2JaQAAW+loXaRGlWIAAP7zfmFLd7uvi/7GSmhSwAA=",
+"n": 7
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1979,
+0.4465,
+0.6587,
+0.4702
+],
+"n": "The biggest single category of newly characterised reports: balloons.",
+"raw": "163 characterized as balloon or balloon-like entities; and"
+},
+{
+"p": 1,
+"b": [
+0.1097,
+0.54,
+0.8199,
+0.5637
+],
+"n": "What remained: 171 reports without an explanation.",
+"raw": "against the remaining 171 uncharacterized and unattributed UAP reports. Some of these"
+}
+]
+},
+{
+"id": "aaro-fy2023",
+"drawer": "odni",
+"t": "FY2023 Consolidated Annual Report on UAP",
+"year": 2023,
+"written": "October 2023",
+"agency": "Department of Defense \u2014 AARO",
+"cls": "UNCLASSIFIED",
+"decl": "Cleared for open publication 17 October 2023",
+"route": "Official release (report to Congress)",
+"short": "AARO\u2019s first consolidated annual report, with definitions and case statistics.",
+"summary": [
+"AARO\u2019s consolidated unclassified report to Congress for fiscal year 2023.",
+"It defines the terms AARO uses \u2014 such as UAP attribution, risk and threat \u2014 and reports on new cases received and resolved.",
+"It reports 291 UAP reports received from 31 August 2022 to 30 April 2023, and says most unidentified objects show ordinary characteristics of readily explainable sources, while many cases stay technically unresolved because of a lack of data."
+],
+"why": "It set out the vocabulary and the evidence standard the Pentagon uses for every case since.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "Department of Defense \u2014 FY2023 Consolidated Annual Report (PDF)",
+"url": "https://media.defense.gov/2023/Oct/18/2003322402/-1/-1/0/FY2023-CONSOLIDATED-ANNUAL-REPORT-ON-UAP-508.PDF"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FY2023-Consolidated-Annual-Report-UAP-Oct2023.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/aaro-fy2023/p0",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwBACdASoYAB8APuVgpk2pJaOiMAwBIByJZwAAW+wDO5oSoSj4g37laTWAAAD+82v/eJ7729TT/O/kdajcYFliyZ9zNHav7S7k8WMuti7pkFUAAAA=",
+"n": 1
+},
+{
+"f": "vault/aaro-fy2023/p1",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoYAB8APtVYok2oJSMiN+gBABqJaQAAif231RtZWtv7eDNoAAD+9NRLEY6MQqyPnKI3m5BFXve9quRr0JUAmw0dWpqi+qAsLM6manoAAAA=",
+"n": 3
+},
+{
+"f": "vault/aaro-fy2023/p2",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoYAB8APtleo02oJaMiN/qoAQAbCWkAAFu7BU56WvYn9mDBaSaQgAD+9NQRE3KmxKHEv22Sj8ALFgJ57hH/R8hfZT71TlFh15p7wAAA",
+"n": 9
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1302,
+0.2641,
+0.8351,
+0.3236
+],
+"n": "How many reports AARO received in the period: 291.",
+"raw": "total of 291 UAP reports during this period, consisting of 274 that occurred during this period and another 17 that occurred during previous reporting periods from 2019-2022, but had not been conveyed in previous submissions."
+},
+{
+"p": 2,
+"b": [
+0.1291,
+0.6882,
+0.8421,
+0.7473
+],
+"n": "Most are ordinary; many stay unresolved only because the data is too thin.",
+"raw": "majority of unidentified objects reported to AARO demonstrate ordinary characteristics of readily explainable sources, while a large number of cases in AARO's holdings remain technically unresolved because of a lack of data. Without sufficient data these cases cannot be"
+}
+]
+},
+{
+"id": "aaro-hrr-2024",
+"drawer": "odni",
+"t": "Historical Record Report, Volume 1",
+"year": 2024,
+"written": "February\u2013March 2024",
+"agency": "Department of Defense \u2014 AARO",
+"cls": "UNCLASSIFIED",
+"decl": "Cleared for open publication 6 March 2024",
+"route": "Official release (report to Congress)",
+"short": "AARO\u2019s review of U.S. government UAP involvement since 1945 \u2014 no evidence of recovered alien technology.",
+"summary": [
+"Congress required AARO to review the government\u2019s historical involvement with UAP. Volume 1 covers investigations since 1945 and claims of hidden programmes.",
+"AARO found no evidence that any U.S. government investigation, academic research or official review panel had confirmed that any UAP sighting represented extraterrestrial technology.",
+"It concludes that most sightings were ordinary objects and phenomena that had been misidentified, and examines specific claims of secret recovery and reverse-engineering programmes, finding no evidence for them."
+],
+"why": "It is the government\u2019s most direct answer to the \"crash retrieval\" claims raised in Congress in 2023. Critics, including some members of Congress, disputed its scope.",
+"status": "explained",
+"tags": [
+"official",
+"crash"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-058",
+"label": "AARO Historical Record Report"
+},
+{
+"k": "lw",
+"id": "aaro",
+"label": "AARO and the historical record, 2024"
+}
+],
+"src": {
+"label": "Department of Defense \u2014 AARO Historical Record Report Vol. 1 (PDF)",
+"url": "https://media.defense.gov/2024/Mar/08/2003409233/-1/-1/0/DOPSR-CLEARED-508-COMPLIANT-HRRV1-08-MAR-2024-FINAL.PDF"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:AARO_Historical_Record_Report_Volume_1_2024.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/aaro-hrr-2024/p0",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQBACdASoYAB8APu1sqlGppaOiqAqpMB2JaQAALnXLx5lB0uILhc2LSIQAAP7zayfOdqYWdknmxsDFLtad6YVhugpvVTzyr5JryYUTI9lcDgxIrAab722AAAA=",
+"n": 1
+},
+{
+"f": "vault/aaro-hrr-2024/p1",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoYAB8APu1sqFCppiOiqA1RMB2JaQAALniC1b7yEVxXS/NTGSgAAP7x0IaSKoQCgHcTKvv8CoTaBTt3RPUaU3dH0KbzZKhYtaIEEAAA",
+"n": 7
+},
+{
+"f": "vault/aaro-hrr-2024/p2",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQBACdASoYAB8APu1iq1CppSOisBgIATAdiWkAAC50YV75IAok+dtQ+rP5gAAA/vN+YLIj8lPEwOF+oNNnMn1ZMzDtLgtScAqwAAAA",
+"n": 8
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1097,
+0.2285,
+0.879,
+0.2709
+],
+"n": "The report\u2019s main finding: no official investigation ever confirmed extraterrestrial technology.",
+"raw": "AARO found no evidence that any USG investigation, academic-sponsored research, or official review panel has confirmed that any sighting of a UAP represented extraterrestrial"
+},
+{
+"p": 1,
+"b": [
+0.1979,
+0.5067,
+0.8754,
+0.549
+],
+"n": "AARO\u2019s explanation for most reports: misidentification.",
+"raw": "The vast majority of reports almost certainly are the result of misidentification and a direct consequence of the lack of domain awareness; there is a direct correlation"
+}
+]
+},
+{
+"id": "mcdonald-1968",
+"drawer": "congress",
+"t": "Statement on UFOs \u2014 James E. McDonald (House Symposium)",
+"year": 1968,
+"written": "29 July 1968",
+"agency": "House Committee on Science and Astronautics (hearing record)",
+"cls": "",
+"decl": "Public hearing record",
+"route": "Published congressional record",
+"short": "An atmospheric physicist\u2019s 60-page case to Congress that UFOs deserved serious science.",
+"summary": [
+"At a 1968 House symposium on UFOs, University of Arizona atmospheric physicist James E. McDonald submitted a long written statement.",
+"He reviewed dozens of cases in detail \u2014 radar-visual sightings, pilot reports, multiple-witness events \u2014 and argued that conventional explanations offered for many of them did not fit the evidence.",
+"He urged a serious, well-funded scientific investigation. The statement is advocacy by one scientist, not a government finding."
+],
+"why": "It is the strongest scientific dissent of the era, delivered to Congress months before the Condon Report recommended the opposite.",
+"status": "contested",
+"tags": [
+"official",
+"radar"
+],
+"src": {
+"label": "House Committee on Science and Astronautics \u2014 Symposium on UFOs, 29 July 1968 (hearing record)",
+"url": "https://commons.wikimedia.org/wiki/File:Statement_on_Unidentified_Flying_Objects_by_James_E._McDonald.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Statement_on_Unidentified_Flying_Objects_by_James_E._McDonald.pdf",
+"lic": "Published congressional hearing record; marked public domain on Wikimedia Commons.",
+"decrypt": [
+28,
+30,
+53,
+67,
+88
+],
+"pages": [
+{
+"f": "vault/mcdonald-1968/p0",
+"w": 1242,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwBACdASoYACIAPu1wr1GppqQiqrgIATAdiWkAAB9HMoMd+4/KZstQ5f0Yws8AAP7x0IVcDQQTsq1n4+RPttYQ5ZnU/ngZVl86QHBQjo0AAAAA",
+"n": 7
+},
+{
+"f": "vault/mcdonald-1968/p1",
+"w": 1242,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYACIAPu1sr1IppaQiqrgIATAdiWkAAClQCYxzy/pcP3EAAP7wMPF8e0pOL2p0O5IRWGbIfpH/R+fpItz3cZtVd5RvRBVoobjnnxfgwh2B73wAAAA=",
+"n": 16
+},
+{
+"f": "vault/mcdonald-1968/p2",
+"w": 1242,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQBACdASoYACIAPu1wrlCppqQiqqgBMB2JaQAAPY7YfI6xhjZTwYYFp3IPhEAA/vHQhWMMLOI3MlkOrzOeAUH3EEopeZn/NHGPHruRgAAAAA==",
+"n": 23
+}
+],
+"hl": []
+},
+{
+"id": "disclosure-act-2023",
+"drawer": "congress",
+"t": "UAP Disclosure Act of 2023 (Senate amendment text)",
+"year": 2023,
+"written": "July 2023",
+"agency": "United States Senate",
+"cls": "",
+"decl": "Public legislative text",
+"route": "Published legislation",
+"short": "Proposed law to gather all UAP records into a review collection with a presumption of disclosure.",
+"summary": [
+"Introduced in the Senate in July 2023 as an amendment to the defense bill, modelled on the JFK Records Act.",
+"It would have created a central collection of government UAP records, a review board, and a presumption of immediate disclosure, and asserted government ownership of any recovered \"technologies of unknown origin.\"",
+"A much-reduced version became law in the FY2024 defense act; the review board and eminent-domain provisions were dropped."
+],
+"why": "It shows how far Congress was willing to go in 2023 \u2014 and how much of it was cut before it passed.",
+"status": "record",
+"tags": [
+"official",
+"crash"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-057",
+"label": "House Oversight UAP hearing, 2023"
+},
+{
+"k": "lw",
+"id": "hearing",
+"label": "The 2023 hearing"
+}
+],
+"src": {
+"label": "Congress.gov \u2014 S.Amdt.797 (UAP Disclosure Act)",
+"url": "https://www.congress.gov/amendment/118th-congress/senate-amendment/797"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Unidentified_Anomalous_Phenomena_Disclosure_Act_of_2023_-_United_States_Senate,_July_2023.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/disclosure-act-2023/p0",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQBACdASoYAB8APu1sq1EppaOiqAqpMB2JaQAALnYBD9GkI+w3zQGEiNRVeAAA/vNr7p8XjzpseknZrxu4wiXRtlK7v1tnVkAAAA==",
+"n": 1
+},
+{
+"f": "vault/disclosure-act-2023/p1",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAwCdASoYAB8APu1wr1IppiQiqAgBMB2JaQAAPZedWfpeQSwAAP7wmC8Sll951As70PGJY5BCAAAA",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.2828,
+0.3802,
+0.8022,
+0.4065
+],
+"n": "The core idea: records would be released unless there was a specific reason not to.",
+"raw": "presumption of immediate disclosure and all records"
+}
+]
+},
+{
+"id": "nasa-2023",
+"drawer": "nasa",
+"t": "UAP Independent Study Team \u2014 Final Report",
+"year": 2023,
+"written": "14 September 2023",
+"agency": "NASA",
+"cls": "",
+"decl": "Public report",
+"route": "Official public release",
+"short": "NASA\u2019s panel on how science should study UAP: better data, less stigma.",
+"summary": [
+"NASA commissioned an independent team of scientists to recommend how the agency could contribute to understanding UAP.",
+"The report says the main problem is poor data: most observations are not calibrated, and the scientific community lacks systematic, high-quality measurements.",
+"It says there is no conclusive evidence in the peer-reviewed literature that UAP have an extraterrestrial origin, and recommends reducing the stigma around reporting, using commercial satellites and citizen reports, and appointing a NASA director of UAP research."
+],
+"why": "It treated UAP as a data problem \u2014 the first time a civilian science agency did so publicly.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "NASA \u2014 UAP Independent Study Team report (PDF)",
+"url": "https://smd-cms.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:UAP_Independent_Study_Team_-_Final_Report.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+32,
+48,
+69,
+71
+],
+"pages": [
+{
+"f": "vault/nasa-2023/p0",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQBACdASoYAB8APtFWok2oJSMiN+gBABoJZwAAiOZjPnsHUFMI0ofpXcCAAP73cmzHtl9M8yiT/E4cW7oHW8XuX6s9jaxMCU1uZ6nC+W9YdoSst4XelAAA",
+"n": 1
+},
+{
+"f": "vault/nasa-2023/p1",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQBACdASoYAB8APu1qsFCppaSiqAqpMB2JaQAALnXUUatcpXfSIH+bMLS3lwAA/vN0hthWROAO8zqK7cqhoAwAAAA=",
+"n": 9
+},
+{
+"f": "vault/nasa-2023/p2",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoYAB8APu1gqU2ppSOiMBgMATAdiWcAAC5jlAelGRdQgT/dp/29I7u96IAA/vHQqCqMRmFOEg1VrU2cHUkQtNE+/HGDvU7L6U+1q0aNGmH+3O0qwTIm/P98W0XzQtqzzgQAAA==",
+"n": 30
+},
+{
+"f": "vault/nasa-2023/p3",
+"w": 1275,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQBACdASoYAB8APu1irE+ppSQiMBgIATAdiWkAAC51m2oaQdyY+WFJSRI62AAA/vHQhWloUeLe5hyNmXGDm6CRMvgAAA==",
+"n": 35
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.3575,
+0.2196,
+0.9104,
+0.2437
+],
+"n": "NASA frames UAP as a data problem to be studied openly.",
+"raw": "explore the unknown, and data is the language scientists use to discover our"
+}
+]
+},
+{
+"id": "au-580-1958",
+"drawer": "intl",
+"t": "Reports on Flying Saucers and other Aerial Objects in Australia (A703, 580/1/1, part 2)",
+"year": 1958,
+"written": "c. 1958\u20131960",
+"agency": "Australian Government \u2014 Department of Air",
+"cls": "",
+"decl": "Opened to the public by the National Archives of Australia",
+"route": "National Archives of Australia",
+"short": "Australian RAAF sighting reports from the late 1950s, including a cigar-shaped object over Tasmania.",
+"summary": [
+"A Department of Air file of sighting reports collected by the Royal Australian Air Force.",
+"It includes standard report forms with weather, times and descriptions, and correspondence about individual sightings, including a 1960 report of a cigar-shaped object and smaller objects near Cressy, Tasmania.",
+"Investigators offer explanations where they can \u2014 stars, planets, aircraft \u2014 and note where they cannot."
+],
+"why": "It shows another government running the same process as Blue Book, with the same mix of explained and unexplained.",
+"status": "record",
+"tags": [
+"official",
+"cylinder"
+],
+"links": [
+{
+"k": "world",
+"id": "w-cressy",
+"label": "Cressy, Tasmania on the Global Atlas"
+}
+],
+"src": {
+"label": "National Archives of Australia \u2014 RecordSearch (series A703, 580/1/1)",
+"url": "https://recordsearch.naa.gov.au/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Reports_on_Flying_Saucers_and_other_Aerial_Objects_in_Australia,_A703,_580-1-1,_part_2.pdf",
+"lic": "Australian Government record; Crown copyright has expired (public domain).",
+"decrypt": [
+55,
+87,
+92
+],
+"pages": [
+{
+"f": "vault/au-580-1958/p0",
+"w": 1204,
+"h": 1602,
+"lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQBACdASoYACAAPulkqk2pJaQiMBgMASAdCWMApxQ0b97pWUqhbX/fGuaVcbp8AAD+tulcyR3VJ20U+wDEH/YFTBKCl9KH26Dz1U+2NTXvsY67dP4AAA==",
+"n": 7
+},
+{
+"f": "vault/au-580-1958/p1",
+"w": 1221,
+"h": 1617,
+"lq": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwBACdASoYACAAPuFapk2opSOiN/qoARAcCWUAw3AeGJd8o7EDgiVr4eMCXSAAAP7D/fvZlyv82sQ1UT9vWOGqCcdb0DqkRis7Y6pkMu4Ri6vwU5dxOoX8NAwatn9gAAA=",
+"n": 12
+},
+{
+"f": "vault/au-580-1958/p2",
+"w": 1234,
+"h": 1627,
+"lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoYACAAPu1kqU2ppaQiMAgBMB2JZQDA3C8Rd4E5/Mi6PHl0nAAA/ujAf8aIrw2VCUNpPtt0PBKmY2bJOGOY16zuiZM1jWYYaMKtKsDvuFNsgrTEUNkBWIKjoEllTX5m6wAAAA==",
+"n": 21
+},
+{
+"f": "vault/au-580-1958/p3",
+"w": 1204,
+"h": 1602,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQBACdASoYACAAPu1krVAppSQisBgIATAdiWUAnTOOxSwqOG7dgIp8Czvyrwk9gAD5OvIPUns9WRPC8LnD6PJJpJYicr3bi0KIWnKyt6IlTF9FxVvq70dquuB2AAAA",
+"n": 53
+}
+],
+"hl": [
+{
+"p": 3,
+"b": [
+0.1863,
+0.3575,
+0.7355,
+0.3792
+],
+"n": "Weather conditions recorded on the RAAF report form.",
+"raw": "Very clear over Cressy, two big clouds over Western Tiers"
+}
+]
+},
+{
+"id": "au-569-1966",
+"drawer": "intl",
+"t": "Investigations of flying saucers in Australia (A703, 569/5/451)",
+"year": 1966,
+"written": "1966\u20131974",
+"agency": "Australian Government \u2014 Department of Air",
+"cls": "",
+"decl": "Opened to the public by the National Archives of Australia",
+"route": "National Archives of Australia",
+"short": "Australian Department of Air policy and case summaries, 1966\u20131974.",
+"summary": [
+"A Department of Air file on how Australia handled UFO reports from the mid-1960s, including policy discussion and tabulated case summaries.",
+"It records the Department\u2019s position that most sightings had conventional explanations, while some could not be identified for lack of information.",
+"It also covers requests from civilian UFO groups to share information with the RAAF."
+],
+"why": "It shows how a close U.S. ally reached the same conclusions \u2014 and the same unexplained remainder.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives of Australia \u2014 RecordSearch (series A703, 569/5/451)",
+"url": "https://recordsearch.naa.gov.au/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Investigations_of_flying_saucers_in_Australia,_A703,_569-5-451.pdf",
+"lic": "Australian Government record; Crown copyright has expired (public domain).",
+"decrypt": [
+18,
+20,
+50,
+81,
+83
+],
+"pages": [
+{
+"f": "vault/au-569-1966/p0",
+"w": 1203,
+"h": 1603,
+"lq": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQBACdASoYACAAPu1ip06zpSMiMBgMAnAdiWUAt7gVHKIOgDvXZ5cUd0IAAP7pU8ZWDfxN2HdaRB8MMKh2MYyWKbo/G5HHnuzQ3hBqaAA=",
+"n": 10
+},
+{
+"f": "vault/au-569-1966/p1",
+"w": 1217,
+"h": 1612,
+"lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoYACAAPu1mpk2ppaMiMBgMATAdiWcAx+QVBVi9MeBGyByfPAAA/ugifMZ0JearYZ/ZN5f6NNBCSsJ2710VfzHDiWYzqbgqtfT0mejAXzoOAA==",
+"n": 36
+},
+{
+"f": "vault/au-569-1966/p2",
+"w": 1204,
+"h": 1602,
+"lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwBACdASoYACAAPuVgpk2pJaOiMAwBIByJZQCw7CICldTY3JHJ8NfNE1nJVWmAAP6MT0xTDCCMzyYJBBfXOsEhQuRZrK0YKyRBT4h9iZTSazVQ95GAAA==",
+"n": 51
+},
+{
+"f": "vault/au-569-1966/p3",
+"w": 1206,
+"h": 1605,
+"lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQBACdASoYACAAPu1kp06ppSMiMBgMATAdiWUAtOgVA39Lh5rZfjb9OUTvD8AA/ulWt9kPLcFCmiHnVxhCU2mCwxRmEmG/UGZoGFWUPEvrFhlf82gAAA==",
+"n": 55
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.2322,
+0.1927,
+0.754,
+0.2146
+],
+"n": "The file quotes a statement by atmospheric physicist James McDonald to a United Nations group: not all sightings can be explained as natural phenomena or secret tests of advanced aircraft.",
+"raw": "phenomena or as secret tests of highly advanced aerial"
+}
+]
+},
+{
+"id": "bb-wilson-1949",
+"drawer": "cases",
+"t": "Case file: Wilson, North Carolina",
+"year": 1949,
+"written": "October 1949",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A 1949 case file including a meteor questionnaire sent to witnesses.",
+"summary": [
+"A Project Blue Book (then Project Grudge) case file from October 1949.",
+"Alongside the original report it includes a questionnaire used to gather details from people who saw a bright meteor or fireball.",
+"Case files like this were where the Air Force decided whether a sighting was an aircraft, a balloon, an astronomical object or unidentified."
+],
+"why": "Many famous \"UFOs\" turned out to be meteors; this is the paperwork the Air Force used to tell them apart.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1949-10-6314123-Wilson-NC.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+89
+],
+"pages": [
+{
+"f": "vault/bb-wilson-1949/p0",
+"w": 3071,
+"h": 3975,
+"lq": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwBACdASoYAB8APu1usFIppiSiqAgBMB2JaQAALnZ7jEmpwE37T4rZBV5XgAD+5yb5aN7EZjpc6F5vUVq+5QrHzi1wgcLOBVQAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-wilson-1949/p1",
+"w": 3230,
+"h": 3957,
+"lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBQCdASoYAB0APulmqU2pJiQiMBgMASAdCWkAAC52iKQZjjbgIyE7afWQcK4gPEkyAAD+4OpIc4fIq7B9CJSPrhGStwWu7S1Cn5LmFv0I8QoaoOd+yOd/8cAAAA==",
+"n": 54
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.087,
+0.224,
+0.4564,
+0.245
+],
+"n": "The Air Force questionnaire sent to fireball witnesses.",
+"raw": "A very brilliant meteor or fireball is reported to have"
+}
+]
+},
+{
+"id": "bb-lubbock-1951",
+"drawer": "cases",
+"t": "Case file: filed under Orange, Virginia (incl. Lubbock lights)",
+"year": 1951,
+"written": "September 1951",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A 1951 Blue Book file that includes material on the Lubbock lights seen by Texas Tech professors.",
+"summary": [
+"A Blue Book case file filed under Orange, Virginia, September 1951, that also holds material on the August 1951 Lubbock lights.",
+"It records how professors at Texas Tech saw a formation of lights while discussing astronomy one evening, and the questions investigators asked \u2014 including whether the professors might have staged a hoax.",
+"It also contains later newspaper material that was added to the file."
+],
+"why": "Lubbock is one of the best-known 1951 cases; this file shows the investigators\u2019 working doubts, in their own words.",
+"status": "unresolved",
+"tags": [
+"formation",
+"mass"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-038",
+"label": "Lubbock Lights, 1951"
+}
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1951-09-7009722-Orange-Va.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+5,
+52
+],
+"pages": [
+{
+"f": "vault/bb-lubbock-1951/p0",
+"w": 3388,
+"h": 4486,
+"lq": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBQCdASoYACAAPtVYok2oJSMiN+gBABqJaQAAi/GvS7eVBp1b9YozjHHGSPNatHNIAP63bQn2KJlJTLtt4oZGnpjEMpmzhFowVZbmemLYN2ZaYulWpWo/JyCnVDAcrLAAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-lubbock-1951/p1",
+"w": 4488,
+"h": 3394,
+"lq": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQBACdASoYABIAPu1mqk+ppaOiMBgIATAdiWkAAC5A4sU69tuhOiRxFOutCAAA/tYPk3Et7IYvPwwSLnrUpZVay5JSjOtK9HwxxO8dwOVavGHzCIl8AAAA",
+"n": 23
+},
+{
+"f": "vault/bb-lubbock-1951/p2",
+"w": 3421,
+"h": 4498,
+"lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASoYACAAPu1mq06ppaQiKA1RMB2JaQAAL3fSDqLzSTwZy4XfFt6yuHnIAAD+mEN+rtOwoCUEdIbi6l086B7cMwrd91BGmkeEyUZdv36OWzTZqaM5edEthJgSOa6KW3itIQEnJVzDVAxlqMXqJCaQAA==",
+"n": 30
+},
+{
+"f": "vault/bb-lubbock-1951/p3",
+"w": 3234,
+"h": 4165,
+"lq": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQBACdASoYAB8APu1iqE2ppaOiMAgBMB2JaQAAW+tg6g9I0mUnNonFONsvnQP1gAD+3lpKYzSLWJn5EA92d+/X91dkb8rtAB7ZlUOzaFv7LW56hS2pFAAA",
+"n": 40
+}
+],
+"hl": [
+{
+"p": 3,
+"b": [
+0.1411,
+0.5515,
+0.8596,
+0.5753
+],
+"n": "An investigator\u2019s question about the professors who reported the Lubbock lights.",
+"raw": "What is possibility of hoax started by college professors? Assume they"
+}
+]
+},
+{
+"id": "bb-neworleans-1949",
+"drawer": "cases",
+"t": "Case file: New Orleans, Louisiana",
+"year": 1949,
+"written": "May 1949",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A 1949 sighting near Lake Pontchartrain, with witness interviews.",
+"summary": [
+"A Project Grudge-era case file from New Orleans, May 1949.",
+"It records witness statements describing an object near Lake Pontchartrain, with names of private citizens blacked out.",
+"The file shows the interview-and-evaluate routine of the period."
+],
+"why": "A typical early case \u2014 and a reminder that most files are about ordinary people reporting something they could not explain.",
+"status": "record",
+"tags": [
+"official"
+],
+"red": "Witness names are blacked out under FOIA privacy exemptions.",
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1949-05-6312057-NewOrleans.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+80
+],
+"pages": [
+{
+"f": "vault/bb-neworleans-1949/p0",
+"w": 3600,
+"h": 2384,
+"lq": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAgCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAAeyAA/u39IFhg9jAPMm1qNoD8Y6fE2lQmgAA=",
+"n": 1
+},
+{
+"f": "vault/bb-neworleans-1949/p1",
+"w": 3630,
+"h": 4719,
+"lq": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBQCdASoYAB8APu1eqk2ppKQiMBgMATAdiWkAABwm+iLDW3CFziB7R+94I2nnJ3gAAP7E/VC7Xln4lnfANYRCWlf6TwDxuMKG8vGy90cnuxZxPTTJxNzMfqvxEzxPkyF0foX+Jff/jvQvqWb/ViyG33DC38Y+5HW3o/I6mBj1cT8sDMcQaAAA",
+"n": 27
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1162,
+0.3083,
+0.8759,
+0.3335
+],
+"n": "Where the witness placed the object.",
+"raw": "vicinity of Lake Pontchartrain, which is approximately two (2)"
+}
+]
+},
+{
+"id": "bb-pennsylvania-1959",
+"drawer": "cases",
+"t": "Case file: Pennsylvania (American Airlines flight, Feb 1959)",
+"year": 1959,
+"written": "February 1959",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Airline pilots report three lights in formation over Pennsylvania; the file collects the dispute that followed.",
+"summary": [
+"A Blue Book case file on a February 1959 sighting by an airline crew over Pennsylvania.",
+"Pilots and passengers described three lights that held formation alongside the aircraft, with one moving erratically.",
+"The file records the Air Force explanation and critics\u2019 objection that the captain was never interviewed."
+],
+"why": "A classic pilot case where the official explanation was challenged inside the file itself.",
+"status": "contested",
+"tags": [
+"formation",
+"military"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1959-02-9079193-Pennsylvania.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+8
+],
+"pages": [
+{
+"f": "vault/bb-pennsylvania-1959/p0",
+"w": 3578,
+"h": 2280,
+"lq": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA8APu1iqU2ppaQiMAgBMB2JaQAAYfc2+zAdkB6YOwAA/plYF9xMP24IaKGcZPxY4zXdxutBJtqSrtIlKSj7a3TMtlaqAAA=",
+"n": 1
+},
+{
+"f": "vault/bb-pennsylvania-1959/p1",
+"w": 3550,
+"h": 4434,
+"lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQBACdASoYAB4APu1mq08ppaOiKA1RMB2JaQAAKcYxrtGXclFAUeenvMeD/+hH1AD+tRTT8zU9ceay7pTylv9mSTIbdIiBfTM4folFWmt8zSRvH1/PJnbiA6SHsU0xxGzYcoAA",
+"n": 17
+},
+{
+"f": "vault/bb-pennsylvania-1959/p2",
+"w": 4011,
+"h": 5859,
+"lq": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBQCdASoYACMAPulgqU2pJaQiNVQMASAdCWkAAB+f48eeh7qsQ+VX9cMi4RkjjtzlAAD87vb4FnIFbehMO+ZpSPbVM7RzjhGjORfpmpKUyr4NDLuCsT4USPIJCvMB/4B+XhkO787vzueAAAA=",
+"n": 51
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.139,
+0.2924,
+0.857,
+0.3184
+],
+"n": "The crew\u2019s description of one light moving erratically.",
+"raw": "sighting. The number three light was quite erratic and would drop"
+}
+]
+},
+{
+"id": "bb-michigan-1966",
+"drawer": "cases",
+"t": "Case file: Southern Michigan (\"swamp gas\")",
+"year": 1966,
+"written": "March 1966",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "The Dexter\u2013Hillsdale lights of March 1966 and the \"swamp gas\" explanation that became a national joke.",
+"summary": [
+"A large Blue Book file on the March 1966 sightings near Dexter and Hillsdale, Michigan, including police reports.",
+"It records glowing lights over swampland and the Air Force consultant\u2019s suggestion that some could be marsh gas, along with photographs attributed to the moon and Venus.",
+"Public ridicule of the explanation helped lead to the 1966 congressional hearing and the Condon study."
+],
+"why": "This file is where public patience with Blue Book ran out.",
+"status": "contested",
+"tags": [
+"mass",
+"official"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-040",
+"label": "Michigan \"swamp gas\" sightings, 1966"
+}
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1966-03-8671584-SOUTHERNMICHIGAN.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+12,
+14,
+38,
+62,
+68,
+70,
+72
+],
+"pages": [
+{
+"f": "vault/bb-michigan-1966/p0",
+"w": 3748,
+"h": 3040,
+"lq": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoYABMAPu1or1AppaQiqAqpMB2JaQAAPgBLArtegxQPezlgAP7sWb7K3/U6mD5dIv3UujMa2Hh9rRPZH4F6jhIz40AAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-michigan-1966/p1",
+"w": 3019,
+"h": 3821,
+"lq": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwBACdASoYAB4APu1ur1KppiQiqAgBMB2JaQAALnRbJPYRrAIudi2IcAAA/pgKqDI1OdasJiBjS6AE8n8wh2Nzm0VW4gMzUWGapMAA",
+"n": 3
+},
+{
+"f": "vault/bb-michigan-1966/p2",
+"w": 2894,
+"h": 3759,
+"lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoYAB8APu1sr1CppiQiqAqpMB2JaQAAL3g3WqzGDa8DJIdaAAD+a87WDmBe2A91l7yzCvh+Xx7epvWMfLwMkheSdbUXLIldzPm3iWQOYAAAAA==",
+"n": 22
+},
+{
+"f": "vault/bb-michigan-1966/p3",
+"w": 2975,
+"h": 3734,
+"lq": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBACdASoYAB4APu1mqk2ppaQiMAgBMB2JaQAAUq4D0AWTKYg70P3VWwkAAP7D+U4yybEItgg8cXEjJuLzb6HreC8SQ6EFeCIAPZjohcKE4VRAAAA=",
+"n": 55
+}
+],
+"hl": [
+{
+"p": 3,
+"b": [
+0.1284,
+0.3745,
+0.5767,
+0.3973
+],
+"n": "The file\u2019s explanation for a photograph: time-exposure trails of the moon and Venus.",
+"raw": "the rising crescent moon and the planet Venus."
+}
+]
+},
+{
+"id": "bb-palomar-1949",
+"drawer": "cases",
+"t": "Case file: Mount Palomar, California",
+"year": 1949,
+"written": "November 1949",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A 1949 report connected to the Palomar Observatory.",
+"summary": [
+"A Project Grudge-era file from Mount Palomar, California, November 1949.",
+"It records an interview about an object seen near the observatory beneath the cloud cover, with the witness\u2019s name blacked out.",
+"The investigator notes the witness was at first reluctant to say what he thought he had seen."
+],
+"why": "Observatories were where the Air Force hoped trained observers would settle the question; this file shows how rarely it worked that way.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1949-11-6314850-Mt-Palomar-California.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"decrypt": [
+76,
+85
+],
+"pages": [
+{
+"f": "vault/bb-palomar-1949/p0",
+"w": 3075,
+"h": 1750,
+"lq": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaQAAXAZBTmAjRn/KMrVgAAD+3pMJorC+V7hX24DH6J25GjUrdb+WFjFVddAAAAA=",
+"n": 1
+},
+{
+"f": "vault/bb-palomar-1949/p1",
+"w": 2942,
+"h": 3930,
+"lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACwBACdASoYACAAPuVkpE2pJiMiMAwBIByJaQAAXKwh6Yj8/dWboWmvpHYtqcwAAP7qxDIu3Z99GK3szdgNRhbbJ71aWsCsZ0UQ3cX+j0vb6MINaZIJjA0LgqXMWvWmFgDo8btxanPEf9t/yoX2yJhIxKJhjzP5ez4hAIInLqIAAA==",
+"n": 46
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.0748,
+0.1664,
+0.876,
+0.1913
+],
+"n": "The object\u2019s position as the witness described it.",
+"raw": "The object was beneath the cloud cover. At first he was very reluctant to"
+}
+]
+},
+{
+"id": "grudge-1949",
+"drawer": "usaf",
+"t": "Project Grudge: Unidentified Flying Objects (Technical Report 102-AC 49/15-100)",
+"year": 1949,
+"written": "August 1949",
+"agency": "U.S. Air Force \u2014 Air Materiel Command",
+"cls": "SECRET (original marking)",
+"decl": "Declassified; released with the Project Blue Book records",
+"route": "Declassification / National Archives",
+"short": "Grudge\u2019s verdict: no threat, and most reports are misidentification, hysteria or hoaxes.",
+"summary": [
+"Project Grudge replaced Project Sign in 1949 with a far more sceptical outlook. This is its final report.",
+"It concludes that the evaluated reports do not show that the objects are a direct threat to U.S. national security, and that reports result from misinterpretation of conventional objects, a mild form of mass hysteria or \"war nerves\", and people who fabricate reports for publicity or as hoaxes.",
+"It recommended reducing the investigation in scope. The Air Force announced Grudge\u2019s termination at the end of 1949."
+],
+"why": "Grudge is where the official explanation hardened. When reports surged again in 1951\u201352, the programme had to be rebuilt as Blue Book.",
+"status": "explained",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_GRUDGE_Report_1949.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/grudge-1949/p0",
+"w": 1667,
+"h": 2994,
+"lq": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBQCdASoYACsAPtVQo02oJKMiOrmYAQAaiWkAAP6TtltY8e6PB5dizGlPyvMervDpAAD+80dVZau/nI9XUj+3jgSwGV7e+bqJR2FcE8P9FLmVCAhZfzUC3T7INQZ5TlCrDiwfl+z/t39yl0ceBThAVOki3RxybGSHYIMF8LXsAAAA"
+},
+{
+"f": "vault/grudge-1949/p1",
+"w": 1667,
+"h": 2461,
+"lq": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQBQCdASoYACMAPu1kqk4ppaOiKrgN+TAdiWkAAB/wp9wyE/mQC5DnumVzuBTeRkSpKVCLoAD+2Fh7L259yMNkoEpahglO7Ty9JPqoAgS4vdr0/E/AZYSY/BUtbhrb0LggI+2bP1nn6l9zAAA="
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1264,
+0.1506,
+0.7938,
+0.1736
+],
+"n": "Grudge\u2019s first conclusion: the reports do not show a threat to national security.",
+"raw": "demonstrate that these flying objects oorstitute no direct threat to"
+},
+{
+"p": 1,
+"b": [
+0.1756,
+0.2343,
+0.6943,
+0.261
+],
+"n": "Its second: reports come from misidentified ordinary objects, mass hysteria or \"war nerves\", and fabricated reports.",
+"raw": "\"be A mild form of mass hysteria or \"war nerves\","
+}
+]
+},
+{
+"id": "roswell-teletype-1947",
+"drawer": "fbi",
+"t": "FBI Dallas teletype on the Roswell \"disc\" (8 July 1947)",
+"year": 1947,
+"written": "8 July 1947",
+"agency": "Federal Bureau of Investigation \u2014 Dallas field office",
+"cls": "",
+"decl": "Released under FOIA; posted to the FBI Vault (\"Roswell UFO\")",
+"route": "FOIA release (FBI Vault)",
+"short": "The FBI\u2019s one-page record of the Roswell recovery, sent the evening the story broke.",
+"summary": [
+"An urgent teletype from the FBI\u2019s Dallas office to Cincinnati, relaying what Eighth Air Force headquarters had told the Bureau about the object recovered near Roswell.",
+"It describes the \"disc\" as hexagonal in shape and suspended from a balloon by cable, and says the object found resembles a high-altitude weather balloon with a radar reflector.",
+"It notes the material was being flown to Wright Field for examination."
+],
+"why": "Written on the day itself, it supports the balloon explanation the Air Force later traced to Project Mogul \u2014 and it is also the document believers cite to show the military took the find seriously.",
+"status": "explained",
+"tags": [
+"crash",
+"official"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-020",
+"label": "Roswell debris recovery, 1947"
+},
+{
+"k": "lw",
+"id": "roswell",
+"label": "Roswell, 1947"
+},
+{
+"k": "doc",
+"id": "caseclosed-1997",
+"label": "The Roswell Report: Case Closed (1997)"
+}
+],
+"red": "Names of those passing on the information are blacked out, as in most FBI releases of the period.",
+"src": {
+"label": "FBI Vault \u2014 Roswell UFO",
+"url": "https://vault.fbi.gov/Roswell%20UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Roswell_UFO_Part_1_of_1.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/roswell-teletype-1947/p0",
+"w": 1344,
+"h": 1688,
+"lq": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYAB4APtlapk2oJSOiN/qoAQAbCWkAAFu1owMwioMqb7Dl9PJjkIKgAAD+9NxnpNxb+b425I40DAQdWcXBVrS51y/dH05oXIA0LL8av7Lrch/AF0A3HgwixXeNsVZjDC38w6shfd9GrMUwb82oWvFKQgvZ3YOUztXXhckndfAPmY9UH5J9lIbUX5D7qX9VoAAAAA==",
+"n": 1
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1828,
+0.3381,
+0.9355,
+0.3806
+],
+"n": "The description relayed to the FBI: a hexagonal object hanging from a balloon by cable.",
+"raw": "MEXICO, \u201cmus DATS... THE DISC IS HEXAGONAL IN SHAPE AND WAS_SUSPENDED"
+}
+]
+},
+{
+"id": "hottel-1950",
+"drawer": "fbi",
+"t": "The \"Hottel memo\" \u2014 Flying Saucers, Information Concerning",
+"year": 1950,
+"written": "22 March 1950",
+"agency": "Federal Bureau of Investigation \u2014 Washington Field Office",
+"cls": "",
+"decl": "First released in the late 1970s under FOIA; posted to the FBI Vault in 2011",
+"route": "FOIA release (FBI Vault)",
+"short": "A one-page, third-hand story of three saucers recovered in New Mexico. The FBI never followed it up.",
+"summary": [
+"A one-page memo from Guy Hottel, head of the FBI\u2019s Washington field office, to Director J. Edgar Hoover.",
+"It passes on a story an informant told an agent: that an Air Force investigator said three \"flying saucers\" had been recovered in New Mexico, each with three small bodies.",
+"The FBI has said it never investigated the claim, and that the Bureau stopped verifying UFO sightings for the Air Force in July 1950. The memo is the most-viewed file in the FBI Vault."
+],
+"why": "It is often presented as proof of a crash retrieval. Read in context it is an unverified, second- or third-hand rumour, written nearly three years after Roswell and never followed up.",
+"status": "claim",
+"tags": [
+"crash",
+"beings"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-054",
+"label": "Aztec crashed-saucer story, 1948 \u2014 the hoax many link to this memo"
+}
+],
+"red": "The names of the agent who received the information and of the informant are blacked out under FOIA privacy exemptions. In 2022 a researcher obtained an unredacted copy through FOIA; it did not change what the memo says.",
+"src": {
+"label": "FBI \u2014 \"UFOs and the Guy Hottel memo\"",
+"url": "https://www.fbi.gov/news/stories/ufos-and-the-guy-hottel-memo"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FBI_Hottel_Memo.jpg",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/hottel-1950/p0",
+"w": 1864,
+"h": 1286,
+"lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoYABEAPu1iq1AppSOisBgIATAdiWkAAC7RJGxNKzcenGV2AuAlwAD+4Hc3zHDOgnsvNC4P1tSc1Mtw32f9fQaIYvOx3ieTxyZkw9oXiu9y08Y1JJDT5f3XTsuQAAAA"
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1605,
+0.5899,
+0.9871,
+0.6356
+],
+"n": "The whole claim rests on this sentence: an informant\u2019s account of what an Air Force investigator said.",
+"raw": "flying saucers bad been recovered in Bow Mexico. They were\u201d the"
+}
+]
+},
+{
+"id": "cia-haines-1997",
+"drawer": "cia",
+"t": "CIA\u2019s Role in the Study of UFOs, 1947\u201390 (Studies in Intelligence)",
+"year": 1997,
+"written": "1997",
+"agency": "Central Intelligence Agency \u2014 Center for the Study of Intelligence",
+"cls": "",
+"decl": "Published in Studies in Intelligence, 1997; posted to the CIA FOIA reading room",
+"route": "Official publication",
+"short": "The CIA\u2019s own history: how its secret spy planes were behind many 1950s\u201360s UFO reports.",
+"summary": [
+"An official history by CIA historian Gerald K. Haines, written after a 1993 review of all Agency UFO files.",
+"It traces CIA interest from the late 1940s through the Robertson Panel and concludes that Agency concern was substantial until the early 1950s and limited after that.",
+"It says over half of all UFO reports from the late 1950s through the 1960s were accounted for by manned reconnaissance flights, namely the U-2, and that the Air Force made misleading and deceptive statements to the public to protect those flights."
+],
+"why": "It is a government admission that officials misled the public about UFO reports \u2014 not to hide aliens, but to hide spy planes. Both sides of the debate cite it.",
+"status": "explained",
+"tags": [
+"official",
+"military"
+],
+"links": [
+{
+"k": "doc",
+"id": "robertson-1953",
+"label": "The Robertson Panel report, 1953"
+}
+],
+"src": {
+"label": "CIA Center for the Study of Intelligence (PDF)",
+"url": "https://www.cia.gov/resources/csi/static/cia-role-study-UFOs.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:C05517742.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-haines-1997/p0",
+"w": 1290,
+"h": 1665,
+"lq": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASoYAB8APu1iqE2ppaOiMBgMATAdiWkAAC54PzJve+qtsiTqACjs6ZW2AAD9AMnWWzrZQGpMnS+Hk8NN7NmuWN76x7PMSxNkdVDPDLta1+G5zhKNWaxIU3MfzVf6QRrsedXoqW5FxEQLSplR/GqUpLA+BqfA8Grqljp4KW4R7+XAAA==",
+"n": 1
+},
+{
+"f": "vault/cia-haines-1997/p1",
+"w": 1272,
+"h": 1646,
+"lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAB8APu1wr1KppiQiqAgBMB2JaQAALoNM76o/n9MfHJq2oT3e5IAA/vHVQQjlFUKAVpLK1Gr7dYTK2FSdxhM2zkaF0b3Opv8tFUsfd1oL8gcNxdQ5L9YJOgxRQVTRIJLqbpiigxZ2p7AAAAA=",
+"n": 8
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.64,
+0.4535,
+0.8895,
+0.5036
+],
+"n": "The headline admission: secret U-2 and later OXCART reconnaissance flights explain over half of the UFO reports from the late 1950s through the 1960s.",
+"raw": "or Blackbird) project, over half of all UFO reports from the late 1950s through che 1960s were accounted"
+},
+{
+"p": 1,
+"b": [
+0.64,
+0.5356,
+0.8918,
+0.5583
+],
+"n": "Haines says the Air Force made misleading and deceptive statements to the public to protect those secret flights.",
+"raw": "make misleading and deceptive scate-"
+}
+]
+},
+{
+"id": "socorro-1964",
+"drawer": "usaf",
+"t": "Socorro, New Mexico \u2014 Blue Book site photographs",
+"year": 1964,
+"written": "April 1964",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Photographs of the landing site reported by police officer Lonnie Zamora on 24 April 1964.",
+"summary": [
+"On 24 April 1964 Socorro police officer Lonnie Zamora reported seeing a shiny oval object on the ground with two small figures beside it, before it rose with a roar and a flame and flew away.",
+"This part of the Blue Book file holds the photographs taken of the site area, where investigators recorded impressions and scorched vegetation.",
+"Blue Book never found an explanation and kept the case listed as unidentified. Blue Book\u2019s chief, Maj. Hector Quintanilla, later called it the best-documented case on record."
+],
+"why": "Socorro is the case Blue Book\u2019s own scientific consultant took most seriously, and one of very few with physical traces investigated on site.",
+"status": "unresolved",
+"tags": [
+"beings",
+"official"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-021",
+"label": "Lonnie Zamora (Socorro) encounter, 1964"
+},
+{
+"k": "lw",
+"id": "socorro",
+"label": "Socorro, 1964"
+}
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1964-04-6977589-Socorro-NewMexico-8766-.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/socorro-1964/p0",
+"w": 3263,
+"h": 4830,
+"lq": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwBACdASoYACQAPs1YoE2npaMiOrzIAPAZiWkAAHzpqIZUtHqiYcI3aSrM3YadOgAA/uIy/L3SVHP/VDLd9kDjaw7Nl/dBp8DfFj3QcFpGFEgAAAA=",
+"n": 1,
+"name": "File cover sheet"
+},
+{
+"f": "vault/socorro-1964/p1",
+"w": 3292,
+"h": 4848,
+"lq": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBQCdASoYACMAPu1qqk6ppiOiKqwBMB2JaQAAP6186AW2yH/TTMogWZiLzLpICXOifOukDgAA/eshN8uMlFu7s54aBOBeLktgSeEYVdaQvIdX/KgvhBThB7lO+uH6sXwew7vbctMRrnosUM1QrVwiRrlbDE4Q0bHiKi2T0KuRhmsjgNbNlfu252S0DDYxu3TLYd3S0VtvuG7R0giwmbbRFicz/gmp0g3NDgrYZYYwAAAA",
+"n": 3,
+"name": "Site photograph"
+},
+{
+"f": "vault/socorro-1964/p2",
+"w": 3307,
+"h": 4830,
+"lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAwBgCdASoYACMAPu1qrVCppaQipWzJMB2JaQAAH0hXyapb2q5POUpDBBMMHzkvBrEx93yMtGLmOa2AAP4HSdg17FtlU9JeL2dWJ0hwadYCEM6hp/bqZVzHKJGNBUp8kG7+VORWAHWuWnzwH/CtIgH7rm0ms+ZmQrGzAgwnH1K0w6p1kr3eX+K4lvpAW/O/AfNyORacUPqxrF4R47Wul5OL6kjgSz6Fc2UMrFX0MRl4J09SmDoaB4DTVWf0zbT1GCK8LyQ8aiEtcK2AAAA=",
+"n": 6,
+"name": "Site photograph"
+},
+{
+"f": "vault/socorro-1964/p3",
+"w": 3305,
+"h": 4813,
+"lq": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBQCdASoYACMAPu1qp08ppiMiKqwBMB2JaQAAMz/HcJ5A/ijIK/CtXj3FTBsnbHgvsumxnIAA/sWtQlZSahxhX4fCqpXLF9DDRN4dXjY/uNBt3Z4Cl2fdKbFnKDpd3xRj9jbsGMGgVp4HVkqhlOwVQ91KYI5PVKeaWMcFselMHXubEWDLY7Qme/x/PZhNHe3qVo6E9iZSo0S+EOHaw/NdQ8Fmn8WP1DBo2nFuCzKxyjUHfOQ6fMOnsUf68BPZWRIAAA==",
+"n": 8,
+"name": "Site photographs"
+}
+],
+"hl": []
+},
+{
+"id": "exeter-1965",
+"drawer": "usaf",
+"t": "Exeter, New Hampshire \u2014 Project 10073 record and base report",
+"year": 1965,
+"written": "September 1965",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Two police officers and a teenager report red lights near Exeter; the Air Force record ends \"Unidentified\".",
+"summary": [
+"On 3 September 1965 a teenager and two Exeter police officers reported a group of pulsing red lights low over a field.",
+"The report from nearby Pease Air Force Base says the observers seemed stable and reliable, that nothing in the area explained the sighting, and that five B-47 aircraft flying in the area at the time were not believed to be connected.",
+"The Pentagon first suggested aircraft and atmospheric effects; after public criticism the Blue Book record card lists the conclusion as unidentified."
+],
+"why": "Exeter shows how local Air Force officers and Washington could disagree \u2014 and how public pressure changed an official verdict.",
+"status": "unresolved",
+"tags": [
+"military",
+"mass"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-035",
+"label": "Exeter incident, 1965"
+},
+{
+"k": "lw",
+"id": "exeter",
+"label": "Exeter, 1965"
+}
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1965-09-9373271-Exeter-NewHampshire.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/exeter-1965/p0",
+"w": 4461,
+"h": 3021,
+"lq": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JaQAAYdlL4lKviAXaVgAA/gSGKVBw4DJCC+nFJhpr0BcAAAA=",
+"n": 1
+},
+{
+"f": "vault/exeter-1965/p1",
+"w": 2982,
+"h": 4390,
+"lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoYACMAPu1gq08ppSOiKrgN+TAdiWkAACEyNqzzXAJKyz3meziIAAD+yMq2v4thgbwXgUxHEzcTUQ6wEOvEK6bwaqEzNz74yN8QckoPb2eHS1XkAAA=",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.4616,
+0.5002,
+0.5712,
+0.5482
+],
+"n": "The record card: the Air Force\u2019s final conclusion for the case is \"Unidentified\".",
+"raw": "10, CONCLUSION UNIDENTIFIED"
+},
+{
+"p": 1,
+"b": [
+0.1553,
+0.2832,
+0.7984,
+0.3358
+],
+"n": "The base officer considered the B-47 bombers in the area and did not believe they explained it.",
+"raw": "Pease AFB had 5 B-47 aircraft flying in the area during this period but do not believe they had any connection with this sighting."
+}
+]
+},
+{
+"id": "hasc-1966",
+"drawer": "congress",
+"t": "Unidentified Flying Objects \u2014 House Armed Services Committee hearing",
+"year": 1966,
+"written": "5 April 1966",
+"agency": "U.S. House of Representatives \u2014 Committee on Armed Services",
+"cls": "",
+"decl": "Public hearing record",
+"route": "Published congressional record",
+"short": "The first congressional hearing on UFOs, called after the Michigan \"swamp gas\" uproar.",
+"summary": [
+"A one-day hearing in April 1966, called after the Michigan sightings and the ridicule of the \"swamp gas\" explanation.",
+"Air Force Secretary Harold Brown described Project Blue Book and its record, and Blue Book\u2019s consultant J. Allen Hynek testified, including his explanation of the Michigan sightings.",
+"The hearing record includes the Air Force\u2019s standing conclusions and supported the plan for an independent university study \u2014 which became the Condon study."
+],
+"why": "It is the hinge between Blue Book and Condon: Congress asked for outside scientists, and the Air Force agreed.",
+"status": "record",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "doc",
+"id": "bb-michigan-1966",
+"label": "Blue Book file: Southern Michigan, 1966"
+},
+{
+"k": "atlas",
+"id": "ps-040",
+"label": "Michigan \"swamp gas\" sightings, 1966"
+}
+],
+"src": {
+"label": "House Armed Services Committee hearing, 5 April 1966 (record)",
+"url": "https://commons.wikimedia.org/wiki/File:Committee_on_Armed_Forces_of_the_House_of_Representatives_-_Unidentified_Flying_Objects_.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Committee_on_Armed_Forces_of_the_House_of_Representatives_-_Unidentified_Flying_Objects_.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/hasc-1966/p0",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoYACIAPu1oq02ppiQiMAgBMB2JaQAAW+ltCc/v0dJUAP5qMouwE2ui+7bq8v+LN1xYX5BJX9F3T4P4n5CetOgPK+0Wnx8SGB2XORTYtSU6xFPlAIUK6E5klTD5rmAA"
+},
+{
+"f": "vault/hasc-1966/p1",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQBACdASoYACIAPuleqE2pJSQiNVgIASAdCWkAAD6T+wVNrlF7BQnRSKNAAP7zfnti++60xFSHDTFYum65OMfp6Ih4HXehdfEx/htBu4DQ40pVAzmt/0/gAAA="
+},
+{
+"f": "vault/hasc-1966/p2",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwBACdASoYACIAPt1apE2opSOiNVv8ARAbiWkAAFvqNyjK7dUp0dHgjupsAAD+9NwBZweceWjE4k0v54ZoiS3l4loHzL7lN9YLqwoG2cTEa3q6gkfsrobnA2eAgNn+M86gWXpKWAAAAA=="
+},
+{
+"f": "vault/hasc-1966/p3",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYACIAPu1iqU6ppSOiKqwBMB2JaQAAPggq+gsgPfMDKbqYbWtIAP7x0NGomMOoicyI8wKBNCjSdAhoV3XojoNGQqJXL1wBA7T72eWNKNum30bIG2hnII+6AAA="
+}
+],
+"hl": [
+{
+"p": 2,
+"b": [
+0.1202,
+0.0833,
+0.8241,
+0.1167
+],
+"n": "The swamp-gas suggestion for the Michigan lights, as given to the committee.",
+"raw": "It seems entirely likely that as the present spring thaw came, the trapped gases, H.S, and PHs, resulting from decomposition of organic material,"
+},
+{
+"p": 3,
+"b": [
+0.1065,
+0.0913,
+0.8112,
+0.1127
+],
+"n": "The Air Force\u2019s standing conclusions, read into the record.",
+"raw": "given any indication of threat to our national security; (2) there has been no"
+}
+]
+},
+{
+"id": "tehran-1976",
+"drawer": "intl",
+"t": "Tehran, 1976 \u2014 USAF MIJI Quarterly: \"Now You See It, Now You Don\u2019t!\"",
+"year": 1976,
+"written": "Incident 19 September 1976; article 1978",
+"agency": "U.S. Air Force (article by Capt. Henry S. Shields, HQ USAFE)",
+"cls": "CONFIDENTIAL (original marking)",
+"decl": "Released under FOIA (NSA / DIA)",
+"route": "FOIA release",
+"short": "Two Iranian F-4 jets chase a brilliant light; weapons and radios fail. The U.S. kept the reports.",
+"summary": [
+"In the early hours of 19 September 1976, Imperial Iranian Air Force F-4 jets were sent to investigate a bright object reported over Tehran.",
+"The account, based on the U.S. defense attach\u00e9 report, says one crew lost instruments and communications as it closed in, and a second achieved radar lock before the object moved away; a smaller object appeared to separate from it.",
+"The article states that no additional information or explanation had been forthcoming. Skeptics have since argued the planet Jupiter and equipment faults explain parts of the event."
+],
+"why": "The attach\u00e9 report was distributed to the White House, the State Department, the CIA and the military chiefs. It is one of the best-documented military encounters outside the United States.",
+"status": "unresolved",
+"tags": [
+"military",
+"radar",
+"vehicle"
+],
+"links": [
+{
+"k": "world",
+"id": "w-tehran",
+"label": "Tehran on the Global Atlas"
+},
+{
+"k": "lw",
+"id": "tehran",
+"label": "Tehran, 1976"
+}
+],
+"src": {
+"label": "NSA FOIA \u2014 DIA summary and Defense Attach\u00e9 report",
+"url": "https://nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/FOIA-Reports-and-Releases/FOIA-Reports-and-Releases-List/igphoto/2002761364"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Tehran_ufo_1976_1.jpg",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/tehran-1976/p0",
+"w": 844,
+"h": 1100,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoYAB8APu1sqk8ppiOiMBgIATAdiWkAAC53tpI7mftfA1oezQAA/vHRoKSYun70qgKUGEM6aDlJPANU+lQXVrDrqomrwZkosKBe/JuoKMz2ScTrAJTRzgAA"
+},
+{
+"f": "vault/tehran-1976/p1",
+"w": 844,
+"h": 1100,
+"lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAB8APu1kqE4ppaOiMAgBMB2JaQAAcNpjmutSqUzSovUh2gAA/u+QRyRtJvcTGU0huW5YehjmbYuUM1fyZdc2ICmVGxIN84RoRlWPIgupwvI9wxs1pjempOe5eAAA"
+},
+{
+"f": "vault/tehran-1976/p2",
+"w": 844,
+"h": 1100,
+"lq": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYAB8APu1oqU2ppqQiMBgMATAdiWkAAC6C/iyqd/teWAAA/vHa3lJ0s/19eVGIN/C6yoeHCA7w5HxLLW4qcol+rPyTk2YcCu6EEnZ7vbh/IutdIHYjGpQAAAA="
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1425,
+0.2505,
+0.803,
+0.2923
+],
+"n": "The article admits the event was never explained.",
+"raw": "No additional information or explanation of the strange events has been forthcoming; the story will be filed away and probably for-"
+},
+{
+"p": 1,
+"b": [
+0.0347,
+0.0695,
+0.7272,
+0.1214
+],
+"n": "The second F-4 locks the object on radar at 27 nautical miles.",
+"raw": "The backseater reported radar-lock on the UFO at 27 NM/l2 o'clock high position, and a rate of closure of 150 knots. Upon reaching the"
+},
+{
+"p": 2,
+"b": [
+0.1034,
+0.1423,
+0.758,
+0.1805
+],
+"n": "Communications and navigation fail \u2014 the \"vehicle effects\" that make this case famous.",
+"raw": "\u201c complete loss of all communications when passing through a 150"
+}
+]
+},
+{
+"id": "halt-1981",
+"drawer": "intl",
+"t": "Rendlesham Forest \u2014 the Halt memo, \"Unexplained Lights\"",
+"year": 1981,
+"written": "13 January 1981",
+"agency": "U.S. Air Force (81st Combat Support Group, RAF Bentwaters) to the UK Ministry of Defence",
+"cls": "",
+"decl": "Released under the U.S. FOIA in 1983; MoD copy at The National Archives (DEFE 24/1948/1)",
+"route": "FOIA release",
+"short": "The deputy base commander\u2019s one-page report of lights in the forest outside RAF Woodbridge.",
+"summary": [
+"Lt Col Charles Halt, deputy commander of the U.S. base at RAF Bentwaters, wrote this memo to the UK Ministry of Defence about events in late December 1980.",
+"It reports that security patrolmen saw a glowing, metallic, triangular object in the forest; that three depressions were found at the site the next day and radiation readings were taken later; and that on another night star-like lights were seen moving in the sky.",
+"Its dates are wrong by a day (the first sighting was early on 26 December), and skeptics have linked some of the lights to the Orford Ness lighthouse. The MoD said the events were of no defence significance."
+],
+"why": "It is the only official record of the event itself, and the core of Britain\u2019s most famous UFO case.",
+"status": "contested",
+"tags": [
+"military",
+"triangle"
+],
+"links": [
+{
+"k": "world",
+"id": "w-rendlesham",
+"label": "Rendlesham Forest on the Global Atlas"
+},
+{
+"k": "lw",
+"id": "rendlesham",
+"label": "Rendlesham Forest, 1980"
+}
+],
+"src": {
+"label": "The National Archives (UK) \u2014 UFO reports, DEFE 24/1948/1",
+"url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Halt_Memorandum.jpg",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/halt-1981/p0",
+"w": 1116,
+"h": 1585,
+"lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQBACdASoYACIAPuVcpk2pJSOiNVv4ASAciWkAAFvqBNazd5J26BX7yXxTDYJ0AAD+83T8rMgHH+7Cvl4w/I8zokjqWkoIpAMeqvHNFasPol7vZmmBFdFWgAAAAA=="
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1013,
+0.3231,
+0.887,
+0.3653
+],
+"n": "The patrolmen\u2019s description, as Halt recorded it.",
+"raw": "in the forest. The object was described as being metalic in appearance and triangular in shape, approximately two to three meters across the"
+},
+{
+"p": 0,
+"b": [
+0.1031,
+0.2291,
+0.8664,
+0.2555
+],
+"n": "Halt\u2019s date \u2014 later shown to be a day late; the first sighting was early on 26 December 1980.",
+"raw": "1. Early in the morning of 27 Dec 80 (approximately 0300L), two USAF"
+}
+]
+},
+{
+"id": "caseclosed-1997",
+"drawer": "usaf",
+"t": "The Roswell Report: Case Closed",
+"year": 1997,
+"written": "June 1997",
+"agency": "Headquarters, U.S. Air Force (Capt. James McAndrew)",
+"cls": "",
+"decl": "Public report",
+"route": "Official public release",
+"short": "The Air Force\u2019s second Roswell report: the \"alien bodies\" were test dummies.",
+"summary": [
+"Following its 1994\u201395 report attributing the 1947 debris to Project Mogul, a classified balloon programme for detecting Soviet nuclear tests, the Air Force examined the later claims of alien bodies.",
+"This 1997 report concludes that the \"aliens\" reported in the New Mexico desert were probably anthropomorphic test dummies dropped from high-altitude balloons in the 1950s.",
+"Critics noted the dummy drops began years after 1947; the report argues that witnesses compressed events from different years into one story."
+],
+"why": "It is the official end-point of Roswell \u2014 and an example of a debunking that many people found hard to accept.",
+"status": "explained",
+"tags": [
+"crash",
+"beings"
+],
+"links": [
+{
+"k": "doc",
+"id": "roswell-teletype-1947",
+"label": "FBI Dallas teletype, 8 July 1947"
+},
+{
+"k": "atlas",
+"id": "ps-020",
+"label": "Roswell debris recovery, 1947"
+}
+],
+"src": {
+"label": "The Roswell Report: Case Closed (HQ USAF, 1997)",
+"url": "https://commons.wikimedia.org/wiki/File:McAndrew_-_The_Roswell_report.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:McAndrew_-_The_Roswell_report.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/caseclosed-1997/p0",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAwCdASoYACIAPt1WpE2opKOpNVv8ASAbiWkA0QgwSQhGbtjJqEDAAP7xjySuPAnzrtjoxqB2aTcrb94zFva1HnAAAA=="
+},
+{
+"f": "vault/caseclosed-1997/p1",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBACdASoYACIAPu1kqU2ppaOiNVQIATAdiWkAALaRB0FEkTAk3jjs7ReMAAD+8Qh/TotOX6tIwJRpa5qEmdEO70BKmliVOld505AOeLL5Q7EZA0rg2Q5GcmWKDJwEHSM9XQ4SiNGNyEn8sAAAAA=="
+},
+{
+"f": "vault/caseclosed-1997/p2",
+"w": 1240,
+"h": 1755,
+"lq": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwBACdASoYACIAPuliqE2pJaQiNVgIASAdCWkAAD6P+OzhfIxRT7rdmIqr93OYAP7za9L6WEGs2+yCQHTFRdtgraU4u0UiF1ASSisAAAA="
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.342,
+0.1779,
+0.8862,
+0.2016
+],
+"n": "The report\u2019s central conclusion about the alleged alien bodies.",
+"raw": "anthropomorphic test dummies that were carried aloft by U.S."
+}
+]
+},
+{
+"id": "navy-videos-2020",
+"drawer": "navy",
+"t": "FLIR1, GIMBAL and GOFAST \u2014 Navy videos officially released",
+"year": 2020,
+"written": "Videos recorded 2004 and 2015; released 27 April 2020",
+"agency": "U.S. Navy / Department of Defense",
+"cls": "",
+"decl": "Authorized for release 27 April 2020",
+"route": "Official release (NAVAIR FOIA reading room)",
+"short": "Three cockpit infrared videos, leaked in 2007 and 2017, formally released by the Pentagon.",
+"summary": [
+"The Department of Defense authorised the release of three unclassified Navy videos: FLIR1 (November 2004, from the USS Nimitz group) and GIMBAL and GOFAST (January 2015, off the U.S. East Coast).",
+"It said it was releasing them to clear up public misconceptions about whether the circulating footage was real, after unauthorised releases in 2007 and 2017.",
+"The Pentagon said the aerial phenomena in the videos remain characterised as \"unidentified.\" Independent analysts have argued that camera effects and parallax explain the apparent motion in GIMBAL and GOFAST."
+],
+"why": "These videos restarted official interest in UAP, and they remain the most argued-over military footage in the world.",
+"status": "unresolved",
+"tags": [
+"military",
+"cylinder"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-018",
+"label": "USS Nimitz \"Tic Tac\" encounter, 2004"
+},
+{
+"k": "lw",
+"id": "nimitz",
+"label": "The Nimitz encounter, 2004"
+}
+],
+"src": {
+"label": "U.S. Department of Defense \u2014 statement on the release of historical Navy videos",
+"url": "https://www.defense.gov/News/Releases/Release/Article/2165713/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/navy-videos-2020/p0",
+"w": 960,
+"h": 720,
+"lq": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQBACdASoYABIAPtVaok2oJaMiN+gBABqJaQAAe0DcJtims9qyHHBcAAD+9tevKM5JF2T1o87snMHpjZGRJfpKc76FufxQAAA=",
+"name": "FLIR1 (2004) \u2014 video still"
+},
+{
+"f": "vault/navy-videos-2020/p1",
+"w": 960,
+"h": 720,
+"lq": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQBACdASoYABIAPtFWoU2oJKMiN+gBABoJaQAAez0zMi8Swf8kUGAdnDXmwAAA/vbUNEFtS6ZSNBsf5L9Rxiyb4lFeEcCNkdHOPAAA",
+"name": "GIMBAL (2015) \u2014 video still"
+},
+{
+"f": "vault/navy-videos-2020/p2",
+"w": 960,
+"h": 720,
+"lq": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwBACdASoYABIAPtVWok2oJKMiN+gBABqJaQAAe0KN9S7Ffce4TrlxiRAA/vaT03t++VmGUopxoatliwaqWBIL7AAAAA==",
+"name": "GOFAST (2015) \u2014 video still"
+}
+],
+"hl": []
+},
+{
+"id": "condon-1969",
+"drawer": "usaf",
+"t": "Scientific Study of Unidentified Flying Objects (the Condon Report)",
+"year": 1969,
+"written": "1968; released January 1969",
+"agency": "University of Colorado, under U.S. Air Force contract F44620-67-C-0035",
+"cls": "",
+"decl": "Public report",
+"route": "Official public release (DTIC / NTIS)",
+"short": "The Air Force-funded university study whose verdict closed Blue Book.",
+"summary": [
+"The Air Force paid the University of Colorado, under physicist Edward U. Condon, to study UFOs independently from 1966 to 1968.",
+"Its conclusion was that nothing had come from the study of UFOs in the past 21 years that had added to scientific knowledge, and that further extensive study was probably not justified in the expectation that science would be advanced by it.",
+"About 30 percent of the cases it examined in detail remained unexplained. A National Academy of Sciences panel endorsed its methods; critics said its conclusions did not match the body of the report."
+],
+"why": "It gave the Air Force the scientific cover to end Blue Book \u2014 and its critics have argued about it ever since.",
+"status": "contested",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "atlas",
+"id": "ps-027",
+"label": "Condon Committee study"
+},
+{
+"k": "doc",
+"id": "hasc-1966",
+"label": "1966 House hearing that led to it"
+}
+],
+"noScan": "This contractor report is not hosted here. The full report is free at DTIC.",
+"src": {
+"label": "Defense Technical Information Center \u2014 AD0680975",
+"url": "https://apps.dtic.mil/sti/pdfs/AD0680975.pdf"
+},
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105)."
+},
+{
+"id": "bluebook-end-1969",
+"drawer": "usaf",
+"t": "The end of Project Blue Book (Air Force fact sheet)",
+"year": 1969,
+"written": "Announced 17 December 1969",
+"agency": "U.S. Air Force",
+"cls": "",
+"decl": "Public fact sheet",
+"route": "Official public release",
+"short": "Secretary of the Air Force Robert Seamans ends Blue Book: 12,618 sightings, 701 unidentified.",
+"summary": [
+"On 17 December 1969 Secretary of the Air Force Robert C. Seamans Jr. announced the end of Project Blue Book.",
+"The Air Force\u2019s fact sheet says the decision rested on the Condon Report, a National Academy of Sciences review, past UFO studies and Air Force experience; that 12,618 sightings had been reported, of which 701 remained unidentified.",
+"It repeats the programme\u2019s conclusions: no threat to national security, no evidence of technology beyond present-day knowledge, and no evidence that unidentified sightings were extraterrestrial vehicles."
+],
+"why": "It is the official full stop on two decades of investigation \u2014 and the 701 \"unidentified\" are where every later argument begins.",
+"status": "record",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "doc",
+"id": "condon-1969",
+"label": "The Condon Report, 1969"
+}
+],
+"noScan": "The Air Force fact sheet is a web page; read it at af.mil.",
+"src": {
+"label": "U.S. Air Force fact sheet \u2014 UFOs and Project Blue Book",
+"url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104590/unidentified-flying-objects-and-air-force-project-blue-book/"
+},
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105)."
+},
+{
+"id": "pursue-2026",
+"drawer": "odni",
+"t": "PURSUE releases on WAR.GOV/UFO",
+"year": 2026,
+"written": "Rolling releases from 8 May 2026",
+"agency": "Department of War (Defense) with ODNI, FBI, NASA, DOE and State",
+"cls": "",
+"decl": "Released 8 May 2026 onward",
+"route": "Official release (Presidential Unsealing and Reporting System for UAP Encounters)",
+"short": "Hundreds of newly released files and videos, posted for the public to judge.",
+"summary": [
+"On 8 May 2026 the Pentagon began releasing UAP files on a new site, WAR.GOV/UFO, following a presidential order. The first release included about 160 files: State Department cables, FBI documents, NASA mission transcripts and military imagery.",
+"A second release on 22 May 2026 added 51 videos and 13 documents and images, including infrared footage from military platforms and first-hand testimony. More releases were promised on a rolling basis.",
+"The Department said many files had been screened only for security and had not been analysed to resolve the anomalies; it invited the public to draw its own conclusions."
+],
+"why": "It is the largest public release of UFO records ever \u2014 but a release, not an explanation. Most files arrive without analysis, and experts warned that sensor video is easy to misread.",
+"status": "unresolved",
+"tags": [
+"official",
+"military"
+],
+"links": [
+{
+"k": "lw",
+"id": "pursue",
+"label": "PURSUE, 2026"
+},
+{
+"k": "doc",
+"id": "aaro-hrr-2024",
+"label": "AARO Historical Record Report, 2024"
+}
+],
+"noScan": "The 2026 files are hosted on WAR.GOV/UFO. Project Signal links to them rather than copying a selection.",
+"src": {
+"label": "WAR.GOV/UFO \u2014 the release collection",
+"url": "https://www.war.gov/UFO/"
+},
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105)."
+},
+{
+"id": "cia-csi-1953",
+"drawer": "cia",
+"t": "CIA memo: the California Committee for Saucer Investigation",
+"year": 1953,
+"written": "9 February 1953",
+"agency": "Central Intelligence Agency \u2014 Contact Division (Los Angeles office)",
+"cls": "",
+"decl": "Released under FOIA (document C00015355)",
+"route": "FOIA release",
+"short": "A CIA field office reports on a private saucer-research group run partly by a former Peenem\u00fcnde rocket engineer.",
+"summary": [
+"Weeks after the Robertson Panel met, a CIA contact officer in Los Angeles wrote up what Walter Riedel \u2014 formerly a chief designer at the German rocket centre at Peenem\u00fcnde, by then working on guided missiles in the U.S. \u2014 had said about a private group, the California Committee for Saucer Investigation.",
+"Riedel said the group had received about 1,570 sighting letters, quickly eliminated most of them, and judged about 25 sightings \"reliable\" in the sense that no explanation fitted. The writer was impressed by how carefully it checked reports.",
+"The memo also records the group\u2019s plan to stage a deliberate \"hoax\" over Los Angeles to test how the public reports an aerial phenomenon, and notes that Riedel had been politely encouraged to step back from formal membership."
+],
+"why": "It shows the CIA quietly keeping tabs on private UFO researchers in 1953 \u2014 and that some of those researchers were serious engineers running their own experiments.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "CIA FOIA Electronic Reading Room",
+"url": "https://www.cia.gov/readingroom/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:C05515970.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-csi-1953/p0",
+"w": 1278,
+"h": 1654,
+"lq": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoYAB8APu1qsFCppaSiqAqpMB2JaQAAkAL+kOpFnxV4knQSMnHVRAAA/vYrVydeqRmRpRqLyFDtEFE5eFGVoKaeDRiiQIbkyKEt/XzN8UDDpUwKYc+GR/IV8ei4u8MF8NQQnN6AtikBa8c+IdTmgeQ5T5gxMa4gBwv1JOvm2aJNstvx/C6uhUgA",
+"n": 1
+},
+{
+"f": "vault/cia-csi-1953/p1",
+"w": 1381,
+"h": 1733,
+"lq": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoYAB4APu1oqU+ppiOiKA1RMB2JaQAALnZYWgPyjR+SvSkuJfxu+COfFuK4AP7x1Y0MGlzKjL2+dmNYZgaHLBdOaKGGivxoMEqYtNYn38dc7nEjnZ6zog9fEUZARbi17Jjbd4gQgtDM7o1E9OHJgzu6N0sbQGz5LY6cSW6FpC71FLLJLBoNcbUlX8AAAA==",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.2115,
+0.59,
+0.8372,
+0.6118
+],
+"n": "The group\u2019s plan: stage a deliberate \"hoax\" over Los Angeles to measure how people report what they see.",
+"raw": "cated that they ara golng to execute \u201choax\" over the Loe Angelus arca,"
+}
+]
+},
+{
+"id": "cia-strong-1953",
+"drawer": "cia",
+"t": "CIA memo: who keeps watch on UFO reports?",
+"year": 1953,
+"written": "31 March 1953",
+"agency": "Central Intelligence Agency \u2014 Office of Scientific Intelligence (F. C. Durant to P. G. Strong)",
+"cls": "",
+"decl": "Released under FOIA (document C00015357)",
+"route": "FOIA release",
+"short": "After the Robertson Panel, the CIA decides how \u2014 and how little \u2014 to keep following UFO reports.",
+"summary": [
+"Two months after the Robertson Panel, Frederick C. Durant of the CIA\u2019s Office of Scientific Intelligence wrote to his colleague P. G. Strong about what to do with the Agency\u2019s file of UFO dispatches.",
+"He suggested making the Applied Science Division the coordinator for UFO reports, naming one officer as the \"action man\", and routing all future UFO messages to him, \"in view of possibly greater activity this summer\".",
+"He recommended keeping only samples of indicative or unusual reports and destroying the rest of the old material, and described the plan as the simplest way to keep tabs on the subject with little time required."
+],
+"why": "It is the bureaucratic aftermath of the Robertson Panel: interest scaled down to a watching brief \u2014 and a recommendation to destroy most of the old file.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "CIA FOIA Electronic Reading Room",
+"url": "https://www.cia.gov/readingroom/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:C05515971.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-strong-1953/p0",
+"w": 1306,
+"h": 1674,
+"lq": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoYAB8APu1oq04ppiQiMAgBMB2JaQAAW+pa1Q5ackEuSx2knj0o3R4QAP7xzPRfh9RSCbUU10E+a1YwwZ90wUrdQgWovPdAh2NQfQGvsjm0I+tB6tnI0hnTVzJHObRItKpvyZM/BCIsVVbjhOu31XB4UCCa0xwMSe381aPQa7x8tUiWGO0KLqarO7usegAA",
+"n": 1
+},
+{
+"f": "vault/cia-strong-1953/p1",
+"w": 1272,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoYAB8APtlapE2oJSOiN/qoAQAbCWkAAFuzPFK4N3+EXdC7yq5uAAD+9PniV47jMs81IupSezz23aBwomy/TGq0y1vdOG7h+lIVHtV5rUCFv4KAj0yLp/gIVlN/j8k0H9vh+m37XLyY8SNFTnMAAA==",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.3123,
+0.5707,
+0.7359,
+0.5928
+],
+"n": "Keep only samples of unusual reports; destroy the rest.",
+"raw": "would be worth exucpt ao samples of indicative ar"
+}
+]
+},
+{
+"id": "cia-fcda-1953",
+"drawer": "cia",
+"t": "CIA memo: briefing Civil Defense on the panel\u2019s findings",
+"year": 1953,
+"written": "23 April 1953",
+"agency": "Central Intelligence Agency \u2014 Office of Scientific Intelligence (P. G. Strong)",
+"cls": "",
+"decl": "Released under FOIA (document C00015359)",
+"route": "FOIA release",
+"short": "The CIA arranges to brief the Federal Civil Defense Administration, bringing the Robertson Panel\u2019s chairman.",
+"summary": [
+"A short memorandum for the record by P. G. Strong, acting assistant director for Scientific Intelligence, about a meeting with the Federal Civil Defense Administration proposed for 30 April 1953.",
+"Strong would represent the Office of Scientific Intelligence and be accompanied by physicist H. P. Robertson, who had chaired the January 1953 panel.",
+"He suggested the meeting be held in the office of Governor Val Peterson, the FCDA administrator, if Peterson himself attended, and otherwise at the CIA."
+],
+"why": "The Robertson Panel had warned that floods of UFO reports could clog defence channels in a crisis. This memo shows the CIA carrying that message to civil defence.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "CIA FOIA Electronic Reading Room",
+"url": "https://www.cia.gov/readingroom/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Memorandum_for_Record_-_Subject,_FCDA_Meeting_(23_April_1953),_by_Philip_O._Strong.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-fcda-1953/p0",
+"w": 1342,
+"h": 1702,
+"lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBACdASoYAB4APu1mrU8ppaQiMBgIATAdiWkAAI90Xm8pJzlRq6VPGcliAAD+9ODXLWHcqQadEsBf3tpwfsDrkXcoR/0gsE3tXNr33VE9N8Yq9+HrUmhouXq6nUSYAT4fUq79/S0DWAyeYJhhwCqfsS+n1zFzRliRTZn9mpTWUu167ReFTmNW0sAAAA==",
+"n": 1
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.3335,
+0.3461,
+0.7934,
+0.3693
+],
+"n": "The panel\u2019s chairman would come to the briefing in person.",
+"raw": "represent OSI, and vould be accoxpanied by Dr. H. F. Robertson,"
+}
+]
+},
+{
+"id": "cia-keyhoe-1958",
+"drawer": "cia",
+"t": "CIA memo: answering Keyhoe about the Robertson Panel",
+"year": 1958,
+"written": "8 April 1958",
+"agency": "Central Intelligence Agency \u2014 Applied Science Division, Office of Scientific Intelligence",
+"cls": "",
+"decl": "Released under FOIA (document C00015408)",
+"route": "FOIA release",
+"short": "Pressed by NICAP\u2019s Donald Keyhoe, the CIA explains the panel \u2014 and asks that its own role stay hidden.",
+"summary": [
+"An internal CIA memo commenting on letters to the Director from Leon Davidson and from Donald E. Keyhoe, director of the civilian group NICAP, about Edward Ruppelt\u2019s book on Air Force UFO investigations.",
+"It says Ruppelt was wrong about the Robertson Panel\u2019s mission \u2014 it had evaluated any possible threat to national security, not tried to identify the objects \u2014 and that this explained apparent contradictions after a Mike Wallace television interview.",
+"It reports that a declassified version of the panel report was sent to the Air Force on 20 December 1957, and that the panel members and the CIA wanted no connection between the panel and the CIA disclosed. The declassified summary is attached."
+],
+"why": "It is the CIA defending its 1953 panel while keeping its own fingerprints off it \u2014 exactly the secrecy critics like Keyhoe suspected.",
+"status": "record",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "doc",
+"id": "robertson-1953",
+"label": "The Robertson Panel report, 1953"
+}
+],
+"src": {
+"label": "CIA FOIA Electronic Reading Room",
+"url": "https://www.cia.gov/readingroom/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:C05516042.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-keyhoe-1958/p0",
+"w": 1275,
+"h": 1651,
+"lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASoYAB8APuFWpk2opKOiN/qoARAcCWkAAFu2c7i4lyBC+eLmTXdzHk07rZndAAD+6JlymAEJUG3JcsF8JblDQRlQ4igHVMn2SUivD9P9R/3aZblzrRh6HBxDCM/oUXc8uO/m/GOQCnUT7JkOTT/+211ro9r3FHDMCzTqIduQq9Lm5+ttFvvw1JfNey/hINRZZvAcOK+YGO+AAA==",
+"n": 1
+},
+{
+"f": "vault/cia-keyhoe-1958/p1",
+"w": 1364,
+"h": 1722,
+"lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwBACdASoYAB4APu1sqVEppaOiqA1RMB2JaQAAw/OZRRazaB0bGggKZqOtmB2CQTAA/vU/4X9aJlwXIcVe8r7ybaGKisHDT61rqHJevhr3beJo7VqusU2wRR3KfdCntToXTxswg6gaKGxGJN25oFc5Rh7/UqJ58+AjAAAA",
+"n": 4
+},
+{
+"f": "vault/cia-keyhoe-1958/p2",
+"w": 1272,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwBACdASoYAB8APu1oqk2ppqQiMBgMATAdiWkAAC7X2QYMnhdRZSPYIetTuxUbccAA/uJlgPsy5kt1wLKyJNuqavPFdnjADpjchvK7V/s8hn7u7Dn0DS4Ax2YPTDTnLft5G4phWHmk2K1mlU+A79Tz7I3j0X1EL37HCBDIqWjzAAAA",
+"n": 5
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.2902,
+0.6711,
+0.7121,
+0.6965
+],
+"n": "The condition: no connection between the panel and the CIA was to be disclosed.",
+"raw": "connaction of the panel members with CIA be disclosed."
+}
+]
+},
+{
+"id": "cia-npic-photo-1967",
+"drawer": "cia",
+"t": "CIA/NPIC: photo analysis of a UFO picture from Lake St. Clair",
+"year": 1967,
+"written": "17 February 1967",
+"agency": "Central Intelligence Agency \u2014 National Photographic Interpretation Center",
+"cls": "",
+"decl": "Released under FOIA (document C00015433)",
+"route": "FOIA release",
+"short": "The CIA\u2019s photo interpreters measure a Polaroid UFO photo for the Air Force \u2014 and warn the answer may be worthless.",
+"summary": [
+"A memorandum to the director of the National Photographic Interpretation Center reporting a photo analysis requested through the Air Force\u2019s Aerial Phenomena Office at Wright-Patterson.",
+"The photographs, taken with a Polaroid Swinger on the shore of Lake St. Clair, Michigan, reached the analysts only as poor second-generation copies; an Air Force officer had revisited the camera position and measured the scene.",
+"Using that scale and several stated assumptions, the analyst estimated the object\u2019s size, but cautioned that poor image quality, a crude distance estimate and missing originals all tend to invalidate the answers."
+],
+"why": "It shows the CIA\u2019s most capable image lab working on a UFO photo for the Air Force in 1967 \u2014 and being frank about how little a bad photo can prove.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "CIA FOIA Electronic Reading Room",
+"url": "https://www.cia.gov/readingroom/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:C05516068.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-npic-photo-1967/p0",
+"w": 1290,
+"h": 1663,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoYAB8APu1oqU6ppiOiMBgIATAdiWkAAC5cnDUJ+5o/mik7bfMAAP7tZWKLo5JIC6/cyJ1bz6Y4SupyEMC3TE2NP3QewNo+XgT1Jejj+Va8qsLCXb1WEAAA",
+"n": 1
+},
+{
+"f": "vault/cia-npic-photo-1967/p1",
+"w": 1292,
+"h": 1665,
+"lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBQCdASoYAB8APulkq02pJaQiMBgMASAdCWkAAC54bWwlnUdd20LUYPjtiYGEMbRgAP7yI/n7m0ZNwkXYkvxUWWLHkkeSJXikrORVvu4GG5ANpGPSJDNrgWgAAA==",
+"n": 3
+},
+{
+"f": "vault/cia-npic-photo-1967/p2",
+"w": 1272,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASoYAB8APu1kqE2ppaOiMAgBMB2JaQAAW+sAca/fmbVDOzPcAAD+6yZ8iboCgB6rrpmVOIy1rwTMASVEICCYR3dWqU/emj3wAAA=",
+"n": 4
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1745,
+0.6698,
+0.7808,
+0.6965
+],
+"n": "The location: an Air Force officer revisited the shore where the Polaroid photo was taken.",
+"raw": "exposure station on the shore off Lake St. Clair, Michigan, and tried"
+},
+{
+"p": 1,
+"b": [
+0.223,
+0.6783,
+0.7782,
+0.7055
+],
+"n": "The analyst\u2019s warning: the measurements rest on assumptions that may invalidate them.",
+"raw": "and precise camera data all\u201d tena \u2018to invalidate the answers. A"
+}
+]
+},
+{
+"id": "cia-condon-1967",
+"drawer": "cia",
+"t": "CIA memo: Dr. Condon visits the photo center",
+"year": 1967,
+"written": "23 February 1967",
+"agency": "Central Intelligence Agency \u2014 National Photographic Interpretation Center",
+"cls": "",
+"decl": "Released under FOIA (document C00015435)",
+"route": "FOIA release",
+"short": "The head of the Air Force-funded UFO study is briefed by CIA photo analysts \u2014 on condition the CIA\u2019s help stays unnamed.",
+"summary": [
+"A memorandum for the record of a visit on 20 February 1967 by physicist Edward U. Condon and members of his University of Colorado team, then running a $300,000 Air Force contract to study UFO reports.",
+"The memo records the ground rules: any NPIC work would not be identified as CIA work, Condon should make no reference to the CIA, and NPIC would not write reports or draw conclusions \u2014 only perform technical measurements.",
+"The group was briefed on photogrammetry, microdensitometers and the problems of analysing UFO photographs without basic data such as focal length and camera type."
+],
+"why": "It documents quiet CIA technical help to the Condon study \u2014 the study that led the Air Force to close Project Blue Book in 1969.",
+"status": "record",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "doc",
+"id": "condon-1969",
+"label": "The Condon Report, 1969"
+}
+],
+"src": {
+"label": "CIA FOIA Electronic Reading Room",
+"url": "https://www.cia.gov/readingroom/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:C05516070.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-condon-1967/p0",
+"w": 1272,
+"h": 1649,
+"lq": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQBACdASoYAB8APuFep02opSOiMAwBEBwJaQAAW+yV9ztDvp66hXMON08hPAAA/vHc60W7hQaGWI3KJaeS7eBi5O9wdoTDyxU6aqeYBxLknoncAAA=",
+"n": 1
+},
+{
+"f": "vault/cia-condon-1967/p1",
+"w": 1308,
+"h": 1678,
+"lq": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAB8APulirE2pJaSiMBgMASAdCWljPgAaFMyQPj/pB9AAAP7wT7ZLDe79F77H8eZTB7cXsTCRNA6rO9CXbxVj6YkExLgK8HrLinwWTXjwMgAA",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.288,
+0.6107,
+0.8128,
+0.6353
+],
+"n": "The condition: CIA help to the Condon study would not be identified as CIA work.",
+"raw": "in his investigation will be-identified as work accom-"
+}
+]
+},
+{
+"id": "cia-sri-1977",
+"drawer": "cia",
+"t": "CIA memo: a proposal for a \"global UFO phenomenon\" study",
+"year": 1977,
+"written": "3 June 1977",
+"agency": "Central Intelligence Agency \u2014 Office of General Counsel (Anthony A. Lapham)",
+"cls": "",
+"decl": "Released under FOIA (document C00041853)",
+"route": "FOIA release",
+"short": "A Stanford Research Institute researcher pitches the CIA a UFO policy study; the CIA\u2019s lawyer expects a polite no.",
+"summary": [
+"The CIA\u2019s General Counsel forwarded a letter from an acquaintance at Stanford Research Institute to the Agency\u2019s research and development office, asking whether there was any interest.",
+"The attached letter of 31 May 1977 proposed a comprehensive research project on \"the global UFO phenomenon\": collecting governments\u2019 official and undeclared policies, analysing selected data, and drafting policy options and a national research plan.",
+"The General Counsel wrote that he strongly suspected there was no interest, and would let the writer down gently."
+],
+"why": "Twenty-four years after the Robertson Panel, the CIA\u2019s own paperwork shows little appetite for UFO research \u2014 the subject arrives as an outside pitch.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "CIA FOIA Electronic Reading Room",
+"url": "https://www.cia.gov/readingroom/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:C05516220.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/cia-sri-1977/p0",
+"w": 1312,
+"h": 1680,
+"lq": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBQCdASoYAB8APu1grFCppKQisBgIATAdiWkAAJCt9rASe2RcXHVs/mQfqgdxngNq2AD+9PshYKgKG85osWDh+wgn6d8l3k5DFe6/wptkKGEYLYoqJowNsShJspr4xJ+lnC+EBqIxMyB87EM1Wb0DdV7OLa+wAAA=",
+"n": 1
+},
+{
+"f": "vault/cia-sri-1977/p1",
+"w": 1275,
+"h": 534,
+"lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoYAAoAPu1kq04ppaQiMAgBMB2JYwCdAB5GklBJBSxMAP70Mo1KltGNdgnzSZWGf1fCYSJALrIBC2dMG6uCPfim2CWWORmP/IbEFI3HywAAAA==",
+"n": 2
+},
+{
+"f": "vault/cia-sri-1977/p2",
+"w": 1296,
+"h": 1668,
+"lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoYAB8APu1mrE+ppSQiMBgIATAdiWkAAC7TrAQWdKH/gakChvHZge5AQAD+8AQNzwcWNt5F3wvkcR29jrdelTJxBzFA6f3PkkxAVMuwiSm4N632X2cShhsNKAhZkCwHxywAAA==",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1069,
+0.5499,
+0.8147,
+0.5737
+],
+"n": "The CIA lawyer\u2019s expectation: no interest \u2014 he would let the writer down gently.",
+"raw": "is the result. Do you have any potential interest? If, as I strongly suspect,"
+}
+]
+},
+{
+"id": "fbi-1947-2",
+"drawer": "fbi",
+"t": "FBI \"Flying Discs\" file, part 2 (July 1947)",
+"year": 1947,
+"written": "July 1947",
+"agency": "Federal Bureau of Investigation",
+"cls": "",
+"decl": "Released under FOIA; posted to the FBI Vault",
+"route": "FOIA release (FBI Vault)",
+"short": "Discs turn up in back yards \u2014 and the Bureau passes them to the Army.",
+"summary": [
+"The second part of the FBI\u2019s 1947 file is dominated by reports of physical \"discs\" found on the ground during the July wave.",
+"Its first memo, dated 11 July 1947, describes a 30-inch disc found in a yard in Twin Falls, Idaho: a saucer within a saucer, with a plastic dome fixed by stove-like bolts and radio-tube-like parts inside. The agent noted a prankster would have gone to a lot of trouble, and the object was handed to local Army authorities.",
+"Teletypes report similar objects elsewhere, and newspaper clippings in the file describe several found discs as the work of pranksters."
+],
+"why": "The physical \"discs\" of July 1947 were the hoaxes of their day. The file shows the FBI dutifully forwarding each one to the military.",
+"status": "explained",
+"tags": [
+"official",
+"disc"
+],
+"links": [
+{
+"k": "doc",
+"id": "fbi-1947",
+"label": "FBI file, part 1"
+}
+],
+"red": "Names of private citizens are blacked out under FOIA privacy exemptions.",
+"src": {
+"label": "FBI Vault \u2014 UFO",
+"url": "https://vault.fbi.gov/UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FBI_UFO_file_part_2.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/fbi-1947-2/p0",
+"w": 1271,
+"h": 1654,
+"lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBQCdASoYAB8APu1iqk4ppaOiMBgMATAdiWcAACkoSebIEv4fPqXnUHOJXPNGSzVfqj0AAP6bu8Swir5Imexcyrpru4WWfFNXu/4b5ocYP9/pkXn7utuFJ/kDtoJoKpCmdgnx3+b6k57G4hhxvPOFpwRSr+mcU/RaUTPjyDvgVeIMg4ums0S3X4UA2aUWBHK2HVgTh50ZIX1dsAAAAA==",
+"n": 1
+},
+{
+"f": "vault/fbi-1947-2/p1",
+"w": 1271,
+"h": 1654,
+"lq": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBACdASoYAB8APu1krE6ppaSiKA1RMB2JaQAALc/bKK6l+xKcOkbpyw4+QTFx1AD+t8NSzi9lC+QlCzZElLlip8rAw3qL4e+pP1d6kadcmyHXDqtgXuVXRPjcPcUHnJvDyB+wJEH/mFojpgmyEXDvDpAeD9WamtqgFLZSbgQdDrAu1YrfevEpQv2D2IIaEjPcvLCiJCsBSMXgVo4zspPme5sGztgIAAA=",
+"n": 4
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1483,
+0.3051,
+0.8888,
+0.3291
+],
+"n": "The Twin Falls \"disc\": a saucer inside a saucer, with a plastic dome and radio-tube-like parts.",
+"raw": "saucer and actually there is a saucer within a saucer in the manner of ~-"
+}
+]
+},
+{
+"id": "fbi-1947-3",
+"drawer": "fbi",
+"t": "FBI \"Flying Discs\" file, part 3 (July 1947)",
+"year": 1947,
+"written": "July 1947",
+"agency": "Federal Bureau of Investigation (with Army Air Forces intelligence reports)",
+"cls": "",
+"decl": "Released under FOIA; posted to the FBI Vault",
+"route": "FOIA release (FBI Vault)",
+"short": "Army intelligence checks whether Kenneth Arnold can be believed \u2014 and a newspaper sends its pilot to hunt for discs.",
+"summary": [
+"The third part of the FBI file includes Army Air Forces intelligence reports shared with the Bureau. The first, dated 16 July 1947, records an interview in Boise, Idaho, about the credibility of the private pilot who reported nine objects near Mount Rainier.",
+"The interviewer\u2019s personal opinion was that the pilot actually saw what he said he saw, and that he had more to lose than gain by reporting it.",
+"Attached is a sworn statement by the Idaho Statesman\u2019s aviation editor, who was assigned on 6 July 1947 to fly an aerial search of the Northwest for a flying disc; his first long patrol found nothing."
+],
+"why": "It is the official assessment of the man who started the \"flying saucer\" era: investigators found him sincere and credible.",
+"status": "record",
+"tags": [
+"official",
+"disc"
+],
+"links": [
+{
+"k": "lw",
+"id": "arnold",
+"label": "Kenneth Arnold, June 1947"
+}
+],
+"red": "Names of witnesses and informants are blacked out under FOIA privacy exemptions.",
+"src": {
+"label": "FBI Vault \u2014 UFO",
+"url": "https://vault.fbi.gov/UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FBI_UFO_file_part_3.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/fbi-1947-3/p0",
+"w": 1277,
+"h": 1648,
+"lq": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwBQCdASoYAB8APu1orlAppaQiqAqpMB2JZwDOAAgdgAdmmVertfay6yYXLkOfrv6NuFMevu3XAAD+65SPipWe0sIBxVK1nB5KgIBt3ZQg6g/wlRKUV3i/zuZlPAH1Jcs/rwh3ywoFo2lmj0xOarvW7RLFNjn1QsAk4wCkLzieD4pDbr6RR7TE6CsBdtroBZ5ZfIfqUhRJKrIAAAA=",
+"n": 1
+},
+{
+"f": "vault/fbi-1947-3/p1",
+"w": 1298,
+"h": 1686,
+"lq": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoYAB8APu1qrlCppaQiqAqpMB2JaQAAKsxYn1FrBid/Z4oapmZkIoAA/uqb0BZEjyUnDY4TKxyY9ssYAYo5bTeWIk1g6OpL+CCOjkIymG1XmKl/GOkmcOPJjfN/gJiJZMRYLEIp902mQV5qd8yDRhPZMTtPXuvg3VbjWqcIAAA=",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1987,
+0.7016,
+0.9387,
+0.7393
+],
+"n": "The investigator\u2019s verdict on the witness: he actually saw what he said he saw.",
+"raw": "whet he states thet he sev in the rttached renert. It is also the opinion of the interviewer thet \u201cald heve more to lose than gain"
+},
+{
+"p": 1,
+"b": [
+0.1168,
+0.2174,
+0.8509,
+0.2448
+],
+"n": "A newspaper assigns its pilot to search the skies of the Northwest for a disc.",
+"raw": ". #08 and photograph w flying disc. Conduct this for so Jong \u00ab@ time"
+}
+]
+},
+{
+"id": "fbi-1947-4",
+"drawer": "fbi",
+"t": "FBI \"Flying Discs\" file, part 4 (1947)",
+"year": 1947,
+"written": "August\u2013September 1947",
+"agency": "Federal Bureau of Investigation",
+"cls": "",
+"decl": "Released under FOIA; posted to the FBI Vault",
+"route": "FOIA release (FBI Vault)",
+"short": "\"Saucers reported in 39 states\" \u2014 and a prison warden\u2019s silver object that left a pillar of gas.",
+"summary": [
+"The fourth part opens with a Birmingham, Alabama newspaper page reporting saucers in 39 states and a city \"baffled\" by a dazzling display of discs.",
+"A memo from the FBI\u2019s Butte office, dated 27 September 1947, relays a sighting by an official of Montana State Prison: on 5 May 1947, driving between Ellensburg and Seattle, he and two others watched a silver object streak across the sky, dive, and disintegrate before reaching the ground, leaving a long pillar of \"gas\" that did not blow away.",
+"He had not reported it until he read about the discs in the papers. Butte took no further action because of the time that had passed and referred it to Air Force intelligence."
+],
+"why": "It captures how the 1947 wave worked: newspaper coverage prompted people to report things they had seen weeks earlier.",
+"status": "unresolved",
+"tags": [
+"official"
+],
+"red": "Names of private citizens are blacked out under FOIA privacy exemptions.",
+"src": {
+"label": "FBI Vault \u2014 UFO",
+"url": "https://vault.fbi.gov/UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FBI_UFO_file_part_4.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/fbi-1947-4/p0",
+"w": 1271,
+"h": 1644,
+"lq": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoYAB8APu1ep06ppKMiMBgMATAdiWcAvdAQthupF6UYgQ4760nncWPQ49r/AAD+sdqMteD+axm+iU8gJa9NK2+cEHHen1lLeUDvdG2E05vaK0t0VMEfPSMWVTEkzPpCAgX4D1CgSOCk55heW7fYEKMqzQAAAA==",
+"n": 1
+},
+{
+"f": "vault/fbi-1947-4/p1",
+"w": 1271,
+"h": 1644,
+"lq": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASoYAB8APu1grE2ppaSiMBgMATAdiWcAzYQPH1/BYDmsBnWlA1Je5C4L4yAAAP7rWT66AEjtz0VzfLqCGT39CuSbELErjZBzzGAnzMuFiHoIOo8TenSrNdrKo7ChArX2trIMU8xYnz0OlGK490lqHZB7DZLB2Ub4i+gp55KVlstcBrUdXa08vqQN9+1HgAAA",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1749,
+0.3559,
+0.9478,
+0.3805
+],
+"n": "The object disintegrated before reaching the ground, leaving a pillar of \"gas\" hanging in the sky.",
+"raw": "pillar of \"gas\" hanging in the sky. It was particularly odd because this re-"
+}
+]
+},
+{
+"id": "fbi-1949-6",
+"drawer": "fbi",
+"t": "FBI \"Flying Discs\" file, part 6 (1949)",
+"year": 1949,
+"written": "May 1949",
+"agency": "Federal Bureau of Investigation",
+"cls": "",
+"decl": "Released under FOIA; posted to the FBI Vault",
+"route": "FOIA release (FBI Vault)",
+"short": "Two years on, the FBI thanks citizens politely \u2014 and decides most reports need no action.",
+"summary": [
+"By 1949 the FBI had stopped chasing discs itself. This part of the file is mostly letters from the public and the Bureau\u2019s replies.",
+"A typical reply from Director J. Edgar Hoover thanks a correspondent from Maine; the internal note beneath it says her object was very possibly a weather balloon and no further action was necessary.",
+"A memo from the Richmond office forwards newspaper clippings about a flying disc seen at Radford, Virginia, on 12 May 1949, suggesting the Bureau may wish to refer it to the Air Force."
+],
+"why": "It shows the FBI\u2019s role shrinking to a mail room: thank the citizen, forward to the Air Force, close the file.",
+"status": "record",
+"tags": [
+"official"
+],
+"red": "Names of private citizens are blacked out under FOIA privacy exemptions.",
+"src": {
+"label": "FBI Vault \u2014 UFO",
+"url": "https://vault.fbi.gov/UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FBI_UFO_file_part_6.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/fbi-1949-6/p0",
+"w": 1271,
+"h": 1644,
+"lq": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASoYAB8APt1ao02opSMiN/qoARAbiWkAAFu2XTO8sYK/Mu6SOyYwuUyRyyGDgAD+8JF5v3dNX+RM1Z/577+O/fhyK0emS7E7aZuKt0e92X60wkXTx7pToxU+C/cVgmO5jn2Zn5HefLrZLUQjbSYbwE1tgDj4cTTAAAA=",
+"n": 1
+},
+{
+"f": "vault/fbi-1949-6/p1",
+"w": 1277,
+"h": 1654,
+"lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBQCdASoYAB8APt1cpU2opSOiN/qoARAbiWcAAFvjeMbsqTNxK+RHrlytkf4DCjabjSAAAP7uDRdQKs4CIxlmwTBHqMNy7rbTBg0tMFe6SUN4N0BVtgIJSrFHz1vfxFVT/48xhAzgHdqAEMOZutfKR45u+//EKHYgAAAA",
+"n": 7
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1601,
+0.5812,
+0.8528,
+0.6104
+],
+"n": "The internal verdict: very possibly a weather balloon \u2014 no further action.",
+"raw": "information and as tt.was very possibly a weather balloon"
+},
+{
+"p": 1,
+"b": [
+0.1511,
+0.1387,
+0.88,
+0.1786
+],
+"n": "A field office forwards a Virginia disc sighting, suggesting it go to the Air Force.",
+"raw": "SUBJECH rLyING DISCS SIGHTED AT RADFORD, VIRGINIA /"
+}
+]
+},
+{
+"id": "fbi-1952-10",
+"drawer": "fbi",
+"t": "FBI \"Flying Discs\" file, part 10 (1952): the Ritchie Highway report",
+"year": 1952,
+"written": "May 1952",
+"agency": "U.S. Air Force Office of Special Investigations, copied to the FBI",
+"cls": "",
+"decl": "Released under FOIA; posted to the FBI Vault",
+"route": "FOIA release (FBI Vault)",
+"short": "A motorist says a disc hovered over his car near Baltimore. Air Force investigators find his witness wasn\u2019t there.",
+"summary": [
+"The Air Force\u2019s counter-intelligence chief sent the FBI a copy of an Office of Special Investigations report on a claim from Baltimore, Maryland.",
+"A motorist said that on 29 March 1952 a disc-like aircraft hovered about 200 feet over his car on the Ritchie Highway, his engine stopped and his paint cracked; the story had reached the Air Force through a radio commentator.",
+"Investigators interviewed everyone involved. The companion who had confirmed the story admitted on re-interview that he had not been with the driver at the time, and a relative said he believed it was a hoax."
+],
+"why": "A textbook case of how investigators checked a dramatic claim \u2014 and how it fell apart.",
+"status": "explained",
+"tags": [
+"official",
+"disc",
+"vehicle"
+],
+"src": {
+"label": "FBI Vault \u2014 UFO",
+"url": "https://vault.fbi.gov/UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:FBI_UFO_file_part_10.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/fbi-1952-10/p0",
+"w": 1271,
+"h": 1644,
+"lq": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBQCdASoYAB8APu1mp02ppiOiMBgMATAdiWcAADF5zZMQmEufIsN7pUde5dXerelJrteDgAD+7jEZr2F2vG4mi98YRmFXbILwG3mmsF6R69ykP+zIYjzMhe+zqojwrwKSYdh/f8YrV9symg/vkBtGACQLRLO8LAUl2VJPfzBjCBvewGWaaGc/dD4F2vAjhAA=",
+"n": 1
+},
+{
+"f": "vault/fbi-1952-10/p1",
+"w": 1284,
+"h": 1652,
+"lq": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBQCdASoYAB8APu1orU2ppqSiMAgBMB2JZwDLLB4UIEWX5g/+ilx+cQr9GzleGxPgwAD+8DL2/gYPxJ+aFkwW1DNkCB5PZ0fYBNMjVe+BNpE5Nr/guOkPgfY1ZzOwNAGpU+rb3Meb6NyEIt+NhNx+OTjE+ncjnBEuYLvGLtdcXmDxAAA=",
+"n": 2
+}
+],
+"hl": []
+},
+{
+"id": "fbi-af-1977",
+"drawer": "fbi",
+"t": "Air Force letter to the FBI: the UFO fact sheet",
+"year": 1977,
+"written": "January 1977",
+"agency": "U.S. Air Force \u2014 Office of Information (to the FBI)",
+"cls": "",
+"decl": "Released under FOIA",
+"route": "FOIA release (FBI file on Project Blue Book)",
+"short": "Years after Blue Book closed, the Air Force sends the FBI its standard answer for UFO enquiries.",
+"summary": [
+"A January 1977 letter from the Air Force\u2019s Community Relations Division to the FBI, which had forwarded a public enquiry about UFOs.",
+"It encloses the Air Force UFO fact sheet: Project Blue Book was terminated on 17 December 1969 after the University of Colorado study and its review by the National Academy of Sciences, and all its records went to the National Archives.",
+"The fact sheet repeats Blue Book\u2019s three conclusions: no UFO had threatened national security, there was no evidence of technology beyond present-day knowledge, and no evidence that \"unidentified\" sightings were extraterrestrial vehicles."
+],
+"why": "This is the form letter that answered the public for decades after 1969.",
+"status": "record",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "doc",
+"id": "bluebook-end-1969",
+"label": "The end of Blue Book, 1969"
+}
+],
+"src": {
+"label": "FBI Vault \u2014 UFO",
+"url": "https://vault.fbi.gov/UFO"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_FBI_file.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/fbi-af-1977/p0",
+"w": 1275,
+"h": 1648,
+"lq": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBQCdASoYAB8APu1qrU8ppiQiMBgIATAdiWkAE45Afuhcb8KbE0K2JM10O2O0kuNzEgAA/uigw4b0sxqHeXTsOFAkEkfIQiMByXK6/s/ucav4rTHooNYHAp/MmwPjzqGeJdyXR2AfsPdaWWlum4m2f3munCAK13n1knd6OuNR7cqh1xgnHoktZtvPMXcCkXesJcni/pmpKpp6TCxggxGvI6QREK9eHOEYwFc7tAAAAA==",
+"n": 2
+},
+{
+"f": "vault/fbi-af-1977/p1",
+"w": 1277,
+"h": 1650,
+"lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwBACdASoYAB8APulep02pJSOiN/VYASAdCWkAAC33pP5T+8U2RCc5nGRE/les9KAA/vN0fFj+zWV7kGc7daIJjDtJX5AfxruKZ7gvCEJT4qwbfF+KguXM/uAAAA==",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1676,
+0.3277,
+0.9182,
+0.3518
+],
+"n": "Blue Book\u2019s three conclusions, as repeated to the FBI in 1977.",
+"raw": "the conclusions of Project Blue Book are: (1) no UFO reported,"
+}
+]
+},
+{
+"id": "au-jib-1970",
+"drawer": "intl",
+"t": "Australian intelligence file: should scientific intelligence study UFOs?",
+"year": 1970,
+"written": "1958\u20131970 (minute papers)",
+"agency": "Australia \u2014 Joint Intelligence Bureau / Defence Scientific and Technical Intelligence",
+"cls": "",
+"decl": "Released by the National Archives of Australia (series A13693)",
+"route": "National Archives of Australia",
+"short": "Australia\u2019s defence-science intelligence branch weighs whether UFOs deserve its scarce resources.",
+"summary": [
+"A file of minute papers from Australia\u2019s Joint Intelligence Bureau on unidentified flying objects, spanning 1958 to 1970. In January 1970 a senior officer asked whether the branch should maintain even an incipient capacity in the field.",
+"The reply from the Defence Scientific and Technical Intelligence branch said it had been set up to study defence science in the Far East and South-East Asia and had no spare research capacity for UFO reports.",
+"Its writer said he was not convinced there was enough of a scientific intelligence component in the UFO problem to justify diverting Australia\u2019s very limited resources, while noting the controversy would continue until the subject was fully examined."
+],
+"why": "Like the CIA in the 1970s, Australia\u2019s intelligence scientists decided UFOs were a matter for the air force, not for them.",
+"status": "record",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives of Australia \u2014 RecordSearch",
+"url": "https://recordsearch.naa.gov.au/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Scientific_Intelligence_-_General_-_Unidentified_Flying_Objects,_A13693.pdf",
+"lic": "Australian Government record; Crown copyright has expired (public domain).",
+"pages": [
+{
+"f": "vault/au-jib-1970/p0",
+"w": 1263,
+"h": 1993,
+"lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwBACdASoYACYAPu1mp02ppaOiKq35MB2JZwDMHBZtZBZji6WGIoBu1aoV/W93qYAA/taOAjEVozT/paD4v7D5ucsExZ0L/HnsqMQc8b2xpPGNAsLMiANqAAA=",
+"n": 2
+},
+{
+"f": "vault/au-jib-1970/p1",
+"w": 1232,
+"h": 1996,
+"lq": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBQCdASoYACcAPu1erFAppKQisBVaqTAdiWcAAB9HMp9d4UVwlZ1ywARTNLky4HpgAAD+4O7T/j5d71FSr7OMv6E7BxPvzIjGrEdodO/WhCn8KzIa2DGcwfZyG0TUocAAAA==",
+"n": 4
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.2472,
+0.193,
+0.8107,
+0.2181
+],
+"n": "The verdict: not enough scientific intelligence value to divert Australia\u2019s limited resources.",
+"raw": "I_am_not convinced that there is a sufficient"
+}
+]
+},
+{
+"id": "au-554-1967",
+"drawer": "intl",
+"t": "RAAF file: investigating flying saucers in Australia (1967)",
+"year": 1967,
+"written": "1967",
+"agency": "Australia \u2014 Department of Air (Royal Australian Air Force)",
+"cls": "CONFIDENTIAL (file marking)",
+"decl": "Released by the National Archives of Australia (series A703, 554/1/30)",
+"route": "National Archives of Australia",
+"short": "The RAAF sets rules for investigating sightings \u2014 and asks an observatory about lights seen across Victoria.",
+"summary": [
+"Part of the Royal Australian Air Force\u2019s file on investigating UFO reports.",
+"One letter, signed for the Chief of the Air Staff, permits RAAF bases to deal directly with the Bureau of Meteorology, the Department of Civil Aviation and other organisations that could help an investigation, and attaches a list of local contacts.",
+"Another sends Mount Stromlo Observatory the RAAF\u2019s investigation of a series of unusual lights reported on 27 June 1967, with a map of the witnesses\u2019 locations, and asks for the astronomers\u2019 comments on its conclusions."
+],
+"why": "It shows the RAAF running UFO reports like any technical query: weather office, air traffic control, observatory.",
+"status": "record",
+"tags": [
+"official"
+],
+"links": [
+{
+"k": "doc",
+"id": "au-580-1958",
+"label": "RAAF reports on flying saucers, 1958"
+}
+],
+"src": {
+"label": "National Archives of Australia \u2014 RecordSearch",
+"url": "https://recordsearch.naa.gov.au/"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Investigations_of_flying_saucers_in_Australia,_A703,_554-1-30,_part_1.pdf",
+"lic": "Australian Government record; Crown copyright has expired (public domain).",
+"pages": [
+{
+"f": "vault/au-554-1967/p0",
+"w": 1230,
+"h": 1549,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQBACdASoYAB4APuVepk2pJSOiN/VYASAciWcAACjmJdqXvYyatlhkQpNlNZXWAAD+jgbWxHL6A8OGlzGyrFX2G0SLK7BCiLPomdRha7zv6E3L1ZLTeH+uSfXjEAAA",
+"n": 3
+},
+{
+"f": "vault/au-554-1967/p1",
+"w": 1230,
+"h": 1549,
+"lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQBACdASoYAB4APuFUpU2opCOiN/qoARAcCWcAAFLmvoo702mlVGiEkKnhBoAA/pO++XL2SAvBEzXsdUCPaehM0Ml81yQcp8gg0gkhdwCR1uMYyO0HA2ldywAAAA==",
+"n": 7
+}
+],
+"hl": []
+},
+{
+"id": "aaro-trends-2023",
+"drawer": "odni",
+"t": "AARO slide: UAP reporting trends, 1996\u20132023",
+"year": 2023,
+"written": "31 May 2023",
+"agency": "Department of Defense \u2014 All-domain Anomaly Resolution Office (Dr. Sean Kirkpatrick)",
+"cls": "",
+"decl": "Presented in public",
+"route": "Public briefing (NASA UAP Independent Study Team meeting)",
+"short": "The Pentagon\u2019s UAP office summarises what hundreds of reports have in common.",
+"summary": [
+"A slide shown by AARO\u2019s director, Sean Kirkpatrick, at the public meeting of NASA\u2019s UAP independent study team on 31 May 2023.",
+"It summarises reported UAP from 1996 to 2023: the most common shape was \"orb, round, sphere\", typically described as white, silver or translucent, between about 1 and 4 metres across, and seen from roughly 10,000 to 30,000 feet.",
+"It charts reported altitudes and shapes and marks reporting hotspots, which largely sit where military sensors and training ranges are."
+],
+"why": "It is the modern equivalent of a Blue Book status report: patterns, not answers.",
+"status": "record",
+"tags": [
+"official",
+"orb"
+],
+"links": [
+{
+"k": "doc",
+"id": "nasa-2023",
+"label": "NASA UAP study report, 2023"
+}
+],
+"src": {
+"label": "Wikimedia Commons \u2014 AARO slide presented to the NASA UAP Independent Study Team",
+"url": "https://commons.wikimedia.org/wiki/File:Slide_2_of_7_from_Sean_Kirkpatrick_31_May_2023_Presentation_to_NASA_Independent_Study_Team_on_UAPs.pdf"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Slide_2_of_7_from_Sean_Kirkpatrick_31_May_2023_Presentation_to_NASA_Independent_Study_Team_on_UAPs.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/aaro-trends-2023/p0",
+"w": 2000,
+"h": 1125,
+"lq": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoYAA4APu1kq04ppaQiMAgBMB2JaQAAW+sD6LJ9TgY2AAD+8c9OPurEiYu4iMAPcw3UFKMNS2e11WEpvs4m7GQjp/nCgAAA",
+"n": 1
+}
+],
+"hl": []
+},
+{
+"id": "bb-phoenix-1947",
+"drawer": "cases",
+"t": "Case file: Phoenix, Arizona \u2014 the Rhodes photographs",
+"year": 1947,
+"written": "July 1947 (file to 1952)",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Two photographs of an elliptical object over Phoenix, taken in July 1947 and kept in a confidential Air Force file.",
+"summary": [
+"One of the earliest files in the Air Force collection, numbered incident #40: a ground observer in Phoenix photographed an elliptical object on 7 July 1947.",
+"The record card describes it spiralling down from about 5,000 to 2,000 feet and then climbing away at a 45-degree angle, with a sound like a jet on approach.",
+"A 1952 memo shows the photographer asking for his original negatives back; the Air Force had copied the two photos into a confidential file and was considering declassifying them."
+],
+"why": "The Phoenix photos are among the first UFO pictures in government hands \u2014 and the file shows how long it took to give them back.",
+"status": "unresolved",
+"tags": [
+"disc"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1947-07-9669017-Phoenix-Arizona-40-.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-phoenix-1947/p0",
+"w": 3938,
+"h": 4888,
+"lq": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYAB4APuVepk2pJSOiN/VYASAciWkAADsQhxzunzSbGgIJwpAAAP7vsd2+kGWLP7Tvlr0ArKxWtMCGY6V0pqLvND9KtOMezRnfeAq6cX5/yffSWNCAph++AAA=",
+"n": 1
+},
+{
+"f": "vault/bb-phoenix-1947/p1",
+"w": 3809,
+"h": 4911,
+"lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwBACdASoYAB8APuVgpU2pJaOiN/VYASAciWkAAC4tqxLmG+utnlJ8fuamO0QAAP7I/d957AZ6wUBgk5so5LzKwCoZsgDQaxpvXMRpjvvhMlIXjehFI3sI1AAAAA==",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1712,
+0.4084,
+0.5047,
+0.4308
+],
+"n": "Five years later, the photographer is still asking for his original negatives.",
+"raw": "return of his original negatives,"
+}
+]
+},
+{
+"id": "bb-boise-1949",
+"drawer": "cases",
+"t": "Case file: Boise, Idaho",
+"year": 1949,
+"written": "May 1949",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Six silver objects, five in a V \u2014 filed as aircraft after an OSI field investigation.",
+"summary": [
+"On 13 May 1949 a civilian near Boise saw six silver-coloured objects, five of them in a V formation, moving moderately fast and manoeuvring as they headed southwest.",
+"An agent of the Air Force Office of Special Investigations photographed the area around Shafer Butte and the witness\u2019s surroundings as part of the case.",
+"The record card\u2019s conclusion is \"Aircraft\"."
+],
+"why": "Most Blue Book cases looked like this: a puzzling report, a careful field check, and a mundane answer.",
+"status": "explained",
+"tags": [
+"formation"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1949-05-6311772-Boise-Idaho-319-.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-boise-1949/p0",
+"w": 3567,
+"h": 4646,
+"lq": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoYAB8APu1aqU2ppKOiN/VYATAdiWlf9gAbzg8wLL+h6vEflPLwAAD+7P1l2Wm7VQTzQ0FSxxnvpxYYhb3jJg/Wjw69quOE7pcmL6qsdFrqAztylFo+vMH7jXAAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-boise-1949/p1",
+"w": 3613,
+"h": 4632,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoYAB8APt1WpU2opKOiN/qoARAbiWkAAF4NvUvxVmsDVS6EOmIx1s2gAP7WvP9gWcPn1sPImo1UZv5ToidTvNbNcbKfXGGoQEHnoJnWw9Zne5IApbqIAAAA",
+"n": 2
+}
+],
+"hl": []
+},
+{
+"id": "bb-oregon-1949",
+"drawer": "cases",
+"t": "Case file: Southern Oregon (Hart Mountain)",
+"year": 1949,
+"written": "May 1949",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Five to eight metallic ovals in single file, seen from the air \u2014 still unidentified.",
+"summary": [
+"On 27 May 1949 an airborne observer over southern Oregon saw five to eight objects in file formation: elongated ovals, perhaps twice as long as wide, the colour of unpainted metal, in steady level flight.",
+"Investigators checked for weather and testing devices and found no military or other units near Lakeview, Oregon, that could have sent anything aloft, and sought airline and military flight schedules for the area.",
+"The record card\u2019s conclusion is \"Unidentified\"."
+],
+"why": "An airborne sighting of solid-looking objects in formation, with no balloon to blame \u2014 one of the residue Grudge could not explain.",
+"status": "unresolved",
+"tags": [
+"formation"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1949-05-6313041-SouthernOregon.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-oregon-1949/p0",
+"w": 3688,
+"h": 4638,
+"lq": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQBACdASoYAB4APt1co02opaMiN/qoARAbiWkAAFu3RyLf8tPKzJ+rSMRBE+rjQAD+4UlOLO7kO+rOFegnVrIMC3bwJ5PMLEDNoPcuHluiOuekAAA=",
+"n": 1
+},
+{
+"f": "vault/bb-oregon-1949/p1",
+"w": 3575,
+"h": 4473,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoYAB4APu1mq06ppaQiKA1RMB2JaQAAJbtVHTh/7MkUcbBmTK2sAAD+1r1H59UjOnaXi8CYIzVDejjkdMgIe2ylYM/WjwtkRSjjAAAA",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.2879,
+0.5707,
+0.947,
+0.5944
+],
+"n": "Solid ovals the colour of unpainted metal, in file formation.",
+"raw": "' appeared as unpainted metal. Objects had no change in altitude"
+}
+]
+},
+{
+"id": "bb-lebec-1949",
+"drawer": "cases",
+"t": "Case file: Lebec, California",
+"year": 1949,
+"written": "September 1949",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Airmen see an object climb and bank; their photos show \"objects\" on the ground. Both are explained.",
+"summary": [
+"On 5 September 1949 Air Force personnel flying near Lebec, California, saw an object rapidly gain altitude, turn in a sharp left bank and head south, with no exhaust and no sound.",
+"A weather station had launched a balloon that would have been in the area at the time. Photos of the ground that appeared to show unidentified objects turned out to show a cattle corral and shed, an unfinished building and a hunting lodge.",
+"The record card\u2019s conclusion is \"Balloon\" and misinterpretation of conventional objects."
+],
+"why": "A neat example of two different mistakes in one case \u2014 a balloon in the sky and ordinary buildings on the ground.",
+"status": "explained",
+"tags": [
+"military"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1949-09-6313354-Lebec-California.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-lebec-1949/p0",
+"w": 3388,
+"h": 4440,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBQCdASoYAB8APuFWpk2opCOiN/qoARAcCWkAAFxvl1xAO/ZfDeW66xJ2q8Y0GHNAAP7hlnPI6qIn0jC1URZA1xUDINx4h3w/Hoo8mqSzhtn0sdbqebp3fZ30AAAA",
+"n": 1
+},
+{
+"f": "vault/bb-lebec-1949/p1",
+"w": 3405,
+"h": 4471,
+"lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoYACAAPu1oq08ppiOiKA1RMB2JaQAALj+DDzCuYwi21axDHY2VAAD+1+JAHjzsouMothQKgGZUPIKrln2zaIDTLss5Krjd8kJSkdW+6HEGO0VWZCOEgJPO8mhsy+oUx98I/QSbM+3O9kJzDNVoAA==",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1355,
+0.522,
+0.8944,
+0.545
+],
+"n": "The \"objects on the ground\": a corral, a shed, an unfinished building and a hunting lodge.",
+"raw": "6. PHOTOS which showed up on photos were found to be a corral and shed"
+}
+]
+},
+{
+"id": "bb-kent-1952",
+"drawer": "cases",
+"t": "Case file: off Kent, England (RMS Caronia)",
+"year": 1952,
+"written": "October 1952",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A former RAF officer aboard the liner Caronia sees a white object streak past with an exhaust.",
+"summary": [
+"A former RAF officer wrote to the U.S. Air Force from the Cunard liner Caronia, which had sailed from Southampton on 30 September 1952.",
+"On 5 October 1952 he saw passengers staring at something off the starboard side and spotted a round, white object travelling at what he estimated as 1,500 mph, apparently with an exhaust.",
+"The record card notes the short duration and probable tail and concludes the object might have been a meteor."
+],
+"why": "Even well-qualified witnesses describe meteors as craft with exhausts. Blue Book saw this again and again.",
+"status": "explained",
+"tags": [],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1952-10-6383684-Kent,_England.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-kent-1952/p0",
+"w": 3238,
+"h": 4088,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoYAB4APu1srE8ppqQiMBgIATAdiWkAAC5melFXuGUD3iAoiw8aAADd/W4uOheP7LyB+NHubXEUagtjip3GuDOJqVIU9mCAQFeEAiAA",
+"n": 1
+},
+{
+"f": "vault/bb-kent-1952/p1",
+"w": 3288,
+"h": 4073,
+"lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoYAB4APtFapE2oJaOiN+gBABoJaQAAiQUMCwmjXnyVaWdGTB3/nEAA98ezS18ghSogag5D6O1MszDBEIGtVWv5H1jB66YMmz8iUs5jynIxYMgAAAA=",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1998,
+0.4104,
+0.7607,
+0.4364
+],
+"n": "The witness writes from the liner Caronia, days after the sighting.",
+"raw": "I embarked on the Cunard Liner Caronia at South~"
+}
+]
+},
+{
+"id": "bb-alamogordo-1957",
+"drawer": "cases",
+"t": "Case file: Alamogordo, New Mexico (the Lorenzen photo)",
+"year": 1957,
+"written": "October 1957 (analysis 1958)",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A famous \"flying saucer\" photo, publicised by APRO \u2014 analysed twice by the Air Force as a lenticular cloud.",
+"summary": [
+"A photograph allegedly taken by a government employee at Alamogordo on 16 October 1957 was released to the press in August 1958 by the civilian group APRO as a flying saucer.",
+"Photo analysis at Holloman Air Force Base concluded the object was a lenticular cloud. APRO would not accept this, and a second analysis at the Air Technical Intelligence Center reached the same conclusion.",
+"The file includes the request for analysis, noting that the photo had appeared in national magazines and on radio and TV."
+],
+"why": "Lenticular clouds \u2014 smooth, lens-shaped, stationary \u2014 are among the most convincing natural \"saucers\".",
+"status": "explained",
+"tags": [
+"disc"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1957-10-6972552-Almogordo-NewMexico.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-alamogordo-1957/p0",
+"w": 3946,
+"h": 5855,
+"lq": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBQCdASoYACQAPu1or1KppSQiqrgIATAdiWkAAB9ohoFWvM7x2nvMrzu3q8grEonSxoFhAAD8+rusJx90HerJvp+SOlOzLHu8K7ZR6gTEL1febDlsTc/OC5pWiagwvG0EpW6wyn4wT4fCpfsAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-alamogordo-1957/p1",
+"w": 3953,
+"h": 5859,
+"lq": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBQCdASoYACQAPu1orVEppaQiqrgKATAdiWkAAB8uayUKvLo9RcN6gMlWyVzx2jV5LwAA/dWt0lSiyvogbtbWqdRUD9mRMqaDAit+LhE2QKeCfYqtoJLmRu97+a5iGdwAAA==",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.0783,
+0.4796,
+0.9122,
+0.4996
+],
+"n": "Two separate Air Force analyses: a lenticular cloud.",
+"raw": "1957 released to news media by APRO was a Lenticular cloud, APRO would"
+}
+]
+},
+{
+"id": "bb-uruguay-1958",
+"drawer": "cases",
+"t": "Case file: Uruguay",
+"year": 1958,
+"written": "July 1958 (report October 1958)",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Uruguay\u2019s air force passes on a civilian commission\u2019s investigation; the Air Force calls it a meteor.",
+"summary": [
+"A report from the U.S. air attach\u00e9 in Montevideo forwarding the first investigation by a Uruguayan civilian commission of experts, given to the U.S. by Uruguay\u2019s air force intelligence chief.",
+"It concerned multiple reports from a wide area of two self-luminous objects; the attach\u00e9 noted that UFO reports in Uruguay had always caused intense public and press interest, but this was the first judged worth investigating.",
+"Comparing the reports, Blue Book concluded the principal sighting was a meteor."
+],
+"why": "It shows Blue Book\u2019s international reach: attach\u00e9s forwarding foreign investigations for evaluation.",
+"status": "explained",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1958-07-8850128-Uruguay.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-uruguay-1958/p0",
+"w": 4057,
+"h": 5105,
+"lq": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBQCdASoYAB4APtlcpE2oJaOiN/qoAQAbCWkAAF3kovW7MBUJlog396FotTUqeqUEAAD+mSo8jGOV/zm4gCIGi1cr+g3c64jchWf2Zd9ryvS+rBCxcStnwyLDu0rVPc2Z4ckiFVj1PX0AAAA=",
+"n": 1
+},
+{
+"f": "vault/bb-uruguay-1958/p1",
+"w": 3878,
+"h": 5000,
+"lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASoYAB8APu1ipk2ppaMiMBgMATAdiWkAAC52TBFOOclRNdvq5qwwwwJTFGmcTgAA/o4dCttwXgWjMGukzMxLM/+Wnpl2xRGKCdcyEpVnY/RPf6voAMJr5AnQspk9vdRF0LyrcMPTj1qxpwJgroAAAA==",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1035,
+0.4105,
+0.9305,
+0.4346
+],
+"n": "The evaluation: a meteor.",
+"raw": "5. DT O! SOUR (KXWes Meteor"
+}
+]
+},
+{
+"id": "bb-milan-1958",
+"drawer": "cases",
+"t": "Case file: Milan, Indiana",
+"year": 1958,
+"written": "September 1958",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A round white object, half the size of the Moon, making a whirring sound \u2014 judged a deep-penetrating meteor.",
+"summary": [
+"Witnesses around Milan, Indiana, reported a round, white object about half the size of the Moon, making a whirring sound like a thrown baseball with a loose cover, which appeared to break up.",
+"Blue Book collected the witnesses\u2019 questionnaires, including their sketches of the object\u2019s path.",
+"In view of all the data, it concluded that the witnesses had seen a meteor that made an unusually deep penetration into the atmosphere."
+],
+"why": "The whirring sound is a classic detail of bright fireballs \u2014 once thought impossible, now studied as \"electrophonic\" sound.",
+"status": "explained",
+"tags": [],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1958-09-7199761-Milan-Indiana.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-milan-1958/p0",
+"w": 5042,
+"h": 3457,
+"lq": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAAW6YVLuzwvUOAAP378fWah9tikdgNiHT6EM+31w1lSLRNrwHZHAQ+EO63L7wAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-milan-1958/p1",
+"w": 3632,
+"h": 5115,
+"lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwBQCdASoYACIAPuFcp02opSOiNVgMARAcCWkAAD6O3JGr5jSne7wG72vLNJ5CRMvkWFrFeMgA/pEyin6unfvfOvT8fHMKdQkytXhTwpnJA7JF9iAXy8vlPJ6DgHmGriadJL6yo9HsxQJOJXCgGZHoXci2VpKHHZOWAAAA",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.3579,
+0.2018,
+0.8896,
+0.2335
+],
+"n": "The conclusion: an unusually deep-penetrating meteor.",
+"raw": "5. PHOTOS SOURCE xX Was Astronomical Meteor"
+}
+]
+},
+{
+"id": "bb-kentucky-1958",
+"drawer": "cases",
+"t": "Case file: Kentucky (Maysville and Lexington)",
+"year": 1958,
+"written": "October 1958",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A silver cigar hangs over Kentucky for hours \u2014 with the characteristics of a balloon.",
+"summary": [
+"In October 1958 civilians in several Kentucky towns reported a silver-coloured, cigar-shaped object, about the size of a dime at arm\u2019s length, hanging stationary in the sky.",
+"It was seen from Buckley, Maysville and Lexington over about two hours.",
+"Blue Book noted it had the characteristics of a balloon and filed it accordingly."
+],
+"why": "High-altitude research balloons, lit by the Sun after dark below, fooled thousands of people in the 1950s.",
+"status": "explained",
+"tags": [
+"cylinder"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1958-10-7200408-Kentucky.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-kentucky-1958/p0",
+"w": 4967,
+"h": 3423,
+"lq": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQBACdASoYABEAPu1cqE2ppKQmN/VYATAdiWkAAC32E0dhhIFmFwkvPqYAAP5ZnuaX4bPUSJtzQGG+sb08UlQ04cAAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-kentucky-1958/p1",
+"w": 3457,
+"h": 4946,
+"lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoYACIAPuVmpk2pJiOiMBqtUSAciWkAAD2PNaFbTKjQwWKH/o0jMTh8AP6205B3fKObi33EuPatCpDh5zXH7QsqX1fgRCzo7pEIBOsNwM79meOkW5TAAAAA",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.5321,
+0.1081,
+0.783,
+0.1358
+],
+"n": "The verdict: characteristics of a balloon.",
+"raw": "Kentucky G: Wes Balloon"
+}
+]
+},
+{
+"id": "bb-boianai-1959",
+"drawer": "cases",
+"t": "Case file: Boianai, Papua New Guinea",
+"year": 1959,
+"written": "June 1959",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "Dozens of witnesses at a mission station see figures on top of a glowing object \u2014 and wave, and are waved back at.",
+"summary": [
+"Forwarded by the U.S. air attach\u00e9 in Australia, the file reproduces the observers\u2019 own notes and sketches from the Anglican mission at Boianai in late June 1959, signed by the priest who led them and by teachers and students.",
+"On 26 June they recorded a large glowing object and smaller ones, with what appeared to be human figures moving on top. The next evening they wrote that four figures appeared, that the group waved, and that the figures seemed to wave back; torch signals appeared to be answered.",
+"The Blue Book record card files it under \"Other\" as a misinterpretation of astronomical bodies, noting that the planets Jupiter, Saturn and Mars, and satellites, might account for some of the sightings. That verdict has been disputed ever since."
+],
+"why": "One of the most famous close-encounter reports ever filed with a government \u2014 dozens of witnesses, written notes made at the time, and no agreed explanation.",
+"status": "contested",
+"tags": [
+"beings",
+"mass"
+],
+"red": "Names of private citizens are blacked out.",
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1959-06-8406927-NewGuinea.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-boianai-1959/p0",
+"w": 2867,
+"h": 3632,
+"lq": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAwCdASoYAB4APu1orVCppaQnKAqpMB2JaQAALk8R/uNcGY8Bx8AAAP7nIR4bZdZQpynUUWj4kkt53AAAAA==",
+"n": 1
+},
+{
+"f": "vault/bb-boianai-1959/p1",
+"w": 2719,
+"h": 3828,
+"lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBQCdASoYACIAPulgp02pJaOiNVgIASAdCWkAAD/hiqpVxjL8L7HcfKDEQqUlrYnyh3tjgAD+1Jms8fW2oX+3JBF3thrFhZsaMli2vBbf/ev248gQBIejOebeem+YNXzGmtlVackiC6zT1DjJuCfoAAA=",
+"n": 3
+},
+{
+"f": "vault/bb-boianai-1959/p2",
+"w": 2711,
+"h": 3746,
+"lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQAwCdASoYACEAPu1wr1EppqQqqqgBUB2JaQAAS37sw4k8GxQAAP7spAowk5ATRqXc/x5pFP78p3hhOedg4cxHlk4hFCCeyZXXjnOcYOsktiDkIoavCFpBvxhG6PQ4prwvzgTWyWAAAA==",
+"n": 4
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.0486,
+0.207,
+0.8549,
+0.2292
+],
+"n": "A sketch signed for the 38 witnesses at Boianai, 26 June 1959.",
+"raw": "A rough sketch of UFO as observed between 6:55 p.m, and 7:22 p.m. by 38 wit-"
+},
+{
+"p": 2,
+"b": [
+0.0468,
+0.1347,
+0.8475,
+0.1594
+],
+"n": "The next evening: the observers wave, and write that the figures seemed to wave back.",
+"raw": "ments were answered. All mission boys made audible gaso3 (of either joy or"
+}
+]
+},
+{
+"id": "bb-argentina-1962",
+"drawer": "cases",
+"t": "Case file: Argentina (embassy report)",
+"year": 1962,
+"written": "May\u2013June 1962",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "The U.S. Embassy collects Argentine press reports of saucers and fallen fragments.",
+"summary": [
+"A report from the U.S. Embassy in Argentina passing on accounts published in Argentine newspapers in May and June 1962.",
+"They describe objects seen in the sky and fragments said to have fallen from one; one clipping reports naval officers who said they saw a \"flying saucer\" at a U.S. military mission.",
+"Blue Book filed the case as insufficient data for evaluation."
+],
+"why": "Diplomats as UFO reporters: the embassy\u2019s file is a snapshot of a national wave seen through the press.",
+"status": "unresolved",
+"tags": [
+"official"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1962-06-8667478-Argentina.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-argentina-1962/p0",
+"w": 2992,
+"h": 4425,
+"lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYACMAPu1srE+ppiQiKqoBMB2JaQAAPwEIkBydjbQKS86+IAD+mzKPWQSwLKjmqWWKAhq73YEGpS2rp1KL+++GiWlgM7aW1jhDF1rgv7O1qqjAwA3//uO2Kym1AAAA",
+"n": 1
+},
+{
+"f": "vault/bb-argentina-1962/p1",
+"w": 2986,
+"h": 4411,
+"lq": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQBACdASoYACMAPu1qrlIppaQjqrgIATAdiWkAAB9HMqp5VRmMWYCGqAD+mlW5Of00+d8viSh3OFXfCtVLmWXJuICRxkYnMggAAA==",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.1928,
+0.3923,
+0.738,
+0.4135
+],
+"n": "The verdict: insufficient data to evaluate.",
+"raw": "American Embassy in Argentina Insufficient dat"
+}
+]
+},
+{
+"id": "bb-cambridge-1964",
+"drawer": "cases",
+"t": "Case file: Cambridge, Massachusetts",
+"year": 1964,
+"written": "May 1964 (follow-up January 1965)",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A three-second elliptical object over a Sears car park \u2014 still unidentified after the Air Force\u2019s astronomer called the witness.",
+"summary": [
+"On 26 May 1964 a civilian in the Sears parking lot in Cambridge, Massachusetts, watched aircraft with his young son when a strange elliptical object crossed the sky in three or four seconds.",
+"In January 1965 the Air Force\u2019s scientific consultant at Northwestern University\u2019s Dearborn Observatory telephoned the witness and wrote up the details for Blue Book\u2019s chief, Major Quintanilla: a very clear day, the object crossing about fifty or sixty degrees before the store roof cut it off.",
+"The record card\u2019s conclusion is \"Unidentified\"."
+],
+"why": "A short, ordinary sighting by a careful observer that the Air Force\u2019s own astronomer could not explain.",
+"status": "unresolved",
+"tags": [],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1964-05-8708742-Cambridge-Massachusetts.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-cambridge-1964/p0",
+"w": 3121,
+"h": 3900,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoYAB4APu1qr1CppaQiqAqpMB2JaQAALnVmrkzBN0Febc43/BZAAP7WvDgU96BouGgqup5enMIK1j5g0CbqUc0lkxGXzMvPr4u9gAAA",
+"n": 1
+},
+{
+"f": "vault/bb-cambridge-1964/p1",
+"w": 3105,
+"h": 3946,
+"lq": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoYAB8APu1qsFAppiSiqAqpMB2JaQAALnhR3JThrB/aSnWjL21AAP7hLVU1pbdhCIvFtDBi8OMOpGRx/L7wIlFSqzqDAY7yncWKO2AA",
+"n": 3
+}
+],
+"hl": [
+{
+"p": 1,
+"b": [
+0.1263,
+0.4593,
+0.9406,
+0.482
+],
+"n": "The witness\u2019s account as written up for Blue Book: a strange elliptical object crossing the sky.",
+"raw": "he saw this strange elliptical object go across the sky from about ten degrees"
+}
+]
+},
+{
+"id": "bb-minnesota-1966",
+"drawer": "cases",
+"t": "Case file: Minnesota, North Dakota and Wisconsin",
+"year": 1966,
+"written": "August 1966",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A glowing object that \"expanded like a balloon being inflated\" \u2014 a rocket\u2019s barium cloud.",
+"summary": [
+"On the night of 16\u201317 August 1966 civilians and military observers across Minnesota, North Dakota and Wisconsin reported a stationary glowing object.",
+"Some described it following their car and expanding vertically \"like a balloon being inflated\".",
+"Blue Book found that a rocket had been launched from Fort Churchill, Canada, shortly before, followed by a barium cloud release \u2014 an upper-atmosphere experiment \u2014 and filed the sightings as an artificial cloud release."
+],
+"why": "Scientific rocket releases produced some of the most spectacular \u2014 and most easily explained \u2014 UFO waves of the space age.",
+"status": "explained",
+"tags": [
+"mass"
+],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1966-08-8728587-Minnesota.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-minnesota-1966/p0",
+"w": 3921,
+"h": 5838,
+"lq": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBQCdASoYACQAPu1orE+ppiQiKrgMATAdiWkAAB9raVN+5uQHmphmcpbtirUba40wgAD+AnN8S9c387umdqkjB+AXARm3kLz5fw+dVVOUPhlfTRA28BU0YMNtHXhp7/LOWOtEAAA=",
+"n": 1
+},
+{
+"f": "vault/bb-minnesota-1966/p1",
+"w": 3867,
+"h": 6092,
+"lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBQCdASoYACYAPtlcok2oJaMmOrZoAQAbCWkAAD6BTIsBxoAmXQFByArGUr+E2Nar+zIAAP6WzfZC2ZOy/Lt0ZMPMESsNOCjbrwi8ZlCz83eLJ0CEgfGVOG8nDxwdNgHn1pxoh1qIXDlegzsF+IqLR+PJr6z/CxRvgAAA",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.2927,
+0.2756,
+0.8775,
+0.2977
+],
+"n": "The explanation: a rocket from Fort Churchill and a barium cloud release.",
+"raw": "At 2239 CDT there was a rocket launched from Fort Churchill,"
+}
+]
+},
+{
+"id": "bb-colorado-1967",
+"drawer": "cases",
+"t": "Case file: Colorado (California Zephyr photographs)",
+"year": 1967,
+"written": "June 1967",
+"agency": "U.S. Air Force \u2014 Project Blue Book",
+"cls": "",
+"decl": "Released with the Project Blue Book records",
+"route": "National Archives (Project Blue Book)",
+"short": "A passenger on the California Zephyr photographs three white objects \u2014 reflections, says the analysis.",
+"summary": [
+"On 18 June 1967 a passenger in the observation car of the California Zephyr train in Colorado saw and photographed three dull white objects over about two minutes.",
+"The witness completed the Air Force questionnaire, sketching where the objects were seen and how they moved.",
+"After photo analysis, Blue Book concluded both the sighting and the photographs were probably reflections."
+],
+"why": "Photographs through glass \u2014 car, train or plane windows \u2014 are one of the commonest sources of UFO pictures.",
+"status": "explained",
+"tags": [],
+"src": {
+"label": "National Archives \u2014 Project Blue Book records",
+"url": "https://www.archives.gov/research/military/air-force/ufos"
+},
+"via": "Wikimedia Commons",
+"viaUrl": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book_report_-_1967-06-9078009-Colorado.pdf",
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"pages": [
+{
+"f": "vault/bb-colorado-1967/p0",
+"w": 3055,
+"h": 4475,
+"lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwBQCdASoYACMAPu1ip06ppSMiMBVdUTAdiWkAAB/x3+fKimGEq5ROciYJPEcupo8gyO8czegA/rR1adHOAuw6cjpcpTqVh2maOi6vaav9DEWDT0QhktQzt95KM/uM5ULR5EEQ08j5S4aWDywntS65EjZZXCKkJ63VAAAA",
+"n": 1
+},
+{
+"f": "vault/bb-colorado-1967/p1",
+"w": 3050,
+"h": 4492,
+"lq": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBQCdASoYACMAPu1qqlAppiOipW5hMB2JaQAAH0iq3p1E07kdCPw/T/YG0VhzpWOXituMAAD+tzr29YJpAgfnSjmMejgX20Ocxd8BPNffVaeRT2kImWKdsZ9N0UR4GktUBKhADfMd9std08DJxpueA4y1uOzgAAA=",
+"n": 2
+}
+],
+"hl": [
+{
+"p": 0,
+"b": [
+0.4096,
+0.1031,
+0.8266,
+0.1272
+],
+"n": "The conclusion: probably a reflection in the observation-car glass.",
+"raw": "Probable Other (REFLECTION) ie"
+}
+]
+}
+]
