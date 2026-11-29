@@ -2,7 +2,7 @@
    porthole while the tile is on screen, and lazy-loads the deck. Deep link: #other-earths (or #other-earths/<world-id>). */
 (() => {
   'use strict';
-  const V = '20261128o3';
+  const V = '20261128o4';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const H5 = document.documentElement;
   const css = () => new Promise(res => { if (document.getElementById('oe-css')) return res(); const l = document.createElement('link'); l.id = 'oe-css'; l.rel = 'stylesheet'; l.href = 'other-earths.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
@@ -15,6 +15,7 @@
   /* ---------- live mini planet in the tile (only while visible; one tiny GL context, released when the deck opens) ---------- */
   const mini = { gl: null, raf: 0, on: false, i: 0, t0: 0, last: 0, swap: 0 };
   const coveredByDeck = () => H5.classList.contains('oe-open') || H5.classList.contains('fc-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('hk-lock') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || document.body.classList.contains('lw-open') || !!document.querySelector('.wx:not([hidden])') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden);
+  function miniName() { const s = document.querySelector('#oe-launch .oe-sub'); if (s && window.OEData) s.textContent = 'In the porthole: ' + window.OEData.worlds[mini.i].name + ' · ' + window.OEData.worlds[mini.i].ly.toFixed(1) + ' light-years'; }
   function miniStop(release) {
     cancelAnimationFrame(mini.raf); mini.raf = 0;
     if (release && mini.gl) { try { mini.gl.dispose(); } catch {} mini.gl = null; const w = document.querySelector('#oe-launch .oe-mini'); w && w.classList.remove('is-live'); const c = w && w.querySelector('canvas'); if (c) { const n = c.cloneNode(); c.replaceWith(n); } }
@@ -28,14 +29,14 @@
       const c = wrap.querySelector('canvas');
       try { mini.gl = window.OEGL.create(c); } catch { return; }
       const W = window.OEData.worlds; let d = 0; try { d = +(sessionStorage.getItem('ps-oe-mini') || Math.floor(Math.random() * W.length)); } catch {}
-      mini.i = d % W.length; mini.gl.setWorld(W[mini.i]); mini.gl.setView({ dist: 3.55, pitch: 0.18, yaw: 0.35 }); mini.gl.resize(); mini.swap = performance.now() + 14000;
+      mini.i = d % W.length; mini.gl.setWorld(W[mini.i]); miniName(); mini.gl.setView({ dist: 3.55, pitch: 0.18, yaw: 0.35 }); mini.gl.resize(); mini.swap = performance.now() + 14000;
       wrap.classList.add('is-live');
     }
     const still = RM();
     const step = t => {
       mini.raf = still ? 0 : requestAnimationFrame(step);
       if (!still && t - mini.last < 33) return; mini.last = t; // ~30 fps is plenty for a 64 px porthole
-      if (!still && t > mini.swap) { const W = window.OEData.worlds; mini.i = (mini.i + 1) % W.length; try { sessionStorage.setItem('ps-oe-mini', String(mini.i)); } catch {} mini.gl.setWorld(W[mini.i]); mini.swap = t + 14000; }
+      if (!still && t > mini.swap) { const W = window.OEData.worlds; mini.i = (mini.i + 1) % W.length; try { sessionStorage.setItem('ps-oe-mini', String(mini.i)); } catch {} mini.gl.setWorld(W[mini.i]); miniName(); mini.swap = t + 14000; }
       mini.gl.setView({ yaw: 0.35 + (still ? 0 : t / 1000 * 0.12) }); mini.gl.render(still ? 4000 : t);
     };
     if (still) step(4000); else mini.raf = requestAnimationFrame(step);

@@ -140,8 +140,9 @@ Replaced: Kepler-62 f (mass unconstrained), Ross 128 b (flux 1.38×, outside con
 - [x] Phase B: deck shell, MC tile, renderer (orbit), swipe/jump, profile + dials — ship
 - [x] Phase C: surface view, Earth comparison, transit demo, journey, sky map, life, SETI — ship
 - [x] Phase D: overview map, compare, entrance, ambient sound, anomalies, links — ship
-- [ ] Phase E: critic passes (designer 10+, planetary scientist 10+), perf, recordings, report, cancel wake-ups
+- [x] Phase E: critic passes (designer 10+, planetary scientist 10+), perf, recordings, report, cancel wake-ups
 - Phase B shipped: other-earths-boot.js (V 20261128o1; stamp must match index.html), other-earths.js/.css, other-earths-gl.js. Static tile #oe-launch in index.html + CSS in hub-spectacle.css. Test: hk-test/s_oe1.mjs (t2.mjs mobile, t2d.mjs desktop). Do NOT commit oe-test.html.
 - Phase C shipped (boot V 20261128o2): Stand here spots, Earth comparison (true-scale slider, weight/age on device), transit + RV demos with real depth/K, journey, sky + 3D log map, life (speculative), SETI. Test: hk-test/s_oe2.mjs.
 - Phase D shipped (stamps o3: other-earths-boot, first-contact-boot, sound-barrier, anomalies, agent): fullscreen star map (tap to warp), compare pane, entrance 7.2 s once/session (2.6 s reduced-motion, Skip/Esc), sound zone 'oe', anomalies probe/sail/spore (where 'oe'), links card, FC launch to OE, agent-file WHERE labels fixed. Test: hk-test/s_oe3.mjs.
-- NEXT STEP: Phase E — designer critic pass (10+ fixes), planetary-scientist critic pass (10+ fixes), perf numbers (CPU frame time headless + weight), recordings (entrance, swiping, surface, transit demo, Earth comparison, overview map) at 430x932 and desktop, MISSION-REPORT-OTHER-EARTHS.md, cancel wake-ups.
+- Phase E shipped: 24 critic fixes + arrow-press bug; report MISSION-REPORT-OTHER-EARTHS.md; recordings sent.
+- MISSION COMPLETE (OTHER EARTHS). Wake-ups cancelled.

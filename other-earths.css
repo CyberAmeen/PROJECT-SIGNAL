@@ -210,3 +210,9 @@ html.oe-open .an-layer{z-index:2147482600}
 .oe-intro-skip{all:unset;cursor:pointer;position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);padding:10px 16px;border-radius:999px;border:1px solid rgba(200,240,240,.35);background:rgba(4,16,22,.6);font:700 11px/1 'Oxanium',ui-sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e9fbff}
 .oe-intro-skip:focus-visible{outline:2px solid var(--oe-teal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.oe-pane{transition:none;transform:none}.oe-intro{transition:opacity .2s}}
+
+.oe-sheet>*{transition:opacity .35s}.oe-sheet.is-jumping>*{opacity:.25}
+@media (prefers-reduced-motion:reduce){.oe-sheet>*{transition:none}}
+.oe-gl.is-swap{animation:oe-swap .5s ease}@keyframes oe-swap{0%{opacity:1}35%{opacity:.35}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.oe-gl.is-swap{animation:none}}
+.oe-nav:active{transform:translateY(-50%) scale(.94)}

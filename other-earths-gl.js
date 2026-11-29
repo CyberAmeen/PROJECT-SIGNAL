@@ -145,7 +145,7 @@
     function resize() { const d = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.25 : 1.5) * st.quality; W = Math.max(1, Math.round(canvas.clientWidth * d)); H = Math.max(1, Math.round(canvas.clientHeight * d)); canvas.width = W; canvas.height = H; }
     function setWorld(w, scen) {
       st.w = w; st.scen = scen || w.scen[0].id; st.pal = PAL[st.scen] || PAL.ocean; st.star = kelvin(w.teff);
-      st.lock = w.tidal.v === 'uncertain' ? 0 : 1; st.active = w.flare.v >= 0.7;
+      st.lock = w.tidal.v === 'very likely' || w.tidal.v === 'likely' ? 1 : 0; st.active = w.flare.v >= 0.7;
       let seed = 0; for (const ch of w.id) seed = (seed * 31 + ch.charCodeAt(0)) % 997; bake(seed / 37);
       st.sang = Math.max(w.starAngle * Math.PI / 180 / 2, 0.0012); // angular radius (radians)
       st.expo = 1.15 / Math.pow(Math.max(0.25, w.S), 0.35);       // dimmer starlight is shown a little brighter, as an eye would adapt
@@ -205,7 +205,7 @@
       st.hi = { n, t0: performance.now() };
       const p = st.pal, lockd = st.lock;
       let region;
-      if (s < -0.08) region = { k: 'night', name: 'Permanent night side', d: lockd ? 'The star never rises here. Without heat carried by air or ocean, this would be the coldest place on the planet.' : 'Night, until the planet turns.' };
+      if (s < -0.08) region = { k: 'night', name: lockd ? 'Permanent night side' : 'Night side', d: lockd ? 'The star never rises here. Without heat carried by air or ocean, this would be the coldest place on the planet.' : 'Night, until the planet turns.' };
       else if (s < 0.1) region = { k: 'twilight', name: lockd ? 'The twilight band' : 'The terminator', d: lockd ? 'The star sits forever on the horizon. Some scientists think this ring of eternal dusk could be the most comfortable place for life.' : 'Dawn or dusk, sliding across the surface as the world spins.' };
       else if (s > 0.85) region = { k: 'substellar', name: 'Under the star', d: p.EYE && !p.DRY ? 'The substellar point: the star stands straight overhead, forever. In eyeball climates, this is where liquid water would gather.' : 'The star stands straight overhead — the warmest place on the planet.' };
       else region = { k: 'day', name: 'Day side', d: p.AIR ? 'Bare rock in endless daylight.' : 'Lit by the star — in these models, the side where any surface water would be liquid.' };
