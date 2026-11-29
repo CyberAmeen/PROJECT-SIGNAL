@@ -216,3 +216,17 @@ html.oe-open .an-layer{z-index:2147482600}
 .oe-gl.is-swap{animation:oe-swap .5s ease}@keyframes oe-swap{0%{opacity:1}35%{opacity:.35}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.oe-gl.is-swap{animation:none}}
 .oe-nav:active{transform:translateY(-50%) scale(.94)}
+
+/* ---------- TECHNICOLOR ---------- */
+.oe-scen-line{margin:14px 2px 0;font-size:12.5px;line-height:1.45;color:#8fb3ba;font-style:italic}
+.oe-sig{border-color:color-mix(in srgb,var(--s0) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--s0) 22%,#04121a),color-mix(in srgb,var(--s2) 14%,#04121a))}
+.oe-sig h3 .oe-b{margin-left:auto}
+.oe-sw{display:flex;gap:6px;margin:6px 0 10px}
+.oe-sw i{flex:1;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.oe-sig-n{margin:0!important;font:800 15px/1.2 'Oxanium',ui-sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.oe-sig-night b{color:#dfe9ff}
+.oe{--acc:#5fe3d4;--acc2:#8d74ff}
+.oe-dots button{background:color-mix(in srgb,var(--dc,#9cc) 45%,transparent)}
+.oe-dots button[aria-current=true]{background:var(--dc,var(--oe-teal));box-shadow:0 0 10px var(--dc,var(--oe-teal))}
+.oe-head small{color:color-mix(in srgb,var(--acc) 70%,#e9fbff)}
+.oe-head h2{background:linear-gradient(100deg,#fff 0%,color-mix(in srgb,var(--acc) 45%,#fff) 45%,color-mix(in srgb,var(--acc2) 55%,#fff) 100%);-webkit-background-clip:text;background-clip:text}

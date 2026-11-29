@@ -1,6 +1,6 @@
 # OTHER EARTHS — the ten worlds, why they were chosen, and sources
 
-SCIENTIFIC VISUALIZATION — based on current models; no exoplanet has been photographed in this detail.
+ARTISTIC VISUALIZATION — inspired by scientific models; no exoplanet has been photographed in this detail.
 
 ## Selection criteria
 - Confirmed planet (NASA Exoplanet Archive).

@@ -146,7 +146,7 @@ for w in W:
         src=[dict(label='NASA Exoplanet Archive — ' + w['pl'], url=NEA_URL(w['pl'])), HWC_SRC] + ([w['flare']['src']] if w['flare'].get('src') else []) + ([w['atmo']['src']] if w['atmo'].get('src') else []),
     )
     out.append(d)
-meta = dict(v=1, built='2026-11-29', label='SCIENTIFIC VISUALIZATION — based on current models; no exoplanet has been photographed in this detail.',
+meta = dict(v=1, built='2026-11-29', label='ARTISTIC VISUALIZATION — inspired by scientific models; no exoplanet has been photographed in this detail.',
   criteria=['Confirmed planet (NASA Exoplanet Archive).', 'Rocky or likely rocky: PHL type Terran/Subterran, or a measured density consistent with rock and water.', 'Inside the habitable zone — conservative zone preferred; optimistic zone only with a top Earth Similarity Index.', 'Ranked by Earth Similarity Index, quality of measurements and relevance to JWST.'],
   data='Planet and star parameters: NASA Exoplanet Archive, Planetary Systems Composite table (retrieved 29 Nov 2026). Habitable-zone class and Earth Similarity Index: PHL Habitable Worlds Catalog.',
   earth=dict(R=1, M=1, P=365.256, S=1, Teq=255), voyagerKms=VOY)

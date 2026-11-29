@@ -146,3 +146,12 @@ Replaced: Kepler-62 f (mass unconstrained), Ross 128 b (flux 1.38×, outside con
 - Phase D shipped (stamps o3: other-earths-boot, first-contact-boot, sound-barrier, anomalies, agent): fullscreen star map (tap to warp), compare pane, entrance 7.2 s once/session (2.6 s reduced-motion, Skip/Esc), sound zone 'oe', anomalies probe/sail/spore (where 'oe'), links card, FC launch to OE, agent-file WHERE labels fixed. Test: hk-test/s_oe3.mjs.
 - Phase E shipped: 24 critic fixes + arrow-press bug; report MISSION-REPORT-OTHER-EARTHS.md; recordings sent.
 - MISSION COMPLETE (OTHER EARTHS). Wake-ups cancelled.
+
+# MISSION: OTHER EARTHS — TECHNICOLOR (started 2026-11-28 19:50 PT; no wake-ups per user)
+Art direction: space opera; label "ARTISTIC VISUALIZATION — inspired by scientific models; no exoplanet has been photographed in this detail."
+Palettes (dominant colours all distinct, by hue): Proxima b crimson/ember (flare auroras) · Kepler-186f tangerine+magenta flora · Wolf 1069 b amber/gold (glittering ice canyons) · Teegarden b lime (substellar cloud vortex) · TOI-700 d emerald + violet-black forests · TRAPPIST-1e turquoise+coral (siblings huge in sky) · TRAPPIST-1f pearl+aquamarine (crackled luminous ice) · Kepler-442b sapphire (storm spirals, cloud bands) · LHS 1140 b ice-white + cobalt eye · Kepler-1649c rose+copper (salt flats, cyan lakes).
+Checklist:
+- [x] T1 renderer rewrite: per-world LOOK, baked nebula backdrop, analytic AA edge, mipmapped 2048 fields, bump, layered clouds + shadows, crisp glint, night palette (aurora, twilight band, rim, sibling fill, speculative night glow), off-screen star edge bloom, ACES + saturation grade, 3/4 lit default camera, surface view per world
+- [x] T2 deck: remove scenario toggles + card → one line; label; signature card (palette, feature, speculative night); swipe streaks palette→palette + bloom-in; idle drift stays on the lit side; per-world ambient tint
+- [x] T3 critic passes, contact sheet (day+night ×10), recordings (swipe iPhone, Stand Here ×3), perf, report
+- TECHNICOLOR shipped; report MISSION-REPORT-TECHNICOLOR.md. Mission complete.
