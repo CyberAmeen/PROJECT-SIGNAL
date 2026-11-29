@@ -1,4 +1,4 @@
-# Research only (WATCH +20 images). Never deploys.
+# Research only (coverage images). Never deploys.
 name: prism-research
 on: { push: { branches: [prism-research] } }
 permissions: { contents: write }
@@ -11,4 +11,4 @@ jobs:
         with: { node-version: 20 }
       - run: |
           mkdir -p /tmp/o && cd /tmp/o && node $GITHUB_WORKSPACE/fetch.mjs; ls -la raw
-          git init -q && git checkout -q -b lwraw-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lwraw-results
+          git init -q && git checkout -q -b cov-results && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm results && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lwraw-results
