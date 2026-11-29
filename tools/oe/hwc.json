@@ -1,0 +1,112 @@
+{
+ "TOI-700 d": {
+  "P_ESI": "0.94117592",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Dorado",
+  "P_FLUX": "0.85982688",
+  "S_AGE": "1.5000000",
+  "S_TYPE": "M2.5 V"
+ },
+ "LHS 1140 b": {
+  "P_ESI": "0.65784339",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Superterran",
+  "P_HABITABLE": "2",
+  "S_CONSTELLATION": "Cetus",
+  "P_FLUX": "0.42522580",
+  "S_AGE": "5.0000000",
+  "S_TYPE": "M4.5 V"
+ },
+ "Teegarden's Star b": {
+  "P_ESI": "0.96836238",
+  "P_HABZONE_CON": "0",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Aries",
+  "P_FLUX": "1.0779435",
+  "S_AGE": "8.0000000",
+  "S_TYPE": "M7.0 V"
+ },
+ "Kepler-1649 c": {
+  "P_ESI": "0.92529790",
+  "P_HABZONE_CON": "0",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Cygnus",
+  "P_FLUX": "1.2260568",
+  "S_AGE": "",
+  "S_TYPE": ""
+ },
+ "TRAPPIST-1 e": {
+  "P_ESI": "0.84549451",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Aquarius",
+  "P_FLUX": "0.64677602",
+  "S_AGE": "0.50000000",
+  "S_TYPE": ""
+ },
+ "Proxima Cen b": {
+  "P_ESI": "0.86414229",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Centaurus",
+  "P_FLUX": "0.67846824",
+  "S_AGE": "",
+  "S_TYPE": "M5.5 V"
+ },
+ "Kepler-442 b": {
+  "P_ESI": "0.83824202",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Lyra",
+  "P_FLUX": "0.69968264",
+  "S_AGE": "2.9000000",
+  "S_TYPE": ""
+ },
+ "TRAPPIST-1 f": {
+  "P_ESI": "0.67711241",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Aquarius",
+  "P_FLUX": "0.37353061",
+  "S_AGE": "0.50000000",
+  "S_TYPE": ""
+ },
+ "Kepler-186 f": {
+  "P_ESI": "0.61083420",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Cygnus",
+  "P_FLUX": "0.29470006",
+  "S_AGE": "4.0000000",
+  "S_TYPE": "M1"
+ },
+ "Wolf 1069 b": {
+  "P_ESI": "0.84859348",
+  "P_HABZONE_CON": "1",
+  "P_HABZONE_OPT": "1",
+  "P_TYPE": "Terran",
+  "P_HABITABLE": "1",
+  "S_CONSTELLATION": "Cygnus",
+  "P_FLUX": "0.65202081",
+  "S_AGE": "",
+  "S_TYPE": "M5.0 V"
+ }
+}

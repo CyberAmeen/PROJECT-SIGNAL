@@ -136,9 +136,10 @@ Replaced: Kepler-62 f (mass unconstrained), Ross 128 b (flux 1.38×, outside con
 
 ## Checklist
 - [x] Research + selection + sources
-- [ ] Phase A: data file (tools/oe/build.py → other-earths-data.js) + OE-SOURCES.md
-- [ ] Phase B: deck shell, MC tile, renderer (orbit), swipe/jump, profile + dials — ship
+- [x] Phase A: data file (tools/oe/build.py → other-earths-data.js) + OE-SOURCES.md
+- [x] Phase B: deck shell, MC tile, renderer (orbit), swipe/jump, profile + dials — ship
 - [ ] Phase C: surface view, Earth comparison, transit demo, journey, sky map, life, SETI — ship
 - [ ] Phase D: overview map, compare, entrance, ambient sound, anomalies, links — ship
 - [ ] Phase E: critic passes (designer 10+, planetary scientist 10+), perf, recordings, report, cancel wake-ups
-- NEXT STEP: Phase A data file.
+- Phase B shipped: other-earths-boot.js (V 20261128o1; stamp must match index.html), other-earths.js/.css, other-earths-gl.js. Static tile #oe-launch in index.html + CSS in hub-spectacle.css. Test: hk-test/s_oe1.mjs (t2.mjs mobile, t2d.mjs desktop). Do NOT commit oe-test.html.
+- NEXT STEP: Phase C — add panels to other-earths.js sheet(): Stand-here sky panel (where to stand: twilight/substellar/night; what you see), Earth comparison (true-scale slider, weight on device only, age, year length), How we found it (transit demo with real depth / RV wobble), The journey (ly, lightLeft, Voyager, light), Where in our sky (constellation + 3D map), Life (Kiang, speculative), Has anyone listened (seti/setiNone). Bump V to o2 in boot + index.html.
