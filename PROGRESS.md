@@ -102,5 +102,43 @@ Wake-ups must continue through both. Each gets its own design doc + checklist se
 - [x] Critic pass (14), recordings, HANDOFF-CLEAN-SIGNAL.md
 - CLEAN SIGNAL COMPLETE after this PR.
 
-# MISSION "OTHER EARTHS" — NEXT (brief: uploads/f75435d0-attachment.txt)
-- NEXT STEP: research the 10 worlds (NASA Exoplanet Archive / PHL HWC via runner), write the design doc here, then build.
+
+
+# MISSION "OTHER EARTHS" — IN PROGRESS (brief: uploads/f75435d0-attachment.txt; started 2026-11-28 17:52 PT)
+
+## Step 1 — the 10 worlds (DONE: research)
+Data: NASA Exoplanet Archive pscomppars (fetched 2026-11-29 via runner, raw in /home/claude/oe/raw/nea.json) + PHL Habitable Worlds Catalog (hwc.csv).
+Criteria: (1) confirmed planet; (2) rocky or likely rocky: PHL type Terran/Subterran, or measured density consistent with rock+water (LHS 1140 b);
+(3) in the habitable zone — conservative HZ preferred, optimistic HZ only with top-tier Earth Similarity; (4) ranking: ESI, measurement quality, JWST relevance.
+Order: a journey outward by distance.
+ 1 Proxima Cen b — 4.25 ly · cons. HZ · ESI .86 · RV 2016 · flares (2019 megaflare)
+ 2 Teegarden's Star b — 12.5 ly · opt. HZ · ESI .97 (highest) · RV 2019 CARMENES
+ 3 Wolf 1069 b — 31.2 ly · cons. HZ · ESI .85 · RV 2023 CARMENES
+ 4 TRAPPIST-1 e — 40.5 ly · cons. HZ · ESI .85 · JWST 2025: no primary atm., secondary N2 possible
+ 5 TRAPPIST-1 f — 40.5 ly · cons. HZ · ESI .68 · likely icy
+ 6 LHS 1140 b — 48.9 ly · cons. HZ · superterran 1.73 R⊕/5.6 M⊕ measured · JWST: mini-Neptune excluded, tentative N2 → ocean/ice "eyeball"
+ 7 TOI-700 d — 101.5 ly · cons. HZ · ESI .94 · TESS 2020
+ 8 Kepler-1649 c — 300.7 ly · opt. HZ · ESI .93 · Kepler (reanalysis 2020)
+ 9 Kepler-186 f — 579 ly · cons. HZ · first Earth-size HZ planet (2014) · ATA SETI 2014
+10 Kepler-442 b — 1,194 ly · cons. HZ · ESI .84 · orange K dwarf
+Replaced: Kepler-62 f (mass unconstrained), Ross 128 b (flux 1.38×, outside cons. HZ), GJ 667 C c (superterran min-mass only), Kepler-452 b (1.6 R⊕, likely not rocky; host-star uncertainty), TRAPPIST-1 d (flux 1.1×; JWST shows no thick atmosphere), TOI-700 e (opt. only, sibling shown in TOI-700 sky).
+
+## Design doc
+- Deck "OTHER EARTHS" (lazy: other-earths-boot.js → other-earths.css/.js/-data.js/-gl.js). Colourway: deep ocean teal → aurora violet → star-rose (not gold).
+- One WebGL canvas, one fragment shader: ray–sphere planet with 3D fbm terrain, scenario palettes (ocean / ice / eyeball / desert / thick-CO2), moving clouds, Rayleigh-tinted atmosphere rim, ocean specular, crisp terminator, dark night side (no cities), tidally locked worlds lit from a fixed substellar point; star disc+corona at its real angular size, coloured from Teff (blackbody→sRGB), flares for active stars; siblings as phased discs at true relative orbits.
+- Modes: ORBIT (drag spin, pinch zoom, tap region → label) and SURFACE "Stand here" (sky dome: star, siblings, twilight, horizon silhouette). Permanent label "SCIENTIFIC VISUALIZATION — based on current models; no exoplanet has been photographed in this detail."
+- Swipe = interstellar jump (2D streak overlay + light-year counter); only current world rendered (uniform swap), neighbours prefetch data only.
+- Panels (HTML, under the render): Habitability dials (SVG gauges + uncertainty bars), Earth comparison (true-scale slider, weight on device only, age, year length), How we found it (telescope + drag transit demo with real (Rp/Rs)² dip), The journey (ly, light left in year, Voyager 1 & light), Where in our sky (constellation + 3D map), What could life look like (Kiang 2007, labelled speculative), Has anyone listened? (verified SETI only), Profile (facts vs estimates, sources).
+- System-wide: overview star map (tap to warp), Compare (two worlds' dials), ambient zone "oe" in sound-barrier, 3 anomalies, links (Vault/Watch/FC).
+- Entrance 6–8 s (leave Earth orbit → Sun shrinks → Milky Way → 10 points ignite → warp), skippable, once/session, reduced motion.
+- Mission Control: full-width bottom tile "VOYAGE TO OTHER EARTHS" with a live mini planet (same shader, tiny canvas, only when on screen).
+- Perf: DPR cap 1.5 (1.25 phones), adaptive quality, pause when hidden, single GL context, dispose on close.
+
+## Checklist
+- [x] Research + selection + sources
+- [ ] Phase A: data file (tools/oe/build.py → other-earths-data.js) + OE-SOURCES.md
+- [ ] Phase B: deck shell, MC tile, renderer (orbit), swipe/jump, profile + dials — ship
+- [ ] Phase C: surface view, Earth comparison, transit demo, journey, sky map, life, SETI — ship
+- [ ] Phase D: overview map, compare, entrance, ambient sound, anomalies, links — ship
+- [ ] Phase E: critic passes (designer 10+, planetary scientist 10+), perf, recordings, report, cancel wake-ups
+- NEXT STEP: Phase A data file.
