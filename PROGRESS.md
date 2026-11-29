@@ -155,3 +155,5 @@ Checklist:
 - [x] T2 deck: remove scenario toggles + card → one line; label; signature card (palette, feature, speculative night); swipe streaks palette→palette + bloom-in; idle drift stays on the lit side; per-world ambient tint
 - [x] T3 critic passes, contact sheet (day+night ×10), recordings (swipe iPhone, Stand Here ×3), perf, report
 - TECHNICOLOR shipped; report MISSION-REPORT-TECHNICOLOR.md. Mission complete.
+
+# BRAND: "BEACON" logo (2026-11-28) — tools/brand/build.py regenerates app/emblem.svg, icon.svg, all app icons, favicons, badge and launch screens.
