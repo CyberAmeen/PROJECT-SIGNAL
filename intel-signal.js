@@ -428,7 +428,7 @@
     return `<div class="ix-echoes" role="group" aria-label="Echoes: historical reports with similar descriptions">
       <div class="ix-echo-h"><b>◈ ECHOES</b><small>Similar descriptions in history, not a proven link</small></div>
       <div class="ix-echo-row n${c.echoes.length}">${c.echoes.map((e, k) => `<button type="button" class="ix-echo" data-ix-echo="${h(e.k)}" style="--k:${k}" aria-label="${h(e.when)}, ${h(e.title)}, ${h(e.place)}. ${h(e.why)}. Opens the ${e.k.startsWith('lw:') ? 'Long Watch entry' : 'Atlas dossier'}.">
-        <span class="ix-echo-th">${e.thumb ? `<img alt="" decoding="async" referrerpolicy="no-referrer" data-slide="${i}" data-src="${h(e.thumb)}">` : ''}<i aria-hidden="true">${PSI('target','intel')}</i></span>
+        <span class="ix-echo-th">${e.thumb ? `<img alt="" decoding="async" referrerpolicy="no-referrer" data-slide="${i}" data-src="${h(e.thumb)}">` : ''}<i aria-hidden="true">${PSI(e.k.startsWith('w:') ? 'globe' : e.k.startsWith('v:') ? 'archive' : 'target','intel')}</i></span>
         <span class="ix-echo-tx"><b>${h(e.when)}</b><span class="ix-echo-pl">${h(e.place)}</span><small>${h(e.why)}</small></span></button>`).join('')}</div></div>`;
   }
   let echoBusy = false;
@@ -438,6 +438,8 @@
     try { sessionStorage.setItem('ps-echo-return', JSON.stringify({ id: c && c.id, idx, t: Date.now() })); } catch {}
     const go = () => { echoBusy = false; clearResume(); clearInterval(ticker); clearTimeout(dwellTimer); closeStream();
       if (k.startsWith('lw:')) { const boot = document.getElementById('lw-launch'); window.PSConvergence && window.PSConvergence.openLongWatchEntry(k.slice(3), boot); }
+      else if (k.startsWith('w:')) window.PSNav && window.PSNav.go('world', k.slice(2));
+      else if (k.startsWith('v:')) window.PSNav && window.PSNav.go('vault', k.slice(2));
       else window.PSConvergence && window.PSConvergence.openAtlasDossier(k.slice(3)); };
     if (reduced()) { go(); return; }
     // light threads fire out of the echo tile, then the archive opens

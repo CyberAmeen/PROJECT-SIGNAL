@@ -10,7 +10,7 @@ P1, P2, P3a (nav), P3b (+50 world hubs) shipped. P4 FIRST CONTACT shipped. Next:
 - [x] P2 Vault entrance reborn (WebGL 3D blast door, corridor, archive; fallback + reduced motion)
 - [ ] P3 Operation Beef Up
   - [x] Atlas: +50 sourced world hubs (empty regions first) — WORLD2-SOURCES.md; globe now 79 international records
-  - [ ] Coverage log ≥ 50% (2 stories + 2 images per hub)
+  - [x] Coverage log ≥ 50% (2 stories + 2 images per hub): 30% → 52% (29/56)
   - [x] Reconstructions: Shag Harbour, Westall, Betty & Barney Hill, JAL 1628, Ariel School (+7 shipped 2026-11-28 morning = 12)
   - [ ] Vault: +30 documents (→ ~70), more highlights/notes, Arc extended
   - [ ] Watch: +20 entries (→ 60+), 4+ Mirror Moments, dioramas for every era
@@ -85,3 +85,8 @@ Wake-ups must continue through both. Each gets its own design doc + checklist se
 - Daily Decrypt: 180 days (was 93), appended without reordering; all 87 boxes OCR-validated; no document on consecutive days; every Vault file links its Decrypt days.
 - Headless: 30/30 new files open with scans; Decrypt days 98 and 182 (wrap) render; no console errors.
 - NEXT STEP: coverage log ≥50%, deeper Echoes, then P5 polish + Cadet walkthrough + final report. Then MISSION "CLEAN SIGNAL + BEAM ME UP", then "OTHER EARTHS".
+
+## P3 · Coverage 52% + deeper Echoes — DONE (PR pending)
+- Coverage log: 18 licensed Commons images added to Atlas cases that had none (tools/coverage/add_images.py, add-only); 17 → 29 of 56 hubs meet the goal (52%). Sheet "Project Signal — Atlas Coverage Log" updated (rev 12). Still short: Wichita, St. Louis (no licensed image found for Delphos KS / Piedmont MO), plus hubs with fewer than 2 stories.
+- Echoes: 101 → 177 targets (+40 world hubs, +36 Vault files); Intel echo tiles route w: → globe dossier, v: → Vault file, with globe/archive icons.
+- NEXT STEP: P5 polish pass + Cadet walkthrough + long-session memory check, then the OPERATION BEEF UP final report. Then MISSION "CLEAN SIGNAL + BEAM ME UP", then "OTHER EARTHS".
