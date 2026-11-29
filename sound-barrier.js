@@ -290,7 +290,15 @@
     oe(g) { // OTHER EARTHS — the space between stars: open fifths far below, a slowly breathing filter, glassy far-off harmonics, pulsar-like ticks
       const b = bed(g, 0.36);
       const lp = b.filter('lowpass', 380, 0.8); b.lfo(lp.frequency, 0.025, 160);
-      [[55, 'sine', 0.07, 0], [82.41, 'sine', 0.034, 0], [110, 'triangle', 0.015, 4], [164.81, 'sine', 0.01, -5]].forEach(([f, t, v, d]) => b.osc(f, t, v, lp, d));
+      const base = [[55, 'sine', 0.07, 0], [82.41, 'sine', 0.034, 0], [110, 'triangle', 0.015, 4], [164.81, 'sine', 0.01, -5]];
+      const os = base.map(([f, t, v, d]) => b.osc(f, t, v, lp, d).o);
+      // TECHNICOLOR: each world tints the drone — a different root and colour per system, gliding on every jump
+      const ROOT = [0, 5, -2, 7, 3, -5, 2, 9, -3, 4], COL = [380, 520, 300, 700, 820, 460, 560, 420, 600, 480];
+      const tint = e => { const i = e && e.detail ? e.detail.i : 0; const k = Math.pow(2, (ROOT[i % 10] || 0) / 12), t0 = SA.ctx.currentTime;
+        os.forEach((o, j) => { o.frequency.cancelScheduledValues(t0); o.frequency.setValueAtTime(o.frequency.value, t0); o.frequency.exponentialRampToValueAtTime(base[j][0] * k, t0 + 2.5); });
+        lp.frequency.cancelScheduledValues(t0); lp.frequency.setValueAtTime(lp.frequency.value, t0); lp.frequency.linearRampToValueAtTime(COL[i % 10] || 380, t0 + 2.5); };
+      addEventListener('oe:world', tint); const st0 = window.PSOtherEarths && window.PSOtherEarths.state; if (st0) tint({ detail: { i: st0.i } });
+      const stop0 = b.stop; b.stop = f => { removeEventListener('oe:world', tint); stop0(f); };
       const air = b.noise('bandpass', 900, 0.4, 0.016); b.lfo(air.fl.frequency, 0.04, 400);
       b.every(9, 17, () => { const pan = rnd(-0.7, 0.7); [659.25, 987.77, 1318.5].forEach((f, i) => T({ at: i * 0.2, f, dur: 3.2, gain: 0.008, a: 0.01, pan, rev: 0.9, dly: 0.4 }, g)); });
       b.every(13, 24, () => { const pan = rnd(-0.8, 0.8); for (let k = 0; k < 4; k++) T({ at: k * 0.71, f: 1760, dur: 0.05, gain: 0.005, a: 0.001, pan, rev: 0.6 }, g); });
