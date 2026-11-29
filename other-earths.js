@@ -91,6 +91,186 @@
       <ul class="oe-src">${src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>${esc(s.label)}</span></a></li>`).join('')}</ul></section>`;
   }
 
+  /* ================================================================ PHASE C panels */
+  const IC2 = {
+    eye: SVG('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+    scale: SVG('<circle cx="8" cy="13" r="5"/><circle cx="17" cy="11" r="3"/>'),
+    scope: SVG('<path d="M3 15l12-6 2 4-12 6z"/><path d="M15 9l3-1.5 2 4-3 1.5M9 17l-2 4M11 16l2 5"/>'),
+    route: SVG('<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18c6 0 4-12 10-12"/>'),
+    sky: SVG('<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>'),
+    leaf: SVG('<path d="M5 19C5 9 11 5 20 4c-1 9-5 15-15 15z"/><path d="M5 19l8-8"/>'),
+    ear: SVG('<path d="M4 18a10 10 0 0 1 16-12"/><path d="M8 18a6 6 0 0 1 9-7"/><circle cx="12" cy="17" r="1.6"/>'),
+    play: SVG('<path d="M8 5v14l11-7z"/>'),
+  };
+  const hue = t => t < 3100 ? 'deep orange-red' : t < 4000 ? 'orange' : t < 5300 ? 'warm pale orange' : 'yellow-white';
+  const rgb = (w, a = 1) => { const k = window.OEGL.kelvin(w.teff).map(v => Math.round(clamp(v, 0, 1) * 255)); return `rgba(${k.join(',')},${a})`; };
+  const MOON = 0.518; // degrees, mean apparent diameter of our Moon
+  function biggestSibling(w) {
+    const me = w.sibs.find(s => s.self); let best = null;
+    for (const s of w.sibs) { if (s.self || !s.R) continue; const deg = 2 * s.R * 6371 / (Math.abs(s.a - me.a) * 1.496e8) * 180 / Math.PI; if (!best || deg > best.deg) best = { n: s.n, deg }; }
+    return best;
+  }
+  /* ---------- Stand here */
+  const SPOTS = w => w.tidal.v === 'uncertain'
+    ? [{ k: 'rise', name: 'Sunrise', elev: 0.06 }, { k: 'noon', name: 'Midday', elev: 1.0 }, { k: 'night', name: 'Night', elev: -0.4 }]
+    : [{ k: 'twilight', name: 'Twilight band', elev: 0.07 }, { k: 'sub', name: 'Under the star', elev: 1.2 }, { k: 'night', name: 'Night side', elev: -0.4 }];
+  function spotText(w, k) {
+    const sib = biggestSibling(w), star = w.star, locked = w.tidal.v !== 'uncertain';
+    const disc = `${star} would look ${fx(w.starVsSun, 1)} × as wide as our Sun, a ${hue(w.teff)} disc.`;
+    const ir = w.teff < 4000 ? ' Much of its light is infrared, so to our eyes the day would seem dimmer and warmer-coloured than the energy suggests.' : '';
+    const sb = sib && sib.deg > MOON * 0.25 ? ` At their closest, the sibling planet ${esc(w.star)} ${esc(sib.n)} would look ${sib.deg >= MOON ? fx(sib.deg / MOON, 1) + ' × the size of our Moon' : 'about ' + Math.round(sib.deg / MOON * 100) + '% the width of our Moon'}.` : sib ? ' Its sibling planets would appear as bright, moving points of light.' : '';
+    const ex = w.sky && w.sky.extra ? ' ' + w.sky.extra : '';
+    if (k === 'night') return (locked ? 'The star never rises here. ' : 'Night falls as the planet turns. ') + 'With the glare gone, the sky fills with stars' + (sb ? ', and the siblings shine like planets in our own night sky.' : '.') + ex;
+    if (k === 'sub' || k === 'noon') return (locked ? 'The star stands straight overhead, and never moves. ' : 'Noon. ') + disc + ir + sb;
+    return (locked ? 'The star sits on the horizon forever, in a permanent dusk. ' : 'The star clears the horizon. ') + disc + ir + sb + ex;
+  }
+  function standCard(w) {
+    const sp = SPOTS(w), cur = S.spot || sp[0].k;
+    return `<section class="oe-card" aria-labelledby="oe-h-stand"><h3 id="oe-h-stand">${IC2.eye}Stand here</h3>
+      <p class="lede">Choose where to stand, then look around on the render. The sky is drawn from the star’s real size and colour.</p>
+      <div class="oe-seg oe-spots" role="group" aria-label="Where to stand">${sp.map(s => `<button type="button" data-spot="${s.k}" aria-pressed="${S.surface && cur === s.k}">${esc(s.name)}</button>`).join('')}</div>
+      <p class="oe-spot-t" aria-live="polite">${spotText(w, cur)}</p></section>`;
+  }
+  function applySpot(k) {
+    const w = W[S.i], s = SPOTS(w).find(x => x.k === k) || SPOTS(w)[0]; S.spot = s.k;
+    if (!S.surface) setMode(true);
+    if (S.gl) { S.gl.setMode('surface', { elev: s.elev, az: 0 }); S.gl.setView({ yaw: 0, pitch: s.elev > .5 ? Math.min(1.0, s.elev * .78) : s.elev < 0 ? .32 : s.elev * .55 + .06 }); }
+    S.$sheet.querySelectorAll('[data-spot]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.spot === s.k)));
+    const t = S.$sheet.querySelector('.oe-spot-t'); if (t) t.innerHTML = spotText(w, s.k);
+    if (innerWidth < 900) S.root.scrollTo({ top: 0, behavior: S.rm ? 'auto' : 'smooth' });
+  }
+  /* ---------- Earth comparison */
+  const DISC = { eyeball: 'radial-gradient(circle at 60% 45%,#3f8fa0 0 22%,#16485c 40%,#d8e3ea 72%,#9fb3bf)', ocean: 'radial-gradient(circle at 35% 35%,#5ab0c4,#14506a 55%,#08263a)', rotating: 'radial-gradient(circle at 35% 35%,#6dbad0,#1a5874 50%,#0a2840)', dry: 'radial-gradient(circle at 35% 35%,#d39a6a,#8a4e2c 55%,#3d2214)', airless: 'radial-gradient(circle at 35% 35%,#a8a29c,#5e5954 55%,#2a2826)', frozen: 'radial-gradient(circle at 35% 35%,#f2f7fb,#a9c1d2 55%,#5b7487)', snowball: 'radial-gradient(circle at 35% 35%,#fbfdff,#b9cddc 55%,#62798c)', ice: 'radial-gradient(circle at 35% 35%,#eef5fa,#9fb8ca 55%,#55708a)', greenhouse: 'radial-gradient(circle at 35% 35%,#f4e3c4,#c7a77a 55%,#6e5838)' };
+  function earthCard(w) {
+    const sc = S.scen[w.id], areaPct = Math.round((w.R * w.R - 1) * 100), est = !isFact(w.Rkind);
+    let wt = ''; try { wt = JSON.parse(localStorage.getItem('ps-oe-wt') || 'null') || ''; } catch {}
+    let age = ''; try { age = localStorage.getItem('ps-oe-age') || ''; } catch {}
+    const locked = w.tidal.v !== 'uncertain';
+    return `<section class="oe-card" aria-labelledby="oe-h-earth"><h3 id="oe-h-earth">${IC2.scale}Earth comparison</h3>
+      <p class="lede">True scale. Slide ${esc(w.name)} across Earth.</p>
+      <div class="oe-scale" style="--R:${w.R};--t:0"><div class="oe-scale-st"><i class="oe-ed" title="Earth"></i><i class="oe-pd" style="background:${DISC[sc] || DISC.ocean}" title="${esc(w.name)}"></i></div>
+        <div class="oe-scale-lb"><span>Earth</span><span>${esc(w.name)}</span></div>
+        <input type="range" class="oe-range" min="0" max="100" value="0" aria-label="Slide ${esc(w.name)} over Earth to compare sizes"></div>
+      <p class="oe-scale-t">${esc(w.name)} is ${fx(w.R)} × Earth’s width${areaPct ? `, with ${Math.abs(areaPct)}% ${areaPct > 0 ? 'more' : 'less'} surface area` : ''}.${est ? ' Its size is an estimate.' : ''}</p>
+      <div class="oe-me"><label>Your weight<span><input type="number" inputmode="decimal" min="1" max="700" step="0.1" class="oe-in" data-me="wt" value="${esc(wt && wt.v || '')}" placeholder="70" aria-label="Your weight"><select class="oe-in" data-me="unit" aria-label="Unit"><option value="kg"${wt && wt.u === 'lb' ? '' : ' selected'}>kg</option><option value="lb"${wt && wt.u === 'lb' ? ' selected' : ''}>lb</option></select></span></label>
+        <label>Your age<span><input type="number" inputmode="numeric" min="0" max="130" step="1" class="oe-in" data-me="age" value="${esc(age)}" placeholder="30" aria-label="Your age in Earth years"><em>years</em></span></label></div>
+      <div class="oe-me-out" aria-live="polite"></div>
+      <dl class="oe-rows oe-mini-rows"><div class="oe-row"><dt>One year there</dt><dd>${fx(w.P, 1)} Earth days</dd></div><div class="oe-row"><dt>One day there</dt><dd>${locked ? 'Same as its year (locked)' : 'Unknown'}</dd></div></dl>
+      <p class="oe-priv">Your weight and age stay on this device only. They are never sent anywhere.</p></section>`;
+  }
+  function updateMe() {
+    const w = W[S.i], q = s => S.$sheet.querySelector(s); if (!q('.oe-me-out')) return;
+    const v = parseFloat(q('[data-me=wt]').value), u = q('[data-me=unit]').value, a = parseFloat(q('[data-me=age]').value);
+    try { if (isFinite(v) && v > 0) localStorage.setItem('ps-oe-wt', JSON.stringify({ v, u })); else localStorage.removeItem('ps-oe-wt'); if (isFinite(a) && a >= 0) localStorage.setItem('ps-oe-age', String(a)); else localStorage.removeItem('ps-oe-age'); } catch {}
+    const out = [];
+    if (isFinite(v) && v > 0) out.push(`<div><b>${fx(v * w.g, 1)} ${u}</b><span>what a scale would read there${/measured/.test(w.gKind) ? '' : ' (estimated gravity)'}${/least/.test(w.gKind) ? ' — at least' : ''}</span></div>`);
+    if (isFinite(a) && a >= 0) { const y = a * 365.256 / w.P; out.push(`<div><b>${y >= 100 ? num(y) : fx(y, 1)}</b><span>your age in ${esc(w.name)} years</span></div>`); }
+    q('.oe-me-out').innerHTML = out.join('');
+  }
+  /* ---------- How we found it */
+  function overlap(d, k) { // fraction of a unit star disc covered by a disc of radius k at centre distance d (no limb darkening)
+    if (d >= 1 + k) return 0; if (d <= 1 - k) return k * k;
+    const a = k * k * Math.acos(clamp((d * d + k * k - 1) / (2 * d * k), -1, 1)) + Math.acos(clamp((d * d + 1 - k * k) / (2 * d), -1, 1)) - 0.5 * Math.sqrt(Math.max(0, (-d + k + 1) * (d + k - 1) * (d - k + 1) * (d + k + 1)));
+    return a / Math.PI;
+  }
+  function foundCard(w) {
+    const tr = w.disc.how === 'transit';
+    const demo = tr ? `<div class="oe-demo" data-demo="transit"><svg viewBox="0 0 300 120" class="oe-demo-sky" aria-hidden="true"><defs><radialGradient id="oeStarG"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${rgb(w)}"/><stop offset="1" stop-color="${rgb(w, .55)}"/></radialGradient></defs><circle cx="150" cy="60" r="50" fill="url(#oeStarG)"/><circle class="oe-tp" cx="0" cy="60" r="${(50 * Math.sqrt(w.depthPct / 100)).toFixed(2)}" fill="#02060b"/></svg>
+        <svg viewBox="0 0 300 92" class="oe-demo-curve" role="img" aria-label="Light curve: brightness drops by ${fx(w.depthPct, 3)} percent during the transit"><path class="oe-lc" d=""/><circle class="oe-lcd" r="4" cx="0" cy="0"/><text x="4" y="12" class="oe-ax">100%</text><text x="4" y="86" class="oe-ax oe-ax-lo"></text></svg>
+        <div class="oe-demo-ctl"><button type="button" class="oe-ib oe-play" aria-label="Play the transit">${IC2.play}</button><input type="range" class="oe-range oe-tr" min="0" max="1000" value="80" aria-label="Move the planet across its star"></div>
+        <p class="oe-demo-t">Brightness now: <b class="oe-fl">100.000%</b>. At mid-transit it drops by <b>${fx(w.depthPct, 3)}%</b> — the real dip, from (planet size ÷ star size)². The curve’s height is stretched so you can see it; edge darkening of the star is ignored.</p></div>`
+      : `<div class="oe-demo" data-demo="rv"><svg viewBox="0 0 300 120" class="oe-demo-sky" aria-hidden="true"><defs><radialGradient id="oeStarG"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${rgb(w)}"/><stop offset="1" stop-color="${rgb(w, .55)}"/></radialGradient><linearGradient id="oeSpec" x1="0" x2="1"><stop offset="0" stop-color="#6a3cff"/><stop offset=".2" stop-color="#2f7bff"/><stop offset=".4" stop-color="#2fd28a"/><stop offset=".6" stop-color="#f6e64a"/><stop offset=".8" stop-color="#ff9a3a"/><stop offset="1" stop-color="#e2353a"/></linearGradient></defs>
+          <ellipse cx="150" cy="44" rx="110" ry="22" fill="none" stroke="rgba(160,240,235,.25)" stroke-dasharray="3 4"/><circle class="oe-rs" cx="150" cy="44" r="16" fill="url(#oeStarG)"/><circle class="oe-rp" cx="260" cy="44" r="4" fill="#9fe3ff"/>
+          <rect x="20" y="86" width="260" height="22" rx="4" fill="url(#oeSpec)"/><g class="oe-rl">${[60, 118, 172, 230].map(x => `<rect x="${x}" y="86" width="3" height="22" fill="#02060b"/>`).join('')}</g></svg>
+        <svg viewBox="0 0 300 92" class="oe-demo-curve" role="img" aria-label="Velocity curve: the star moves toward and away from us by ${fx(w.rvK, 2)} metres per second"><path class="oe-lc" d=""/><circle class="oe-lcd" r="4" cx="0" cy="0"/><text x="4" y="12" class="oe-ax">away</text><text x="4" y="86" class="oe-ax">toward</text></svg>
+        <div class="oe-demo-ctl"><button type="button" class="oe-ib oe-play" aria-label="Play the orbit">${IC2.play}</button><input type="range" class="oe-range oe-tr" min="0" max="1000" value="0" aria-label="Move the planet around its orbit"></div>
+        <p class="oe-demo-t">Star speed along our line of sight: <b class="oe-fl">0.00 m/s</b>. The planet tugs ${esc(w.star)} back and forth by just <b>${fx(w.rvK, 2)} m/s</b> — ${w.rvK < 1.4 ? 'slower than' : 'about'} a walking pace. Spectrograph lines shift by a few thousandths of a pixel; the shift and wobble here are greatly exaggerated.</p></div>`;
+    return `<section class="oe-card" aria-labelledby="oe-h-found"><h3 id="oe-h-found">${IC2.scope}How we found it</h3>
+      <p class="lede">${w.disc.year} · ${esc(w.disc.tel)} · ${tr ? 'transit method' : 'radial-velocity method'}</p><p>${esc(w.disc.what)}</p>${demo}</section>`;
+  }
+  function demoSet(f) {
+    const w = W[S.i], el = S.$sheet.querySelector('.oe-demo'); if (!el) return; const tr = el.dataset.demo === 'transit';
+    if (tr) {
+      const k = Math.sqrt(w.depthPct / 100), d = (f * 2 - 1) * (1 + k) * 1.25, flux = 1 - overlap(Math.abs(d), k);
+      el.querySelector('.oe-tp').setAttribute('cx', (150 + d * 50).toFixed(2));
+      const dep = w.depthPct / 100, y = fl => 12 + (1 - fl) / (dep * 1.25) * 70;
+      if (!el.dataset.curve) { let p = ''; for (let i = 0; i <= 150; i++) { const ff = i / 150, dd = Math.abs((ff * 2 - 1) * (1 + k) * 1.25); p += (i ? 'L' : 'M') + (ff * 280 + 10).toFixed(1) + ' ' + y(1 - overlap(dd, k)).toFixed(2); } el.querySelector('.oe-lc').setAttribute('d', p); el.querySelector('.oe-ax-lo').textContent = fx(100 - w.depthPct * 1.25, 3) + '%'; el.dataset.curve = 1; }
+      const dot = el.querySelector('.oe-lcd'); dot.setAttribute('cx', (f * 280 + 10).toFixed(1)); dot.setAttribute('cy', y(flux).toFixed(2));
+      el.querySelector('.oe-fl').textContent = (flux * 100).toFixed(3) + '%';
+    } else {
+      const ph = f * Math.PI * 2, K = w.rvK || 1, v = -K * Math.sin(ph); // +: moving away (redshift)
+      el.querySelector('.oe-rp').setAttribute('cx', (150 + 110 * Math.cos(ph)).toFixed(1)); el.querySelector('.oe-rp').setAttribute('cy', (44 + 22 * Math.sin(ph)).toFixed(1));
+      el.querySelector('.oe-rs').setAttribute('cx', (150 - 7 * Math.cos(ph)).toFixed(1));
+      el.querySelector('.oe-rl').setAttribute('transform', `translate(${(v / K * 7).toFixed(2)} 0)`);
+      if (!el.dataset.curve) { let p = ''; for (let i = 0; i <= 150; i++) { const ff = i / 150; p += (i ? 'L' : 'M') + (ff * 280 + 10).toFixed(1) + ' ' + (48 - 32 * -Math.sin(ff * Math.PI * 2)).toFixed(2); } el.querySelector('.oe-lc').setAttribute('d', p); el.dataset.curve = 1; }
+      const dot = el.querySelector('.oe-lcd'); dot.setAttribute('cx', (f * 280 + 10).toFixed(1)); dot.setAttribute('cy', (48 - 32 * (v / K)).toFixed(2));
+      el.querySelector('.oe-fl').textContent = (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + ' m/s ' + (v >= 0 ? '(away, redder)' : '(toward, bluer)');
+    }
+  }
+  function demoPlay() {
+    const r = S.$sheet.querySelector('.oe-tr'); if (!r) return; cancelAnimationFrame(S.demoRaf);
+    if (S.rm) { r.value = 500; demoSet(.5); return; }
+    const t0 = performance.now(), v0 = +r.value / 1000;
+    const step = t => { if (!S) return; const f = (v0 + (t - t0) / 5000) % 1; r.value = Math.round(f * 1000); demoSet(f); if (t - t0 < 5000) S.demoRaf = requestAnimationFrame(step); };
+    S.demoRaf = requestAnimationFrame(step);
+  }
+  /* ---------- The journey */
+  function journeyCard(w) {
+    const lightDays = w.ly * 365.25;
+    return `<section class="oe-card" aria-labelledby="oe-h-jr"><h3 id="oe-h-jr">${IC2.route}The journey</h3>
+      <div class="oe-stats"><div><b>${fx(w.ly, 2)}</b><span>light-years away · ${num(w.ly * 9.4607)} trillion km</span></div>
+        <div><b>${w.lightLeft}</b><span>the year the starlight you could see tonight set off</span></div>
+        <div><b>${num(w.voyagerYears)}</b><span>years to get there at Voyager 1’s speed (${D.meta.voyagerKms} km/s)</span></div>
+        <div><b>${fx(w.ly, 1)}</b><span>years at the speed of light — the limit nothing can beat</span></div></div>
+      <div class="oe-trip" role="img" aria-label="Voyager 1, our farthest probe, has covered about one light-day — ${(1 / lightDays * 100).toPrecision(2)} percent of the way."><i style="width:${Math.max(0.6, 100 / lightDays).toFixed(3)}%"></i></div>
+      <p class="lede" style="margin:8px 0 0">After almost 50 years, Voyager 1 — our farthest probe — is about one light-day from Earth. That is ${(100 / lightDays).toPrecision(2)}% of the way to ${esc(w.star)}. The bar’s filled part is drawn at least one dot wide so you can see it.</p></section>`;
+  }
+  /* ---------- Where in our sky (3D map relative to the Sun) */
+  function skyCard(w) {
+    const ra = w.ra / 15, h = Math.floor(ra), m = Math.round((ra - h) * 60), dd = Math.abs(w.dec), dg = Math.floor(dd), dm = Math.round((dd - dg) * 60);
+    const hemi = w.dec < -30 ? 'Best seen from the Southern Hemisphere.' : w.dec > 30 ? 'Best seen from the Northern Hemisphere.' : 'Visible from both hemispheres.';
+    return `<section class="oe-card" aria-labelledby="oe-h-sky"><h3 id="oe-h-sky">${IC2.sky}Where in our sky</h3>
+      <p>In the constellation <b>${esc(w.constellation)}</b>. ${hemi} Right ascension ${h}h ${String(m).padStart(2, '0')}m, declination ${w.dec < 0 ? '−' : '+'}${dg}° ${String(dm).padStart(2, '0')}′.</p>
+      <p class="lede">The star shines at magnitude ${fx(w.vmag, 1)} — ${w.vmag > 6 ? `about ${num(Math.pow(2.512, w.vmag - 6))} × too faint for the naked eye; you would need a telescope.` : 'visible to the naked eye.'}</p>
+      <div class="oe-map3"><canvas class="oe-map3c" role="img" aria-label="3D map of the ten host stars around the Sun. Drag to turn it."></canvas><span class="oe-map3k">Distances on a log scale · drag to turn</span></div></section>`;
+  }
+  const STARS = () => { const seen = new Map(); W.forEach((w, i) => { if (!seen.has(w.star)) seen.set(w.star, { star: w.star, ly: w.ly, p: xyz(w), teff: w.teff, i }); }); return [...seen.values()]; };
+  function map3Start() {
+    const c = S.$sheet.querySelector('.oe-map3c'); if (!c) return; const x = c.getContext('2d'); const st = STARS(); const maxL = Math.log10(1 + Math.max(...st.map(s => s.ly)));
+    let yaw = 0.6, pitch = 0.42, drag = null, last = 0; const M = S.map3 = { on: false, raf: 0 };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); c.width = Math.round(c.clientWidth * d); c.height = Math.round(c.clientHeight * d); };
+    const draw = t => {
+      if (!S || S.map3 !== M) return; M.raf = M.on && !S.rm ? requestAnimationFrame(draw) : 0;
+      if (!drag && !S.rm && t) yaw += Math.min(50, t - (last || t)) * 0.00012; last = t;
+      const W2 = c.width, H2 = c.height, cx = W2 / 2, cy = H2 / 2 + H2 * .04, R = Math.min(W2, H2) * .44; x.clearRect(0, 0, W2, H2);
+      const P = v => { const L = Math.hypot(...v) || 1, r = Math.log10(1 + L) / maxL; const u = [v[0] / L * r, v[1] / L * r, v[2] / L * r]; const cY = Math.cos(yaw), sY = Math.sin(yaw); const a = [u[0] * cY - u[1] * sY, u[0] * sY + u[1] * cY, u[2]]; const cP = Math.cos(pitch), sP = Math.sin(pitch); return [cx + a[0] * R, cy - (a[2] * cP - a[1] * sP) * R, a[2] * sP + a[1] * cP]; };
+      x.lineWidth = 1 * (W2 / 300); x.font = `${Math.round(10 * W2 / 300)}px Oxanium,ui-sans-serif`;
+      for (const ly of [10, 100, 1000]) { const r = Math.log10(1 + ly) / maxL; if (r > 1.05) continue; x.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; const p = P([Math.cos(a) * ly, Math.sin(a) * ly, 0]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } x.strokeStyle = 'rgba(160,240,235,.16)'; x.stroke(); const lp = P([ly, 0, 0]); x.fillStyle = 'rgba(160,240,235,.45)'; x.fillText(ly + ' ly', lp[0] + 4, lp[1]); }
+      const sun = P([0.001, 0, 0]); const pts = st.map(s => ({ s, p: P(s.p) })).sort((a, b) => a.p[2] - b.p[2]);
+      for (const { s, p } of pts) { const cur = s.star === W[S.i].star; x.strokeStyle = cur ? 'rgba(95,227,212,.7)' : 'rgba(160,240,235,.14)'; x.beginPath(); x.moveTo(sun[0], sun[1]); x.lineTo(p[0], p[1]); x.stroke();
+        const k = window.OEGL.kelvin(s.teff).map(v => Math.round(clamp(v, 0, 1) * 255)); const r = (cur ? 5.5 : 3.4) * W2 / 300; x.fillStyle = `rgb(${k})`; x.shadowColor = `rgb(${k})`; x.shadowBlur = cur ? 14 : 6; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.shadowBlur = 0;
+        if (cur || W2 > 500) { x.fillStyle = cur ? '#e9fbff' : 'rgba(200,230,235,.6)'; x.fillText(s.star, p[0] + r + 4, p[1] + 3); } }
+      x.fillStyle = '#ffe9a8'; x.shadowColor = '#ffd27a'; x.shadowBlur = 12; x.beginPath(); x.arc(sun[0], sun[1], 4.5 * W2 / 300, 0, 7); x.fill(); x.shadowBlur = 0; x.fillStyle = '#ffe9a8'; x.fillText('Sun', sun[0] + 8 * W2 / 300, sun[1] - 6);
+    };
+    size(); draw(0);
+    c.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag.x) * 0.008; pitch = clamp(pitch + (e.clientY - drag.y) * 0.006, -1.3, 1.3); drag = { x: e.clientX, y: e.clientY }; if (!M.raf) draw(0); });
+    const end = () => { drag = null; }; c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    M.io = new IntersectionObserver(es => { M.on = es[0].isIntersecting && !document.hidden; if (M.on && !M.raf && !S.rm) M.raf = requestAnimationFrame(draw); }); M.io.observe(c);
+    M.stop = () => { cancelAnimationFrame(M.raf); M.io.disconnect(); };
+  }
+  /* ---------- Life, SETI */
+  function lifeCard(w) {
+    return `<section class="oe-card oe-spec" aria-labelledby="oe-h-life"><h3 id="oe-h-life">${IC2.leaf}What could life look like? <span class="oe-b e">Speculative</span></h3>
+      <p class="lede">No life has been detected on any exoplanet. This is informed imagination, built on published research about photosynthesis under other stars.</p>
+      <div class="oe-light"><i style="background:radial-gradient(circle,#fff,${rgb(w)} 60%,${rgb(w, .3)})"></i><span>${esc(w.star)}’s light: ${hue(w.teff)}, peaking ${w.teff < 4000 ? 'in the near-infrared' : 'in red-orange light'}.</span></div>
+      <p>${esc(w.life)}</p><ul class="oe-src">${w.lifeSrc.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>${esc(s.label)}</span></a></li>`).join('')}</ul></section>`;
+  }
+  function setiCard(w) {
+    return `<section class="oe-card" aria-labelledby="oe-h-seti"><h3 id="oe-h-seti">${IC2.ear}Has anyone listened?</h3>
+      ${w.seti.length ? w.seti.map(s => `<div class="oe-seti"><b>${esc(s.t)}</b><p>${esc(s.d)}</p>${s.src ? `<a href="${esc(s.src.url)}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>${esc(s.src.label)}</span></a>` : ''}</div>`).join('') : `<p>${esc(w.setiNone)}</p>`}
+      <p class="lede" style="margin-top:10px">No search, anywhere, has found a confirmed signal from another civilisation.</p></section>`;
+  }
   /* ---------------------------------------------------------------- sheet */
   function sheet(w) {
     const sc = S.scen[w.id]; const sd = w.scen.find(s => s.id === sc) || w.scen[0];
@@ -100,12 +280,12 @@
       <div class="oe-dots" role="tablist" aria-label="Worlds">${W.map((x, i) => `<button type="button" role="tab" aria-label="${esc(x.name)}" aria-current="${i === S.i}" data-i="${i}"></button>`).join('')}</div>
       <span class="oe-swipe">Swipe here or on open space to jump to the next star</span></div>
       <section class="oe-card oe-scen-note" aria-live="polite"><h3>${IC.flask}Scenario: ${esc(sd.name)}</h3><p>${esc(sd.d)}</p>${w.scen.length > 1 ? `<p class="lede" style="margin:6px 0 0">Science allows more than one outcome here — switch scenarios on the render.</p>` : ''}</section>
-      ${dials(w)}${profile(w)}
+      ${standCard(w)}${earthCard(w)}${foundCard(w)}${journeyCard(w)}${skyCard(w)}${dials(w)}${lifeCard(w)}${setiCard(w)}${profile(w)}
       <section class="oe-card" aria-labelledby="oe-h-why"><h3 id="oe-h-why">${IC.file}Why these ten</h3><ul style="margin:4px 0 0;padding-left:18px;color:var(--oe-dim);font-size:13.5px">${D.meta.criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>
       <p class="oe-foot">${esc(D.meta.label)} ${esc(D.meta.data)}</p>`;
   }
   function paintSheet() {
-    const w = W[S.i]; S.$sheet.innerHTML = sheet(w);
+    const w = W[S.i]; if (S.map3) { S.map3.stop(); S.map3 = null; } cancelAnimationFrame(S.demoRaf); S.$sheet.innerHTML = sheet(w); updateMe(); { const r = S.$sheet.querySelector('.oe-tr'); r && demoSet(+r.value / 1000); } map3Start();
     S.$count.textContent = `${String(S.i + 1).padStart(2, '0')} / ${N}`;
     S.root.setAttribute('aria-label', 'Other Earths: ' + w.name);
     paintControls();
@@ -131,8 +311,8 @@
   }
   function setMode(surface) {
     if (!S.gl || surface === S.surface) return; S.surface = surface;
-    if (surface) { S.saved = Object.assign({}, S.gl.view); enterSurface(); } else { S.gl.setMode('orbit'); S.gl.setView(S.saved || ORBIT()); }
-    S.vel = [0, 0]; hideRegion(); paintControls(); S.dirty = true;
+    if (surface) { S.saved = Object.assign({}, S.gl.view); enterSurface(); if (S.spot) { const sp = SPOTS(W[S.i]).find(x => x.k === S.spot); sp && S.gl.setMode('surface', { elev: sp.elev, az: 0 }); } } else { S.gl.setMode('orbit'); S.gl.setView(S.saved || ORBIT()); }
+    S.vel = [0, 0]; hideRegion(); paintControls(); S.dirty = true; S.$sheet.querySelectorAll('[data-spot]').forEach(b => b.setAttribute('aria-pressed', String(surface && b.dataset.spot === (S.spot || SPOTS(W[S.i])[0].k))));
     const a = SA(); if (a) a.tone({ f: surface ? 330 : 440, to: surface ? 220 : 660, dur: 0.35, gain: 0.05, type: 'triangle', rev: 0.3 });
   }
 
@@ -155,7 +335,7 @@
       S.$ly.querySelector('b').textContent = fx(J.d * ease(clamp((k - .1) / .75, 0, 1)), 1).padEnd(1, '0');
       drawStreaks(k);
     } else S.$gl.style.opacity = String(1 - Math.sin(Math.PI * k));
-    if (k >= .5 && !J.swapped) { J.swapped = true; S.i = J.ni; try { sessionStorage.setItem('ps-oe-i', String(S.i)); } catch {} applyWorld(); paintSheet(); if (!J.rm && S.gl && !S.surface) S.gl.setView({ dist: ORBIT().dist * 10, yaw: 0.2 - 0.5, pitch: 0.22 }); }
+    if (k >= .5 && !J.swapped) { J.swapped = true; S.i = J.ni; S.spot = null; try { sessionStorage.setItem('ps-oe-i', String(S.i)); } catch {} applyWorld(); paintSheet(); if (!J.rm && S.gl && !S.surface) S.gl.setView({ dist: ORBIT().dist * 10, yaw: 0.2 - 0.5, pitch: 0.22 }); }
     if (k >= 1) {
       S.jump = null; S.$jump.style.opacity = '0'; S.$gl.style.opacity = ''; setTimeout(() => S && !S.jump && S.$ly.classList.remove('is-on'), J.rm ? 900 : 650);
       if (S.gl && !S.surface) S.gl.setView(ORBIT());
@@ -277,7 +457,9 @@
     q('.oe-nav.prev').addEventListener('click', () => jump(-1)); q('.oe-nav.next').addEventListener('click', () => jump(1));
     S.$modes.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m === 'surface'); });
     S.$scen.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const w = W[S.i]; S.scen[w.id] = b.dataset.s; S.gl && S.gl.setScenario(b.dataset.s); paintSheet(); });
-    S.$sheet.addEventListener('click', e => { const b = e.target.closest('.oe-dots [data-i]'); if (b) jump(0, +b.dataset.i); });
+    S.$sheet.addEventListener('click', e => { const b = e.target.closest('.oe-dots [data-i]'); if (b) return jump(0, +b.dataset.i); const sp = e.target.closest('[data-spot]'); if (sp) return applySpot(sp.dataset.spot); if (e.target.closest('.oe-play')) demoPlay(); });
+    S.$sheet.addEventListener('input', e => { const t = e.target; if (t.classList.contains('oe-tr')) { cancelAnimationFrame(S.demoRaf); demoSet(+t.value / 1000); } else if (t.matches('.oe-scale .oe-range')) t.closest('.oe-scale').style.setProperty('--t', t.value / 100); else if (t.dataset.me) updateMe(); });
+    S.$sheet.addEventListener('change', e => { if (e.target.dataset.me) updateMe(); });
     if (S.gl) bindStage(); bindSheetSwipe();
     addEventListener('keydown', onKey); document.addEventListener('visibilitychange', onVis);
     setTimeout(() => hint(false), 7000);
@@ -287,7 +469,7 @@
   }
   function close() {
     if (!S) return; const s = S; S = null;
-    cancelAnimationFrame(s.raf); s.ro && s.ro.disconnect(); clearTimeout(regionT);
+    cancelAnimationFrame(s.raf); cancelAnimationFrame(s.demoRaf); s.map3 && s.map3.stop(); s.ro && s.ro.disconnect(); clearTimeout(regionT);
     removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis);
     s.root.classList.remove('is-in'); H5.classList.remove('oe-open');
     setTimeout(() => { try { s.gl && s.gl.dispose(); } catch {} s.root.remove(); }, RM() ? 0 : 420);

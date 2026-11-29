@@ -138,8 +138,9 @@ Replaced: Kepler-62 f (mass unconstrained), Ross 128 b (flux 1.38×, outside con
 - [x] Research + selection + sources
 - [x] Phase A: data file (tools/oe/build.py → other-earths-data.js) + OE-SOURCES.md
 - [x] Phase B: deck shell, MC tile, renderer (orbit), swipe/jump, profile + dials — ship
-- [ ] Phase C: surface view, Earth comparison, transit demo, journey, sky map, life, SETI — ship
+- [x] Phase C: surface view, Earth comparison, transit demo, journey, sky map, life, SETI — ship
 - [ ] Phase D: overview map, compare, entrance, ambient sound, anomalies, links — ship
 - [ ] Phase E: critic passes (designer 10+, planetary scientist 10+), perf, recordings, report, cancel wake-ups
 - Phase B shipped: other-earths-boot.js (V 20261128o1; stamp must match index.html), other-earths.js/.css, other-earths-gl.js. Static tile #oe-launch in index.html + CSS in hub-spectacle.css. Test: hk-test/s_oe1.mjs (t2.mjs mobile, t2d.mjs desktop). Do NOT commit oe-test.html.
-- NEXT STEP: Phase C — add panels to other-earths.js sheet(): Stand-here sky panel (where to stand: twilight/substellar/night; what you see), Earth comparison (true-scale slider, weight on device only, age, year length), How we found it (transit demo with real depth / RV wobble), The journey (ly, lightLeft, Voyager, light), Where in our sky (constellation + 3D map), Life (Kiang, speculative), Has anyone listened (seti/setiNone). Bump V to o2 in boot + index.html.
+- Phase C shipped (boot V 20261128o2): Stand here spots, Earth comparison (true-scale slider, weight/age on device), transit + RV demos with real depth/K, journey, sky + 3D log map, life (speculative), SETI. Test: hk-test/s_oe2.mjs.
+- NEXT STEP: Phase D — overview star map (fullscreen, tap to warp; reuse map3 drawing), compare mode (two worlds' dials side by side), entrance 6–8 s (once/session, skippable, reduced-motion), ambient zone 'oe' in sound-barrier.js (only when audio on), 3 anomalies in anomalies.js + cross-deck links. Bump V to o3.
