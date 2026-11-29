@@ -38,7 +38,7 @@
   uniform vec3 CP;uniform mat3 CM;uniform float FOV;uniform int MODE;
   uniform vec3 L;uniform vec3 SC;uniform float SANG;uniform float FLARE;uniform float SPIN;uniform float LOCK;
   uniform vec3 OCD,OCS,LND,LNH,VEG,ICE,CLC,ATC,NGT,AUR,GLW,SIBC,GRD;
-  uniform float SEA,ICET,EYE,CLOUD,ATM,VEGA,AURA,GLOWA,SAT,SIBS;uniform int FEAT;
+  uniform float SEA,ICET,EYE,EYEN,CLOUD,ATM,VEGA,AURA,GLOWA,SAT,SIBS;uniform int FEAT;
   uniform vec4 SIB[7];uniform int NSIB;uniform vec4 HI;uniform float EXPO,BLOOM;uniform vec3 ALPHA;
   uniform float ELEV;uniform float AZ;uniform float GSEA,GICE;
   const float PI=3.14159265;
@@ -73,7 +73,8 @@
     float sl=SEA;if(FEAT==6)sl=-1.;
     float land=smoothstep(sl,sl+.012,h);
     float cold;
-    if(EYE>.5){float edge=ICET+(FEAT==6?0.:(t.g-.5)*.16+(h-.5)*.2);cold=smoothstep(edge-.015,edge-.06,s);}
+    if(EYE>.5){float big=fbm(pn*2.3+7.,4)-.5;float edge=ICET+(FEAT==6?(t.g-.5)*.02:(t.g-.5)*EYEN*.9+(h-.5)*EYEN*1.4+big*EYEN*1.6);cold=smoothstep(edge-.01,edge-.05,s);
+      if(FEAT!=6){float floe=smoothstep(.55,.62,fbm(pn*9.+3.,4))*smoothstep(edge+.25,edge,s)*smoothstep(edge-.12,edge,s);cold=max(cold,floe);}}
     else cold=smoothstep(ICET-.06,ICET+.03,abs(pn.y)+(t.g-.5)*.18+(h-.5)*.15);
     if(FEAT==6)land=0.;
     vec3 o=mix(OCD,OCS,smoothstep(sl-.14,sl,h));
@@ -86,7 +87,7 @@
       float lake=smoothstep(.43,.36,t.g+(h-sl)*1.2+fine*.05)*land;lc=mix(lc,OCS*1.15,lake);sea=max(sea,lake);glow=lake;}
     if(FEAT==3){float can=smoothstep(.93,.99,t.b)*land;lc=mix(lc,LND*.35,can);glow=can;}
     vec3 c=mix(o,lc,land);wet=sea*(1.-cold);
-    vec3 ic=ICE*(.88+.12*t.g+.08*fine);
+    vec3 ic=ICE*(.72+.3*t.g+.1*fine)*(1.-.22*smoothstep(.55,.95,t.b))*mix(vec3(1.),vec3(.82,.9,1.05),smoothstep(.4,.7,fbm(pn*5.,3)));
     if(FEAT==5){float k=crack(pn*14.);float ln=smoothstep(.07,.0,k);ic=mix(ic,GLW*1.3,ln*.55);glow=max(glow,ln*cold);}
     if(FEAT==6)ic*=1.-.18*smoothstep(.9,.99,t.b);
     if(FEAT==1)ic=mix(ic,ICE*.7,smoothstep(.6,.9,t.b)*.5);
@@ -230,22 +231,22 @@
      locking is likely, spinning ones where it isn't; red-dwarf worlds lean to dark, infrared-tuned plant colours (Kiang 2007). */
   const LOOK = {
     'proxima-b': { name: 'Crimson & ember', feature: 'A ruby ocean under a huge flaring red sun, ringed by violet ice', night: 'Flare-driven aurora curtains', speculative: false,
-      sw: ['#a3122c', '#ff5a3c', '#8d6bff'], FEAT: 1, EYE: 1, ICET: .12, SEA: .5, CLOUD: .18, ATM: .9, VEGA: 0, AURA: 1.1, GLOWA: 0, SAT: 1.28, LOCK: 1,
+      sw: ['#a3122c', '#ff5a3c', '#8d6bff'], FEAT: 1, EYE: 1, EYEN: .45, ICET: -.08, VIEW: .3, SEA: .5, CLOUD: .18, ATM: .9, VEGA: 0, AURA: 1.1, GLOWA: 0, SAT: 1.28, LOCK: 1,
       OCD: [.1, .003, .02], OCS: [.62, .04, .09], LND: [.1, .03, .03], LNH: [.55, .17, .07], VEG: [0, 0, 0], ICE: [.6, .46, 1], CLC: [1, .86, .84], ATC: [1, .32, .34], NGT: [.32, .1, .55], AUR: [.25, 1, .55], GLW: [0, 0, 0], GRD: [1.15, .9, .9], N1: [.55, .03, .1], N2: [.25, .04, .35], N3: [1, .45, .3] },
     'teegarden-b': { name: 'Lime & gold', feature: 'A planet-sized cloud vortex spinning forever beneath the star', night: 'Lightning in the vortex', speculative: true,
       sw: ['#9be01f', '#e8c23a', '#2a8f6f'], FEAT: 2, EYE: 0, ICET: .78, SEA: .55, CLOUD: .35, ATM: 1, VEGA: 0, AURA: .35, GLOWA: 1, SAT: 1.25, LOCK: 1,
       OCD: [.02, .1, .02], OCS: [.32, .72, .06], LND: [.32, .22, .05], LNH: [.8, .62, .22], VEG: [0, 0, 0], ICE: [.88, .97, .8], CLC: [.96, 1, .9], ATC: [.55, 1, .35], NGT: [.08, .2, .42], AUR: [.95, .4, 1], GLW: [.85, .9, 1], GRD: [1, 1.12, .85], N1: [.25, .5, .05], N2: [.04, .22, .2], N3: [.8, .9, .3] },
     'wolf-1069-b': { name: 'Amber & gold', feature: 'Glittering canyons cut through amber ice, around one warm sea', night: 'Geothermal glow along the canyons', speculative: true,
-      sw: ['#f0a020', '#ffd27a', '#5a2a10'], FEAT: 3, EYE: 1, ICET: .5, SEA: .5, CLOUD: .15, ATM: .7, VEGA: 0, AURA: .5, GLOWA: 1, SAT: 1.22, LOCK: 1,
+      sw: ['#f0a020', '#ffd27a', '#5a2a10'], FEAT: 3, EYE: 1, EYEN: .4, ICET: .42, VIEW: .5, SEA: .5, CLOUD: .15, ATM: .7, VEGA: 0, AURA: .5, GLOWA: 1, SAT: 1.22, LOCK: 1,
       OCD: [.01, .05, .08], OCS: [.06, .3, .35], LND: [.4, .22, .05], LNH: [.85, .58, .2], VEG: [0, 0, 0], ICE: [1, .7, .3], CLC: [1, .9, .75], ATC: [1, .65, .3], NGT: [.15, .1, .4], AUR: [.4, .75, 1], GLW: [1, .38, .05], GRD: [1.12, 1, .82], N1: [.6, .32, .04], N2: [.3, .07, .02], N3: [1, .75, .35] },
     'trappist-1e': { name: 'Turquoise & coral', feature: 'A jewel ocean world with its six sibling planets hanging huge in the sky', night: 'Bioluminescent coastlines', speculative: true,
       sw: ['#14d3c2', '#ff7a66', '#0a5a7a'], FEAT: 4, EYE: 0, ICET: .84, SEA: .6, CLOUD: .3, ATM: 1, VEGA: 0, AURA: .4, GLOWA: 1, SAT: 1.26, LOCK: 1,
       OCD: [0, .11, .15], OCS: [.04, .72, .62], LND: [.75, .24, .18], LNH: [1, .58, .46], VEG: [0, 0, 0], ICE: [.86, 1, 1], CLC: [1, 1, 1], ATC: [.3, .9, 1], NGT: [.1, .15, .5], AUR: [1, .45, .55], GLW: [.1, 1, .8], GRD: [.9, 1.1, 1.08], N1: [.04, .4, .45], N2: [.5, .14, .14], N3: [.5, 1, .9] },
     'trappist-1f': { name: 'Pearl & aquamarine', feature: 'A glowing sea open beneath the star, framed by crackled, luminous ice', night: 'Light glowing up through the ice cracks', speculative: true,
-      sw: ['#e9e6f2', '#6ff2dc', '#9aa7c7'], FEAT: 5, EYE: 1, ICET: .42, SEA: .5, CLOUD: .2, ATM: .9, VEGA: 0, AURA: .45, GLOWA: 1, SAT: 1.12, LOCK: 1,
+      sw: ['#e9e6f2', '#6ff2dc', '#9aa7c7'], FEAT: 5, EYE: 1, EYEN: .4, ICET: .38, VIEW: .5, SEA: .5, CLOUD: .2, ATM: .9, VEGA: 0, AURA: .45, GLOWA: 1, SAT: 1.12, LOCK: 1,
       OCD: [.02, .24, .25], OCS: [.3, .98, .86], LND: [.5, .55, .56], LNH: [.85, .9, .9], VEG: [0, 0, 0], ICE: [.95, .93, .92], CLC: [1, 1, 1], ATC: [.6, 1, .95], NGT: [.16, .2, .45], AUR: [.6, .8, 1], GLW: [.3, 1, .9], GRD: [1.02, 1.04, 1.06], N1: [.3, .45, .5], N2: [.38, .32, .45], N3: [.8, 1, .95] },
     'lhs-1140-b': { name: 'Ice-white & cobalt', feature: 'One vast round ocean staring out of a frozen shell', night: 'Starlit ice under polar aurora', speculative: false,
-      sw: ['#f2f6ff', '#1d4fe0', '#8fb4ff'], FEAT: 6, EYE: 1, ICET: .5, SEA: .5, CLOUD: .12, ATM: .8, VEGA: 0, AURA: .55, GLOWA: 0, SAT: 1.2, LOCK: 1,
+      sw: ['#f2f6ff', '#1d4fe0', '#8fb4ff'], FEAT: 6, EYE: 1, EYEN: 0, ICET: .5, VIEW: .62, SEA: .5, CLOUD: .12, ATM: .8, VEGA: 0, AURA: .55, GLOWA: 0, SAT: 1.2, LOCK: 1,
       OCD: [0, .02, .2], OCS: [.04, .26, .95], LND: [.5, .5, .55], LNH: [.9, .9, .95], VEG: [0, 0, 0], ICE: [.95, .97, 1], CLC: [1, 1, 1], ATC: [.45, .62, 1], NGT: [.12, .14, .52], AUR: [.3, .95, 1], GLW: [0, 0, 0], GRD: [.95, 1, 1.12], N1: [.05, .1, .45], N2: [.3, .35, .55], N3: [.6, .8, 1] },
     'toi-700-d': { name: 'Emerald & violet', feature: 'Continents dark with purple-black forests, tuned to a red star', night: 'Bioluminescent coastlines', speculative: true,
       sw: ['#10b46a', '#3b1252', '#a78bff'], FEAT: 7, EYE: 0, ICET: .8, SEA: .5, CLOUD: .3, ATM: 1, VEGA: 1, AURA: .5, GLOWA: 1, SAT: 1.24, LOCK: 1,
@@ -260,6 +261,7 @@
       sw: ['#0d2a9a', '#ffffff', '#4a7dff'], FEAT: 10, EYE: 0, ICET: .72, SEA: .58, CLOUD: .65, ATM: 1.1, VEGA: 0, AURA: .4, GLOWA: 1, SAT: 1.2, LOCK: 0,
       OCD: [0, .015, .16], OCS: [.04, .2, .75], LND: [.24, .3, .36], LNH: [.6, .6, .64], VEG: [0, 0, 0], ICE: [.95, .97, 1], CLC: [1, 1, 1], ATC: [.35, .55, 1], NGT: [.1, .12, .45], AUR: [.4, 1, .6], GLW: [.8, .85, 1], GRD: [.92, .98, 1.12], N1: [.03, .08, .38], N2: [.22, .1, .42], N3: [.5, .7, 1] },
   };
+  for (const k in LOOK) { if (LOOK[k].EYEN == null) LOOK[k].EYEN = 0; if (LOOK[k].VIEW == null) LOOK[k].VIEW = .05; }
   const DEF = LOOK['kepler-442b'];
   const look = id => LOOK[id] || DEF;
 
@@ -271,7 +273,7 @@
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     const pBake = prog(BAKE), pBg = prog(BAKEBG), pMain = prog(MAIN), U = {};
     gl.useProgram(pMain);
-    ['R', 'T', 'TX', 'BG', 'CP', 'CM', 'FOV', 'MODE', 'L', 'SC', 'SANG', 'FLARE', 'SPIN', 'LOCK', 'OCD', 'OCS', 'LND', 'LNH', 'VEG', 'ICE', 'CLC', 'ATC', 'NGT', 'AUR', 'GLW', 'SIBC', 'GRD', 'SEA', 'ICET', 'EYE', 'CLOUD', 'ATM', 'VEGA', 'AURA', 'GLOWA', 'SAT', 'SIBS', 'FEAT', 'SIB', 'NSIB', 'HI', 'EXPO', 'BLOOM', 'ALPHA', 'ELEV', 'AZ', 'GSEA', 'GICE'].forEach(k => U[k] = gl.getUniformLocation(pMain, k));
+    ['R', 'T', 'TX', 'BG', 'CP', 'CM', 'FOV', 'MODE', 'L', 'SC', 'SANG', 'FLARE', 'SPIN', 'LOCK', 'OCD', 'OCS', 'LND', 'LNH', 'VEG', 'ICE', 'CLC', 'ATC', 'NGT', 'AUR', 'GLW', 'SIBC', 'GRD', 'SEA', 'ICET', 'EYE', 'EYEN', 'CLOUD', 'ATM', 'VEGA', 'AURA', 'GLOWA', 'SAT', 'SIBS', 'FEAT', 'SIB', 'NSIB', 'HI', 'EXPO', 'BLOOM', 'ALPHA', 'ELEV', 'AZ', 'GSEA', 'GICE'].forEach(k => U[k] = gl.getUniformLocation(pMain, k));
     // phones get a lighter surface field; the procedural detail in the shader keeps close zoom crisp either way
     const big = Math.min(screen.width, screen.height) > 500 && !/iPhone|Android.+Mobile/.test(navigator.userAgent);
     const TW = big ? 2048 : 1024, TH = TW / 2, BW = 1024, BH = 512;
@@ -344,7 +346,7 @@
       if (st.active) { if (now > st.flareNext) { flareT = now; st.flareNext = now + 8 + Math.random() * 12; } const k = now - flareT; st.flare = k < 2.5 ? Math.exp(-k * 2.2) * (k < .12 ? k / .12 : 1) : 0; } else st.flare = 0;
       gl.uniform1f(U.FLARE, st.flare); gl.uniform1f(U.SPIN, st.lock ? 0 : now * 0.05); gl.uniform1f(U.LOCK, st.lock);
       ['OCD', 'OCS', 'LND', 'LNH', 'VEG', 'ICE', 'CLC', 'ATC', 'NGT', 'AUR', 'GLW', 'GRD'].forEach(k => gl.uniform3fv(U[k], lk[k]));
-      ['SEA', 'ICET', 'EYE', 'CLOUD', 'ATM', 'VEGA', 'AURA', 'GLOWA', 'SAT'].forEach(k => gl.uniform1f(U[k], lk[k])); gl.uniform1i(U.FEAT, lk.FEAT);
+      ['SEA', 'ICET', 'EYE', 'EYEN', 'CLOUD', 'ATM', 'VEGA', 'AURA', 'GLOWA', 'SAT'].forEach(k => gl.uniform1f(U[k], lk[k])); gl.uniform1i(U.FEAT, lk.FEAT);
       gl.uniform3fv(U.SIBC, lk.FEAT === 4 ? [.75, .62, .55] : [.6, .55, .5]);
       const hi = st.hi; if (hi) { const k = (performance.now() - hi.t0) / 1600; if (k > 1) st.hi = null; gl.uniform4f(U.HI, hi.n[0], hi.n[1], hi.n[2], Math.min(1, k)); } else gl.uniform4f(U.HI, 0, 0, 0, 0);
       gl.uniform1f(U.EXPO, st.expo); gl.uniform1f(U.BLOOM, st.bloom); gl.uniform3fv(U.ALPHA, st.w.sky && st.w.sky.alpha ? [-0.4, 0.3, 0.9] : [0, 0, 0]);

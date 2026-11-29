@@ -56,6 +56,13 @@ Each world's surface view now has its own scene: horizon silhouettes, sky clouds
 
 At night, aurora-signature worlds keep strong curtains; the others are led by their own nebula.
 
+## Fix: no more "barrier" stripes (follow-up, from your screenshots)
+- **Cause:** four worlds are drawn as tidally locked "eyeball" planets. With the default camera, each one's ocean edge sat almost on the planet's limb, so its ice ring squashed into a straight vertical stripe.
+- **One round eye:** only LHS 1140 b keeps a clean, round eye (its signature), and it now opens face-on.
+- **Natural edges:** Proxima b, Wolf 1069 b and TRAPPIST-1 f get irregular, floe-strewn ice edges at world scale. Proxima's ice now sits mostly beyond the terminator.
+- **Better opening angle:** each of these three opens with its sea turned toward you.
+- **Textured ice:** ice now has tone and texture variation instead of a flat white band.
+
 ## The ten worlds
 | World | Palette | Signature feature (artistic) | At night |
 |---|---|---|---|
