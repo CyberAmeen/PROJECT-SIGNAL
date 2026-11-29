@@ -29,7 +29,7 @@ self.addEventListener('install', event => {
     const vt = (html.match(/vault-boot\.js\?v=([^"&]+)/) || [])[1]; // THE VAULT loads lazily with its boot stamp (page scans load on demand)
     if (vt) for (const f of ['vault.css', 'vault.js', 'vault-data.js', 'vault-door3d.js']) urls.add(f + '?v=' + vt);
     const fcv = (html.match(/first-contact-boot\.js\?v=([^"&]+)/) || [])[1]; // FIRST CONTACT (video streams from the network)
-    if (fcv) for (const f of ['first-contact.css', 'first-contact.js', 'first-contact-data.js']) urls.add(f + '?v=' + fcv);
+    if (fcv) for (const f of ['first-contact.css', 'first-contact.js', 'first-contact-data.js', 'fc-beam.js']) urls.add(f + '?v=' + fcv);
     const wx = (html.match(/atlas-world-boot\.js\?v=([^"&]+)/) || [])[1]; // GLOBAL ATLAS loads lazily with its boot stamp
     if (wx) for (const f of ['atlas-world.css', 'atlas-world.js', 'world-data.js']) urls.add(f + '?v=' + wx);
     const hk = (html.match(/agent\.js\?v=([^"&]+)/) || [])[1]; // HOOKED modules load lazily with the agent stamp

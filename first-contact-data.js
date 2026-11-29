@@ -7,7 +7,7 @@
   const V = (id, label) => ({ vault: id, label: 'Vault Deck — ' + label });
   window.PSFirstContactData = {
     v: 1,
-    entrance: { line: 'Welcome, Cadet.', who: 'COMMANDER BEAN' },
+    entrance: { line: 'Welcome aboard, Cadet.', who: 'COMMANDER BEAN' },
     chapters: [
       { id: 'skeptic', n: 1, title: 'You’re right to be skeptical', kicker: 'MYTH OR FACT?', mins: 2,
         intro: 'Good. Skepticism is the first tool of a good agent. Let’s test what you already believe. Swipe right for FACT, left for MYTH — or tap the buttons.',

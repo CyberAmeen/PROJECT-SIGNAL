@@ -2,7 +2,7 @@
    its state (new → in progress → BRIEFED), and the lazy loader for the deck itself. Deep link: #first-contact. */
 (() => {
   'use strict';
-  const V = '20261128c1';
+  const V = '20261128c2';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let loading = null;
   const css = () => new Promise(res => { if (document.getElementById('fc-css')) return res(); const l = document.createElement('link'); l.id = 'fc-css'; l.rel = 'stylesheet'; l.href = 'first-contact.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
@@ -30,11 +30,23 @@
     paint(b);
     if (window.PSAgent) window.PSAgent.on(() => paint(b));
     b.addEventListener('click', () => { try { window.SignalAudio && window.SignalAudio.unlock(); } catch {} go(); });
-    const warm = () => (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}), { timeout: 800 });
+    const warm = () => (window.requestIdleCallback || setTimeout)(() => { load().catch(() => {}); beamJs().catch(() => {}); }, { timeout: 800 });
     b.addEventListener('pointerenter', warm, { once: true, passive: true }); b.addEventListener('touchstart', warm, { once: true, passive: true });
   }
+  const beamJs = () => window.PSBeam ? Promise.resolve() : js('fc-beam.js');
   async function go(opts) {
     const b = document.getElementById('fc-launch'); b && b.classList.add('is-loading');
+    // CLEAN SIGNAL part 2: the first visit of a session from Mission Control is a beam-up into the ship
+    let first = false; try { first = !sessionStorage.getItem('ps-fc-in'); } catch {}
+    if (first && !(opts && opts.ch) && !document.querySelector('.fcb')) {
+      try {
+        const ready = load();
+        await beamJs(); b && b.classList.remove('is-loading');
+        let opened = null;
+        await window.PSBeam.play({ onArrive: () => { opened = ready.then(() => window.PSFirstContact && window.PSFirstContact.open(Object.assign({}, opts, { beamed: true }))); } });
+        if (opened) await opened; return;
+      } catch {}
+    }
     try { await load(); window.PSFirstContact && window.PSFirstContact.open(opts); }
     catch { const s = b && b.querySelector('.fc-sub'); if (s) s.textContent = 'Connection lost — tap to try again.'; }
     finally { b && b.classList.remove('is-loading'); }

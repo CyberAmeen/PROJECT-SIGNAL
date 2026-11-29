@@ -32,13 +32,74 @@
     el.addEventListener('click', onClick);
     starfield(el.querySelector('.fc-stars'));
   }
-  let starRaf = 0;
+  /* ------------------------------------------------------------ LIVING SPACE (CLEAN SIGNAL part 4)
+     One lightweight canvas: a pre-rendered far star layer and faint nebula (parallax with the page scroll), twinkling near
+     stars, an occasional shooting star, a slow comet every minute or so, and a distant saucer silhouette once per chapter.
+     Reactions: a correct answer sends a soft shimmer of stars; finishing a chapter brightens the sky for a moment.
+     Smooth beats busy: 30 fps, 15 fps and no new events while a card is being swiped or a rail scrolled, paused when the
+     deck is hidden or closed; DPR ≤ 1.5; particle counts capped. Reduced motion: one still, beautiful frame. */
+  let sky = { shimmer() {}, brighten() {}, calm() {}, chapter() {}, wake() {} };
   function starfield(cv) {
-    const ctx = cv.getContext('2d'); let W = 0, H = 0, S = [];
-    const fit = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); S = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2, a: Math.random() * .6 + .15, p: Math.random() * 6 })); draw(0); };
-    const draw = t => { ctx.clearRect(0, 0, W, H); for (const s of S) { ctx.globalAlpha = s.a * (.65 + .35 * Math.sin(t / 1300 + s.p)); ctx.fillStyle = '#cfe6ff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1; };
-    fit(); addEventListener('resize', fit);
-    if (!RM()) { let last = 0; const loop = t => { starRaf = requestAnimationFrame(loop); if (t - last > 66) { last = t; draw(t); } }; starRaf = requestAnimationFrame(loop); }
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, d = 1, far = null, neb = null, NEAR = [];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const off = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+    function fit() {
+      d = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      // far stars: pre-rendered once, 1.5 screens tall so parallax can wrap
+      far = off(W * d, H * 1.5 * d); const f = far.getContext('2d'); f.scale(d, d);
+      for (let k = 0; k < Math.round(W * H / 2600); k++) { const r = Math.random() < .9 ? rnd(.35, .85) : rnd(.9, 1.4); f.globalAlpha = rnd(.35, .9); f.fillStyle = Math.random() < .15 ? '#ffe9cf' : Math.random() < .3 ? '#cfe0ff' : '#ffffff'; f.beginPath(); f.arc(rnd(0, W), rnd(0, H * 1.5), r, 0, 6.283); f.fill(); }
+      // nebula: soft clouds at half resolution (drawn scaled up — free blur)
+      neb = off(W / 2, H * 1.5 / 2); const n = neb.getContext('2d');
+      [['90,120,255', .2, .15, .35], ['170,90,255', .7, .45, .3], ['60,200,255', .35, .8, .28], ['255,120,200', .8, 1.15, .16]].forEach(([c, x, y, a]) => { const g = n.createRadialGradient(neb.width * x, neb.height * y / 1.5, 0, neb.width * x, neb.height * y / 1.5, neb.width * .55); g.addColorStop(0, `rgba(${c},${a * .62})`); g.addColorStop(.5, `rgba(${c},${a * .22})`); g.addColorStop(1, `rgba(${c},0)`); n.fillStyle = g; n.fillRect(0, 0, neb.width, neb.height); });
+      NEAR = Array.from({ length: Math.min(90, Math.round(W * H / 6000)) }, () => ({ x: rnd(0, W), y: rnd(0, H * 1.3), r: rnd(.8, 1.9), a: rnd(.4, 1), p: rnd(0, 6.283), sp: rnd(900, 2200) }));
+    }
+    let scrollY = 0, calmUntil = 0, glow = 0, raf = 0, last = 0, running = false, t0 = performance.now();
+    const fx = { shoot: null, comet: null, saucer: null, sparks: [] };
+    let nextShoot = performance.now() + rnd(5000, 11000), nextComet = performance.now() + rnd(25000, 45000);
+    function drawLayer(img, depth, alpha) { if (!img) return; const h = H * 1.5, y = -((scrollY * depth + (performance.now() - t0) * .002 * depth * 10) % h); ctx.globalAlpha = alpha; ctx.drawImage(img, 0, y, W, h); ctx.drawImage(img, 0, y + h, W, h); ctx.globalAlpha = 1; }
+    function draw(now) {
+      ctx.clearRect(0, 0, W, H);
+      const b = 1 + glow * .8;
+      drawLayer(neb, .03, Math.min(1, .9 * b));
+      drawLayer(far, .06, Math.min(1, .85 * b));
+      for (const s of NEAR) { const y = ((s.y - scrollY * .14) % (H * 1.3) + H * 1.3) % (H * 1.3) - H * .15; ctx.globalAlpha = Math.min(1, s.a * (.55 + .45 * Math.sin(now / s.sp + s.p)) * b); ctx.fillStyle = '#e8f3ff'; ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.283); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      const calm = now < calmUntil;
+      // shooting star
+      if (!fx.shoot && !calm && now > nextShoot) { const fromL = Math.random() < .5; fx.shoot = { t: now, x: fromL ? rnd(-40, W * .4) : rnd(W * .6, W + 40), y: rnd(-20, H * .35), vx: (fromL ? 1 : -1) * rnd(.9, 1.3), vy: rnd(.35, .6), life: 800 }; nextShoot = now + rnd(9000, 20000); }
+      if (fx.shoot) { const s = fx.shoot, k = (now - s.t) / s.life; if (k >= 1) fx.shoot = null; else { const x = s.x + s.vx * (now - s.t), y = s.y + s.vy * (now - s.t), tx = x - s.vx * 110, ty = y - s.vy * 110, a = Math.sin(k * Math.PI);
+          const g = ctx.createLinearGradient(tx, ty, x, y); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(235,245,255,${.85 * a})`); ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke(); } }
+      // a slow comet crossing every so often
+      if (!fx.comet && !calm && now > nextComet) { fx.comet = { t: now, y: rnd(H * .12, H * .5), dir: Math.random() < .5 ? 1 : -1, life: rnd(14000, 18000) }; nextComet = now + rnd(55000, 80000); }
+      if (fx.comet) { const c = fx.comet, k = (now - c.t) / c.life; if (k >= 1) fx.comet = null; else { const x = c.dir > 0 ? -60 + (W + 120) * k : W + 60 - (W + 120) * k, y = c.y + Math.sin(k * 3) * 12, a = Math.min(1, Math.sin(k * Math.PI) * 1.6), tl = 90;
+          const g = ctx.createLinearGradient(x - c.dir * tl, y - 10, x, y); g.addColorStop(0, 'rgba(140,210,255,0)'); g.addColorStop(1, `rgba(200,240,255,${.55 * a})`); ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - c.dir * tl, y - 10); ctx.lineTo(x, y); ctx.stroke();
+          const h = ctx.createRadialGradient(x, y, 0, x, y, 9); h.addColorStop(0, `rgba(255,255,255,${.95 * a})`); h.addColorStop(1, 'rgba(160,220,255,0)'); ctx.fillStyle = h; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill(); } }
+      // a distant saucer silhouette, once per chapter
+      if (fx.saucer) { const s = fx.saucer, k = (now - s.t) / 10000; if (k >= 1) fx.saucer = null; else if (k > 0) { const x = s.dir > 0 ? -30 + (W + 60) * k : W + 30 - (W + 60) * k, y = s.y + Math.sin(k * 6) * 4, a = Math.sin(k * Math.PI) * .7;
+          ctx.globalAlpha = a; ctx.fillStyle = '#0a1430'; ctx.beginPath(); ctx.ellipse(x, y, 13, 3.2, 0, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.ellipse(x, y - 2.4, 4.6, 3, 0, Math.PI, 0); ctx.fill();
+          ctx.strokeStyle = 'rgba(160,200,255,.5)'; ctx.lineWidth = .6; ctx.beginPath(); ctx.ellipse(x, y, 13, 3.2, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+          for (let i = 0; i < 3; i++) { ctx.fillStyle = `rgba(190,230,255,${.5 + .5 * Math.sin(now / 120 + i * 2)})`; ctx.fillRect(x - 6 + i * 6, y + 1.2, 1.4, 1.4); } ctx.globalAlpha = 1; } }
+      // correct-answer shimmer
+      for (let i = fx.sparks.length - 1; i >= 0; i--) { const p = fx.sparks[i], k = (now - p.t) / p.life; if (k >= 1) { fx.sparks.splice(i, 1); continue; } const x = p.x + p.vx * k * 70, y = p.y + p.vy * k * 70 - k * 18; ctx.globalAlpha = (1 - k) * .9; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(x, y, p.r * (1 - k * .5), 0, 6.283); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      glow = Math.max(0, glow - .012);
+    }
+    function loop(now) { if (!running) return; raf = requestAnimationFrame(loop); const step = now < calmUntil ? 66 : 33; if (now - last < step) return; last = now; draw(now); }
+    const visible = () => el && !el.hidden && el.classList.contains('on') && !document.hidden;
+    function wake() { if (RM()) { draw(performance.now()); return; } if (running || !visible()) return; running = true; last = 0; raf = requestAnimationFrame(loop); }
+    function sleep() { running = false; cancelAnimationFrame(raf); }
+    fit(); addEventListener('resize', () => { fit(); if (RM() || !running) draw(performance.now()); });
+    document.addEventListener('visibilitychange', () => visible() ? wake() : sleep());
+    new MutationObserver(() => visible() ? wake() : sleep()).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
+    const view = el.querySelector('.fc-view'); if (view) view.addEventListener('scroll', () => { scrollY = view.scrollTop; if (RM()) draw(performance.now()); }, { passive: true });
+    sky = {
+      shimmer(x, y) { if (RM()) return; const X = x ?? W / 2, Y = y ?? H * .45; for (let i = 0; i < 22 && fx.sparks.length < 44; i++) { const a = rnd(0, 6.283), v = rnd(.3, 1); fx.sparks.push({ x: X, y: Y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rnd(.8, 2), life: rnd(900, 1500), t: performance.now(), c: Math.random() < .3 ? '#bfe8ff' : '#ffffff' }); } },
+      brighten() { glow = 1; if (RM()) draw(performance.now()); },
+      calm(ms = 700) { calmUntil = performance.now() + ms; },
+      chapter() { if (RM()) return; fx.saucer = { t: performance.now() + rnd(4000, 12000), y: rnd(H * .08, H * .22), dir: Math.random() < .5 ? 1 : -1 }; },
+      wake
+    };
+    draw(performance.now()); wake();
   }
   function progress() {
     const n = Object.keys(fc().ch || {}).length, c = 2 * Math.PI * 13, f = Math.min(1, n / CH.length);
@@ -91,7 +152,7 @@
     view.innerHTML = `${bean(f.briefed ? 'Welcome back, Agent. Revisit any chapter — the records keep growing.' : next <= 0 && !Object.keys(done).length ? 'You don’t have to believe anything. You only have to look at what’s on the record. Eight short chapters — about ' + total + ' minutes. Ready, Cadet?' : 'Good to see you again, Cadet. Pick up where you left off.')}
       <ol class="fc-chapters">${CH.map((c, i) => `<li><button type="button" class="fc-chap${done[c.n] ? ' is-done' : ''}${i === next ? ' is-next' : ''}" data-ch="${i}"><span class="fc-n">${done[c.n] ? I('check') : String(c.n).padStart(2, '0')}</span><span class="fc-ct"><small>${esc(c.kicker)}</small><b>${esc(c.title)}</b></span><span class="fc-m">${c.mins} min</span></button></li>`).join('')}</ol>
       <div class="fc-foot">${next >= 0 ? `<button type="button" class="fc-cta" data-ch="${next}">${Object.keys(done).length ? 'Resume' : 'Begin'} · Chapter ${CH[next].n}${I('ext', 'psi-after')}</button>` : `<button type="button" class="fc-cta" data-ch="0">Start again from Chapter 1</button>`}</div>`;
-    view.scrollTop = 0; view.focus({ preventScroll: true });
+    view.scrollTop = 0; view.focus({ preventScroll: true }); sky.chapter();
   }
 
   /* ------------------------------------------------------------ chapter frame */
@@ -111,7 +172,8 @@
     box.innerHTML = `${c.outro ? bean(esc(c.outro), 'is-outro') : ''}${extra}<div class="fc-done-badge${first && !RM() ? ' burst' : ''}"><span>${I('seal')}</span><b>CHAPTER ${c.n} COMPLETE</b></div>
       <div class="fc-next">${next ? `<button type="button" class="fc-cta" data-ch="${CH.indexOf(next)}">Next · ${esc(next.title)}${I('ext', 'psi-after')}</button>` : ''}<button type="button" class="fc-ghost" data-fc-map>All chapters</button></div>`;
     body.appendChild(box); progress();
-    if (first) { tone(660, .12, .02, 'triangle'); setTimeout(() => tone(990, .2, .016, 'triangle'), 120); }
+    sky.brighten();
+    if (first) { const S = window.SignalAudio; if (S && S.fcEvent && S._z && S._z.name === 'fc' && S._z.bed) S.fcEvent('swell'); else { tone(660, .12, .02, 'triangle'); setTimeout(() => tone(990, .2, .016, 'triangle'), 120); } try { window.dispatchEvent(new CustomEvent('fc:chapter-done', { detail: { n: c.n } })); } catch {} }
     setTimeout(() => box.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }), 120);
   }
 
@@ -128,14 +190,15 @@
         if (deck.dataset.lock) return; deck.dataset.lock = 1; const ok = a === q.a; if (ok) right++;
         card.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s'; card.style.transform = `translateX(${a === 'fact' ? 140 : -140}%) rotate(${a === 'fact' ? 12 : -12}deg)`; card.style.opacity = '0';
         tone(ok ? 880 : 220, .12, .02, ok ? 'sine' : 'square');
+        if (ok) { const cr = (deck.querySelector('.fc-card') || deck).getBoundingClientRect(); sky.shimmer(cr.left + cr.width / 2, cr.top + cr.height / 2); }
         const r = deck.querySelector('.fc-reveal'); r.className = 'fc-reveal on ' + (ok ? 'ok' : 'no');
         r.innerHTML = `<b>${q.a === 'fact' ? 'FACT' : 'MYTH'}${ok ? ' — you got it' : ' — not quite'}</b><p>${esc(q.why)}</p>${srcHTML(q.src)}<button type="button" class="fc-cta" data-fc-nextcard>${k + 1 < c.cards.length ? 'Next card' : 'See your score'}</button>`;
         deck.querySelector('.fc-btns').remove();
         r.querySelector('[data-fc-nextcard]').addEventListener('click', () => { k++; delete deck.dataset.lock; show(); });
       };
       deck.querySelectorAll('.fc-ans').forEach(b => b.addEventListener('click', () => answer(b.dataset.a)));
-      card.addEventListener('pointerdown', e => { drag = true; x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
-      card.addEventListener('pointermove', e => { if (!drag) return; dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; card.classList.toggle('to-r', dx > 40); card.classList.toggle('to-l', dx < -40); });
+      card.addEventListener('pointerdown', e => { sky.calm(900); drag = true; x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
+      card.addEventListener('pointermove', e => { if (!drag) return; sky.calm(600); dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; card.classList.toggle('to-r', dx > 40); card.classList.toggle('to-l', dx < -40); });
       const up = () => { if (!drag) return; drag = false; if (Math.abs(dx) > 90) answer(dx > 0 ? 'fact' : 'myth'); else { card.style.transition = 'transform .3s'; card.style.transform = ''; card.classList.remove('to-r', 'to-l'); } };
       card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
       card.addEventListener('keydown', e => { if (e.key === 'ArrowRight') answer('fact'); if (e.key === 'ArrowLeft') answer('myth'); });
@@ -148,6 +211,7 @@
     body.insertAdjacentHTML('beforeend', `<div class="fc-rail" tabindex="0" aria-label="Story cards — swipe">${c.cards.map((s, i) => `<section class="fc-story"><small>${esc(s.y)}</small><h3>${esc(s.t)}</h3><p>${esc(s.body)}</p>${srcHTML(s.src)}<div class="fc-go">${s.vault ? `<button type="button" class="fc-ghost" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}Read the document</button>` : ''}${s.go ? `<button type="button" class="fc-ghost" data-go="${s.go[0]}" data-id="${esc(s.go[1])}">${I('clock', 'psi-gap')}Watch Deck entry</button>` : ''}${s.atlas ? `<button type="button" class="fc-ghost" data-go="atlas" data-id="${esc(s.atlas)}">${I('map', 'psi-gap')}Atlas dossier</button>` : ''}</div><span class="fc-pg">${i + 1} / ${c.cards.length}</span></section>`).join('')}</div><div class="fc-dots">${c.cards.map(() => '<i></i>').join('')}</div>`);
     const rail = body.querySelector('.fc-rail'), dots = [...body.querySelectorAll('.fc-dots i')]; let seen = new Set([0]), fired = false;
     const onScroll = () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); dots.forEach((d, k) => d.classList.toggle('on', k === i)); seen.add(i); if (!fired && seen.size >= c.cards.length) { fired = true; complete(c, body); } };
+    rail.addEventListener('scroll', () => sky.calm(500), { passive: true });
     rail.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     body.insertAdjacentHTML('beforeend', `<p class="fc-tip">Swipe through all ${c.cards.length} cards to complete the chapter.</p>`);
   }
@@ -274,6 +338,7 @@
     const wasCadet = !A() || A().rank === 'cadet';
     const id = A() ? A().state.id : '';
     if (A()) A().promote(); else save(f => { f.briefed = Date.now(); });
+    try { window.SignalAudio && window.SignalAudio.fcEvent && window.SignalAudio.fcEvent('flourish'); } catch {} sky.brighten(); sky.shimmer(); 
     const box = document.createElement('div'); box.className = 'fc-cer' + (RM() ? ' rm' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Promotion');
     box.innerHTML = `<canvas aria-hidden="true"></canvas><div class="fc-cer-in"><div class="fc-cer-badge">${I('seal')}</div><small>${wasCadet ? 'PROMOTION' : 'BRIEFING RENEWED'}</small><div class="fc-cer-rank"><span class="from">CADET</span><span class="arrow">${I('ext')}</span><span class="to">AGENT ${esc(id)}</span></div><b class="fc-briefed-tag">${I('seal', 'psi-gap')}BRIEFED</b><p class="fc-land">${esc(CH[CH.length - 1].landing)}</p><div class="fc-launch">${launches().map((l, i) => `<button type="button" class="${i ? 'fc-ghost' : 'fc-cta'}" data-launch="${l[0]}">${I(l[3], 'psi-gap')}<span><b>${esc(l[1])}</b><small>${esc(l[2])}</small></span></button>`).join('')}</div><button type="button" class="fc-ghost fc-cer-x" data-cer-close>Back to the briefing</button></div>`;
     el.appendChild(box);
@@ -315,7 +380,7 @@
     addEventListener('popstate', onPop);
     let first = true; try { first = !sessionStorage.getItem('ps-fc-in'); sessionStorage.setItem('ps-fc-in', '1'); } catch {}
     map();
-    if (first && !opts.ch) await entrance();
+    if (first && !opts.ch && !opts.beamed) await entrance(); // a beam-up arrival already was the entrance
     if (opts.ch) chapter(opts.ch - 1);
     try { window.PSAnomalies && window.PSAnomalies.visit('fc'); } catch {}
   }
