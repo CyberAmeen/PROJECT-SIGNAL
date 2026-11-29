@@ -1,5 +1,5 @@
-/* PROJECT SIGNAL — HOOKED: ANOMALIES. 44 playful, clearly fictional collectibles that drift across Mission Control, the Intel, Atlas,
- * Watch and Vault Decks, the globe and First Contact. One random number per visit decides a spawn; art and styles load only when one appears.
+/* PROJECT SIGNAL — HOOKED: ANOMALIES. 47 playful, clearly fictional collectibles that drift across Mission Control, the Intel, Atlas,
+ * Watch and Vault Decks, the globe, First Contact and Other Earths. One random number per visit decides a spawn; art and styles load only when one appears.
  * Never evidence, never on top of a control, never in the way: the layer ignores taps except on the anomaly itself. */
 (() => {
   'use strict';
@@ -50,6 +50,9 @@
     ['moon', 'Moon Moth', 'legendary', 'any', 'fullmoon', 'moonmoth', 'Comes only when the moon is full.'],
     ['keep', 'The Keeper', 'legendary', 'intel', 'live', 'keeper', 'Stands watch while a Gold Signal is live.'],
     ['spark', 'Lantern Spark', 'mythic', 'any', 'story:10', 'spark', 'A light that knows your callsign.'],
+    ['probe', 'Pocket Probe', 'common', 'oe', '', 'probe', 'Launched itself. Still checking its map.'],
+    ['sail', 'Light-Sail Kite', 'uncommon', 'oe', '', 'sail', 'Rides starlight between systems. Never in a hurry.'],
+    ['spore', 'Star Spore', 'rare', 'oe', '', 'spore', 'Drifts from world to world, waiting for the right light.'],
     ['eye', "The Watcher's Eye", 'mythic', 'any', 'night', 'eye', 'It has been watching for ten thousand years.']
   ].map(([id, name, tier, where, cond, art, line]) => ({ id, name, tier, where, cond, art, line }));
   const BY = Object.fromEntries(L.map(a => [a.id, a]));

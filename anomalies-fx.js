@@ -4,6 +4,9 @@
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 64×64 art. "c" = tier colour (currentColor); "k" = soft fill; "w" = light core
   const ART = {
+    probe: '<circle cx="32" cy="30" r="8" class="k"/><path class="s" d="M24 30H10M40 30h14M32 38v10"/><path class="s d" d="M10 24v12M54 24v12"/><path class="s" d="M26 48h12"/><circle cx="32" cy="30" r="2" class="w"/>',
+    sail: '<path class="k" d="M14 50L32 10l18 40z"/><path class="s d" d="M32 10v40M20 38h24"/><path class="s" d="M32 50c-2 4-6 6-10 6"/><circle cx="32" cy="24" r="2" class="w"/>',
+    spore: '<circle cx="32" cy="32" r="9" class="k"/><path class="s" d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/><circle cx="32" cy="32" r="2.5" class="w"/>',
     stamp: '<rect x="14" y="36" width="36" height="10" rx="2" class="k"/><path class="k" d="M26 36V24a6 6 0 0 1 12 0v12z"/><path class="s d" d="M12 54h40"/><path class="s" d="M18 41h28"/>',
     clip: '<path class="s" d="M24 50V18a8 8 0 0 1 16 0v28a5 5 0 0 1-10 0V22"/><path class="s d" d="M12 30h6M46 30h6"/><circle cx="32" cy="12" r="2" class="w"/>',
     redact: '<rect x="10" y="26" width="44" height="12" rx="2" class="k"/><path class="s d" d="M12 20h40M12 44h28"/><circle cx="50" cy="44" r="2" class="w"/>',

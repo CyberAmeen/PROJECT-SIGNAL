@@ -6,7 +6,7 @@
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const TC = { common: '#7dffc8', uncommon: '#7fe3ff', rare: '#c496ff', legendary: '#eef3ff', mythic: '#ff9fe0' };
-  const WHERE = { hub: 'the hub', intel: 'Intel', atlas: 'the Atlas', lw: 'the Long Watch', decrypt: 'the Decrypt', any: 'anywhere' };
+  const WHERE = { hub: 'the hub', intel: 'Intel', atlas: 'the Atlas', lw: 'the Long Watch', decrypt: 'the Decrypt', vault: 'the Vault', world: 'the globe', fc: 'First Contact', oe: 'Other Earths', any: 'anywhere' };
   const COND = c => !c ? '' : c === 'night' ? ' · after dark' : c === 'fullmoon' ? ' · full moon' : c === 'live' ? ' · during a Gold Signal' : c.startsWith('date:') ? ' · on certain dates' : c.startsWith('story:') ? ' · after a transmission' : '';
   let el = null, lastFocus = null;
 

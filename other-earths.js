@@ -235,30 +235,7 @@
       <div class="oe-map3"><canvas class="oe-map3c" role="img" aria-label="3D map of the ten host stars around the Sun. Drag to turn it."></canvas><span class="oe-map3k">Distances on a log scale · drag to turn</span></div></section>`;
   }
   const STARS = () => { const seen = new Map(); W.forEach((w, i) => { if (!seen.has(w.star)) seen.set(w.star, { star: w.star, ly: w.ly, p: xyz(w), teff: w.teff, i }); }); return [...seen.values()]; };
-  function map3Start() {
-    const c = S.$sheet.querySelector('.oe-map3c'); if (!c) return; const x = c.getContext('2d'); const st = STARS(); const maxL = Math.log10(1 + Math.max(...st.map(s => s.ly)));
-    let yaw = 0.6, pitch = 0.42, drag = null, last = 0; const M = S.map3 = { on: false, raf: 0 };
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); c.width = Math.round(c.clientWidth * d); c.height = Math.round(c.clientHeight * d); };
-    const draw = t => {
-      if (!S || S.map3 !== M) return; M.raf = M.on && !S.rm ? requestAnimationFrame(draw) : 0;
-      if (!drag && !S.rm && t) yaw += Math.min(50, t - (last || t)) * 0.00012; last = t;
-      const W2 = c.width, H2 = c.height, cx = W2 / 2, cy = H2 / 2 + H2 * .04, R = Math.min(W2, H2) * .44; x.clearRect(0, 0, W2, H2);
-      const P = v => { const L = Math.hypot(...v) || 1, r = Math.log10(1 + L) / maxL; const u = [v[0] / L * r, v[1] / L * r, v[2] / L * r]; const cY = Math.cos(yaw), sY = Math.sin(yaw); const a = [u[0] * cY - u[1] * sY, u[0] * sY + u[1] * cY, u[2]]; const cP = Math.cos(pitch), sP = Math.sin(pitch); return [cx + a[0] * R, cy - (a[2] * cP - a[1] * sP) * R, a[2] * sP + a[1] * cP]; };
-      x.lineWidth = 1 * (W2 / 300); x.font = `${Math.round(10 * W2 / 300)}px Oxanium,ui-sans-serif`;
-      for (const ly of [10, 100, 1000]) { const r = Math.log10(1 + ly) / maxL; if (r > 1.05) continue; x.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; const p = P([Math.cos(a) * ly, Math.sin(a) * ly, 0]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } x.strokeStyle = 'rgba(160,240,235,.16)'; x.stroke(); const lp = P([ly, 0, 0]); x.fillStyle = 'rgba(160,240,235,.45)'; x.fillText(ly + ' ly', lp[0] + 4, lp[1]); }
-      const sun = P([0.001, 0, 0]); const pts = st.map(s => ({ s, p: P(s.p) })).sort((a, b) => a.p[2] - b.p[2]);
-      for (const { s, p } of pts) { const cur = s.star === W[S.i].star; x.strokeStyle = cur ? 'rgba(95,227,212,.7)' : 'rgba(160,240,235,.14)'; x.beginPath(); x.moveTo(sun[0], sun[1]); x.lineTo(p[0], p[1]); x.stroke();
-        const k = window.OEGL.kelvin(s.teff).map(v => Math.round(clamp(v, 0, 1) * 255)); const r = (cur ? 5.5 : 3.4) * W2 / 300; x.fillStyle = `rgb(${k})`; x.shadowColor = `rgb(${k})`; x.shadowBlur = cur ? 14 : 6; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.shadowBlur = 0;
-        if (cur || W2 > 500) { x.fillStyle = cur ? '#e9fbff' : 'rgba(200,230,235,.6)'; x.fillText(s.star, p[0] + r + 4, p[1] + 3); } }
-      x.fillStyle = '#ffe9a8'; x.shadowColor = '#ffd27a'; x.shadowBlur = 12; x.beginPath(); x.arc(sun[0], sun[1], 4.5 * W2 / 300, 0, 7); x.fill(); x.shadowBlur = 0; x.fillStyle = '#ffe9a8'; x.fillText('Sun', sun[0] + 8 * W2 / 300, sun[1] - 6);
-    };
-    size(); draw(0);
-    c.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); });
-    c.addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag.x) * 0.008; pitch = clamp(pitch + (e.clientY - drag.y) * 0.006, -1.3, 1.3); drag = { x: e.clientX, y: e.clientY }; if (!M.raf) draw(0); });
-    const end = () => { drag = null; }; c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
-    M.io = new IntersectionObserver(es => { M.on = es[0].isIntersecting && !document.hidden; if (M.on && !M.raf && !S.rm) M.raf = requestAnimationFrame(draw); }); M.io.observe(c);
-    M.stop = () => { cancelAnimationFrame(M.raf); M.io.disconnect(); };
-  }
+  function map3Start() { const c = S.$sheet.querySelector('.oe-map3c'); if (c) S.map3 = starMap(c); }
   /* ---------- Life, SETI */
   function lifeCard(w) {
     return `<section class="oe-card oe-spec" aria-labelledby="oe-h-life"><h3 id="oe-h-life">${IC2.leaf}What could life look like? <span class="oe-b e">Speculative</span></h3>
@@ -271,6 +248,131 @@
       ${w.seti.length ? w.seti.map(s => `<div class="oe-seti"><b>${esc(s.t)}</b><p>${esc(s.d)}</p>${s.src ? `<a href="${esc(s.src.url)}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>${esc(s.src.label)}</span></a>` : ''}</div>`).join('') : `<p>${esc(w.setiNone)}</p>`}
       <p class="lede" style="margin-top:10px">No search, anywhere, has found a confirmed signal from another civilisation.</p></section>`;
   }
+  /* ================================================================ PHASE D: overview map, compare, entrance, links */
+  const IC3 = {
+    map: SVG('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="17" cy="8" r="1.2" fill="currentColor"/><circle cx="7" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="17" r="1" fill="currentColor"/>'),
+    cmp: SVG('<path d="M4 20V10M10 20V4M14 20v-7M20 20V8"/>'),
+  };
+  // a draggable 3D map of the host stars around the Sun (log distance); used in the Sky card and fullscreen as the overview
+  function starMap(c, o = {}) {
+    const x = c.getContext('2d'); const st = STARS(); const maxL = Math.log10(1 + Math.max(...st.map(s => s.ly)));
+    let yaw = o.yaw || 0.6, pitch = 0.42, drag = null, last = 0, pts = [], hot = null; const M = { on: false, raf: 0 };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); c.width = Math.round(c.clientWidth * d); c.height = Math.round(c.clientHeight * d); };
+    const draw = t => {
+      if (!S || M.dead) return; M.raf = M.on && !S.rm ? requestAnimationFrame(draw) : 0;
+      if (!drag && !S.rm && t) yaw += Math.min(50, t - (last || t)) * (o.big ? 0.00006 : 0.00012); last = t;
+      const W2 = c.width, H2 = c.height, k = W2 / (o.big ? 520 : 300), cx = W2 / 2, cy = H2 / 2 + H2 * .04, R = Math.min(W2, H2) * (o.big ? .42 : .44); x.clearRect(0, 0, W2, H2);
+      const P = v => { const L = Math.hypot(...v) || 1, r = Math.log10(1 + L) / maxL; const u = [v[0] / L * r, v[1] / L * r, v[2] / L * r]; const cY = Math.cos(yaw), sY = Math.sin(yaw); const a = [u[0] * cY - u[1] * sY, u[0] * sY + u[1] * cY, u[2]]; const cP = Math.cos(pitch), sP = Math.sin(pitch); return [cx + a[0] * R, cy - (a[2] * cP - a[1] * sP) * R, a[2] * sP + a[1] * cP]; };
+      x.lineWidth = Math.max(1, k); x.font = `${Math.round(10 * k)}px Oxanium,ui-sans-serif`;
+      for (const ly of [10, 100, 1000]) { const r = Math.log10(1 + ly) / maxL; if (r > 1.05) continue; x.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; const p = P([Math.cos(a) * ly, Math.sin(a) * ly, 0]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } x.strokeStyle = 'rgba(160,240,235,.16)'; x.stroke(); const lp = P([ly, 0, 0]); x.fillStyle = 'rgba(160,240,235,.45)'; x.fillText(ly + ' ly', lp[0] + 4, lp[1]); }
+      const sun = P([0.001, 0, 0]); pts = st.map(s => ({ s, p: P(s.p) })).sort((a, b) => a.p[2] - b.p[2]);
+      for (const { s, p } of pts) { const cur = s.star === W[S.i].star, h = hot === s.star; x.strokeStyle = cur ? 'rgba(95,227,212,.7)' : 'rgba(160,240,235,.14)'; x.beginPath(); x.moveTo(sun[0], sun[1]); x.lineTo(p[0], p[1]); x.stroke();
+        const kc = window.OEGL.kelvin(s.teff).map(v => Math.round(clamp(v, 0, 1) * 255)); const r = (cur || h ? 5.5 : 3.6) * k; x.fillStyle = `rgb(${kc})`; x.shadowColor = `rgb(${kc})`; x.shadowBlur = cur ? 14 * k : 6 * k; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.shadowBlur = 0;
+        if (cur) { x.strokeStyle = '#5fe3d4'; x.beginPath(); x.arc(p[0], p[1], r + 4 * k, 0, 7); x.stroke(); }
+        if (cur || o.big || W2 > 500) { x.fillStyle = cur ? '#e9fbff' : 'rgba(200,230,235,.7)'; x.fillText(s.star + (o.big ? ` · ${fx(s.ly, 1)} ly` : ''), p[0] + r + 4 * k, p[1] + 3 * k); } }
+      x.fillStyle = '#ffe9a8'; x.shadowColor = '#ffd27a'; x.shadowBlur = 12 * k; x.beginPath(); x.arc(sun[0], sun[1], 4.5 * k, 0, 7); x.fill(); x.shadowBlur = 0; x.fillStyle = '#ffe9a8'; x.fillText('Sun', sun[0] + 8 * k, sun[1] - 6 * k);
+    };
+    const at = e => { const rc = c.getBoundingClientRect(), d = c.width / rc.width, mx = (e.clientX - rc.left) * d, my = (e.clientY - rc.top) * d; let b = null, bd = 28 * d; for (const { s, p } of pts) { const dd = Math.hypot(p[0] - mx, p[1] - my); if (dd < bd) { bd = dd; b = s; } } return b; };
+    size(); draw(0);
+    c.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag.x) * 0.008; pitch = clamp(pitch + (e.clientY - drag.y) * 0.006, -1.3, 1.3); drag.x = e.clientX; drag.y = e.clientY; if (!M.raf) draw(0); });
+    c.addEventListener('pointerup', e => { const tap = drag && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8; drag = null; if (tap && o.onPick) { const s = at(e); if (s) { hot = s.star; draw(0); o.onPick(s); } } });
+    c.addEventListener('pointercancel', () => { drag = null; });
+    M.io = new IntersectionObserver(es => { M.on = es[0].isIntersecting && !document.hidden; if (M.on && !M.raf && !S.rm) M.raf = requestAnimationFrame(draw); }); M.io.observe(c);
+    M.resize = () => { size(); draw(0); };
+    M.stop = () => { M.dead = true; cancelAnimationFrame(M.raf); M.io.disconnect(); };
+    return M;
+  }
+  /* ---------- overview: fullscreen map, tap a star to warp */
+  function openOverview() {
+    closePanels(); const el = document.createElement('div'); el.className = 'oe-pane oe-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Star map of all ten worlds');
+    el.innerHTML = `<div class="oe-pane-top"><button type="button" class="oe-ib" data-pane-x aria-label="Close star map">${IC.x}</button><div class="oe-brand"><small>Star map</small><b>Ten worlds around the Sun</b></div></div>
+      <canvas class="oe-ovc" role="img" aria-label="3D map of the host stars. Drag to turn; tap a star to warp there."></canvas>
+      <div class="oe-ov-pick" aria-live="polite"></div>
+      <div class="oe-ov-list">${W.map((w, i) => `<button type="button" data-warp="${i}" aria-current="${i === S.i}"><i style="background:${rgb(w)}"></i><b>${esc(w.name)}</b><span>${fx(w.ly, 1)} ly</span></button>`).join('')}</div>
+      <p class="oe-ov-k">Distances on a log scale, so near and far stars both fit. Drag to turn · tap a star to warp.</p>`;
+    S.root.appendChild(el); S.pane = el;
+    const pick = el.querySelector('.oe-ov-pick');
+    S.ovMap = starMap(el.querySelector('.oe-ovc'), { big: true, onPick: s => { const ws = W.map((w, i) => [w, i]).filter(([w]) => w.star === s.star); pick.innerHTML = `<b>${esc(s.star)}</b> · ${fx(s.ly, 1)} light-years ${ws.map(([w, i]) => `<button type="button" class="oe-warp" data-warp="${i}">Warp to ${esc(w.name)}</button>`).join('')}`; } });
+    requestAnimationFrame(() => el.classList.add('is-in')); el.querySelector('[data-pane-x]').focus({ preventScroll: true });
+  }
+  /* ---------- compare two worlds */
+  const CMP = [
+    ['Size', w => w.R, w => `${fx(w.R)} × Earth`, w => isFact(w.Rkind), 2],
+    ['Mass', w => w.M, w => `${/minimum/.test(w.Mkind) ? '≥ ' : ''}${fx(w.M)} × Earth`, w => isFact(w.Mkind) || /minimum/.test(w.Mkind), 6],
+    ['Starlight', w => w.S, w => `${fx(w.S)} × Earth`, () => true, 2],
+    ['Equilibrium temperature', w => w.Teq, w => `${num(w.Teq)} K`, () => false, 350],
+    ['Earth Similarity', w => w.esi, w => fx(w.esi), () => false, 1],
+    ['Year length', w => w.P, w => `${fx(w.P, 1)} days`, () => true, 120],
+    ['Distance from us', w => w.ly, w => `${fx(w.ly, 1)} ly`, () => true, 1300],
+    ['Flare risk', w => w.flare.v, w => w.flare.label.replace(/\s*\(estimate\)/, ''), w => !!w.flare.src, 1],
+    ['Atmosphere evidence', w => w.atmo.v, w => w.atmo.label, w => !!w.atmo.src, 1],
+  ];
+  function compareHTML(a, b) {
+    const A = W[a], B = W[b], E = { R: 1, M: 1, S: 1, Teq: 255, esi: 1, P: 365.256, ly: 0 };
+    const bar = (v, mx, log) => `<i style="width:${(clamp(log ? Math.log10(1 + v) / Math.log10(1 + mx) : v / mx, 0.01, 1) * 100).toFixed(1)}%"></i>`;
+    return `<div class="oe-cmp-h"><span>${esc(A.name)}</span><span>${esc(B.name)}</span></div>` + CMP.map(([n, v, t, f, mx]) => { const log = n === 'Distance from us' || n === 'Year length'; return `<div class="oe-cmp-r"><dt>${n}</dt><dd class="a">${bar(v(A), mx, log)}<span>${esc(t(A))} ${badge(f(A))}</span></dd><dd class="b">${bar(v(B), mx, log)}<span>${esc(t(B))} ${badge(f(B))}</span></dd></div>`; }).join('') + `<p class="oe-ov-k">Earth for reference: size, mass and starlight 1; equilibrium temperature 255 K; year 365.26 days.</p>`;
+  }
+  function openCompare() {
+    closePanels(); let b = (S.i + 1) % N; try { const v = +sessionStorage.getItem('ps-oe-cmp'); if (v >= 0 && v < N && v !== S.i && sessionStorage.getItem('ps-oe-cmp') !== null) b = v; } catch {}
+    const el = document.createElement('div'); el.className = 'oe-pane oe-cmp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Compare two worlds');
+    const sel = (cls, cur) => `<select class="oe-in ${cls}" aria-label="${cls === 'ca' ? 'First' : 'Second'} world">${W.map((w, i) => `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(w.name)}</option>`).join('')}</select>`;
+    el.innerHTML = `<div class="oe-pane-top"><button type="button" class="oe-ib" data-pane-x aria-label="Close compare">${IC.x}</button><div class="oe-brand"><small>Compare</small><b>Two worlds, side by side</b></div></div>
+      <div class="oe-cmp-sel">${sel('ca', S.i)}${sel('cb', b)}</div><dl class="oe-cmp-t">${compareHTML(S.i, b)}</dl>`;
+    S.root.appendChild(el); S.pane = el;
+    el.addEventListener('change', () => { const a = +el.querySelector('.ca').value, bb = +el.querySelector('.cb').value; try { sessionStorage.setItem('ps-oe-cmp', String(bb)); } catch {} el.querySelector('.oe-cmp-t').innerHTML = compareHTML(a, bb); });
+    requestAnimationFrame(() => el.classList.add('is-in')); el.querySelector('[data-pane-x]').focus({ preventScroll: true });
+  }
+  function closePanels() { if (!S || !S.pane) return; const p = S.pane; S.pane = null; S.ovMap && S.ovMap.stop(); S.ovMap = null; p.classList.remove('is-in'); setTimeout(() => p.remove(), S.rm ? 0 : 300); }
+  /* ---------- cross-deck links */
+  function linksCard() {
+    return `<section class="oe-card oe-links" aria-labelledby="oe-h-links"><h3 id="oe-h-links">${IC3.map}Elsewhere on the ship</h3>
+      <button type="button" data-go="fc"><b>First Contact</b><span>How scientists would test a signal before believing it.</span></button>
+      <button type="button" data-go="watch"><b>The Long Watch</b><span>Ten thousand years of people looking up at the sky.</span></button>
+      <button type="button" data-go="map"><b>Star map</b><span>All ten worlds around the Sun, in 3D.</span></button>
+      <button type="button" data-go="cmp"><b>Compare</b><span>Put any two worlds side by side.</span></button></section>`;
+  }
+  function goDeck(k) {
+    if (k === 'map') return openOverview(); if (k === 'cmp') return openCompare();
+    close(); setTimeout(() => { if (k === 'fc') window.__fcOpen && window.__fcOpen(); else document.getElementById('lw-launch')?.click(); }, 460);
+  }
+  /* ---------- entrance: leave Earth orbit, the Sun shrinks, the Milky Way, ten points ignite, warp (once per session) */
+  function intro(done) {
+    const rm = S.rm, el = document.createElement('div'); el.className = 'oe-intro'; el.setAttribute('aria-hidden', 'false');
+    el.innerHTML = `<canvas></canvas><p class="oe-intro-cap" aria-live="polite"></p><button type="button" class="oe-intro-skip">Skip</button>`;
+    S.root.appendChild(el); S.intro = el; const c = el.querySelector('canvas'), x = c.getContext('2d'), cap = el.querySelector('.oe-intro-cap');
+    const d = Math.min(devicePixelRatio || 1, 1.5); const fit = () => { c.width = Math.round(innerWidth * d); c.height = Math.round(innerHeight * d); }; fit();
+    const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+    const field = Array.from({ length: 420 }, () => ({ x: rnd(), y: rnd(), m: rnd() ** 3 }));
+    const band = Array.from({ length: 1400 }, () => { const t = rnd() * 2 - 1, sp = (rnd() + rnd() + rnd() - 1.5) * 0.09; return { t, sp, m: rnd() ** 2, h: rnd() }; });
+    const ten = STARS().map((s, i) => ({ s, a: (i / 9) * Math.PI * 2 + 0.4, r: 0.18 + 0.22 * Math.log10(1 + s.ly) / 3.1, t: 4.9 + i * 0.12 }));
+    const caps = [[0, 'Leaving Earth orbit'], [1.7, 'The Sun becomes one star among many'], [3.3, 'The Milky Way — a hundred billion suns'], [4.9, 'Ten worlds that might be habitable'], [6.3, 'Jump']];
+    const DUR = rm ? 2.6 : 7.2; let t0 = 0, raf = 0, fin = false;
+    const a = SA(); if (a && !rm) { a.tone({ f: 55, to: 110, dur: 6.5, gain: 0.05, a: 1.5, rev: 0.6 }); a.tone({ at: 4.9, f: 659, dur: 2, gain: 0.015, rev: 0.9, dly: 0.4 }); a.noise({ at: 5.9, f: 200, to: 4000, ft: 'lowpass', dur: 1.2, gain: 0.07, swell: true, rev: 0.5 }); }
+    const end = () => { if (fin) return; fin = true; cancelAnimationFrame(raf); try { sessionStorage.setItem('ps-oe-in', '1'); } catch {} el.classList.add('is-out'); setTimeout(() => { el.remove(); if (S) S.intro = null; }, rm ? 200 : 600); done && done(); };
+    el.querySelector('.oe-intro-skip').addEventListener('click', end); el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); end(); } });
+    S.introEnd = end;
+    const frame = now => {
+      if (!t0) t0 = now; const t = (now - t0) / 1000; const T = rm ? 5.2 : t; // reduced motion: hold the "ten worlds" composition
+      const W2 = c.width, H2 = c.height, cx = W2 / 2, cy = H2 / 2, U = Math.min(W2, H2);
+      x.fillStyle = '#010309'; x.fillRect(0, 0, W2, H2);
+      const mw = clamp((T - 3.0) / 1.2, 0, 1); // Milky Way
+      for (const p of field) { x.fillStyle = `rgba(220,235,255,${(0.15 + 0.6 * p.m) * (0.4 + 0.6 * clamp(T / 1.5, 0, 1))})`; x.fillRect(p.x * W2, p.y * H2, 1 + p.m * 1.4 * d, 1 + p.m * 1.4 * d); }
+      if (mw > 0) { const ang = -0.45 + T * 0.01; const ca = Math.cos(ang), sa = Math.sin(ang); for (const p of band) { const px = p.t * U * 1.1, py = p.sp * U * (1 - 0.5 * Math.abs(p.t)); const X = cx + px * ca - py * sa, Y = cy + px * sa + py * ca; const hue = p.h < 0.7 ? '230,225,255' : '255,210,190'; x.fillStyle = `rgba(${hue},${(0.08 + 0.35 * p.m) * mw})`; x.fillRect(X, Y, 1.2 * d, 1.2 * d); }
+        const g = x.createRadialGradient(cx, cy, 0, cx, cy, U * .5); g.addColorStop(0, `rgba(180,160,255,${0.12 * mw})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W2, H2); }
+      if (T < 1.9) { const k = ease(clamp(T / 1.8, 0, 1)); const R = U * (1.4 - 1.25 * k), Y = H2 + R * 0.62 + k * U * .5; const g = x.createRadialGradient(cx, Y - R * .2, R * .2, cx, Y, R); g.addColorStop(0, '#5aa6ff'); g.addColorStop(.75, '#1c4e9a'); g.addColorStop(.97, '#7fd0ff'); g.addColorStop(1, 'rgba(120,200,255,0)'); x.fillStyle = g; x.globalAlpha = 1 - clamp((T - 1.4) / .5, 0, 1); x.beginPath(); x.arc(cx, Y, R, 0, 7); x.fill(); x.globalAlpha = 1; }
+      if (T > 0.6 && T < 3.6) { const k = clamp((T - 0.6) / 2.6, 0, 1); const r = U * (0.12 * (1 - ease(k)) + 0.004); const sx = cx + U * 0.22 * (1 - k), sy = cy - U * 0.18 * (1 - k); const g = x.createRadialGradient(sx, sy, 0, sx, sy, r * 4); g.addColorStop(0, '#fff8e0'); g.addColorStop(.25, 'rgba(255,220,140,.9)'); g.addColorStop(1, 'rgba(255,200,120,0)'); x.globalAlpha = 1 - clamp((T - 3.2) / .4, 0, 1); x.fillStyle = g; x.beginPath(); x.arc(sx, sy, r * 4, 0, 7); x.fill(); x.globalAlpha = 1; }
+      x.font = `${Math.round(11 * d)}px Oxanium,ui-sans-serif`;
+      for (const p of ten) { const k = clamp((T - p.t) / 0.35, 0, 1); if (!k) continue; const kc = window.OEGL.kelvin(p.s.teff).map(v => Math.round(clamp(v, 0, 1) * 255)); const px = cx + Math.cos(p.a) * p.r * U, py = cy + Math.sin(p.a) * p.r * U * 0.8; const w = (T > 6.2 ? 1 + (T - 6.2) * 3 : 1);
+        x.fillStyle = `rgba(${kc},${k})`; x.shadowColor = `rgb(${kc})`; x.shadowBlur = 16 * d * (1 + (1 - k) * 2); x.beginPath(); x.arc(cx + (px - cx) * w, cy + (py - cy) * w, (2.5 + 3 * (1 - k)) * d, 0, 7); x.fill(); x.shadowBlur = 0;
+        if (T < 6.2) { x.fillStyle = `rgba(220,245,250,${0.75 * k})`; x.fillText(p.s.star, px + 8 * d, py + 4 * d); } }
+      if (!rm && T > 6.2) { const k = clamp((T - 6.2) / 1.0, 0, 1); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round'; for (let i = 0; i < 160; i++) { const an = i * 2.399, rr = ((i * 0.618) % 1 + k * 1.6) % 1.2, L = rr * U * 0.9, len = (0.05 + rr * 0.4) * U * k; x.strokeStyle = `rgba(190,220,255,${0.6 * k})`; x.lineWidth = d * (1 + rr * 2); x.beginPath(); x.moveTo(cx + Math.cos(an) * L, cy + Math.sin(an) * L); x.lineTo(cx + Math.cos(an) * (L + len), cy + Math.sin(an) * (L + len)); x.stroke(); }
+        x.globalCompositeOperation = 'source-over'; x.fillStyle = `rgba(255,255,255,${clamp((T - 6.8) / 0.4, 0, 1)})`; x.fillRect(0, 0, W2, H2); }
+      const cc = rm ? caps[3] : [...caps].reverse().find(q => T >= q[0]); if (cc && cap.textContent !== cc[1]) cap.textContent = cc[1];
+      if (t >= DUR) return end(); raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame); setTimeout(() => el.querySelector('.oe-intro-skip').focus({ preventScroll: true }), 50);
+  }
   /* ---------------------------------------------------------------- sheet */
   function sheet(w) {
     const sc = S.scen[w.id]; const sd = w.scen.find(s => s.id === sc) || w.scen[0];
@@ -280,7 +382,7 @@
       <div class="oe-dots" role="tablist" aria-label="Worlds">${W.map((x, i) => `<button type="button" role="tab" aria-label="${esc(x.name)}" aria-current="${i === S.i}" data-i="${i}"></button>`).join('')}</div>
       <span class="oe-swipe">Swipe here or on open space to jump to the next star</span></div>
       <section class="oe-card oe-scen-note" aria-live="polite"><h3>${IC.flask}Scenario: ${esc(sd.name)}</h3><p>${esc(sd.d)}</p>${w.scen.length > 1 ? `<p class="lede" style="margin:6px 0 0">Science allows more than one outcome here — switch scenarios on the render.</p>` : ''}</section>
-      ${standCard(w)}${earthCard(w)}${foundCard(w)}${journeyCard(w)}${skyCard(w)}${dials(w)}${lifeCard(w)}${setiCard(w)}${profile(w)}
+      ${standCard(w)}${earthCard(w)}${foundCard(w)}${journeyCard(w)}${skyCard(w)}${dials(w)}${lifeCard(w)}${setiCard(w)}${profile(w)}${linksCard()}
       <section class="oe-card" aria-labelledby="oe-h-why"><h3 id="oe-h-why">${IC.file}Why these ten</h3><ul style="margin:4px 0 0;padding-left:18px;color:var(--oe-dim);font-size:13.5px">${D.meta.criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>
       <p class="oe-foot">${esc(D.meta.label)} ${esc(D.meta.data)}</p>`;
   }
@@ -337,7 +439,7 @@
     } else S.$gl.style.opacity = String(1 - Math.sin(Math.PI * k));
     if (k >= .5 && !J.swapped) { J.swapped = true; S.i = J.ni; S.spot = null; try { sessionStorage.setItem('ps-oe-i', String(S.i)); } catch {} applyWorld(); paintSheet(); if (!J.rm && S.gl && !S.surface) S.gl.setView({ dist: ORBIT().dist * 10, yaw: 0.2 - 0.5, pitch: 0.22 }); }
     if (k >= 1) {
-      S.jump = null; S.$jump.style.opacity = '0'; S.$gl.style.opacity = ''; setTimeout(() => S && !S.jump && S.$ly.classList.remove('is-on'), J.rm ? 900 : 650);
+      S.jump = null; S.$jump.style.opacity = '0'; setTimeout(() => S && window.PSAnomalies && window.PSAnomalies.visit('oe'), 2500); S.$gl.style.opacity = ''; setTimeout(() => S && !S.jump && S.$ly.classList.remove('is-on'), J.rm ? 900 : 650);
       if (S.gl && !S.surface) S.gl.setView(ORBIT());
       S.$ly.querySelector('b').textContent = fx(J.d, 1);
     }
@@ -407,7 +509,7 @@
   function frame(t) {
     if (!S) return; S.raf = requestAnimationFrame(frame);
     if (S.jump) jumpFrame(t);
-    if (!S.gl || covered()) return;
+    if (!S.gl || covered() || (S.intro && !S.intro.classList.contains('is-out'))) return;
     // inertia + gentle idle drift (none with reduced motion)
     if (!S.surface && !S.jump) {
       const v = S.gl.view; if (Math.abs(S.vel[0]) + Math.abs(S.vel[1]) > 1e-4) { S.gl.setView({ yaw: v.yaw + S.vel[0], pitch: clamp(v.pitch + S.vel[1], -1.2, 1.2) }); S.vel[0] *= 0.94; S.vel[1] *= 0.94; }
@@ -423,10 +525,10 @@
   const onVis = () => { if (!S) return; if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; } else if (!S.raf) { S.lt = 0; S.raf = requestAnimationFrame(frame); } };
   const onKey = e => {
     if (!S) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); }
-    else if (e.key === 'ArrowRight' && !/input|textarea/i.test(e.target.tagName)) jump(1);
-    else if (e.key === 'ArrowLeft' && !/input|textarea/i.test(e.target.tagName)) jump(-1);
-    else if (e.key === 'Tab') { const f = [...S.root.querySelectorAll('button,a[href]')].filter(n => n.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    if (e.key === 'Escape') { e.preventDefault(); if (S.intro) S.introEnd(); else if (S.pane) closePanels(); else close(); }
+    else if (S.pane || S.intro) return; else if (e.key === 'ArrowRight' && !/input|textarea|select/i.test(e.target.tagName)) jump(1);
+    else if (e.key === 'ArrowLeft' && !/input|textarea|select/i.test(e.target.tagName)) jump(-1);
+    else if (e.key === 'Tab') { const f = [...(S.intro || S.pane || S.root).querySelectorAll('button,a[href],select,input')].filter(n => n.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   };
 
   /* ---------------------------------------------------------------- open / close */
@@ -436,7 +538,7 @@
     const root = document.createElement('div'); root.className = 'oe'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true');
     root.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="oeDialG" x1="0" x2="1"><stop offset="0" stop-color="#5fe3d4"/><stop offset=".6" stop-color="#8d74ff"/><stop offset="1" stop-color="#ff9ec0"/></linearGradient></defs></svg>
       <div class="oe-stage"><canvas class="oe-gl" aria-label="Live 3D visualization of the planet. Drag to spin, pinch to zoom, tap to identify a region." role="img"></canvas><canvas class="oe-jump" aria-hidden="true"></canvas>
-        <header class="oe-top"><button type="button" class="oe-ib oe-x" aria-label="Close Other Earths">${IC.x}</button><div class="oe-brand"><small>Other Earths</small><b class="oe-count"></b></div></header>
+        <header class="oe-top"><button type="button" class="oe-ib oe-x" aria-label="Close Other Earths">${IC.x}</button><div class="oe-brand"><small>Other Earths</small><b class="oe-count"></b></div><button type="button" class="oe-ib" data-go="cmp" aria-label="Compare two worlds">${IC3.cmp}</button><button type="button" class="oe-ib" data-go="map" aria-label="Star map of all ten worlds">${IC3.map}</button></header>
         <div class="oe-hint">Drag the planet to spin · pinch to zoom · tap a region</div>
         <button type="button" class="oe-ib oe-nav prev" aria-label="Previous world">${IC.prev}</button><button type="button" class="oe-ib oe-nav next" aria-label="Next world">${IC.next}</button>
         <div class="oe-region" role="status" hidden></div><div class="oe-ly" aria-live="polite"></div>
@@ -451,7 +553,7 @@
     try { S.gl = window.OEGL.create(S.$gl); } catch (e) { S.gl = null; S.$stage.insertAdjacentHTML('beforeend', '<div class="oe-nogl">This device could not start WebGL, so the live render is unavailable. Every fact and source below still works.</div>'); }
     H5.classList.add('oe-open');
     paintSheet(); applyWorld();
-    const size = () => { if (!S) return; S.gl && S.gl.resize(); const d = Math.min(devicePixelRatio || 1, 1.5); S.$jump.width = Math.round(S.$stage.clientWidth * d); S.$jump.height = Math.round(S.$stage.clientHeight * d); };
+    const size = () => { if (!S) return; S.gl && S.gl.resize(); const d = Math.min(devicePixelRatio || 1, 1.5); S.$jump.width = Math.round(S.$stage.clientWidth * d); S.$jump.height = Math.round(S.$stage.clientHeight * d); S.ovMap && S.ovMap.resize(); };
     S.ro = new ResizeObserver(size); S.ro.observe(S.$stage); size();
     q('.oe-x').addEventListener('click', close);
     q('.oe-nav.prev').addEventListener('click', () => jump(-1)); q('.oe-nav.next').addEventListener('click', () => jump(1));
@@ -460,16 +562,19 @@
     S.$sheet.addEventListener('click', e => { const b = e.target.closest('.oe-dots [data-i]'); if (b) return jump(0, +b.dataset.i); const sp = e.target.closest('[data-spot]'); if (sp) return applySpot(sp.dataset.spot); if (e.target.closest('.oe-play')) demoPlay(); });
     S.$sheet.addEventListener('input', e => { const t = e.target; if (t.classList.contains('oe-tr')) { cancelAnimationFrame(S.demoRaf); demoSet(+t.value / 1000); } else if (t.matches('.oe-scale .oe-range')) t.closest('.oe-scale').style.setProperty('--t', t.value / 100); else if (t.dataset.me) updateMe(); });
     S.$sheet.addEventListener('change', e => { if (e.target.dataset.me) updateMe(); });
+    root.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) return goDeck(g.dataset.go); const wv = e.target.closest('[data-warp]'); if (wv) { closePanels(); return jump(0, +wv.dataset.warp); } if (e.target.closest('[data-pane-x]')) closePanels(); });
     if (S.gl) bindStage(); bindSheetSwipe();
     addEventListener('keydown', onKey); document.addEventListener('visibilitychange', onVis);
     setTimeout(() => hint(false), 7000);
     requestAnimationFrame(() => { root.classList.add('is-in'); q('.oe-x').focus({ preventScroll: true }); });
     S.raf = requestAnimationFrame(frame);
-    const a = SA(); if (a) a.tone({ f: 220, to: 440, dur: 0.6, gain: 0.04, type: 'sine', rev: 0.5 });
+    let seen = false; try { seen = !!sessionStorage.getItem('ps-oe-in'); } catch {}
+    const after = () => { if (!S) return; setTimeout(() => { if (S && window.PSAnomalies) window.PSAnomalies.visit('oe'); }, 5000); };
+    if (!seen && !opts.id && !opts.noIntro) intro(after); else { const a = SA(); if (a) a.tone({ f: 220, to: 440, dur: 0.6, gain: 0.04, type: 'sine', rev: 0.5 }); after(); }
   }
   function close() {
     if (!S) return; const s = S; S = null;
-    cancelAnimationFrame(s.raf); cancelAnimationFrame(s.demoRaf); s.map3 && s.map3.stop(); s.ro && s.ro.disconnect(); clearTimeout(regionT);
+    cancelAnimationFrame(s.raf); cancelAnimationFrame(s.demoRaf); s.map3 && s.map3.stop(); s.ovMap && s.ovMap.stop(); s.ro && s.ro.disconnect(); clearTimeout(regionT);
     removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis);
     s.root.classList.remove('is-in'); H5.classList.remove('oe-open');
     setTimeout(() => { try { s.gl && s.gl.dispose(); } catch {} s.root.remove(); }, RM() ? 0 : 420);
