@@ -90,3 +90,14 @@ Wake-ups must continue through both. Each gets its own design doc + checklist se
 - Coverage log: 18 licensed Commons images added to Atlas cases that had none (tools/coverage/add_images.py, add-only); 17 → 29 of 56 hubs meet the goal (52%). Sheet "Project Signal — Atlas Coverage Log" updated (rev 12). Still short: Wichita, St. Louis (no licensed image found for Delphos KS / Piedmont MO), plus hubs with fewer than 2 stories.
 - Echoes: 101 → 177 targets (+40 world hubs, +36 Vault files); Intel echo tiles route w: → globe dossier, v: → Vault file, with globe/archive icons.
 - NEXT STEP: P5 polish pass + Cadet walkthrough + long-session memory check, then the OPERATION BEEF UP final report. Then MISSION "CLEAN SIGNAL + BEAM ME UP", then "OTHER EARTHS".
+
+## OPERATION BEEF UP → FIRST CONTACT — COMPLETE (2026-11-28). Report: MISSION-REPORT-BEEFUP.md
+- P5: Cadet walkthrough OK, heap flat 9→11→11 MB, SW precache template-URL fix, recordings in /home/claude/rec2 (sent to user).
+
+# MISSION "CLEAN SIGNAL + BEAM ME UP" — IN PROGRESS (brief: uploads/8cb8739c-attachment.txt)
+- [ ] Part 1 glitches: 1 warped hub scene · 2 Vault tile content escaping · 3 top-bar overflow · 4 duplicate COMMANDER BEAN label · 5 FC chapter header cramped · 6 sweep
+- [ ] Part 2 Beam-up entrance (6–8 s, skippable, once/session, reduced motion, audio)
+- [ ] Part 3 FC generative theme music (Web Audio, crossfades, swells, promotion flourish)
+- [ ] Part 4 Living space background in Cadet training (one canvas, capped, pauses, calm during swipes)
+- [ ] Critic pass (10+), recordings, final report
+- NEXT STEP: Part 1 — reproduce the warped hub scene (find hub 3D canvas sizing code), fix with ResizeObserver + pageshow, 30+ load tests.
