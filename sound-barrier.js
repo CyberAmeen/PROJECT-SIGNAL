@@ -501,10 +501,13 @@
   const header = $('header .status');
   if (header) {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'sb-toggle';
-    const paint = () => { const on = SA.enabled; btn.innerHTML = on ? '<i></i><i></i><i></i><i></i> AUDIO ON' : '<i></i><i></i><i></i><i></i> AUDIO OFF'; btn.classList.toggle('off', !on); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Turn site audio off' : 'Turn site audio on'); };
+    const paint = () => { const on = SA.enabled; btn.innerHTML = '<i></i><i></i><i></i><i></i><span class="sb-lbl"> AUDIO ' + (on ? 'ON' : 'OFF') + '</span>'; try { if (window.PSI && PSI.mask) btn.style.setProperty('--sb-ico', PSI.mask(on ? 'sound-on' : 'sound-off')); } catch {} btn.classList.toggle('off', !on); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Turn site audio off' : 'Turn site audio on'); };
     btn.addEventListener('click', () => { SA.unlock(); SA.enabled = !SA.enabled; if (SA.enabled) setTimeout(() => SA.ui('toggleOn'), 60); });
     window.addEventListener('signal-audio-change', paint); paint();
     const wrap = document.createElement('div'); wrap.className = 'sb-head'; header.parentNode.insertBefore(wrap, header); wrap.append(btn, header);
+    // CLEAN SIGNAL: the rank pill and alerts chip may mount first (script order varies); adopt them so the top bar is always one capsule
+    const adopt = () => { const host = wrap.parentNode; if (!host) return; ['.ps-alert-chip', '.ag-pill'].forEach(sel => { const el = host.querySelector(':scope > ' + sel); if (el) wrap.insertBefore(el, wrap.firstChild); }); };
+    adopt(); new MutationObserver(adopt).observe(wrap.parentNode, { childList: true });
   }
 
   /* ---------------------------------------------------------------- ATLAS wiring */

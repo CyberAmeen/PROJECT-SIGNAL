@@ -95,9 +95,9 @@ Wake-ups must continue through both. Each gets its own design doc + checklist se
 - P5: Cadet walkthrough OK, heap flat 9→11→11 MB, SW precache template-URL fix, recordings in /home/claude/rec2 (sent to user).
 
 # MISSION "CLEAN SIGNAL + BEAM ME UP" — IN PROGRESS (brief: uploads/8cb8739c-attachment.txt)
-- [ ] Part 1 glitches: 1 warped hub scene · 2 Vault tile content escaping · 3 top-bar overflow · 4 duplicate COMMANDER BEAN label · 5 FC chapter header cramped · 6 sweep
+- [x] Part 1 glitches (PR pending): 1 warped hub (bitmap sized once; card grows later → ResizeObserver+sync redraw; 0/184 stretched vs 129/184 before) · 2 Vault tile (FC tile inserted after first paint shifted grid mid-intro → static tile + paint containment; 0 escapes in 12 loads + 10 deck round-trips) · 3 top bar (one capsule, icon controls, status light; fits 320–440) · 4 duplicate label removed from top bar · 5 FC chapter header (site-wide header{flex} leaked → block) · 6 sweep clean (all decks, 375/430) + SW precache fix
 - [ ] Part 2 Beam-up entrance (6–8 s, skippable, once/session, reduced motion, audio)
 - [ ] Part 3 FC generative theme music (Web Audio, crossfades, swells, promotion flourish)
 - [ ] Part 4 Living space background in Cadet training (one canvas, capped, pauses, calm during swipes)
 - [ ] Critic pass (10+), recordings, final report
-- NEXT STEP: Part 1 — reproduce the warped hub scene (find hub 3D canvas sizing code), fix with ResizeObserver + pageshow, 30+ load tests.
+- NEXT STEP: Part 2 — FC beam-up entrance (fc-beam.js, lazy with first-contact boot), then Part 3 music, Part 4 living space.
