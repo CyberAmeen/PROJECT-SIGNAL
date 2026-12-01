@@ -132,12 +132,12 @@
       <div class="oe-sw" aria-hidden="true">${lk.sw.map(c => `<i style="background:${c}"></i>`).join('')}</div>
       <p class="oe-sig-n">${esc(lk.name)}</p><p>${esc(lk.feature)}.</p>
       <p class="oe-sig-night"><b>At night:</b> ${esc(lk.night)}.${lk.speculative ? ' <span class="oe-b e">Speculative</span>' : ''}</p>
-      <p class="lede" style="margin:8px 0 0">Colours and features are an artist\u2019s interpretation, seeded by the science: the star\u2019s colour, whether the planet is likely locked, and its most life-friendly climate.</p></section>`;
+      <p class="lede" style="margin:8px 0 0">An artist\u2019s take, grounded in what we know: the colour of its star, whether one side always faces it, and the friendliest climate it could have.</p></section>`;
   }
   function standCard(w) {
     const sp = SPOTS(w), cur = S.spot || sp[0].k;
     return `<section class="oe-card" aria-labelledby="oe-h-stand"><h3 id="oe-h-stand">${IC2.eye}Stand here</h3>
-      <p class="lede">Choose where to stand, then drag to look around. Artistic view: the star’s colour comes from its temperature and it is drawn a little larger than true size; sibling planets are placed for illustration (and drawn larger on TRAPPIST-1 e), their motion sped up 2,000 times.</p>
+      <p class="lede">Pick a spot, then drag to look around this world’s sky. The star’s colour comes from its real temperature; sizes and positions in the sky are artistic.</p>
       <div class="oe-seg oe-spots" role="group" aria-label="Where to stand">${sp.map(s => `<button type="button" data-spot="${s.k}" aria-pressed="${S.surface && cur === s.k}">${esc(s.name)}</button>`).join('')}</div>
       <p class="oe-spot-t" aria-live="polite">${spotText(w, cur)}</p></section>`;
   }
@@ -233,7 +233,7 @@
         <div><b>${num(w.voyagerYears)}</b><span>years to get there at Voyager 1’s speed (${D.meta.voyagerKms} km/s)</span></div>
         <div><b>${fx(w.ly, 1)}</b><span>years at the speed of light — the limit nothing can beat</span></div></div>
       <div class="oe-trip" role="img" aria-label="Voyager 1, our farthest probe, has covered one light-day — ${(1 / lightDays * 100).toPrecision(2)} percent of the way."><i style="width:${Math.max(0.6, 100 / lightDays).toFixed(3)}%"></i></div>
-      <p class="lede" style="margin:8px 0 0">On 18 November 2026, after 49 years, Voyager 1 became the first spacecraft one light-day from Earth. That is ${(100 / lightDays).toPrecision(2)}% of the way to ${esc(w.star)}; the bar’s filled part is drawn at least a few pixels wide so you can see it.</p><ul class="oe-src"><li><a href="https://svs.gsfc.nasa.gov/15120" target="_blank" rel="noopener noreferrer">${IC.ext}<span>NASA — How far away is Voyager 1? One light-day, explained</span></a></li></ul></section>`;
+      <p class="lede" style="margin:8px 0 0">On 18 November 2026, after 49 years, Voyager 1 became the first spacecraft one light-day from Earth. That is ${(100 / lightDays).toPrecision(2)}% of the way to ${esc(w.star)}.</p><ul class="oe-src"><li><a href="https://svs.gsfc.nasa.gov/15120" target="_blank" rel="noopener noreferrer">${IC.ext}<span>NASA — How far away is Voyager 1? One light-day, explained</span></a></li></ul></section>`;
   }
   /* ---------- Where in our sky (3D map relative to the Sun) */
   function skyCard(w) {

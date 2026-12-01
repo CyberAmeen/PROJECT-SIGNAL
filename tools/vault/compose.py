@@ -9,10 +9,8 @@ for d in docs:
   dl = [p['n'] for p in _DEC['p'] if d.get('viaUrl') and p['src']['url'] == d['viaUrl']]
   if dl: d['decrypt'] = dl
   else: d.pop('decrypt', None)
-INTRO = ('{N} real government records about UFOs and UAP — from the 1947 Air Force memos to the 2026 Pentagon releases. '
-  'Each file shows the actual scanned pages where they are public domain, marks the key lines, and explains them in plain English: '
-  'what the document says, who wrote it, how it was released, and why it matters. When a document explains or debunks a case, we say so.')
-FOOTER = ('Integrity: every file here is a real document, linked to its official source. Page scans are hosted only when the document is a U.S. federal work '
+INTRO = ('{N} records from eighty years of officials writing to each other about things in the sky they couldn’t explain — Air Force memos from the 1947 saucer wave, FBI teletypes, CIA panels, cockpit reports and the Pentagon’s latest briefings. Open a file to read the original pages and the story behind them.')
+FOOTER = ('About these files: each one links to its official source. Page scans are hosted only when the document is a U.S. federal work '
   '(public domain) or an expired-copyright Australian Government record; scans come from public-domain copies on Wikimedia Commons, checked against the original. '
   'Redactions are shown exactly as released. Status badges describe the record, not a verdict on the phenomenon: OFFICIAL RECORD is a primary document; '
   'EXPLAINED means the document itself attributes the reports to known causes; UNRESOLVED means the case stayed unexplained; CONTESTED means its conclusion is publicly disputed; '
