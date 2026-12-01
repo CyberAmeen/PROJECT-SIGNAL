@@ -72,7 +72,7 @@
           <div class="k">Watch Deck · Project Signal Chronology</div>
           <h1>THE LONG WATCH<span>Ten thousand years of looking up</span></h1>
           <p>What people said they saw in the sky, from carved rock to declassified files. Scroll to travel forward through time. Tap any entry to open its record.</p>
-          <p class="lw-integrity">Reports are presented as reported. Every entry carries its sources, a status badge, and what skeptics say. Whether anyone was watching back is a question, not a claim.</p>
+          <p class="lw-integrity">Some of these are well documented. Some are legends. Each entry tells you which — and what the doubters say.</p>
           <div class="hint"><i></i>Scroll to travel</div></div></section>
         ${eraHTML}
         <section class="lw-finale" aria-labelledby="lw-fin-h">
