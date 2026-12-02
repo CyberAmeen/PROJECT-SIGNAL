@@ -213,3 +213,36 @@ body.vault-open{overflow:hidden}
 /* AUDIT PASS 1 (2026-12-01): the sticky search/filter bar is fully opaque, so cards never show through it */
 .vs-tools{background:var(--vs-bg)}
 .vs-tools::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;background:linear-gradient(180deg,var(--vs-bg),rgba(7,9,11,0))}
+
+/* ================================================================ ART DIRECTOR — Phase 5: Vault objects (Art Bible §6, §8)
+   Folders, paper, clips and stamps are objects lit from the upper left. Real scans are shown as they are:
+   no tint, no blur, no added stains. Texture is tiny inline SVG noise (no image requests). */
+.vs-count{white-space:nowrap;font-size:11px}
+.vs-mark span{font-size:11px;letter-spacing:.18em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-chip{font-size:11px;padding:10px 13px}
+.vs-chip[aria-pressed=true]{border-color:#e9eef2;color:#fff;background:rgba(233,238,242,.14)}
+.vs-legend summary{font-size:11px}
+/* the folder */
+.vs-file{border-radius:4px 10px 10px 10px;padding:22px 14px 14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .34 -.1'/%3E%3C/filter%3E%3Crect width='240' height='120' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(168deg,#ead9b3,#d3bf92 62%,#bfa878);background-blend-mode:multiply,multiply,normal;
+  box-shadow:0 10px 22px rgba(0,0,0,.5),0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,250,235,.7),inset 0 -14px 22px -14px rgba(74,52,20,.45),inset 14px 0 22px -18px rgba(74,52,20,.3)}
+.vs-file:before{top:-13px;padding:4px 13px 5px;border-radius:7px 7px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f0e1bd,#e2d1aa);background-blend-mode:multiply,normal;font-size:11px;letter-spacing:.14em;color:#3d2e17;box-shadow:inset 0 1px 0 rgba(255,250,235,.8),0 -2px 6px rgba(0,0,0,.25)}
+.vs-file:after{content:'';position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,rgba(74,52,20,.35),rgba(74,52,20,.08));box-shadow:0 1px 0 rgba(255,250,235,.45);pointer-events:none}
+.vs-file .ag{font-size:11px;letter-spacing:.1em;line-height:1.3;color:#5e4826}
+.vs-file b{font-size:15.5px;color:#1a1309}
+.vs-file p{font-size:13px;color:#33280f}
+/* the first page, clipped to the folder: a real scan, untouched */
+.vs-file.has-th{padding-right:92px}
+.vs-thumb{right:13px;top:18px;width:64px;height:auto;max-height:92px;border-radius:1.5px;overflow:visible;background-color:#f6f1e6;filter:none;transform:rotate(2.5deg);box-shadow:0 1px 0 #fff inset,0 6px 10px -3px rgba(40,26,6,.55),0 0 0 1px rgba(40,26,6,.18)}
+.vs-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:1.5px}
+.vs-thumb:after{top:-9px;left:24px;width:11px;height:27px;border:2px solid;border-color:#f4f6f8 #9aa1a9 transparent #c9cfd5;border-radius:7px;box-shadow:1px 1px 0 rgba(0,0,0,.25);background:none}
+.vs-thumb:before{content:'';position:absolute;top:-4px;left:28px;width:3px;height:17px;border-radius:2px;border:2px solid #b4bac1;border-top-color:transparent;z-index:1}
+/* rubber stamps: uneven ink */
+.vs-cls,.vs-stamp{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.95'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23i)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.95'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23i)'/%3E%3C/svg%3E");-webkit-mask-size:120px 60px;mask-size:120px 60px}
+.vs-cls{font-size:11px;letter-spacing:.1em;padding:4px 7px 3px;border:2px solid rgba(155,28,50,.85);border-radius:4px;font-family:'Courier New',ui-monospace,monospace;font-weight:700}
+.vs-stamp{font-size:11px;border-radius:4px}
+.vs-st{font-size:11px;letter-spacing:.1em;padding:5px 9px 4px;border-radius:999px}
+.vs-pp{font-size:11px}
+.vs-dh b{font-size:13px}
+@media (max-width:600px){.vs-top{gap:8px}.vs-mark span i{display:none}}
+.vs-mark span i{font-style:normal}

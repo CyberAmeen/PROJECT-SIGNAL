@@ -31,7 +31,7 @@
   const F = { q: '', agency: '', decade: '', motif: '', status: '' };
   function build() {
     shell = document.createElement('div'); shell.id = 'vault-shell'; shell.hidden = true; shell.setAttribute('role', 'dialog'); shell.setAttribute('aria-modal', 'true'); shell.setAttribute('aria-label', 'The Vault — declassified archive');
-    shell.innerHTML = `<div class="vs-room"><header class="vs-top"><div class="vs-mark"><span>◈ VAULT DECK · DECLASSIFIED ARCHIVE</span><b>THE VAULT</b></div><span class="vs-count"></span><button class="vs-x" type="button" data-x aria-label="Close the Vault">${PSI('close','vault')}</button></header>
+    shell.innerHTML = `<div class="vs-room"><header class="vs-top"><div class="vs-mark"><span>◈ VAULT DECK<i> · DECLASSIFIED ARCHIVE</i></span><b>THE VAULT</b></div><span class="vs-count"></span><button class="vs-x" type="button" data-x aria-label="Close the Vault">${PSI('close','vault')}</button></header>
       <div class="vs-scroll"><div class="vs-wrap">
         <section class="vs-hero"><h1>The government’s <em>UFO files.</em></h1><p>${esc(D.intro)}</p>
           <div class="vs-stats">${(() => { const pages = DOCS.reduce((n, d) => n + (d.pages ? d.pages.length : 0), 0), ys = DOCS.map(d => d.year); return [[DOCS.length, 'FILES'], [D.drawers.length, 'DRAWERS'], [pages, 'PAGES SCANNED'], [Math.min(...ys) + '–' + Math.max(...ys), 'SPAN']].map(([v, k]) => `<span><b>${v}</b>${k}</span>`).join(''); })()}</div>
@@ -63,7 +63,7 @@
   }
   function card(d, solved) {
     const st = solved[d.id];
-    const th = d.pages && d.pages[0] ? `<span class="vs-thumb" aria-hidden="true" style="background-image:url(${d.pages[0].lq})"></span>` : '';
+    const th = d.pages && d.pages[0] ? `<span class="vs-thumb" aria-hidden="true" style="background-image:url(${d.pages[0].lq});aspect-ratio:${d.pages[0].w}/${d.pages[0].h}"><img src="${d.pages[0].f}-160.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>` : '';
     return `<button type="button" class="vs-file${th ? ' has-th' : ''}" data-doc="${d.id}" data-year="${d.year}">${th}<span class="ag">${esc(d.agency)}</span><b>${esc(d.t)}</b><p>${esc(d.short)}</p><span class="row"><span class="vs-st ${d.status}">${STATUS[d.status]}</span>${d.cls ? `<span class="vs-cls">${esc(d.cls)}</span>` : ''}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''}` : 'SUMMARY · LINK'}</span></span>${st ? `<span class="vs-stamp">DECRYPTED BY<br>${esc(agentId())}</span>` : ''}</button>`;
   }
   function renderList() {
