@@ -2,7 +2,22 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-**Current mission: "ART DIRECTOR"** (started 2026-12-02 ~02:45Z). Mode: fully autonomous — branch, PR, merge, verify the Pages deploy, never ask. Read PROJECT-SIGNAL-ART-BIBLE.md first; every piece of art must obey it.
+**Two missions are open. Work on "THE LONG WATCH: THE SAGA" first (newest owner request), then finish "ART DIRECTOR" (list further down).**
+Mode for both: fully autonomous — branch, PR, merge, verify the Pages deploy, never ask. The owner prefers work to continue in the chat rather than through scheduled wake-ups.
+
+### Mission "THE LONG WATCH: THE SAGA" (started 2026-12-02 ~05:15Z)
+Brief: rewrite the Long Watch as a five-act saga; hook first; drama only from real, sourced details; honest badges and the skeptics' view stay on every event; 25-35 new pre-1940 events; two critic passes (documentary writer, skeptical historian).
+Shipped (PR "Saga 1"): long-watch-saga.js = the structure and the narrator. Cold open (2021 report: 144 objects, one identified, "143 unexplained", then the counter runs backward), five acts with title cards, turning points and cliffhangers, a bridge line before every one of the 67 entries, four pause beats, epilogue with "Keep watching" links, running tally (accounts / continents / centuries, real counts), resume-where-you-left-off. THE DESCENT: Act I opens at 100 BCE and falls backward to the oldest material, so the forgery, the Nebra disc and the rock carvings are met last; then the reader turns around at 744 CE. Audit fixes: the year always settles on a whole year, era label wraps instead of truncating, the mini-globe docks in the header on phones, the 1940-1970 era is named "The Atomic Age", the mirror-moment note no longer floats alone.
+Do next, one PR each:
+1. Rewrite every entry in the new shape (long-watch-data.js + sheet rendering in long-watch.js openSheet): HEADLINE, THE STORY (a scene, 3-6 sentences), THE DETAIL with an "ON THE RECORD" stamp (verified details only), WHY IT'S HARD TO DISMISS (strong cases only), THE OTHER SIDE in a collapsible panel. Vary the shape. Never invent quotes, numbers or dialogue.
+2. Add a primary or scholarly source to every entry that cites only Wikipedia (about 30).
+3. Research and add 25-35 pre-1940 events (candidates in the mission brief: Livy and Obsequens prodigies, Plutarch on Lucullus 73 BCE, Gregory of Tours, Chinese/Korean/Japanese court records, medieval chronicles, the 1878 Texas "large saucer" account, USS Supply 1904 in Monthly Weather Review, the 1909 New Zealand airship wave). Verify each against its source; every entry needs a hero visual (tools/lw-art) labelled as a rendering, a badge, and a skeptics' view. Add bridges for them in long-watch-saga.js and "More from this era" side paths.
+4. Act title cards: era-specific motion; label the header with the act as soon as its card is on screen.
+5. Historian pass on the existing data: Fort Beaufort is listed under 1971 (the incident is usually dated June 1972) — check and fix.
+6. Record the opening two minutes at iPhone size; measure memory and frame time over the full scroll; write the final report (needs from the owner at the TOP; act structure; cold open; 5 before/after rewrites; new events with sources; narrator style guide (it is at the top of long-watch-saga.js); critic notes; how to revert).
+
+### Mission "ART DIRECTOR" (started 2026-12-02 ~02:45Z) — remaining
+Read PROJECT-SIGNAL-ART-BIBLE.md first; every piece of art must obey it.
 Shipped: Phase 1 (Art Bible + audit), Phase 2 (icon family v2), Phase 3a (Commander Bean crest, rank insignia, BRIEFED seal), Phase 3b (Codex cards with rarity frames), Phase 4a (share cards for 7 decks + 10 planets, share pages under /s/).
 Do next, in this order, one PR per item, critic pass (10+ fixes) after each:
 1. (done) Phase 3b — Codex cards. Remaining polish: give the capture card (.an-card in anomalies-fx.js) the same rarity frame.
@@ -224,3 +239,8 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
   Critic pass, Vault (done): 1 sepia filter removed from real scans · 2 blurred placeholders replaced by real pages · 3 grain toned down after first pass read as burlap · 4 stamp ink raised so it stays legible · 5 chips 11px with 40px height · 6 pressed chip steel, not green · 7 file count kept on one line · 8 eyebrow shortened on phones · 9 thumbnails keep their true aspect ratio · 10 body text darkened on the manila for contrast.
   Still to do in Phase 5: Vault viewer chrome, Long Watch dioramas (now part of mission "THE SAGA"), Intel scenes.
   Revert: `git revert -m 1 <merge commit of PR "Art Director 5">`.
+
+## THE SAGA — log
+- 2026-12-02 PR "Saga 1": structure and narrator (see NEXT STEP). Files: long-watch-saga.js (new, loaded between the data and the engine), long-watch.js (cold open, act cards, bridges, beats, tally, resume, settle), long-watch.css, long-watch-boot.js, sw.js.
+  Every bridge either counts years between two entries, names a place, or repeats a fact already sourced in the entry it introduces. Checked intervals: 100→218 BCE (118 y), 218→593 BCE (375), 1480→1600 BCE (120), 744→776 (32), 1060→1235 (175), 1561→1566 (5), 1609→1639 (30), 1665→1803 (138), 1883→1896 (13), Pearl Harbor→Battle of Los Angeles (11 weeks), Arnold→Roswell (2 weeks), Canary Islands→Tehran (3 months), Emilcin→Valentich (5 months), Dechmont Law→Manises (2 days), Brazil→JAL 1628 (6 months), Yukon→House hearing (5 months).
+  Revert: `git revert -m 1 <merge commit of PR "Saga 1">`.
