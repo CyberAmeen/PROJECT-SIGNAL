@@ -8,7 +8,7 @@
 .ps-portal--vault:hover .vault-glyph-bolts,.ps-portal--vault.is-loading .vault-glyph-bolts{transform:scale(1.12)}
 .ps-portal--vault.is-loading .vault-glyph-dial{animation-duration:1.2s}
 .ps-portal--vault .ps-portal-text b{color:#f6f8fa;text-shadow:0 1px 0 rgba(0,0,0,.35)}
-.ps-portal--vault .ps-portal-text b:last-child{letter-spacing:.2em}
+.ps-portal--vault .ps-portal-text b:last-child{letter-spacing:.16em}
 /* signature: a crimson CLASSIFIED stripe glint that sweeps the steel */
 .ps-portal--vault .vault-sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
 .ps-portal--vault .vault-sheen:before{content:'';position:absolute;top:-40%;bottom:-40%;width:34%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28) 45%,rgba(255,80,105,.35) 55%,transparent);transform:translate3d(0,0,0) skewX(-18deg);animation:vaultGlint 6.5s cubic-bezier(.5,0,.3,1) 1.5s infinite}

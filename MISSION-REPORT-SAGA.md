@@ -5,7 +5,7 @@ _2 December 2026. Live at https://cyberameen.github.io/PROJECT-SIGNAL/#long-watc
 ## 1. Needs from the owner (read this first)
 
 1. **Intel on the live site.** The motion-restraint changes to Intel story scenes could not be tested on the build machine (the feed needs the network). Open Intel on your phone and check that stories still look right.
-2. **26 older records still cite only Wikipedia or History.com.** Primary sources were added to 8 (Bonilla, Nimitz, JAL 1628, Exeter, Aurora, the airship wave, Shag Harbour, Valentich). The rest need a source that could be opened and confirmed; several official sites refuse automated readers.
+2. **4 records still cite only Wikipedia or History.com:** Winthrop 1639, the lead masks, Tully, and the Canary Islands. 22 others gained a source on 2 December. Those 22 links were taken from the reference lists of the Wikipedia articles and were not opened individually.
 3. **Real period images for the 25 new records.** Wikimedia Commons is blocked from the build machine, so all 25 use original labelled renderings. Allowing commons.wikimedia.org and upload.wikimedia.org in the network settings would let real manuscripts and newspaper pages be added.
 4. **Links not confirmed by opening the page:** Columbus journal (Fordham), NASA Tunguska page, the 1904 NICAP page, Welsh Newspapers page, and the Wikipedia pages for Third Mithridatic War, Lindisfarne, Magonia, Voyages of Columbus, O Século, UFO sightings in Sweden. They were found by search or written from memory.
 5. **Two candidate records were dropped** because no source could be verified: Matthew Paris 1254 and Halley 1716.

@@ -20,12 +20,12 @@ html.ps-standalone #ps-launch{display:block;position:fixed;inset:0;z-index:2000;
 #ps-launch .l-frame b:nth-child(3){left:0;bottom:calc(var(--u)*6);border-left-width:1px;border-bottom-width:1px;border-bottom-left-radius:6px}
 #ps-launch .l-frame b:nth-child(4){right:0;bottom:calc(var(--u)*6);border-right-width:1px;border-bottom-width:1px;border-bottom-right-radius:6px}
 #ps-launch .l-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#ps-launch .l-kick{font-size:calc(var(--u)*2.5);letter-spacing:.3em;color:#8fe9c4;font-weight:600;margin-bottom:calc(var(--u)*3);white-space:nowrap}
+#ps-launch .l-kick{font-size:calc(var(--u)*2.5);letter-spacing:.16em;color:#8fe9c4;font-weight:600;margin-bottom:calc(var(--u)*3);white-space:nowrap}
 #ps-launch .l-title{margin:0;font-weight:800;font-size:calc(var(--u)*10.6);white-space:nowrap;letter-spacing:-.035em;line-height:1;background:linear-gradient(115deg,#f3fff9 0%,#9effd6 46%,#d9ccff 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #ps-launch .l-title span{background:linear-gradient(110deg,#7DFFC8,#3de0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #ps-launch .l-emb{width:calc(var(--u)*92);height:calc(var(--u)*92);margin-top:calc(var(--u)*6);transition:transform .9s cubic-bezier(.6,0,.2,1),filter .9s}
 #ps-launch .l-emb img{width:100%;height:100%;display:block}
-#ps-launch .l-foot{position:absolute;left:0;right:0;bottom:calc(var(--u)*14);text-align:center;font-size:calc(var(--u)*2.6);letter-spacing:.42em;color:#6fcfa8;font-weight:600}
+#ps-launch .l-foot{position:absolute;left:0;right:0;bottom:calc(var(--u)*14);text-align:center;font-size:calc(var(--u)*2.6);letter-spacing:.16em;color:#6fcfa8;font-weight:600}
 #ps-launch .l-foot i{display:block;width:calc(var(--u)*26);height:1px;margin:0 auto calc(var(--u)*3);background:linear-gradient(90deg,transparent,#7DFFC8,transparent);animation:psScan 1.2s ease-in-out infinite alternate}
 @keyframes psScan{from{transform:scaleX(.3);opacity:.5}to{transform:scaleX(1);opacity:1}}
 #ps-launch.out{opacity:0}
@@ -79,7 +79,7 @@ html.ps-standalone #ps-launch{display:block;position:fixed;inset:0;z-index:2000;
 .ps-sheet .s-emb i{position:absolute;left:29%;top:31%;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid var(--ps-e);opacity:0;animation:psPing 2.4s ease-out infinite}
 .ps-sheet .s-emb i:nth-child(3){animation-delay:.8s}.ps-sheet .s-emb i:nth-child(4){animation-delay:1.6s}
 @keyframes psPing{0%{transform:scale(1);opacity:.9}100%{transform:scale(7);opacity:0}}
-.ps-sheet .s-kick{text-align:center;font:700 11px 'Oxanium',sans-serif;letter-spacing:.28em;color:var(--ps-e)}
+.ps-sheet .s-kick{text-align:center;font:700 11px 'Oxanium',sans-serif;letter-spacing:.16em;color:var(--ps-e)}
 .ps-sheet h2{margin:6px 0 6px;text-align:center;font-size:23px;line-height:1.15;font-weight:700;letter-spacing:-.02em;background:linear-gradient(115deg,#f3fff9,#9effd6 55%,#d9ccff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ps-sheet .s-lead{margin:0 auto 16px;max-width:340px;text-align:center;color:#b5dccb;font-size:14px;line-height:1.45}
 .ps-row{display:flex;align-items:center;gap:13px;padding:13px 14px;margin-bottom:9px;border-radius:16px;background:rgba(61,255,178,.055);border:1px solid rgba(93,255,190,.14);cursor:pointer}
@@ -100,7 +100,7 @@ html.ps-standalone #ps-launch{display:block;position:fixed;inset:0;z-index:2000;
 .ps-btn.danger{margin-top:8px;color:#ff9c9c;border:1px solid rgba(255,140,140,.25)}
 .ps-btn.line{margin-top:8px;color:var(--ps-e2);border:1px solid var(--ps-line)}
 .ps-btn[disabled]{opacity:.55;pointer-events:none}
-.ps-status{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font:700 11px 'Oxanium',sans-serif;letter-spacing:.18em;color:var(--ps-e2)}
+.ps-status{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font:700 11px 'Oxanium',sans-serif;letter-spacing:.16em;color:var(--ps-e2)}
 .ps-status i{width:8px;height:8px;border-radius:50%;background:var(--ps-e);box-shadow:0 0 10px var(--ps-e)}
 .ps-status.off{color:#9fb5ad}.ps-status.off i{background:#5d7068;box-shadow:none}
 .ps-status.warn{color:#ffcf96}.ps-status.warn i{background:#ffb35c;box-shadow:0 0 10px #ffb35c}

@@ -141,7 +141,7 @@
 .cosmic-bridge .bridge-content h2{width:fit-content;max-width:none}
 
 /* DECKS: the deck name above each Mission Control tile's action */
-.bridge-console .ps-portal .ps-portal-text .ps-deck-tag{display:block;font:700 max(8px,.58em)/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.24em;opacity:.62;margin-bottom:3px;white-space:nowrap}
+.bridge-console .ps-portal .ps-portal-text .ps-deck-tag{display:block;font:700 max(8px,.58em)/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;opacity:.62;margin-bottom:3px;white-space:nowrap}
 
 /* FIRST CONTACT featured tile (moved from first-contact-boot.js so it is sized at first paint — CLEAN SIGNAL) */
 .bridge-console .ps-portal.ps-portal--fc{grid-column:1/-1;--pp-h:104px;--pp-grad:linear-gradient(112deg,#071338 0%,#0c2a7a 30%,#1d5be0 58%,#59b7ff 82%,#d9f1ff 100%);--pp-ink:#f2f8ff;--pp-edge:#bfe3ff;--pp-glow:90,170,255;--pp-glow2:200,235,255;--pp-chip:rgba(255,255,255,.16);--pp-delay:5.4s;position:relative;overflow:hidden}
@@ -158,7 +158,7 @@
 .bridge-console .ps-portal--fc .fc-launch-right{width:auto!important;min-width:38px;height:auto!important;padding:4px;border-radius:10px!important;display:grid!important;place-items:center;color:#fff;position:relative;z-index:1}
 .fc-launch-right>svg{width:22px;height:22px}
 .fc-ring{width:40px!important;height:40px!important}
-.fc-briefed{display:grid;place-items:center;gap:2px;font:800 11px/1 Oxanium,ui-sans-serif;letter-spacing:.18em}.fc-briefed .psi{width:22px;height:22px}
+.fc-briefed{display:grid;place-items:center;gap:2px;font:800 11px/1 Oxanium,ui-sans-serif;letter-spacing:.16em}.fc-briefed .psi{width:22px;height:22px}
 .ps-portal--fc.is-new{animation:fc-glow 2.8s ease-in-out infinite}
 @keyframes fc-glow{0%,100%{box-shadow:0 0 0 1px rgba(160,215,255,.35),0 10px 30px rgba(40,110,255,.25)}50%{box-shadow:0 0 0 1px rgba(200,235,255,.7),0 0 38px rgba(90,170,255,.55),0 10px 30px rgba(40,110,255,.35)}}
 .ps-portal--fc.is-loading{filter:saturate(.7) brightness(.9)}

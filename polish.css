@@ -62,3 +62,11 @@
 .bridge-hud-top span{letter-spacing:.06em!important}
 /* ART BIBLE §11.17 — no scan lines over dossier text */
 .ax-dossier::before{display:none!important}
+
+/* ART BIBLE §11.16 — body text is lit for legibility, not glow */
+.bridge-content p{text-shadow:0 1px 2px rgba(0,0,0,.55)!important}
+/* ART BIBLE §11.6 — remaining tap targets reach 44 px */
+.pn-random,.hs-tilt,.fc-cta{min-height:44px!important}
+/* the rank pill and sound toggle keep their size in the tight phone header; the hit area grows instead */
+.ag-pill,.sb-toggle{position:relative}
+.ag-pill::after,.sb-toggle::after{content:'';position:absolute;inset:-6px}

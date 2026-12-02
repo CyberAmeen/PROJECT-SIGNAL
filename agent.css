@@ -33,8 +33,8 @@
 .hk-interrupt{position:fixed;inset:0;z-index:900;display:grid;place-content:center;gap:8px;text-align:center;pointer-events:auto;background:rgba(10,4,20,.0);animation:hkInt 1.5s steps(1) forwards}
 .hk-interrupt i{position:absolute;left:0;right:0;height:14%;background:linear-gradient(90deg,transparent,rgba(196,150,255,.35),rgba(120,255,220,.25),transparent);mix-blend-mode:screen;animation:hkBar .5s steps(4) 3}
 .hk-interrupt i:nth-child(1){top:18%}.hk-interrupt i:nth-child(2){top:46%;animation-delay:.12s}.hk-interrupt i:nth-child(3){top:74%;animation-delay:.24s}
-.hk-interrupt b{font:700 clamp(18px,4vw,30px)/1 'Oxanium',sans-serif;letter-spacing:.24em;color:#f1e6ff;text-shadow:3px 0 rgba(255,60,140,.6),-3px 0 rgba(80,255,220,.6)}
-.hk-interrupt small{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.2em;color:#d9c2ff}
+.hk-interrupt b{font:700 clamp(18px,4vw,30px)/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#f1e6ff;text-shadow:3px 0 rgba(255,60,140,.6),-3px 0 rgba(80,255,220,.6)}
+.hk-interrupt small{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#d9c2ff}
 @keyframes hkInt{0%{background:rgba(10,4,20,.55);opacity:1}10%{background:rgba(10,4,20,.2)}20%{background:rgba(10,4,20,.6)}70%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes hkBar{0%{transform:translate3d(-30%,0,0)}50%{transform:translate3d(25%,0,0) scaleY(.4)}100%{transform:translate3d(-5%,0,0)}}
 @media (prefers-reduced-motion:reduce){.hk-interrupt,.hk-interrupt i{animation:none}.hk-interrupt{background:rgba(10,4,20,.5);transition:opacity .4s}.hk-tx.new .pulse{animation:none}}
