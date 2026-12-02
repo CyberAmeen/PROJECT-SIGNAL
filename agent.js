@@ -89,7 +89,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261128o3', loaded = {};
+  const V = '20261201e1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -120,7 +120,7 @@
   function pill() {
     const head = document.querySelector('.sb-head') || document.querySelector('header .status')?.parentNode; if (!head || head.querySelector('.ag-pill')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'ag-pill'; b.setAttribute('aria-label', 'Open your Agent File');
-    const paint = () => { b.innerHTML = `<i aria-hidden="true"></i><span>${rankOf(A) === 'cadet' ? 'CADET' : 'AGENT'}</span>`; b.classList.toggle('is-cadet', rankOf(A) === 'cadet'); };
+    const paint = () => { b.innerHTML = `${window.PSInsignia ? `<span class="ag-ins" aria-hidden="true">${PSInsignia.rank(rankOf(A) === 'cadet' ? 'cadet' : 'agent')}</span>` : '<i aria-hidden="true"></i>'}<span>${rankOf(A) === 'cadet' ? 'CADET' : 'AGENT'}</span>`; b.classList.toggle('is-cadet', rankOf(A) === 'cadet'); };
     paint(); subs.add(paint);
     b.addEventListener('click', async () => { b.classList.add('is-loading'); try { (await PSHooked.file()).open(); } finally { b.classList.remove('is-loading'); } });
     head.insertBefore(b, head.firstChild);

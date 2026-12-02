@@ -7,7 +7,9 @@
      atlas   Atlas Deck: fine line inside cartographic reticle ticks
      watch   Watch Deck: woodcut: heavy square-cut strokes with an ochre misregistered print
      vault   Vault Deck: glyph struck inside a rubber-stamp frame with notched corners
-     agent / decrypt / signal / fc: emerald line with a field bracket
+     fc      First Contact: line with gold academy chevrons
+     oe      Other Earths: line with an orbital arc and a moon
+     agent / decrypt / signal: emerald line with a field bracket
    Usage: PSI('ext', 'intel') returns an <svg> string; PSI.el(...) returns a node.
    Decorative by default (aria-hidden); the button or link around it carries the label. */
 (() => {
@@ -57,7 +59,29 @@
     chev: '<path d="M6.5 14.5L12 9l5.5 5.5"/>',
     seal: '<circle cx="12" cy="12" r="8"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/>',
     archive: '<rect x="4.5" y="5" width="15" height="4.5" rx=".8"/><path d="M5.8 9.5v9.5h12.4V9.5M10 13h4"/>',
-    door: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 4v4.8M12 15.2V20M4 12h4.8M15.2 12H20"/>'
+    door: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 4v4.8M12 15.2V20M4 12h4.8M15.2 12H20"/>',
+    /* ---- ART DIRECTOR (2026-12-01): one meaning, one glyph. Saved = bookmark (star stays rank/rating). */
+    bookmark: '<path class="f" d="M7 4.5h10v15.2l-5-3.9-5 3.9z"/>',
+    'bookmark-o': '<path d="M7 4.5h10v15.2l-5-3.9-5 3.9z"/>',
+    diamond: '<path d="M12 3.8l8.2 8.2-8.2 8.2L3.8 12z"/><path class="f" d="M12 9.4l2.6 2.6-2.6 2.6L9.4 12z"/>',
+    info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5.2"/><circle class="f" cx="12" cy="7.9" r="1.1"/>',
+    filter: '<path d="M4.5 6h15l-5.8 6.8v5.4l-3.4-1.9v-3.5z"/>',
+    doc: '<path d="M7 3.8h7l3.5 3.5v12.9H7z"/><path d="M14 3.8v3.5h3.5M9.6 12h5M9.6 15.4h5"/>',
+    eye: '<path d="M3.2 12c2.2-3.8 5.2-5.7 8.8-5.7s6.6 1.9 8.8 5.7c-2.2 3.8-5.2 5.7-8.8 5.7S5.4 15.8 3.2 12z"/><circle class="f" cx="12" cy="12" r="2.4"/>',
+    radar: '<circle cx="12" cy="12" r="8"/><path d="M12 12l5.6-5.6"/><path d="M12 7.2a4.8 4.8 0 1 0 4.8 4.8"/><circle class="f" cx="15.9" cy="14.8" r="1.1"/>',
+    orbit: '<circle class="f" cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="8.6" ry="3.6" transform="rotate(-24 12 12)"/><circle class="f" cx="19" cy="7.6" r="1.2"/>',
+    shield: '<path d="M12 3.6l6.8 2.4v5.6c0 4-2.7 7.1-6.8 8.8-4.1-1.7-6.8-4.8-6.8-8.8V6z"/>',
+    medal: '<circle cx="12" cy="14.2" r="5.3"/><path d="M8.6 9.8L6.2 3.8h4l1.8 3.7 1.8-3.7h4l-2.4 6"/><path class="f" d="M12 11.8l.8 1.7 1.8.2-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.2z"/>',
+    layers: '<path d="M12 4.2l8 4.3-8 4.3-8-4.3z"/><path d="M4 12.5l8 4.3 8-4.3M4 16.2l8 4.3 8-4.3"/>',
+    compass: '<circle cx="12" cy="12" r="8"/><path class="f" d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z"/>',
+    calendar: '<rect x="4.5" y="6" width="15" height="13.5" rx="1.6"/><path d="M4.5 10.2h15M8.5 4v3.6M15.5 4v3.6"/>',
+    bolt: '<path class="f" d="M13.4 3.5L6.5 13.2h4.3l-.9 7.3 6.9-9.7h-4.3z"/>',
+    /* Atlas case categories (replace the Unicode shapes ◇ ◎ △ ◉ ▤ ◌) */
+    beam: '<ellipse cx="12" cy="7" rx="7" ry="2.6"/><path d="M8.6 9.3L6 19.5h12L15.4 9.3"/><circle class="f" cx="12" cy="15.6" r="1.3"/>',
+    being: '<path d="M12 4c3.5 0 5.8 2.5 5.8 5.8 0 3.6-3 6.7-5.8 9.7-2.8-3-5.8-6.1-5.8-9.7C6.2 6.5 8.5 4 12 4z"/><path class="f" d="M8.3 10.3c1.5-.3 2.5.4 2.7 1.9-1.5.3-2.5-.4-2.7-1.9zM15.7 10.3c-1.5-.3-2.5.4-2.7 1.9 1.5.3 2.5-.4 2.7-1.9z"/>',
+    scale: '<path d="M12 4.5v14.8M7.5 19.5h9M5 7.8h14"/><path d="M5 7.8l-2.3 5.4a2.5 2.5 0 0 0 4.6 0zM19 7.8l-2.3 5.4a2.5 2.5 0 0 0 4.6 0z"/>',
+    gov: '<path d="M4 9.5L12 4.5l8 5M5.5 19.5h13M7 9.8v7.4M12 9.8v7.4M17 9.8v7.4"/>',
+    quote: '<path d="M5 6h14v9.5h-7.5L8 19v-3.5H5z"/><path d="M8.5 9.6h7M8.5 12.2h4.5"/>'
   };
   // deck decorators: drawn behind/around the core, in the same 24-unit space
   const D = {
@@ -69,7 +93,8 @@
     agent: '<path class="dk" d="M2.4 6V2.4H6M18 21.6h3.6V18"/>',
     decrypt: '<path class="dk" d="M2.4 6V2.4H6M18 21.6h3.6V18"/>',
     signal: '<path class="dk" d="M2.4 6V2.4H6M18 21.6h3.6V18"/>',
-    fc: '<path class="dk" d="M2.4 6V2.4H6M18 21.6h3.6V18"/>'
+    fc: '<path class="dk" d="M16.6 1.8l2.7 2.2L22 1.8M16.6 4.6l2.7 2.2L22 4.6"/>', // academy chevrons
+    oe: '<path class="dk" d="M2.2 9.4A10.6 10.6 0 0 1 11.6 1.4"/><circle class="f dk" cx="3.3" cy="6.2" r="1.15"/>' // an orbit and its moon
   };
   function PSI(name, deck = 'hub', cls = '') {
     const core = C[name]; if (!core) return '';
@@ -85,7 +110,10 @@
   window.PSI = PSI;
 
   const css = `
-.psi{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.psi{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;shape-rendering:geometricPrecision}
+.psi--fc .dk{stroke-width:1.3;opacity:.8;color:#ffd98a}
+.psi--oe .dk{stroke-width:1.2;opacity:.75;color:#5fe3d4}
+.psi-hit{position:relative}.psi-hit::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 .psi .f{fill:currentColor;stroke:none}
 .psi .dk{stroke-width:1.2;opacity:.55}
 .psi--intel .dk{opacity:.7}

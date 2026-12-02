@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""PROJECT SIGNAL share cards (ART DIRECTOR). Renders tools/art/share.html at 1200x630 with headless Chrome and
+writes share/<name>.jpg plus the static share pages s/<name>/index.html (Open Graph tags + a redirect into the app).
+Run from the repo root:  python3 tools/art/share.py     Needs: playwright (Python), Google Chrome, Pillow."""
+import os, json, html, urllib.parse, io, sys
+from playwright.sync_api import sync_playwright
+from PIL import Image
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SITE = 'https://cyberameen.github.io/PROJECT-SIGNAL/'
+DECKS = {  # name: (query, hash, title, description)
+ 'hub': ('deck=hub', '', 'Project Signal — the unknown awaits', 'UFO and UAP intelligence, an atlas of encounters, ten thousand years of sightings and the real declassified files.'),
+ 'first-contact': ('deck=fc', '#first-contact', 'First Contact — cadet training · Project Signal', 'New to all this? Eight short missions, and every claim comes with its receipt.'),
+ 'intel': ('deck=intel', '#intel', 'Intel Deck · Project Signal', 'Today’s UAP coverage, grouped by story and labelled by who published it.'),
+ 'atlas': ('deck=atlas', '#atlas', 'Encounter Atlas · Project Signal', 'Sourced cases on the map: the United States hub by hub, and the whole globe.'),
+ 'long-watch': ('deck=watch', '#long-watch', 'The Long Watch · Project Signal', 'What people said they saw in the sky, from carved rock to declassified files.'),
+ 'vault': ('deck=vault', '#vault', 'The Vault · Project Signal', 'Real government records, page by page, with the key passages marked.'),
+ 'other-earths': ('deck=oe', '#other-earths', 'Other Earths · Project Signal', 'Ten real rocky worlds in habitable zones, drawn from NASA’s exoplanet archive.'),
+}
+def items():
+    """Per-item cards. Planets now; cases, Vault files and Long Watch entries use the same template (see PROGRESS.md)."""
+    out = {}
+    src = open(os.path.join(ROOT, 'other-earths-data.js'), encoding='utf-8').read()
+    data = json.loads(src[src.index('window.OEData=') + len('window.OEData='):].rstrip().rstrip(';'))
+    for i, w in enumerate(data['worlds']):
+        q = urllib.parse.urlencode({'deck': 'oe', 'label': f'Other Earths · {i + 1:02d} / {len(data["worlds"])}', 'title': w['name'], 'line': w['hook'],
+                                    'badge': f'{w["ly"]:.1f} light-years · found {w["disc"]["year"]}', 'tag': 'ARTISTIC VISUALIZATION', 'seed': 100 + i})
+        out['other-earths/' + w['id']] = (q, '#other-earths/' + w['id'], f'{w["name"]} · Other Earths · Project Signal', w['hook'])
+    return out
+PAGE = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{u}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Project Signal"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
+<meta property="og:url" content="{u}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{img}">
+<meta http-equiv="refresh" content="0;url={go}"><script>location.replace({gojs})</script>
+<style>body{{margin:0;background:#02060f;color:#eef5ff;font:16px system-ui;display:grid;place-items:center;min-height:100vh}}a{{color:#78e8ff}}</style></head>
+<body><p>Opening <a href="{go}">Project Signal</a>…</p></body></html>
+'''
+def main():
+    cards = dict(DECKS); cards.update(items())
+    only = set(sys.argv[1:])
+    os.makedirs(os.path.join(ROOT, 'share'), exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
+        pg = b.new_page(viewport={'width': 1200, 'height': 630})
+        for name, (q, hsh, title, desc) in cards.items():
+            if only and name not in only: continue
+            pg.goto('file://' + os.path.join(ROOT, 'tools', 'art', 'share.html') + '?' + q); pg.wait_for_timeout(350)
+            img = os.path.join(ROOT, 'share', name.replace('/', '--') + '.jpg')
+            Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save(img, quality=86, optimize=True, progressive=True)
+            if name != 'hub':
+                d = os.path.join(ROOT, 's', name); os.makedirs(d, exist_ok=True)
+                up = '../' * (name.count('/') + 2)
+                e = html.escape
+                open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(PAGE.format(t=e(title), d=e(desc), u=SITE + 's/' + name + '/', img=SITE + 'share/' + name.replace('/', '--') + '.jpg', go=e(up + hsh), gojs=json.dumps(up + hsh)))
+            print(name, os.path.getsize(img) // 1024, 'KB')
+        b.close()
+if __name__ == '__main__': main()

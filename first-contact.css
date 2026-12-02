@@ -329,3 +329,8 @@ html.fc-open,html.fc-open body{overflow:hidden}
 .fc-mis-img::after{background:linear-gradient(100deg,rgba(4,10,28,.95) 22%,rgba(4,10,28,.72) 62%,var(--fc-acc2,rgba(60,150,255,.28)))}
 @media (max-width:600px){.fc-hero{aspect-ratio:2/1;margin-bottom:12px}.fc-chapter .fc-ch-h h2{margin-bottom:10px}}
 @media (min-width:700px){.fc-hero{aspect-ratio:21/9}}
+
+/* ART DIRECTOR: Commander Bean crest and rank insignia */
+.fc-bean-av.is-crest{width:46px;height:46px;background:none;box-shadow:0 0 22px rgba(120,200,255,.35);font-size:0}
+.fc-cer-badge.is-ins{width:118px;height:118px;border-radius:0;background:none;box-shadow:none;font-size:0;filter:drop-shadow(0 0 26px rgba(125,255,200,.55))}
+.fc-briefed-seal{width:74px;height:74px;margin:10px auto 6px}

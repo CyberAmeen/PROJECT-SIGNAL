@@ -30,3 +30,13 @@
 .atlas-subs-toggle small{display:block;margin-top:4px;font:500 11px/1.35 ui-sans-serif,system-ui;letter-spacing:0;color:#a4d7c4}
 .atlas-subs-toggle[aria-pressed="true"]{border-style:solid}
 .atlas-subs-toggle:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
+
+/* ART DIRECTOR: rank insignia in the header pill and the Agent File */
+.ag-pill .ag-ins{width:19px;height:19px;flex:none;margin:-3px 0}
+.af-emb.is-ins{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.af-emb.is-ins .psx{filter:drop-shadow(0 0 14px rgba(125,255,200,.35))}
+
+@media (max-width:600px){.sb-head .ag-pill{padding:0 9px!important;gap:5px;letter-spacing:1.2px!important}.brand{font-size:clamp(18px,5.1vw,27px)!important}}
+
+@media (max-width:600px){.brand{font-size:clamp(17px,4.7vw,27px)!important}header{gap:8px}}
+@media (max-width:600px){.brand{font-size:clamp(16px,4.4vw,27px)!important}.sb-head .status{display:none!important}.sb-head .ag-pill{padding:0 8px!important}}
