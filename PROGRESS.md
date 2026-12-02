@@ -176,3 +176,8 @@ From the 30 Nov audit. Visual and navigation fixes only; no content changed.
 - First Contact: Rubio's role dated and his quote corrected to the CBS4 wording; Hill "Missing time" tagged claimed and the verdict line softened; sources added for "NASA weighs in" and "The files open"; Gallup and Pew cited directly with dates (see FIRST-CONTACT-SOURCES.md).
 - Long Watch: duplicate "Original artwork" credit removed; Foo fighters location fixed.
 - Still open (owner decisions): Atlas ranking source (BetUS via VICE), the 68 raw NUFORC submissions, Intel outlet filter. Also open: primary sources for the ~30 Wikipedia-only Long Watch entries, 1200x630 share card, lazy-loading Atlas/Intel scripts.
+
+## AUDIT PASS 4 — Atlas honesty + Intel labels (2026-12-01, branch audit-pass-4)
+- Atlas: the top-10 ranking now names its source plainly (a BetUS count of NUFORC reports, reported by VICE; not re-counted by us). Banner reads "MOST-REPORTED CITY #n". A NUFORC re-count is still wanted when the raw data can be pulled.
+- Atlas: the 68 raw NUFORC witness submissions are opt-in. Off by default; each hub with submissions shows a "Show N unverified witness submissions" switch (remembered on the device, key ps-atlas-subs). Count line now reads "73 SOURCED CASES".
+- Intel: badge "Official records reported" -> "About official records" (it names the subject, not the outlet). Outlets that trade in sensational headlines (IBTimes, The Sun, BroBible, …) show as "Tabloid" even when SENTINEL tags them higher. Nothing is removed from the feed.

@@ -56,10 +56,15 @@
       category: s.category || 'news', cityId: s.cityId || null,
       official: s.sourceFeed === 'official' || s.category === 'government',
       confidence: String(s.confidence || ''), tokens: tt,
-      tier: TIERS[s.credibility && s.credibility.tier] ? s.credibility.tier : 'web',
+      tier: tierFor(outlet, TIERS[s.credibility && s.credibility.tier] ? s.credibility.tier : 'web'),
       clusterId: s.clusterId ? String(s.clusterId) : null
     };
   }
+
+  /* A light client-side correction (audit pass 4): outlets that SENTINEL sometimes tags as major press but that
+     trade mainly in sensational headlines are shown as "Tabloid". Nothing is removed from the feed. */
+  const TABLOIDISH = /\b(international business times|ibtimes|daily mail|mailonline|the sun|the u\.?s\.? sun|daily star|daily express|express\.co|the mirror|daily mirror|new york post|ny post|tmz|unilad|ladbible|bro ?bible|geekspin|soap ?central|gadget ?review|wisevoter|daily galaxy|the daily beast cheat sheet)\b/i;
+  function tierFor(outlet, tier) { return TABLOIDISH.test(outlet || '') && TIERS[tier].rank > TIERS.tabloid.rank && tier !== 'official' ? 'tabloid' : tier; }
 
   /* Publisher credibility, as tagged by SENTINEL. It describes who published, never whether a claim is true. */
   const TIERS = {
@@ -94,7 +99,7 @@
   const LABELS = {
     explained: { key: 'explained', text: 'Explanation offered', tone: 'calm' },
     claim: { key: 'claim', text: 'Claim · unverified', tone: 'warn' },
-    official: { key: 'official', text: 'Official records reported', tone: 'official' },
+    official: { key: 'official', text: 'About official records', tone: 'official' } /* names the story's subject; it does not vouch for the outlet */,
     witness: { key: 'witness', text: 'Witness report', tone: 'witness' },
     news: { key: 'news', text: 'News report', tone: 'news' }
   };
