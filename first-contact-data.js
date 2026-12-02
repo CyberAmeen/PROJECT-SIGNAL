@@ -4,12 +4,12 @@
    original government documents already held in the Vault Deck (opened in-app by id). */
 (() => {
   const W = t => ({ label: 'Wikipedia — ' + t.replace(/_/g, ' '), url: 'https://en.wikipedia.org/wiki/' + t });
-  const V = (id, label) => ({ vault: id, label: 'Vault Deck — ' + label });
+  const V = (id, label, hl) => ({ vault: id, label: 'Vault Deck — ' + label, hl: hl || 0 });
   window.PSFirstContactData = {
-    v: 1,
+    v: 2,
     entrance: { line: 'Welcome aboard, Cadet.', who: 'COMMANDER BEAN' },
     chapters: [
-      { id: 'skeptic', n: 1, title: 'You’re right to be skeptical', kicker: 'MYTH OR FACT?', mins: 2,
+      { id: 'skeptic', n: 1, verb: 'TEST YOUR INSTINCTS', hero: { img: 'fc/flir1-poster.webp', real: true, cap: 'A frame from FLIR1, the Navy video the Pentagon released in 2020.', credit: 'U.S. Navy · public domain' }, learn: ['The Pentagon officially released three Navy videos in 2020 and still calls the objects unidentified.', 'No U.S. government body has confirmed aliens. In 2024 the Pentagon’s UAP office found no evidence of alien technology.', 'Most reports get ordinary explanations — but not all of them.'], title: 'You’re right to be skeptical', kicker: 'MYTH OR FACT?', mins: 2,
         intro: 'Good. Skepticism is the first tool of a good agent. Let’s test what you already believe. Swipe right for FACT, left for MYTH — or tap the buttons.',
         cards: [
           { q: 'The Pentagon has officially released videos of unidentified objects filmed by Navy pilots.', a: 'fact', why: 'On 27 April 2020 the Department of Defense formally released three Navy videos — FLIR1, GIMBAL and GOFAST — and still describes what they show as “unidentified”.', src: [V('navy-videos-2020', 'Navy videos officially released'), W('Pentagon_UFO_videos')] },
@@ -17,14 +17,14 @@
           { q: 'In 2004, Navy aviators off California chased an object they could not identify.', a: 'fact', why: 'The USS Nimitz encounter: four aircrew watched a white, oval object for about five minutes, after the cruiser USS Princeton had tracked unusual radar contacts for days. You’ll sit in that cockpit in Chapter 4.', src: [W('Pentagon_UFO_videos')] },
           { q: 'When the Air Force closed Project Blue Book in 1969, it had explained every case.', a: 'myth', why: 'Blue Book collected 12,618 reports and concluded most were misidentifications — but 701 stayed “unexplained” even after analysis.', src: [W('Project_Blue_Book'), V('bluebook-end-1969', 'The end of Blue Book')] },
           { q: 'Congress has held public hearings about UFOs.', a: 'fact', why: 'Yes — including a House Oversight hearing on 26 July 2023, where a former intelligence officer testified under oath about claims the Defense Department denies.', src: [W('David_Grusch_UFO_whistleblower_claims')] },
-          { q: 'A 2021 U.S. intelligence report explained almost all of the military sightings it reviewed.', a: 'myth', why: 'The opposite. Of 144 reports, it identified just one with high confidence — a large, deflating balloon. The rest stayed unexplained, mostly for lack of data.', src: [V('odni-2021', 'ODNI Preliminary Assessment, 2021'), W('UFO_Report_(U.S._Intelligence)')] },
+          { q: 'A 2021 U.S. intelligence report explained almost all of the military sightings it reviewed.', a: 'myth', why: 'The opposite. Of 144 reports, it identified just one with high confidence — a large, deflating balloon. The rest stayed unexplained, mostly for lack of data.', src: [V('odni-2021', 'ODNI Preliminary Assessment, 2021', 1), W('UFO_Report_(U.S._Intelligence)')] },
           { q: 'Most UFO reports turn out to have ordinary explanations.', a: 'fact', why: 'True, and worth remembering. Of 366 new reports in the 2022 intelligence update, 163 were balloon-like, 26 drone-like and 6 clutter such as birds.', src: [V('odni-2022', 'ODNI 2022 Annual Report')] },
           { q: 'The Army’s 1947 “weather balloon” explanation for Roswell was itself a cover story.', a: 'fact', why: 'A twist both sides miss: the debris came from Project Mogul, a top-secret balloon train for detecting Soviet nuclear tests. “Weather balloon” hid that — not a spacecraft.', src: [W('Roswell_incident'), V('caseclosed-1997', 'Roswell Report: Case Closed')] },
           { q: 'A future U.S. president once filed a UFO sighting report.', a: 'fact', why: 'Jimmy Carter filed a report in 1973 about a bright, colour-changing light he and about a dozen others watched in Leary, Georgia, in 1969.', src: [W('Jimmy_Carter_UFO_incident')] }
         ],
         outro: 'So: the government really has released footage, held hearings and kept records — and it has never confirmed aliens. Both of those are true at once. That tension is the whole story.' },
 
-      { id: 'origins', n: 2, title: 'How it started', kicker: '1947 → 1969', mins: 3,
+      { id: 'origins', n: 2, verb: 'READ THE FIRST FILES', hero: { img: 'lw/img/roswell-640.webp', real: true, cap: 'The Roswell Daily Record, 8 July 1947.', credit: 'Roswell Daily Record · public domain' }, learn: ['“Flying saucer” entered the language in June 1947, after Kenneth Arnold’s sighting.', 'In September 1947 the head of Air Materiel Command wrote that the phenomenon was “something real”.', 'Project Blue Book logged 12,618 reports. 701 stayed unexplained.'], title: 'How it started', kicker: '1947 → 1969', mins: 3,
         intro: 'The modern story begins in a single summer. Swipe through the cards — each one opens a real document in the Vault.',
         cards: [
           { y: '24 Jun 1947', t: 'Kenneth Arnold sees nine', atlas: 'ps-013', body: 'A private pilot reports a string of nine shiny objects passing Mount Rainier at an estimated 1,200 mph or more. It is the first post-war sighting to make national news, and his description gives the press the phrase “flying saucer”.', src: [W('Kenneth_Arnold_UFO_sighting')], go: ['watch', 'arnold'] },
@@ -37,7 +37,7 @@
         ],
         outro: 'Notice the pattern: real reports, real investigations, and a government that wanted the topic to go away. That shapes everything that follows.' },
 
-      { id: 'hill', n: 3, title: 'The Betty and Barney Hill case', kicker: 'NEW HAMPSHIRE · 1961', mins: 3,
+      { id: 'hill', n: 3, verb: 'WALK THE CASE', hero: { img: 'lw/img/r-hill-640.webp', real: false, cap: 'A light following a car through the White Mountains, September 1961.', credit: 'Original artwork for Project Signal' }, learn: ['The Hills’ 1961 account is the first widely publicised abduction claim.', 'The report and the lost hours are their own account; the abduction story came out under hypnosis.', 'Skeptics point to a mountain beacon, stress, and memories shaped under hypnosis.'], title: 'The Betty and Barney Hill case', kicker: 'NEW HAMPSHIRE · 1961', mins: 3,
         intro: 'The first widely publicised abduction claim. We’ll walk it step by step: what’s documented, what’s claimed, and what skeptics say.',
         stops: [
           { k: 'documented', t: 'A light near the Moon', body: 'Driving home on Route 3 around 10:30 p.m. on 19 September 1961, Betty sees a bright light move up from below the Moon and Jupiter.' },
@@ -52,7 +52,7 @@
         verdict: { doc: 'Documented: a couple reported a sighting and a gap in time, and told investigators about it within weeks.', open: 'Still open: what they saw, and what happened in those hours.', skeptic: 'Skeptics: a beacon, stress, and memories shaped under hypnosis.' },
         src: [W('Barney_and_Betty_Hill_incident')], recon: 'ps-034', atlas: 'ps-034' },
 
-      { id: 'tictac', n: 4, title: 'The Tic Tac', kicker: 'USS NIMITZ · 2004', mins: 3,
+      { id: 'tictac', n: 4, verb: 'TAKE THE BACK SEAT', learn: ['In 2004, four Navy aircrew watched a white, oval object for about five minutes.', 'Ship radar, an infrared video and trained eyewitnesses all describe the same event.', 'The full radar data has never been released, so the case stays open.'], title: 'The Tic Tac', kicker: 'USS NIMITZ · 2004', mins: 3,
         intro: 'This is the case that brought the U.S. government back into the conversation. Take the back seat.',
         video: { src: 'fc/flir1.mp4', poster: 'fc/flir1-poster.webp', label: 'FLIR1 — U.S. Navy infrared video, November 2004. Released by the Department of Defense, 27 April 2020. Public domain (U.S. Navy).', credit: 'Wikimedia Commons', creditUrl: 'https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm' },
         timeline: [
@@ -67,7 +67,7 @@
         skeptic: 'Skeptics note that the full radar data has never been released, that infrared video alone can’t show size or distance, and that unusual motion can come from camera tracking. Mick West argues many such videos show ordinary aircraft distorted by infrared glare.',
         src: [W('Pentagon_UFO_videos'), V('navy-videos-2020', 'Navy videos officially released')], atlas: 'ps-018' },
 
-      { id: 'receipts', n: 5, title: 'The receipts', kicker: 'OFFICIAL ACKNOWLEDGMENT', mins: 3,
+      { id: 'receipts', n: 5, verb: 'FOLLOW THE PAPER TRAIL', hero: { img: 'lw/img/odni-640.webp', real: true, cap: 'Cover of the 2021 U.S. intelligence assessment.', credit: 'ODNI · public domain', pos: '50% 12%' }, learn: ['A Pentagon UAP programme began in 2007 with about $22 million.', 'In 2021, U.S. intelligence could identify only 1 of 144 military reports.', 'In 2024 the Pentagon’s UAP office reported no evidence of alien technology.'], title: 'The receipts', kicker: 'OFFICIAL ACKNOWLEDGMENT', mins: 3,
         intro: 'Drag through the timeline. Every step is an official act — and every one opens the original record.',
         steps: [
           { y: 2007, d: '2007', t: 'A secret programme', body: 'At Senate Majority Leader Harry Reid’s initiative, the Defense Intelligence Agency starts the Advanced Aerospace Threat Identification Program — about $22 million over five years.', src: [W('Harry_Reid'), W('Advanced_Aerospace_Threat_Identification_Program')] },
@@ -84,7 +84,7 @@
         ],
         outro: 'Read that again: hearings, laws, reports and released footage — and an official finding of no alien technology. The acknowledgment is of unidentified things, not of visitors.' },
 
-      { id: 'people', n: 6, title: 'Who takes this seriously', kicker: 'NAMES ON THE RECORD', mins: 2,
+      { id: 'people', n: 6, verb: 'MEET THE WITNESSES', hero: { img: 'lw/img/r-hearing-640.webp', real: false, cap: 'The House Oversight hearing room.', credit: 'Original artwork for Project Signal' }, learn: ['Pilots, senators, scientists and two presidents have gone on the record.', 'They disagree about what the objects are.', 'They agree the reports deserve study.'], title: 'Who takes this seriously', kicker: 'NAMES ON THE RECORD', mins: 2,
         intro: 'Not cranks — and not all believers. Tap each card to see what they actually said or did.',
         people: [
           { n: 'David Fravor', r: 'U.S. Navy Commander, F/A-18 pilot', did: 'Led the 2004 Nimitz intercept and described a white, oval object about 40 ft long that mirrored his descent.', src: [W('Pentagon_UFO_videos')] },
@@ -100,7 +100,7 @@
         ],
         outro: 'Serious people disagree about what these are. They agree the reports deserve study.' },
 
-      { id: 'fight', n: 7, title: 'The fair fight', kicker: 'WEIGH THE EVIDENCE', mins: 3,
+      { id: 'fight', n: 7, verb: 'JUDGE EACH EXPLANATION', hero: { img: 'lw/img/aatip-640.webp', real: true, cap: 'A frame from the Navy’s GIMBAL video (2015).', credit: 'U.S. Navy · public domain' }, learn: ['Balloons, drones, planets and camera effects explain most sightings.', 'A small residue resists every explanation offered so far.', 'Unverified testimony is not evidence.'], title: 'The fair fight', kicker: 'WEIGH THE EVIDENCE', mins: 3,
         intro: 'Here are the strongest explanations skeptics give — and what’s left over after each. For every card, decide: does this explanation close the case?',
         rounds: [
           { s: 'Balloons and drones', sx: 'In the 2022 intelligence update, 163 of 366 new reports were balloon-like and 26 drone-like.', r: 'The 2021 report flagged 18 incidents that appeared to hover in high winds, move against the wind or accelerate without visible propulsion.', src: [V('odni-2022', 'ODNI 2022 Annual Report'), V('odni-2021', 'ODNI 2021')] },
@@ -112,7 +112,7 @@
         ],
         outro: 'Most sightings have ordinary causes. A small, stubborn residue does not — yet. That residue is what this whole site is about.' },
 
-      { id: 'verdict', n: 8, title: 'Your verdict', kicker: 'BRIEFING COMPLETE', mins: 2,
+      { id: 'verdict', n: 8, verb: 'MAKE THE CALL', hero: { img: 'lw/img/pursue-640.webp', real: true, cap: 'A NASA record from the 2026 PURSUE releases.', credit: 'Department of War / NASA · public domain', pos: '50% 10%' }, title: 'Your verdict', kicker: 'BRIEFING COMPLETE', mins: 2,
         intro: 'You’ve seen the records, the cases and the counter-arguments. What do you think is going on?',
         options: [
           { id: 'nothing', t: 'Nothing unexplained — it’s all mundane' },
