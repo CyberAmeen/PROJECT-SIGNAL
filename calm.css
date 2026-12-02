@@ -63,3 +63,16 @@
 .vs-arcbtn:after,.cx-plate::before,.ps-sheet .s-emb i,.sg-art .roll{animation:none!important}
 .an .an-art{animation-duration:3.6s!important}
 .an-glow{animation-duration:4.5s!important}
+
+/* ── PASS 2 ── */
+/* Atlas: the radar wedge and scan band are removed, not frozen; markers no longer flash as a sweep passes */
+.axl-radar,.axl-scan::after{display:none!important}
+.atlas-city.axl-swept *{animation:none!important}
+/* Long Watch records are reading surfaces: text arrives at once, the picture does not drift, hotspots do not bounce */
+.lw-sheet.rv-text .lw-sheet-body>:not(.lw-hero-wrap){animation:rvFadeIn .25s both!important;animation-delay:0s!important}
+.lw-hero.rv .lw-kb{animation:none!important}
+.lw-hero.rv .lw-hs{animation:rvFadeIn .3s both!important;animation-delay:.2s!important}
+/* Intel stories: the scene eases in; the text does not climb line by line */
+.ix-slide.ix-arrive .ix-panel>*{animation:none!important}
+.ix-slide.ix-arrive .ix-scene{animation-duration:.4s!important}
+.stream-slide.is-visible .ix-echo{animation-delay:.15s!important}

@@ -446,7 +446,9 @@
     clearTimeout(rvTimer); revealing = true; sheet.classList.remove('rv-text-done');
     const kids = [...sheet.querySelectorAll('.lw-sheet-body > *')]; kids.forEach((k, n) => k.style.setProperty('--i', Math.min(n, 10)));
     sheet.classList.remove('rv-text'); void sheet.offsetWidth; sheet.classList.add('rv-text');
-    if (reduced()) { hero.classList.add('rv-rm'); revealing = false; return; }
+    // MOTION RESTRAINT: the picture reveal plays in full for the first record of a session; after that records simply open
+    const seenRv = ss.get('ps-lw-rv'); ss.set('ps-lw-rv', '1');
+    if (reduced() || seenRv) { hero.classList.add('rv-rm'); const r0 = hero.querySelector('.lw-rv'); if (r0) r0.innerHTML = ''; revealing = false; return; }
     hero.classList.add('rv');
     rvTimer = setTimeout(() => { revealing = false; const r = hero.querySelector('.lw-rv'); if (r) r.innerHTML = ''; hero.classList.add('rv-end'); if (firstTip) showTip(0, 3200); }, 1250);
     if (audible()) try { const S = SA(); S.tone({ f: 523, to: 784, dur: .5, gain: .02, a: .02, rev: .6 }); S.noise({ at: .05, f: 2400, to: 600, ft: 'lowpass', dur: .5, gain: .015, a: .02 }); } catch {}
