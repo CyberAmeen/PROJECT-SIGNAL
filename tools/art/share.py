@@ -27,7 +27,7 @@ def items():
         out['other-earths/' + w['id']] = (q, '#other-earths/' + w['id'], f'{w["name"]} · Other Earths · Project Signal', w['hook'])
     # Vault files, Long Watch entries (via node, since the data files are browser scripts) and Atlas cases
     import subprocess, re
-    js = "global.window={};require('./vault-data.js');require('./long-watch-data.js');console.log(JSON.stringify({v:window.PSVaultData.docs.map(d=>({id:d.id,t:d.t,year:d.year,agency:d.agency,status:d.status,short:d.short})),w:window.LW_DATA.events.map(e=>({id:e.id,title:e.title,date:e.date,hook:e.hook,badge:e.badge,place:e.place})),b:Object.fromEntries(Object.entries(window.LW_DATA.badges).map(([k,v])=>[k,v.label]))}))"
+    js = "global.window={};require('./vault-data.js');require('./long-watch-data.js');require('./long-watch-more.js');console.log(JSON.stringify({v:window.PSVaultData.docs.map(d=>({id:d.id,t:d.t,year:d.year,agency:d.agency,status:d.status,short:d.short})),w:window.LW_DATA.events.map(e=>({id:e.id,title:e.title,date:e.date,hook:e.hook,badge:e.badge,place:e.place})),b:Object.fromEntries(Object.entries(window.LW_DATA.badges).map(([k,v])=>[k,v.label]))}))"
     d = json.loads(subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     VS = {'record': 'Official record', 'explained': 'Explained', 'unresolved': 'Unresolved', 'contested': 'Contested', 'claim': 'Unverified claim'}
     clip = lambda s, n: s if len(s) <= n else s[:n - 1].rsplit(' ', 1)[0] + '…'
