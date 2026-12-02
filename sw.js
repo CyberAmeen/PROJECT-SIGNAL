@@ -25,7 +25,7 @@ self.addEventListener('install', event => {
     const stamp = (html.match(/intel-signal\.js\?v=([^"&]+)/) || [])[1]; // the scene pack loads lazily with this stamp
     if (stamp) { urls.add('intel-scenes-x.js?v=' + stamp); urls.add('intel-scenes-x.css?v=' + stamp); }
     const lw = (html.match(/long-watch-boot\.js\?v=([^"&]+)/) || [])[1]; // THE LONG WATCH loads lazily with the boot stamp
-    if (lw) for (const f of ['long-watch.css', 'long-watch.js', 'long-watch-data.js', 'long-watch-visuals.js']) urls.add(f + '?v=' + lw);
+    if (lw) for (const f of ['long-watch.css', 'long-watch.js', 'long-watch-data.js', 'long-watch-visuals.js', 'long-watch-saga.js']) urls.add(f + '?v=' + lw);
     const vt = (html.match(/vault-boot\.js\?v=([^"&]+)/) || [])[1]; // THE VAULT loads lazily with its boot stamp (page scans load on demand)
     if (vt) for (const f of ['vault.css', 'vault.js', 'vault-data.js', 'vault-door3d.js']) urls.add(f + '?v=' + vt);
     const fcv = (html.match(/first-contact-boot\.js\?v=([^"&]+)/) || [])[1]; // FIRST CONTACT (video streams from the network)

@@ -55,32 +55,41 @@
     if (built) return; built = true;
     shell = document.createElement('div'); shell.id = 'lw-shell'; shell.hidden = true;
     shell.setAttribute('role', 'dialog'); shell.setAttribute('aria-modal', 'true'); shell.setAttribute('aria-label', 'The Long Watch: a chronology of reported sky phenomena');
+    const SG = D.saga || { cold: [], acts: [], bridges: {}, beats: {} };
+    const actOf = id => SG.acts.find(a => a.eras.includes(id));
+    const bridge = e => SG.bridges[e.id] ? `<p class="lw-bridge"><span>${esc(SG.bridges[e.id])}</span></p>` : '';
+    const beat = e => SG.beats[e.id] ? `<div class="lw-beat"><p>${esc(SG.beats[e.id])}</p></div>` : '';
+    const actCard = a => `<section class="lw-act" aria-label="Act ${a.id}: ${esc(a.title)}"><div><small>ACT ${a.id}</small><h2>${esc(a.title)}</h2><em>${esc(a.span)}</em>${a.open.map(l => `<p>${esc(l)}</p>`).join('')}</div></section>`;
+    const actEnd = a => `<section class="lw-actend" aria-label="End of act ${a.id}"><div><small>THE TURNING POINT</small><p class="turn">${esc(a.turn)}</p><p class="cliff">${esc(a.cliff)}</p></div></section>`;
     const eraHTML = ERAS.map(era => {
-      const list = EV.filter(e => e.era === era.id);
-      return `<section class="lw-era" data-era="${era.id}" aria-labelledby="lw-era-${era.id}">
+      const list = EV.filter(e => e.era === era.id), act = actOf(era.id);
+      const first = act && act.eras[0] === era.id, last = act && act.eras[act.eras.length - 1] === era.id;
+      if (act) ACT_LABEL[era.id] = 'Act ' + act.id;
+      return `${first ? actCard(act) : ''}<section class="lw-era" data-era="${era.id}" aria-labelledby="lw-era-${era.id}">
         <header class="lw-era-card"><div class="ghost" aria-hidden="true">${esc(era.name.split(' ').pop())}</div>
           <div class="span">${esc(yearLabel(era.from))} — ${era.to >= 2026 ? 'TODAY' : esc(yearLabel(era.to))}</div>
           <h2 id="lw-era-${era.id}">${esc(era.title)}</h2><div class="name">${esc(era.name)}</div><p>${esc(era.line)}</p></header>
-        <div class="lw-list">${list.map(e => cardHTML(e) + (MIR_AFTER[e.id] ? mirrorHTML(MIR_AFTER[e.id]) : '')).join('')}</div></section>`;
+        <div class="lw-list">${list.map(e => bridge(e) + cardHTML(e) + beat(e) + (MIR_AFTER[e.id] ? mirrorHTML(MIR_AFTER[e.id]) : '')).join('')}</div></section>${last ? actEnd(act) : ''}`;
     }).join('');
     shell.innerHTML = `
       <div class="lw-bgs" aria-hidden="true"></div>
       <canvas class="lw-amb" aria-hidden="true"></canvas>
       <div class="lw-scroll" tabindex="-1"><div class="lw-track">
         <svg class="lw-threads" aria-hidden="true"></svg>
-        <section class="lw-prologue"><div>
-          <div class="k">Watch Deck · Project Signal Chronology</div>
-          <h1>THE LONG WATCH<span>Ten thousand years of looking up</span></h1>
-          <p>What people said they saw in the sky, from carved rock to declassified files. Scroll to travel forward through time. Tap any entry to open its record.</p>
-          <p class="lw-integrity">Some of these are well documented. Some are legends. Each entry tells you which — and what the doubters say.</p>
-          <div class="hint"><i></i>Scroll to travel</div></div></section>
+        <section class="lw-prologue lw-cold">
+          ${SG.cold.map((c, k) => `<div class="lw-co${c.big ? ' is-big' : ''}">${c.k ? `<small>${esc(c.k)}</small>` : ''}${c.big ? `<b>${esc(c.big)}</b>` : ''}<p>${esc(c.t)}</p>${c.hint ? '<div class="hint"><i></i>Scroll to travel back</div>' : ''}${k === 0 ? '<button type="button" class="lw-resume" hidden></button>' : ''}</div>`).join('')}
+          <div class="lw-co lw-co-title"><div class="k">Watch Deck · Project Signal</div>
+            <h1>THE LONG WATCH<span>A history of looking up, in five acts</span></h1>
+            <p class="lw-integrity">Some of these accounts are well documented. Some are legends, and a few are hoaxes. Every entry tells you which, and what the doubters say.</p></div>
+        </section>
         ${eraHTML}
         <section class="lw-finale" aria-labelledby="lw-fin-h">
-          <div class="k" id="lw-fin-h">The constellation</div>
+          <div class="k" id="lw-fin-h">Epilogue · The Watch Continues</div>
           <div class="lw-const"><canvas aria-hidden="true"></canvas></div>
           <div class="lw-tl" aria-hidden="true"></div>
           <p class="lw-stat"></p>
-          <p class="lw-close-lines"><span>Every generation has looked up.</span><span>They saw shields, ships, pearls, airships, saucers and lights in formation, and they wrote it down.</span><span>Whether anyone was looking back is still an open question. The watch goes on.</span></p>
+          <p class="lw-close-lines">${(SG.epilogue ? SG.epilogue.lines : []).map(l => `<span>${esc(l)}</span>`).join('')}</p>
+          <div class="lw-keep"><small>KEEP WATCHING</small><div><button type="button" data-keep="atlas">The Atlas: see where</button><button type="button" data-keep="vault">The Vault: read the files</button><button type="button" data-keep="fc">First Contact: the briefing</button></div></div>
           <button class="lw-return" type="button">${svgIcon('M15 6l-6 6 6 6')}Return to the Observation Deck</button>
           <p class="lw-sources-note">Every entry links to its sources. Images: Wikimedia Commons, public domain or free licence, credited in each record.</p>
         </section>
@@ -94,6 +103,7 @@
       <div class="lw-motifs" hidden role="dialog" aria-label="Pattern threads"><h3>Pattern threads</h3><p>Follow one motif through every era. Matching records light up and a thread joins them.</p><div class="chips"></div></div>
       <div class="lw-threadbar" role="status"><span></span><button type="button">Clear</button></div>
       <nav class="lw-rail" aria-label="Eras">${ERAS.map((e, i) => `<button type="button" data-i="${i}" style="color:${ERA_ACC[e.id]}"><span>${esc(e.name)}</span><i></i></button>`).join('')}</nav>
+      <div class="lw-tally" aria-live="off"><b>0</b> accounts · <b>0</b> continents · <b>0</b> centuries</div>
       <div class="lw-globe" aria-hidden="true"><canvas width="208" height="208"></canvas><span></span></div>
       <div class="lw-scrim"></div>
       <aside class="lw-sheet" role="dialog" aria-modal="true" aria-labelledby="lw-sheet-title"><div class="lw-sheet-head"><i class="grab"></i><span class="lw-sy" aria-hidden="true">${Array.from({ length: 4 }, () => `<span class="lw-sy-d"><span>${'0123456789'.split('').map(d => `<b>${d}</b>`).join('')}</span></span>`).join('')}<small></small></span><span class="crumb"></span><button class="lw-iconbtn lw-sheet-x" type="button" aria-label="Close record">${svgIcon('M6 6l12 12M18 6L6 18')}</button></div><div class="lw-sheet-body"></div></aside>`;
@@ -109,6 +119,7 @@
     shell.querySelector('.lw-motifs .chips').innerHTML = Object.entries(MOT).map(([k, v]) => `<button class="lw-chip" type="button" data-m="${k}" aria-pressed="false">${esc(v)}<b>${EV.filter(e => e.motifs.includes(k)).length}</b></button>`).join('');
     buildOdo(); buildTimeline(); wire(); mmWire();
   }
+  const ACT_LABEL = {};
   function cardHTML(e) {
     const i = EV.indexOf(e), v = heroOf(e), b = BAD[e.badge];
     return `<div class="lw-item" data-i="${i}"><button class="lw-card" type="button" data-i="${i}" aria-label="${esc(e.title)}, ${esc(e.date)}. ${esc(b.label)}. Open record">
@@ -313,17 +324,18 @@
       if (e !== curEra) { curEra = e; eraChanged(); }
       const eTop = eraSecs[e].top, eEnd = nextTop === Infinity ? contentH : nextTop;
       setBackdrops(curEra, blend, clamp((c - eTop) / Math.max(1, eEnd - eTop), 0, 1));
-      const shown = blend > .5 && e + 1 < ERAS.length ? e + 1 : e; if (shell.dataset.era !== ERAS[shown].id) { shell.dataset.era = ERAS[shown].id; odoEra.textContent = ERAS[shown].name + ' · ' + ERAS[shown].title; railOn(shown); }
+      const shown = blend > .5 && e + 1 < ERAS.length ? e + 1 : e; if (shell.dataset.era !== ERAS[shown].id) { shell.dataset.era = ERAS[shown].id; odoEra.textContent = (ACT_LABEL[ERAS[shown].id] ? ACT_LABEL[ERAS[shown].id] + ' · ' : '') + ERAS[shown].name; railOn(shown); }
       backdropBlend = blend;
       // year: interpolate between card centres, with a plateau on each card
       let y;
-      if (c <= items[0].cy) y = items[0].e.year;
+      if (c <= items[0].cy) { const k0 = clamp((c - vh * .55) / Math.max(1, items[0].cy - vh * .55), 0, 1); y = lerp(COLD_YEAR, items[0].e.year, sstep(.42, .97, k0)); settleY = k0 < .7 ? COLD_YEAR : items[0].e.year; if (!inCold !== !(k0 < .7)) { inCold = k0 < .7; shell.classList.toggle('lw-in-cold', inCold); } }
       else if (c >= items[items.length - 1].cy) { y = c > finaleTop - vh * .3 ? 2026 : items[items.length - 1].e.year; if (curItem !== items.length - 1) { curItem = items.length - 1; globeTarget(curItem); } }
       else { let lo = 0, hi = items.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (items[m].cy <= c) lo = m; else hi = m; }
         const a = items[lo], b = items[hi], k = sstep(.2, .8, (c - a.cy) / (b.cy - a.cy)); y = lerp(a.e.year, b.e.year, k);
         const near = (c - a.cy) / (b.cy - a.cy) < .5 ? lo : hi; if (near !== curItem) { curItem = near; globeTarget(near); } }
       if (c <= items[0].cy && curItem !== 0) { curItem = 0; globeTarget(0); }
-      setOdo(y);
+      if (c > items[0].cy) { settleY = c > finaleTop - vh * .3 ? 2026 : items[Math.max(0, curItem)].e.year; if (inCold) { inCold = false; shell.classList.remove('lw-in-cold'); } }
+      odoY = y; lastScrollAt = now; setOdo(y); tally(c);
       shell.classList.toggle('lw-at-start', c < items[0].top - vh * .2);
       const atEnd = sTop + vh > finaleTop + vh * .35; shell.classList.toggle('lw-at-end', atEnd);
       if (atEnd && !finaleLit) lightFinale();
@@ -332,11 +344,25 @@
     }
     // particles: full rate normally; half/third rate only if frames run long (the motion stays dt-correct)
     ambAcc += dt; if ((!sheetOpen || vw >= 900) && frames % (slow > 30 ? 3 : slow > 12 ? 2 : 1) === 0) { drawAmb(curEra, backdropBlend, ambAcc, t, sTop); ambAcc = 0; }
+    // the year always settles on a whole year: once scrolling stops, ease to the nearest record's year
+    if (odoY !== settleY && now - lastScrollAt > 170) { const d = settleY - odoY; odoY = Math.abs(d) < .6 ? settleY : odoY + d * Math.min(1, dt * 7); setOdo(odoY); }
     stepGlobe(dt);
     if (finaleLit && finaleVisible) drawFinale(t);
     if (frames++ % 30 === 0) { const osd = fx.querySelector('.osd span'); if (shell.dataset.era === 'broadcast') { const d = new Date(); osd.textContent = 'SP ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); } }
   }
-  let backdropBlend = 0, ambAcc = 0;
+  let backdropBlend = 0, ambAcc = 0, odoY = 0, settleY = 0, lastScrollAt = 0;
+  const COLD_YEAR = 2021; let inCold = false;
+  /* running tally: real counts of what the reader has passed so far (accounts, continents, centuries) */
+  let tallyN = -1, tallyEl = null;
+  function tally(c) {
+    let n = 0; for (const it of items) { if (it.cy <= c) n++; else break; }
+    if (n === tallyN) return; tallyN = n;
+    tallyEl = tallyEl || shell.querySelector('.lw-tally'); if (!tallyEl) return;
+    const seen = items.slice(0, n).map(it => it.e), cont = new Set(seen.map(e => e.continent)), cen = new Set(seen.map(e => Math.floor(e.year / 100)));
+    const b = tallyEl.querySelectorAll('b'); b[0].textContent = n; b[1].textContent = cont.size; b[2].textContent = cen.size;
+    tallyEl.classList.toggle('on', n > 0);
+    if (n > 2) { try { localStorage.setItem('ps-lw-pos', items[n - 1].e.id); } catch {} }
+  }
   function startLoop() { if (running) return; running = true; lastT = 0; raf = requestAnimationFrame(frame); }
   function stopLoop() { running = false; cancelAnimationFrame(raf); }
   function railOn(i) { rail.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); }
@@ -803,12 +829,16 @@ gl_FragColor=vec4(c,1.);}`;
   async function open(opts = {}) {
     if (opened || busy) return; busy = true; build();
     try { window.SignalAudio && window.SignalAudio.unlock && audible() && window.SignalAudio.unlock(); } catch {}
-    const mode = reduced() ? 'reduced' : (opts.instant ? 'none' : (opts.quick || ss.get('ps-lw-intro') ? 'short' : 'full'));
+    const mode = reduced() ? 'reduced' : (opts.instant ? 'none' : 'short'); // the cold open now does the rewind; the long tunnel would play it twice
     ss.set('ps-lw-intro', '1');
     const showShell = () => {
       shell.hidden = false; document.body.classList.add('lw-open'); opened = true;
       scroller.scrollTop = 0; sTop = 0; curEra = -1; curItem = -1; dirtyScroll = true; lastEraSound = -1; lastYearShown = null; digitCount = 0; digitEls.forEach(d => d.pos = -1);
-      measure(); observe(); curEra = 0; startLoop();
+      measure(); observe(); curEra = 0; startLoop(); tallyN = -1; odoY = settleY = COLD_YEAR;
+      // resume where the reader left off (saved by the tally as they scroll)
+      const rb = shell.querySelector('.lw-resume'); let pos = null; try { pos = localStorage.getItem('ps-lw-pos'); } catch {}
+      const ri = pos ? items.findIndex(it => it.e.id === pos) : -1;
+      if (rb) { if (ri > 2) { rb.hidden = false; rb.dataset.i = ri; rb.textContent = 'Resume at ' + items[ri].e.title + ' (' + yearLabel(items[ri].e.year) + ')'; } else rb.hidden = true; }
     };
     if (mode === 'none') showShell();
     else { const p = descent(mode); setTimeout(showShell, mode === 'full' ? 4600 : mode === 'short' ? 700 : 300); await p; if (!opened) showShell(); }
@@ -881,6 +911,8 @@ gl_FragColor=vec4(c,1.);}`;
       const card = t.closest('.lw-card'); if (card) { openSheet(+card.dataset.i, card); return; }
       if (t.closest('.lw-x')) { close(); return; }
       if (t.closest('.lw-return')) { close(); return; }
+      const rs = t.closest('.lw-resume'); if (rs) { const it = items[+rs.dataset.i]; if (it) scroller.scrollTo({ top: Math.max(0, it.top - vh * .3), behavior: 'auto' }); return; }
+      const kp = t.closest('[data-keep]'); if (kp) { const k = kp.dataset.keep; close({ quick: true }).then(() => { try { document.querySelector(k === 'fc' ? '.fc-launch' : k === 'vault' ? '.vault-launch' : '#atlas-launch').click(); } catch {} }); return; }
       if (t.closest('.lw-sheet-x') || t === scrim) { closeSheet(); return; }
       const go = t.closest('[data-go]'); if (go) { gotoSheet(+go.dataset.go); return; }
       const at = t.closest('[data-atlas]'); if (at) { toAtlas(at.dataset.atlas); return; }

@@ -575,3 +575,58 @@ body.lw-arrived .hero.cosmic-bridge{transform:none;opacity:1;transition:transfor
 @keyframes lwDioFog{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,0,0)}}
 @keyframes lwDioHeat{from{transform:scaleY(.6) translate3d(0,4px,0);opacity:.5}to{transform:scaleY(1.4) translate3d(0,-3px,0);opacity:1}}
 @media (prefers-reduced-motion:reduce){.lw-dio .lt:before,.lw-dio .lt:after,.lw-dio .atm{animation:none!important}.lt-head:after{display:none}}
+
+/* ================================================================ THE SAGA (2026-12-02)
+   Cold open, act title cards, the narrator's bridges and pause beats, the running tally. Typography reads like
+   film titles: a classical serif for the narrator, wide-tracked small caps for labels. Transform/opacity only. */
+.lw-cold{display:block;min-height:0;padding:0;text-align:center}
+.lw-co{min-height:calc(100svh - var(--hud-h));display:grid;place-content:center;justify-items:center;gap:16px;padding:24px 26px 14vh}
+.lw-co small{font:700 11px/1.4 'Oxanium',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e9a66e}
+.lw-co p{max-width:20em;margin:0;font:400 clamp(24px,6.4vw,44px)/1.22 Optima,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;letter-spacing:.01em;color:#fbe9d2;text-wrap:balance}
+.lw-co.is-big b{font:400 clamp(120px,40vw,300px)/.82 Optima,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:#fff3e0;text-shadow:0 0 60px rgba(232,138,60,.4);letter-spacing:-.02em}
+.lw-co.is-big p{font-size:clamp(26px,7vw,48px);letter-spacing:.22em;text-transform:uppercase;color:#e9a66e}
+.lw-co .hint{margin-top:18px;display:inline-flex;align-items:center;gap:10px;font:600 11px/1 'Oxanium',sans-serif;letter-spacing:.24em;color:#ffcf9d;text-transform:uppercase}
+.lw-co .hint i{width:18px;height:28px;border:1.5px solid currentColor;border-radius:10px;position:relative}
+.lw-co .hint i:after{content:'';position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:lwWheel 1.6s ease-in-out infinite}
+.lw-co-title h1{margin:6px 0 4px}
+.lw-co-title .lw-integrity{font:400 15px/1.5 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:#d8c3a6;max-width:30em}
+.lw-resume{margin-top:10px;padding:12px 18px;min-height:44px;border-radius:999px;border:1px solid rgba(255,207,157,.55);background:rgba(60,34,12,.5);color:#ffe2c2;font:700 12px/1.2 'Oxanium',sans-serif;letter-spacing:.08em;cursor:pointer}
+/* act title cards */
+.lw-act,.lw-actend{min-height:100svh;display:grid;place-items:center;text-align:center;padding:12vh 26px}
+.lw-act>div{display:grid;gap:14px;justify-items:center;max-width:34em}
+.lw-act small{font:700 13px/1 'Oxanium',sans-serif;letter-spacing:.5em;color:#e9a66e;padding-left:.5em}
+.lw-act h2{margin:0;font:400 clamp(44px,12vw,104px)/.96 Optima,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;letter-spacing:.04em;color:#fbe9d2;text-shadow:0 0 44px rgba(232,138,60,.3);text-wrap:balance}
+.lw-act em{font:600 12px/1 'Oxanium',sans-serif;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:#d8b994;padding-bottom:12px;border-bottom:1px solid rgba(233,166,110,.4)}
+.lw-act p,.lw-actend p{margin:0;font:400 clamp(19px,4.9vw,26px)/1.4 Optima,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:#ecd9bf;text-wrap:balance}
+.lw-actend{min-height:80svh}
+.lw-actend>div{display:grid;gap:16px;justify-items:center;max-width:30em}
+.lw-actend small{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.36em;color:#e9a66e}
+.lw-actend .cliff{font-size:clamp(23px,6vw,34px);color:#fff3e0}
+/* the narrator between entries */
+.lw-bridge{grid-column:1/-1;margin:clamp(34px,9vh,90px) auto clamp(14px,3vh,28px);max-width:26em;padding:0 8px;text-align:center}
+.lw-bridge span{font:400 italic clamp(19px,4.8vw,25px)/1.42 Optima,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:#f1dfc6;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.75)}
+.lw-beat{grid-column:1/-1;min-height:86svh;display:grid;place-items:center;text-align:center;padding:0 26px}
+.lw-beat p{margin:0;max-width:16em;font:400 clamp(28px,7.6vw,56px)/1.16 Optima,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:#fff3e0;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.8)}
+/* running tally */
+.lw-tally{position:absolute;z-index:6;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px 12px;border-radius:999px;background:rgba(10,7,5,.72);border:1px solid rgba(233,166,110,.3);font:600 11px/1 'Oxanium',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d8b994;pointer-events:none;opacity:0;transition:opacity .4s}
+.lw-tally b{color:#fff3e0;font-weight:800}
+.lw-tally.on{opacity:1}
+#lw-shell.lw-at-end .lw-tally,.lw-open .lw-sheet.on~.lw-tally{opacity:0}
+@media (min-width:1024px){.lw-tally{left:auto;right:22px;bottom:22px}}
+/* epilogue */
+.lw-keep{margin:26px auto 8px;display:grid;gap:12px;justify-items:center}
+.lw-keep small{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.36em;color:#e9a66e}
+.lw-keep div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.lw-keep button{min-height:44px;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,207,157,.5);background:rgba(60,34,12,.45);color:#ffe2c2;font:700 12px/1.2 'Oxanium',sans-serif;letter-spacing:.06em;cursor:pointer}
+/* audit fixes */
+.lw-odo-era{white-space:normal;overflow:visible;text-overflow:clip;max-width:64vw;font-size:11px;letter-spacing:.18em;text-align:center;text-wrap:balance}
+.lw-mm:not(.in) .lw-mm-honest{visibility:hidden} /* the pairing note never floats alone before its images arrive */
+@media (max-width:700px){ /* the mini-globe docks beside the year so it never covers a card */
+  .lw-globe{right:calc(60px + env(safe-area-inset-right,0px));bottom:auto;top:calc(7px + env(safe-area-inset-top,0px));width:44px}
+  .lw-globe canvas{width:44px;height:44px}
+  .lw-globe span{display:none}
+  .lw-odo{padding-right:42px}
+}
+@media (prefers-reduced-motion:reduce){.lw-co .hint i:after{animation:none}}
+#lw-shell.lw-in-cold .lw-odo-era{font-size:0}
+#lw-shell.lw-in-cold .lw-odo-era::after{content:'Prologue';font-size:11px}
