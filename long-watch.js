@@ -470,6 +470,12 @@
     sheet.querySelectorAll('.lw-hero-wrap img').forEach(picFallback); const img = sheet.querySelector('.lw-hero-pic img'); const done = () => img.classList.add('ok'); if (img.complete && img.naturalWidth) done(); else img.addEventListener('load', done, { once: true });
     if (!animate) { const hero = sheet.querySelector('.lw-hero'); hero.classList.add(reduced() ? 'rv-rm' : 'rv-quick'); return; }
   }
+  /* side paths: a few other records from the same era, so every entry opens onto more */
+  function moreHTML(i) {
+    const e = EV[i]; const pool = EV.map((x, k) => k).filter(k => EV[k].era === e.era && Math.abs(k - i) > 1); if (pool.length < 2) return '';
+    const n = Math.min(4, pool.length), pick = Array.from({ length: n }, (_, k) => pool[(Math.floor(k * pool.length / n) + i) % pool.length]).sort((a, b) => a - b);
+    return `<div class="lw-more"><h4>More from this era</h4><div class="lw-more-row">${[...new Set(pick)].map(k => `<button type="button" data-go="${k}"><small>${esc(fmtYear(EV[k].year).n + ' ' + fmtYear(EV[k].year).s)}</small><b>${esc(EV[k].title)}</b></button>`).join('')}</div></div>`;
+  }
   function openSheet(i, from) {
     const e = EV[i], b = BAD[e.badge], era = ERAS[eraIx[e.era]];
     sheetIx = i; if (!sheetOpen) lastFocus = from || document.activeElement;
@@ -489,7 +495,7 @@
       ${sg && sg.hard ? `<h4>Why it is hard to dismiss</h4><p>${esc(sg.hard)}</p>` : ''}
       ${e.reading ? `<div class="reading"><b>Modern reinterpretation · ${esc(e.reading.year)}</b>${esc(e.reading.by)}: ${esc(e.reading.summary)}</div>` : ''}
       ${sg ? `<details class="lw-side"${/^(explained|hoax|modern)$/.test(e.badge) ? ' open' : ''}><summary><b>The other side</b><span>${esc(e.skeptics.split(/(?<=[.!?])\s/)[0])}</span></summary><p>${esc(e.skeptics)}</p></details>` : `<h4>What skeptics say</h4><p>${esc(e.skeptics)}</p>`}
-      <h4>${sg ? 'Why it matters' : 'Why it endures'}</h4><p>${esc(e.endures)}</p>
+      <h4>${sg ? 'Why it matters' : 'Why it endures'}</h4><p>${esc(e.endures)}</p>${moreHTML(i)}
       <h4>Sources</h4><ul class="src">${e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>
       ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}${WORLD[e.id] ? `<button class="lw-atlas" type="button" data-world="${WORLD[e.id]}">${PSI('globe','watch','psi-gap')}View on the Global Atlas</button>` : ''}
       <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>${PSI('left','watch','psi-gap')}Previous</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Next →</small>${next ? esc(next.title) : ''}</button></div>`;

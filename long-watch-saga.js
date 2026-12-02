@@ -20,7 +20,7 @@
 
   /* journey order (the descent, then forward) */
   const ERA_ORDER = ['ancient', 'deep', 'medieval', 'woodblock', 'press', 'bluebook', 'broadcast', 'sensor'];
-  const FIRST = ['obsequens', 'livy', 'ezekiel', 'tulli', 'nebra', 'valcamonica'];
+  const FIRST = ['constantine', 'josephus', 'plutarch', 'obsequens', 'nazca', 'livy', 'alexander', 'ezekiel', 'tulli', 'nebra', 'tassili', 'valcamonica'];
   D.eras.sort((a, b) => ERA_ORDER.indexOf(a.id) - ERA_ORDER.indexOf(b.id));
   const rank = e => { const k = FIRST.indexOf(e.id); return k >= 0 ? k : 100 + D.events.indexOf(e); };
   D.events = D.events.slice().sort((a, b) => rank(a) - rank(b));
@@ -61,13 +61,13 @@
     ],
     /* shown before the entry it names */
     bridges: {
-      obsequens: 'The counter stops at 100 BCE. A Roman scribe is listing the year’s omens.',
-      livy: 'Go back another hundred and eighteen years. Rome is at war with Hannibal, and the priests are counting signs.',
-      ezekiel: 'Three hundred and seventy-five years earlier, in Babylon, an exiled priest writes down what he saw beside a river.',
-      tulli: 'Further down, the record gets thin. People start forging it.',
+      obsequens: 'Twenty-seven years earlier, a Roman scribe is listing the year’s omens.',
+      livy: 'Back in Rome, a hundred and eighteen years before that scribe, the city is at war with Hannibal, and the priests are counting signs.',
+      ezekiel: 'Further down, in Babylon, an exiled priest writes down what he saw beside a river.',
+      tulli: 'Further down, the record gets thinner, and the forgeries bolder.',
       nebra: 'A hundred and twenty years below the forgery lies something real. Bronze, gold, and the sky.',
-      valcamonica: 'Keep falling. Past writing. Past bronze. More than six thousand years.',
-      clonmacnoise: 'You passed Babylon and Rome on the way down. Pick up the thread in Ireland, in the year 744.',
+      valcamonica: 'And further still, to a valley in the Alps, and figures cut into the rock.',
+      clonmacnoise: 'Sixty-one years later, in Ireland, the monks have something to write down.',
       sigiburg: 'Thirty-two years later, in Saxony, the shields return.',
       shenkuo: 'Now cross a continent. In Song China, a careful scholar hears about a light over a lake.',
       azuma: 'A hundred and seventy-five years on, Japan. The shogun’s court wants to know what the lights were.',
@@ -75,9 +75,9 @@
       basel: 'Five years later, in Basel on the Rhine, another printed sheet. This time the spheres are black.',
       joseon: 'Korea, 1609. Officials in one province file reports with the court.',
       winthrop: 'Thirty years later, the governor of a new colony in Massachusetts opens his journal.',
-      stralsund: 'Back across the Atlantic. Over a church on the Baltic, ships hang in the air until evening.',
-      utsurobune: 'A hundred and thirty-eight years later, on a beach in Japan, the ship comes down to the water.',
-      bonilla: 'Then the camera arrives. In Mexico, an astronomer points one at the Sun.',
+      stralsund: 'Two years later, over a church on the Baltic, ships hang in the air until evening.',
+      utsurobune: 'Twenty years later, on a beach in Japan, the ship comes down to the water.',
+      bonilla: 'The next year the camera arrives. In Mexico, an astronomer points one at the Sun.',
       airship: 'Thirteen years later, the newspapers have a new word for it. Airship.',
       aurora: 'Where there is a craze, there is a hoax.',
       minmin: 'On the other side of the world, in the Australian outback, drovers keep meeting a light that follows them.',
@@ -140,7 +140,7 @@
        new telling built only from facts already in that record:
          headline  the hook        story  the scene        detail  one documented detail, stamped ON THE RECORD
          hard      why it is hard to dismiss (strong cases only)        shape  'short' | 'deep' | 'quote'
-       All 67 entries are rewritten. */
+       All 67 original entries are rewritten here; the 25 added in long-watch-more.js carry their own. */
     rewrites: {
       obsequens: { shape: 'quote', headline: 'At sunset, a burning shield crosses the sky. Two Roman writers note it.',
         story: 'Tarquinii, 100 BCE. The year’s list of omens is a strange one already: a blazing torch, seen far and wide, drops out of the sky. Then, toward sunset, something round. The scribe reaches for the nearest round thing a Roman knows, and writes that an orb like a shield was carried across the sky from west to east.',
@@ -368,4 +368,5 @@
     epilogue: { title: 'The Watch Continues', lines: ['Every generation has looked up.', 'They saw shields, ships, pearls, airships, saucers and lights in formation, and they wrote it down.', 'Some of it was Venus. Some of it was a hoax. Some of it still has no name.', 'What do you think they were looking at?'] }
   };
   for (const e of D.events) { const r = D.saga.rewrites[e.id]; if (r) e.saga = r; }
+  if (D.moreBridges) Object.assign(D.saga.bridges, D.moreBridges);
 })();

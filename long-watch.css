@@ -648,3 +648,11 @@ body.lw-arrived .hero.cosmic-bridge{transform:none;opacity:1;transition:transfor
 .lw-side>p{margin:0!important;padding:0 14px 14px}
 .lw-odo-era b{font-weight:700}.lw-odo-era b::after{content:' · '}.lw-odo-era i{font-style:normal}
 @media (max-width:700px){.lw-odo-era{white-space:nowrap;line-height:1.25;letter-spacing:.14em;max-width:none}.lw-odo-era b::after{content:''}.lw-odo-era b{display:none}.lw-odo-era i{display:block}}
+
+/* SAGA 5 — side paths inside a record */
+.lw-more{margin:22px 0 4px}
+.lw-more-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lw-more-row button{display:flex;flex-direction:column;gap:4px;min-height:64px;padding:10px 12px;border:1px solid rgba(255,236,214,.18);border-radius:10px;background:rgba(255,255,255,.04);color:inherit;text-align:left;font:inherit;cursor:pointer}
+.lw-more-row button small{font:700 11px/1 ui-monospace,'Courier New',monospace;letter-spacing:.12em;color:#e9a66e}
+.lw-more-row button b{font-weight:600;font-size:14px;line-height:1.25}
+.lw-more-row button:active{background:rgba(255,255,255,.09)}
