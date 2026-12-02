@@ -181,3 +181,13 @@ From the 30 Nov audit. Visual and navigation fixes only; no content changed.
 - Atlas: the top-10 ranking now names its source plainly (a BetUS count of NUFORC reports, reported by VICE; not re-counted by us). Banner reads "MOST-REPORTED CITY #n". A NUFORC re-count is still wanted when the raw data can be pulled.
 - Atlas: the 68 raw NUFORC witness submissions are opt-in. Off by default; each hub with submissions shows a "Show N unverified witness submissions" switch (remembered on the device, key ps-atlas-subs). Count line now reads "73 SOURCED CASES".
 - Intel: badge "Official records reported" -> "About official records" (it names the subject, not the outlet). Outlets that trade in sensational headlines (IBTimes, The Sun, BroBible, …) show as "Tabloid" even when SENTINEL tags them higher. Nothing is removed from the feed.
+
+## CADET DECK v2 (2026-12-01, branch cadet-v2) — "fun, educational, convincing"
+First Contact rebuilt around real records. Same eight subjects and the same sourced text; new experience layer.
+- Mission map: eight picture cards (real records or labelled artwork), stats row (missions, intel points, best streak). "Chapters" are now "missions".
+- Every mission opens with a hero image tagged REAL RECORD or ARTWORK, with caption and credit, and has its own accent colour.
+- Proof exhibits: wherever a claim rests on a Vault file, the actual scan is shown cropped to the highlighted passage (from vault-data.js highlight boxes), with the Vault's own note. Used in missions 1, 2 and 5. Tap opens the full file.
+- Intel points: +100 per correct myth/fact call with a streak bonus, +60 per call in mission 7, +250 per mission. Shown in the header. Not a rank ladder (clearance progression stays shelved).
+- Debrief after each mission: three sentences the cadet can now say, taken from that mission's sourced facts.
+- pocket.js: the install hint no longer appears over an open deck.
+- Not yet rebuilt inside: missions 3 (Hill), 4 (Tic Tac), 6 (people), 7 (fair fight), 8 (verdict) keep their existing interactions; they gained hero, colour, points and debrief only. Ideas parked: cockpit tracking for the Tic Tac, evidence-board for mission 7.

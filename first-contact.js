@@ -20,13 +20,60 @@
 
   let el = null, view = null, cur = -1, lastFocus = null;
 
+  /* ------------------------------------------------------------ CADET v2: intel points
+     A light score that rewards looking at the evidence. It is not a rank ladder: the only promotion is still the
+     one at the end of the briefing. Stored with the rest of the First Contact progress. */
+  const pts = () => (fc().pts | 0);
+  function award(n, why) {
+    if (!n) return; save(f => { f.pts = (f.pts | 0) + n; });
+    const chip = el && el.querySelector('.fc-pts'); if (!chip) return;
+    chip.querySelector('b').textContent = pts().toLocaleString('en-US');
+    const pop = document.createElement('i'); pop.className = 'fc-pop'; pop.textContent = '+' + n + (why ? ' ' + why : ''); chip.appendChild(pop); setTimeout(() => pop.remove(), 1300);
+    chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
+  }
+
+  /* ------------------------------------------------------------ CADET v2: proof exhibits
+     Wherever a claim rests on a file in the Vault Deck, show the actual scan, cropped to the highlighted passage.
+     The scans, highlight boxes and notes all come from vault-data.js (real documents only); nothing is redrawn. */
+  const HL_DEFAULT = { 'odni-2021': 1 };
+  let vaultP = null;
+  const vaultData = () => window.PSVaultData ? Promise.resolve(window.PSVaultData) : vaultP || (vaultP = new Promise(res => {
+    const boot = document.querySelector('script[src*="vault-boot.js"]'), v = boot && (boot.src.match(/[?&]v=([^&]+)/) || [])[1];
+    const s = document.createElement('script'); s.src = 'vault-data.js' + (v ? '?v=' + v : ''); s.onload = () => res(window.PSVaultData || null); s.onerror = () => { vaultP = null; res(null); }; document.head.appendChild(s);
+  }));
+  const proofSlot = (id, hl) => id ? `<div class="fc-proof" data-proof="${esc(id)}" data-hl="${hl == null ? (HL_DEFAULT[id] || 0) : hl}"></div>` : '';
+  const firstVault = list => (list || []).find(s => s.vault);
+  const pct = n => (n * 100).toFixed(2) + '%';
+  async function hydrate(root) {
+    const slots = [...root.querySelectorAll('.fc-proof:not(.on):not(.none)')]; if (!slots.length) return;
+    const data = await vaultData();
+    for (const s of slots) {
+      const d = data && data.docs.find(x => x.id === s.dataset.proof);
+      if (!d || !d.pages || !d.pages.length) { s.classList.add('none'); continue; }
+      const h = (d.hl || [])[+s.dataset.hl] || (d.hl || [])[0], pg = d.pages[h ? h.p : 0] || d.pages[0];
+      const agency = String(d.agency || '').split(/ — | \(| with /)[0];
+      let win;
+      if (h) {
+        const [bx0, by0, bx1, by1] = h.b, px = .08, py = Math.max(.045, (by1 - by0) * .9);
+        const x0 = Math.max(0, bx0 - px), x1 = Math.min(1, bx1 + px), y0 = Math.max(0, by0 - py), y1 = Math.min(1, by1 + py), cw = x1 - x0, ch = y1 - y0;
+        win = `<button type="button" class="fc-proof-win" data-vault="${esc(d.id)}" aria-label="Open the full document in the Vault Deck" style="aspect-ratio:${(cw * pg.w).toFixed(0)}/${(ch * pg.h).toFixed(0)}"><img src="${esc(pg.f)}-1600.webp" alt="Scan of the original document, cropped to the highlighted passage" loading="lazy" decoding="async" style="width:${pct(1 / cw)};left:${pct(-x0 / cw)};top:${pct(-y0 / ch)}"><i class="fc-proof-hl" style="left:${pct((bx0 - x0) / cw)};top:${pct((by0 - y0) / ch)};width:${pct((bx1 - bx0) / cw)};height:${pct((by1 - by0) / ch)}"></i></button>`;
+      } else {
+        win = `<button type="button" class="fc-proof-win is-full" data-vault="${esc(d.id)}" aria-label="Open the full record in the Vault Deck" style="aspect-ratio:${pg.w}/${pg.h}"><img src="${esc(pg.f)}-900.webp" alt="The official record" loading="lazy" decoding="async" style="width:100%;left:0;top:0"></button>`;
+      }
+      s.innerHTML = `<div class="fc-proof-tag">${I('seal', 'psi-gap')}<b>${h ? 'THE REAL DOCUMENT' : 'THE OFFICIAL RELEASE'}</b><span>${esc(agency)} · ${esc(String(d.year || ''))}</span></div>${win}<p class="fc-proof-cap">${h ? esc(h.n) + ' ' : ''}<span>Tap the scan to open the full file.</span></p>`;
+      s.classList.add('on');
+    }
+  }
+  const heroHTML = c => c.hero ? `<figure class="fc-hero"><img src="${esc(c.hero.img)}" alt="${esc(c.hero.cap)}" decoding="async" style="object-position:${esc(c.hero.pos || '50% 40%')}"><span class="fc-hero-tag ${c.hero.real ? 'real' : 'art'}">${c.hero.real ? 'REAL RECORD' : 'ARTWORK'}</span><figcaption>${esc(c.hero.cap)} <small>${esc(c.hero.credit)}</small></figcaption></figure>` : '';
+
   /* ------------------------------------------------------------ shell */
   function build() {
     el = document.createElement('div'); el.className = 'fc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'fc-h');
     el.innerHTML = `<div class="fc-bg" aria-hidden="true"><canvas class="fc-stars"></canvas></div>
       <header class="fc-top"><button type="button" class="fc-x" data-fc-close aria-label="Leave First Contact">${I('close')}</button>
-        <div class="fc-title"><small>FIRST CONTACT · CADET TRAINING</small><b id="fc-h">Briefing</b></div>
-        <button type="button" class="fc-map" data-fc-map aria-label="All chapters"><span class="fc-pr"></span></button></header>
+        <div class="fc-title"><small>CADET TRAINING</small><b id="fc-h">Briefing</b></div>
+        <div class="fc-pts" aria-label="Intel points"><small>INTEL</small><b>0</b></div>
+        <button type="button" class="fc-map" data-fc-map aria-label="All missions"><span class="fc-pr"></span></button></header>
       <main class="fc-view" tabindex="-1"></main>`;
     document.body.appendChild(el); view = el.querySelector('.fc-view');
     el.addEventListener('click', onClick);
@@ -104,6 +151,7 @@
   function progress() {
     const n = Object.keys(fc().ch || {}).length, c = 2 * Math.PI * 13, f = Math.min(1, n / CH.length);
     el.querySelector('.fc-pr').innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="3"/><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 16 16)"/></svg><b>${n}/${CH.length}</b>`;
+    const pc = el.querySelector('.fc-pts b'); if (pc) pc.textContent = pts().toLocaleString('en-US');
   }
 
   /* ------------------------------------------------------------ entrance: the briefing room */
@@ -147,21 +195,28 @@
   /* ------------------------------------------------------------ chapter map */
   function map() {
     cur = -1; el.querySelector('#fc-h').textContent = 'Your briefing'; progress();
-    const f = fc(), done = f.ch || {}, next = CH.findIndex(c => !done[c.n]);
+    const f = fc(), done = f.ch || {}, next = CH.findIndex(c => !done[c.n]), nDone = Object.keys(done).length;
     const total = CH.reduce((s, c) => s + c.mins, 0);
-    view.innerHTML = `${bean(f.briefed ? 'Welcome back, Agent. Revisit any chapter — the records keep growing.' : next <= 0 && !Object.keys(done).length ? 'You don’t have to believe anything. You only have to look at what’s on the record. Eight short chapters — about ' + total + ' minutes. Ready, Cadet?' : 'Good to see you again, Cadet. Pick up where you left off.')}
-      <ol class="fc-chapters">${CH.map((c, i) => `<li><button type="button" class="fc-chap${done[c.n] ? ' is-done' : ''}${i === next ? ' is-next' : ''}" data-ch="${i}"><span class="fc-n">${done[c.n] ? I('check') : String(c.n).padStart(2, '0')}</span><span class="fc-ct"><small>${esc(c.kicker)}</small><b>${esc(c.title)}</b></span><span class="fc-m">${c.mins} min</span></button></li>`).join('')}</ol>
-      <div class="fc-foot">${next >= 0 ? `<button type="button" class="fc-cta" data-ch="${next}">${Object.keys(done).length ? 'Resume' : 'Begin'} · Chapter ${CH[next].n}${I('ext', 'psi-after')}</button>` : `<button type="button" class="fc-cta" data-ch="0">Start again from Chapter 1</button>`}</div>`;
+    const line = f.briefed ? 'Welcome back, Agent. Replay any mission — the records keep growing.' : !nDone ? 'You don’t have to believe anything. You only have to look at what’s on the record. Eight short missions, about ' + total + ' minutes, and every claim comes with its receipt.' : 'Good to see you again, Cadet. Pick up where you left off.';
+    view.innerHTML = `${bean(line)}
+      <div class="fc-stats3"><div><b>${nDone}<i>/${CH.length}</i></b><span>MISSIONS</span></div><div><b>${pts().toLocaleString('en-US')}</b><span>INTEL POINTS</span></div><div><b>${f.streak | 0}</b><span>BEST STREAK</span></div></div>
+      <ol class="fc-missions">${CH.map((c, i) => `<li><button type="button" class="fc-mis fc-ch-${c.id}${done[c.n] ? ' is-done' : ''}${i === next ? ' is-next' : ''}" data-ch="${i}">
+          <span class="fc-mis-img" aria-hidden="true">${c.hero ? `<img src="${esc(c.hero.img)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(c.hero.pos || '50% 40%')}">` : `<img src="fc/flir1-poster.webp" alt="" loading="lazy" decoding="async">`}</span>
+          <span class="fc-mis-n">${done[c.n] ? I('check') : String(c.n).padStart(2, '0')}</span>
+          <span class="fc-mis-t"><small>${esc(c.verb || c.kicker)}</small><b>${esc(c.title)}</b><em>${esc(c.kicker)} · ${c.mins} min</em></span>
+          <span class="fc-mis-go">${done[c.n] ? 'REPLAY' : i === next ? 'PLAY' : 'OPEN'}</span></button></li>`).join('')}</ol>
+      <div class="fc-foot">${next >= 0 ? `<button type="button" class="fc-cta" data-ch="${next}">${nDone ? 'Resume' : 'Begin'} · Mission ${CH[next].n}${I('ext', 'psi-after')}</button>` : `<button type="button" class="fc-cta" data-ch="0">Start again from Mission 1</button>`}</div>`;
     view.scrollTop = 0; view.focus({ preventScroll: true }); sky.chapter();
   }
 
   /* ------------------------------------------------------------ chapter frame */
   function chapter(i) {
-    cur = i; const c = CH[i]; el.querySelector('#fc-h').textContent = `${c.n}. ${c.title}`; progress();
-    view.innerHTML = `<article class="fc-chapter fc-ch-${c.id}"><header class="fc-ch-h"><small>CHAPTER ${c.n} OF ${CH.length} · ${esc(c.kicker)}</small><h2>${esc(c.title)}</h2></header>${bean(esc(c.intro))}<div class="fc-body"></div></article>`;
+    cur = i; const c = CH[i]; el.querySelector('#fc-h').textContent = `Mission ${c.n} of ${CH.length}`; progress();
+    view.innerHTML = `<article class="fc-chapter fc-ch-${c.id}">${heroHTML(c)}<header class="fc-ch-h"><small>${esc(c.verb || c.kicker)} · ${esc(c.kicker)}</small><h2>${esc(c.title)}</h2></header>${bean(esc(c.intro))}<div class="fc-body"></div></article>`;
     view.scrollTop = 0; view.focus({ preventScroll: true });
     const body = view.querySelector('.fc-body');
     ({ skeptic: chSkeptic, origins: chOrigins, hill: chHill, tictac: chTicTac, receipts: chReceipts, people: chPeople, fight: chFight, verdict: chVerdict })[c.id](body, c);
+    hydrate(view);
     sfx('select');
   }
   function complete(c, body, extra = '') {
@@ -169,9 +224,9 @@
     save(f => { f.ch[c.n] = f.ch[c.n] || Date.now(); });
     const next = CH[CH.indexOf(c) + 1];
     const box = document.createElement('div'); box.className = 'fc-done';
-    box.innerHTML = `${c.outro ? bean(esc(c.outro), 'is-outro') : ''}${extra}<div class="fc-done-badge${first && !RM() ? ' burst' : ''}"><span>${I('seal')}</span><b>CHAPTER ${c.n} COMPLETE</b></div>
-      <div class="fc-next">${next ? `<button type="button" class="fc-cta" data-ch="${CH.indexOf(next)}">Next · ${esc(next.title)}${I('ext', 'psi-after')}</button>` : ''}<button type="button" class="fc-ghost" data-fc-map>All chapters</button></div>`;
-    body.appendChild(box); progress();
+    box.innerHTML = `${c.outro ? bean(esc(c.outro), 'is-outro') : ''}${extra}<div class="fc-done-badge${first && !RM() ? ' burst' : ''}"><span>${I('seal')}</span><b>MISSION ${c.n} COMPLETE${first ? ' · +250' : ''}</b></div>${c.learn && c.learn.length ? `<div class="fc-learn"><small>DEBRIEF · WHAT YOU CAN NOW SAY</small><ol>${c.learn.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+      <div class="fc-next">${next ? `<button type="button" class="fc-cta" data-ch="${CH.indexOf(next)}">Next · ${esc(next.title)}${I('ext', 'psi-after')}</button>` : ''}<button type="button" class="fc-ghost" data-fc-map>All missions</button></div>`;
+    body.appendChild(box); if (first) award(250, 'mission'); progress();
     sky.brighten();
     if (first) { const S = window.SignalAudio; if (S && S.fcEvent && S._z && S._z.name === 'fc' && S._z.bed) S.fcEvent('swell'); else { tone(660, .12, .02, 'triangle'); setTimeout(() => tone(990, .2, .016, 'triangle'), 120); } try { window.dispatchEvent(new CustomEvent('fc:chapter-done', { detail: { n: c.n } })); } catch {} }
     setTimeout(() => box.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }), 120);
@@ -179,21 +234,22 @@
 
   /* ------------------------------------------------------------ 1 · MYTH OR FACT (swipe game) */
   function chSkeptic(body, c) {
-    let k = 0, right = 0;
+    let k = 0, right = 0, streak = 0, bestRun = 0;
     const deck = document.createElement('div'); deck.className = 'fc-swipe'; body.appendChild(deck);
     const show = () => {
-      if (k >= c.cards.length) { deck.innerHTML = `<div class="fc-score"><b>${right} / ${c.cards.length}</b><span>${right >= 7 ? 'Sharp instincts, Cadet.' : right >= 4 ? 'Not bad — the record surprises everyone.' : 'The record surprises almost everyone. That’s the point.'}</span></div>`; complete(c, body); return; }
+      if (k >= c.cards.length) { save(f => { f.streak = Math.max(f.streak | 0, bestRun); }); deck.innerHTML = `<div class="fc-score"><b>${right} / ${c.cards.length}</b><em>Best streak ${bestRun}</em><span>${right >= 7 ? 'Sharp instincts, Cadet.' : right >= 4 ? 'Not bad — the record surprises everyone.' : 'The record surprises almost everyone. That’s the point.'}</span></div>`; complete(c, body); return; }
       const q = c.cards[k];
       deck.innerHTML = `<div class="fc-count">${k + 1} / ${c.cards.length}</div><div class="fc-card" tabindex="0"><span class="fc-hint l">MYTH</span><span class="fc-hint r">FACT</span><p>${esc(q.q)}</p></div><div class="fc-btns"><button type="button" class="fc-ans m" data-a="myth">MYTH</button><button type="button" class="fc-ans f" data-a="fact">FACT</button></div><div class="fc-reveal" aria-live="polite"></div>`;
       const card = deck.querySelector('.fc-card'); let x0 = 0, dx = 0, drag = false;
       const answer = a => {
-        if (deck.dataset.lock) return; deck.dataset.lock = 1; const ok = a === q.a; if (ok) right++;
+        if (deck.dataset.lock) return; deck.dataset.lock = 1; const ok = a === q.a; if (ok) { right++; streak++; bestRun = Math.max(bestRun, streak); award(100 + Math.min(4, streak - 1) * 25, streak > 1 ? '×' + streak + ' streak' : ''); } else streak = 0;
         card.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s'; card.style.transform = `translateX(${a === 'fact' ? 140 : -140}%) rotate(${a === 'fact' ? 12 : -12}deg)`; card.style.opacity = '0'; setTimeout(() => { card.style.display = 'none'; }, 360); /* collapse the answered card so it leaves no gap */
         tone(ok ? 880 : 220, .12, .02, ok ? 'sine' : 'square');
         if (ok) { const cr = (deck.querySelector('.fc-card') || deck).getBoundingClientRect(); sky.shimmer(cr.left + cr.width / 2, cr.top + cr.height / 2); }
         const r = deck.querySelector('.fc-reveal'); r.className = 'fc-reveal on ' + (ok ? 'ok' : 'no');
-        r.innerHTML = `<b>${q.a === 'fact' ? 'FACT' : 'MYTH'}${ok ? ' — you got it' : ' — not quite'}</b><p>${esc(q.why)}</p>${srcHTML(q.src)}<button type="button" class="fc-cta" data-fc-nextcard>${k + 1 < c.cards.length ? 'Next card' : 'See your score'}</button>`;
-        deck.querySelector('.fc-btns').remove();
+        const fv = firstVault(q.src);
+        r.innerHTML = `<b>${q.a === 'fact' ? 'FACT' : 'MYTH'}${ok ? ' — you got it' : ' — not quite'}${ok && streak > 1 ? ` <i class="fc-streak">${streak} in a row</i>` : ''}</b><p>${esc(q.why)}</p>${fv ? proofSlot(fv.vault, fv.hl) : ''}${srcHTML(q.src)}<button type="button" class="fc-cta" data-fc-nextcard>${k + 1 < c.cards.length ? 'Next card' : 'See your score'}</button>`;
+        deck.querySelector('.fc-btns').remove(); hydrate(r);
         r.querySelector('[data-fc-nextcard]').addEventListener('click', () => { k++; delete deck.dataset.lock; show(); });
       };
       deck.querySelectorAll('.fc-ans').forEach(b => b.addEventListener('click', () => answer(b.dataset.a)));
@@ -208,12 +264,12 @@
 
   /* ------------------------------------------------------------ 2 · HOW IT STARTED (swipeable story cards) */
   function chOrigins(body, c) {
-    body.insertAdjacentHTML('beforeend', `<div class="fc-rail" tabindex="0" aria-label="Story cards — swipe">${c.cards.map((s, i) => `<section class="fc-story"><small>${esc(s.y)}</small><h3>${esc(s.t)}</h3><p>${esc(s.body)}</p>${srcHTML(s.src)}<div class="fc-go">${s.vault ? `<button type="button" class="fc-ghost" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}Read the document</button>` : ''}${s.go ? `<button type="button" class="fc-ghost" data-go="${s.go[0]}" data-id="${esc(s.go[1])}">${I('clock', 'psi-gap')}Watch Deck entry</button>` : ''}${s.atlas ? `<button type="button" class="fc-ghost" data-go="atlas" data-id="${esc(s.atlas)}">${I('map', 'psi-gap')}Atlas dossier</button>` : ''}</div><span class="fc-pg">${i + 1} / ${c.cards.length}</span></section>`).join('')}</div><div class="fc-dots">${c.cards.map(() => '<i></i>').join('')}</div>`);
+    body.insertAdjacentHTML('beforeend', `<div class="fc-rail" tabindex="0" aria-label="Story cards — swipe">${c.cards.map((s, i) => `<section class="fc-story"><small>${esc(s.y)}</small><h3>${esc(s.t)}</h3><p>${esc(s.body)}</p>${proofSlot(s.vault, s.vault && (firstVault(s.src) || {}).vault === s.vault ? firstVault(s.src).hl : null)}${srcHTML(s.src)}<div class="fc-go">${s.vault ? `<button type="button" class="fc-ghost" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}Read the document</button>` : ''}${s.go ? `<button type="button" class="fc-ghost" data-go="${s.go[0]}" data-id="${esc(s.go[1])}">${I('clock', 'psi-gap')}Watch Deck entry</button>` : ''}${s.atlas ? `<button type="button" class="fc-ghost" data-go="atlas" data-id="${esc(s.atlas)}">${I('map', 'psi-gap')}Atlas dossier</button>` : ''}</div><span class="fc-pg">${i + 1} / ${c.cards.length}</span></section>`).join('')}</div><div class="fc-dots">${c.cards.map(() => '<i></i>').join('')}</div>`);
     const rail = body.querySelector('.fc-rail'), dots = [...body.querySelectorAll('.fc-dots i')]; let seen = new Set([0]), fired = false;
     const onScroll = () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); dots.forEach((d, k) => d.classList.toggle('on', k === i)); seen.add(i); if (!fired && seen.size >= c.cards.length) { fired = true; complete(c, body); } };
     rail.addEventListener('scroll', () => sky.calm(500), { passive: true });
     rail.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    body.insertAdjacentHTML('beforeend', `<p class="fc-tip">Swipe through all ${c.cards.length} cards to complete the chapter.</p>`);
+    body.insertAdjacentHTML('beforeend', `<p class="fc-tip">Swipe through all ${c.cards.length} cards to complete the mission.</p>`);
   }
 
   /* ------------------------------------------------------------ 3 · BETTY AND BARNEY HILL */
@@ -273,11 +329,11 @@
   /* ------------------------------------------------------------ 5 · THE RECEIPTS (drag timeline) */
   function chReceipts(body, c) {
     const y0 = 2007, y1 = 2026;
-    body.insertAdjacentHTML('beforeend', `<div class="fc-tline"><div class="fc-axis">${c.steps.map((s, i) => `<button type="button" class="fc-dot" style="left:${((s.y - y0) / (y1 - y0) * 100).toFixed(1)}%" data-i="${i}" aria-label="${esc(s.d)}: ${esc(s.t)}"></button>`).join('')}<i class="fc-fill"></i></div><input type="range" min="0" max="${c.steps.length - 1}" step="1" value="0" aria-label="Drag through the official record"><div class="fc-years"><span>${y0}</span><span>${y1}</span></div></div><div class="fc-receipt" aria-live="polite"></div><p class="fc-tip">Drag to ${c.steps[c.steps.length - 1].d} to complete the chapter.</p>`);
+    body.insertAdjacentHTML('beforeend', `<div class="fc-tline"><div class="fc-axis">${c.steps.map((s, i) => `<button type="button" class="fc-dot" style="left:${((s.y - y0) / (y1 - y0) * 100).toFixed(1)}%" data-i="${i}" aria-label="${esc(s.d)}: ${esc(s.t)}"></button>`).join('')}<i class="fc-fill"></i></div><input type="range" min="0" max="${c.steps.length - 1}" step="1" value="0" aria-label="Drag through the official record"><div class="fc-years"><span>${y0}</span><span>${y1}</span></div></div><div class="fc-receipt" aria-live="polite"></div><p class="fc-tip">Drag to ${c.steps[c.steps.length - 1].d} to complete the mission.</p>`);
     const rng = body.querySelector('input'), card = body.querySelector('.fc-receipt'), fill = body.querySelector('.fc-fill'), dots = [...body.querySelectorAll('.fc-dot')]; let fired = false;
     const show = () => { const i = +rng.value, s = c.steps[i]; dots.forEach((d, k) => d.classList.toggle('on', k <= i)); fill.style.width = ((s.y - y0) / (y1 - y0) * 100) + '%';
-      card.innerHTML = `<div class="fc-stamp">${I('seal', 'psi-gap')}OFFICIAL RECORD</div><small>${esc(s.d)}</small><h3>${esc(s.t)}</h3><p>${esc(s.body)}</p>${srcHTML(s.src)}${s.vault ? `<button type="button" class="fc-ghost" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}Open the original in the Vault Deck</button>` : ''}`;
-      card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); tone(420 + i * 40, .06, .014);
+      card.innerHTML = `<div class="fc-stamp">${I('seal', 'psi-gap')}OFFICIAL RECORD</div><small>${esc(s.d)}</small><h3>${esc(s.t)}</h3><p>${esc(s.body)}</p>${proofSlot(s.vault)}${srcHTML(s.src)}${s.vault ? `<button type="button" class="fc-ghost" data-vault="${esc(s.vault)}">${I('archive', 'psi-gap')}Open the original in the Vault Deck</button>` : ''}`;
+      hydrate(card); card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); tone(420 + i * 40, .06, .014);
       if (!fired && i === c.steps.length - 1) { fired = true; complete(c, body); } };
     rng.addEventListener('input', show); dots.forEach(d => d.addEventListener('click', () => { rng.value = d.dataset.i; show(); })); show();
   }
@@ -297,7 +353,7 @@
       if (k >= c.rounds.length) { const closed = votes.filter(Boolean).length; box.innerHTML = `<div class="fc-scale"><div class="pan l"><b>${closed}</b><small>closed by the explanation</small></div><div class="beam" style="--tilt:${(closed - (c.rounds.length - closed)) * 3}deg"></div><div class="pan r"><b>${c.rounds.length - closed}</b><small>left something open</small></div></div>`; complete(c, body); return; }
       const r = c.rounds[k];
       box.innerHTML = `<div class="fc-count">ROUND ${k + 1} / ${c.rounds.length}</div><div class="fc-round"><small>SKEPTIC’S EXPLANATION</small><h3>${esc(r.s)}</h3><p>${esc(r.sx)}</p></div><div class="fc-btns"><button type="button" class="fc-ans m" data-v="1">Explains it</button><button type="button" class="fc-ans f" data-v="0">Doesn’t close the case</button></div><div class="fc-reveal"></div>`;
-      box.querySelectorAll('.fc-ans').forEach(b => b.addEventListener('click', () => { votes.push(b.dataset.v === '1'); box.querySelector('.fc-btns').remove(); const rv = box.querySelector('.fc-reveal'); rv.className = 'fc-reveal on'; rv.innerHTML = `<b>WHAT REMAINS</b><p>${esc(r.r)}</p>${srcHTML(r.src)}<button type="button" class="fc-cta">${k + 1 < c.rounds.length ? 'Next round' : 'Weigh it all'}</button>`; tone(b.dataset.v === '1' ? 330 : 660, .1, .016, 'triangle'); rv.querySelector('.fc-cta').addEventListener('click', () => { k++; show(); }); }));
+      box.querySelectorAll('.fc-ans').forEach(b => b.addEventListener('click', () => { votes.push(b.dataset.v === '1'); award(60, 'call'); box.querySelector('.fc-btns').remove(); const rv = box.querySelector('.fc-reveal'); rv.className = 'fc-reveal on'; rv.innerHTML = `<b>WHAT REMAINS</b><p>${esc(r.r)}</p>${srcHTML(r.src)}<button type="button" class="fc-cta">${k + 1 < c.rounds.length ? 'Next round' : 'Weigh it all'}</button>`; tone(b.dataset.v === '1' ? 330 : 660, .1, .016, 'triangle'); rv.querySelector('.fc-cta').addEventListener('click', () => { k++; show(); }); }));
     };
     show();
   }

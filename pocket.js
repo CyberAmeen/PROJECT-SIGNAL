@@ -97,7 +97,7 @@
   const explored = () => { if (!eng.explored) { eng.explored = true; store.set('ps-engage', eng); } };
   window.addEventListener('intel:slide', e => { if (e.detail && e.detail.index >= 2) explored(); });
   document.getElementById('atlas-launch')?.addEventListener('click', explored);
-  const onHub = () => !document.getElementById('power-gate') && document.getElementById('stream-shell')?.hidden !== false && document.getElementById('atlas-shell')?.hidden !== false && !document.querySelector('.ps-sheet,.ps-hint,.ixl,.rc-shell:not([hidden])');
+  const onHub = () => !document.getElementById('power-gate') && document.getElementById('stream-shell')?.hidden !== false && document.getElementById('atlas-shell')?.hidden !== false && !document.querySelector('.ps-sheet,.ps-hint,.ixl,.rc-shell:not([hidden]),.fc.on') && !/\b(fc-open|oe-open)\b/.test(document.documentElement.className) && !/\b(vault-open|lw-open)\b/.test(document.body.className); /* never over an open deck */
   const gateGone = () => new Promise(res => { if (!document.getElementById('power-gate')) res(); else window.addEventListener('pg:done', () => setTimeout(res, 400), { once: true }); });
 
   /* ---------------------------------------------------------------- iOS Safari install hint (once, ever) */
