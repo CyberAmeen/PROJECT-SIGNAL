@@ -6,12 +6,12 @@ On every wake-up: read this first, never redo finished work, continue from **NEX
 Shipped: Phase 1 (Art Bible + audit), Phase 2 (icon family v2), Phase 3a (Commander Bean crest, rank insignia, BRIEFED seal), Phase 3b (Codex cards with rarity frames), Phase 4a (share cards for 7 decks + 10 planets, share pages under /s/).
 Do next, in this order, one PR per item, critic pass (10+ fixes) after each:
 1. (done) Phase 3b — Codex cards. Remaining polish: give the capture card (.an-card in anomalies-fx.js) the same rarity frame.
-2. Phase 3c — Mission Control deck tiles: richer signature emblem per tile in the destination deck's key colour (bible §3.2, audit item 10). Keep 60fps; transform/opacity only.
+2. (done) Phase 3c — Mission Control deck emblems (hub-emblems.js): one medallion family for the five tiles, one slow moving part each. Remaining: unify the tile gradients with the deck key colours (audit item 10).
 3. Phase 3d — App icon + launch screens: refine BEACON depth (keep the mark), regenerate every size in app/ with tools/brand/build.py (it needs rsvg-convert; if missing, render the SVG with headless Chrome as tools/art/share.py does).
 4. (done) Phase 4b — per-item share cards: 73 Atlas cases, 69 Vault files, 67 Long Watch entries, Daily Decrypt (227 images, 21 MB, never loaded by the app). Share pages at /s/<deck>/<id>/. Deep links #atlas/<id> and #long-watch/<id> added in deck-routes.js. Remaining: per-planet palettes; Share buttons inside the Vault, Atlas dossier and Long Watch record sheets (only Decrypt shares its page so far).
 5. Phase 5 — illustration upgrade: Long Watch dioramas and renderings (tools/lw-art), Vault folder/stamp/paper textures (replace blurred thumbnails), Intel scenes as one family (30° isometric, one line weight).
 6. Work down the Art Bible audit list (§11): 11px type floor, five corner radii, one signal green, glass-on-glass, scan lines over text.
-7. Final report to the owner: anything needed from them at the TOP, bible summary, contact sheets, performance impact, how to revert (git revert the merge commits listed below). Then delete the hourly scheduled task.
+7. Final report to the owner: anything needed from them at the TOP, bible summary, contact sheets, performance impact, how to revert (git revert the merge commits listed below). (The hourly scheduled task was removed on 2026-12-02 at the owner's request; work continues in-session.)
 Local testing: python3 -m http.server in the repo + Python playwright with /usr/bin/google-chrome (web fonts are unavailable offline, so text widths differ slightly from the live site).
 
 ## Mission: "OPERATION BEEF UP" → "FIRST CONTACT" (started 2026-11-28 ~20:00Z)
@@ -217,3 +217,6 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
 - 2026-12-02 PR "Art Director 3": share cards for every case, file and entry (tools/art/share.py items()); share pages; deep links by id; Decrypt results now share the Decrypt page.
   Critic pass, item cards (done): 1 labels clipped so they stay on one or two lines · 2 titles shrink at 22 and 34 characters · 3 summary clipped at a word boundary · 4 status badge from the record's own status · 5 one seed per item so star fields differ · 6 Vault cards name the agency and year · 7 Long Watch cards carry the entry's badge · 8 Atlas cards carry date and place · 9 every card keeps the ARTWORK tag · 10 share pages redirect with both meta refresh and script.
   Revert: `git revert -m 1 <merge commit of PR "Art Director 3">`.
+- 2026-12-02 PR "Art Director 4": hub-emblems.js (3 KB, deferred): First Contact (BEACON over a chevron), Intel (radar, turning sweep), Atlas (globe, live marker), Long Watch (woodcut sun, drifting disc), Vault (door wheel). Same tick ring as the crest and Codex plates; currentColor; transform/opacity animation only; still under reduced motion.
+  Critic pass, emblems (done): 1 old emblems had five different ring styles · 2 one tick ring for all · 3 one moving part each · 4 sizes unified at 48px · 5 whole-icon spin removed from the Intel emblem · 6 Long Watch drawn with square caps (woodcut rule) · 7 stroke weights 1 to 1.9 only · 8 no filters or glows added · 9 reduced motion honoured · 10 Other Earths keeps its live porthole instead of a drawn planet.
+  Revert: `git revert -m 1 <merge commit of PR "Art Director 4">`.
