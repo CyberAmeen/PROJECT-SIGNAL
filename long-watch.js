@@ -124,7 +124,7 @@
     const i = EV.indexOf(e), v = heroOf(e), b = BAD[e.badge];
     return `<div class="lw-item" data-i="${i}"><button class="lw-card" type="button" data-i="${i}" aria-label="${esc(e.title)}, ${esc(e.date)}. ${esc(b.label)}. Open record">
       <span class="lw-card-media" style="--lq:url('${v.lqip}')">${pic(v, 640)}<span class="kind${v.real ? '' : ' rend'}">${esc(v.real ? v.kind : "Artist's rendering")}</span></span>
-      <span class="lw-card-body"><span class="lw-card-date">${esc(e.date)}</span><span class="lw-card-title">${esc(e.title)}</span><span class="lw-card-hook">${esc(e.hook)}</span>
+      <span class="lw-card-body"><span class="lw-card-date">${esc(e.date)}</span><span class="lw-card-title">${esc(e.title)}</span><span class="lw-card-hook">${esc(e.saga ? e.saga.headline : e.hook)}</span>
       <span class="lw-card-meta"><b class="lw-badge lw-badge--${e.badge}">${esc(b.label)}</b><span>${esc(e.place)}${e.region && !e.place.includes(e.region) ? ' · ' + esc(e.region) : ''}</span><span class="lw-card-more" aria-hidden="true">Open${PSI('ext','watch', 'psi-after')}</span></span></span></button></div>`;
   }
 
@@ -324,7 +324,7 @@
       if (e !== curEra) { curEra = e; eraChanged(); }
       const eTop = eraSecs[e].top, eEnd = nextTop === Infinity ? contentH : nextTop;
       setBackdrops(curEra, blend, clamp((c - eTop) / Math.max(1, eEnd - eTop), 0, 1));
-      const shown = blend > .5 && e + 1 < ERAS.length ? e + 1 : e; if (shell.dataset.era !== ERAS[shown].id) { shell.dataset.era = ERAS[shown].id; odoEra.textContent = (ACT_LABEL[ERAS[shown].id] ? ACT_LABEL[ERAS[shown].id] + ' · ' : '') + ERAS[shown].name; railOn(shown); }
+      const shown = blend > .5 && e + 1 < ERAS.length ? e + 1 : e; if (shell.dataset.era !== ERAS[shown].id) { shell.dataset.era = ERAS[shown].id; odoEra.innerHTML = (ACT_LABEL[ERAS[shown].id] ? '<b>' + ACT_LABEL[ERAS[shown].id] + '</b>' : '') + '<i>' + esc(ERAS[shown].name) + '</i>'; railOn(shown); }
       backdropBlend = blend;
       // year: interpolate between card centres, with a plateau on each card
       let y;
@@ -475,19 +475,24 @@
     sheetIx = i; if (!sheetOpen) lastFocus = from || document.activeElement;
     sheet.querySelector('.crumb').textContent = era.name;
     sheet.dataset.era = e.era;
-    const prev = EV[i - 1], next = EV[i + 1];
+    const prev = EV[i - 1], next = EV[i + 1], sg = e.saga;
+    const quoteHTML = e.text ? `<blockquote><q>${esc(e.text.quote)}</q><cite>${esc(e.text.translation)}</cite></blockquote>` : '';
     sheet.querySelector('.lw-sheet-body').innerHTML = `
       <h3 id="lw-sheet-title">${esc(e.title)}</h3>
       <div class="when"><span>${PSI('clock','watch', 'psi-gap')}${esc(e.date)}</span><span>${PSI('pin','watch', 'psi-gap')}${esc(e.place)}${e.region && !e.place.includes(e.region) ? ', ' + esc(e.region) : ''}</span><span>${esc(e.continent)}</span></div>
       <div class="badgebox"><b class="lw-badge lw-badge--${e.badge}">${esc(b.label)}</b><span>${esc(b.note)}</span></div>
-      <h4>What was reported</h4><p>${esc(e.reported)}</p>
-      ${e.text ? `<blockquote><q>${esc(e.text.quote)}</q><cite>${esc(e.text.translation)}</cite></blockquote>` : ''}
+      ${sg ? `<p class="lw-headline">${esc(sg.headline)}</p>` : ''}
+      ${sg && sg.shape === 'quote' && e.text ? quoteHTML : ''}
+      <h4>${sg ? 'The story' : 'What was reported'}</h4><p${sg ? ' class="lw-story"' : ''}>${esc(sg ? sg.story : e.reported)}</p>
+      ${!(sg && sg.shape === 'quote') && e.text ? quoteHTML : ''}
+      ${sg && sg.detail ? `<div class="lw-otr"><b>ON THE RECORD</b><p>${esc(sg.detail)}</p></div>` : ''}
+      ${sg && sg.hard ? `<h4>Why it is hard to dismiss</h4><p>${esc(sg.hard)}</p>` : ''}
       ${e.reading ? `<div class="reading"><b>Modern reinterpretation · ${esc(e.reading.year)}</b>${esc(e.reading.by)}: ${esc(e.reading.summary)}</div>` : ''}
-      <h4>What skeptics say</h4><p>${esc(e.skeptics)}</p>
-      <h4>Why it endures</h4><p>${esc(e.endures)}</p>
+      ${sg ? `<details class="lw-side"${/^(explained|hoax|modern)$/.test(e.badge) ? ' open' : ''}><summary><b>The other side</b><span>${esc(e.skeptics.split(/(?<=[.!?])\s/)[0])}</span></summary><p>${esc(e.skeptics)}</p></details>` : `<h4>What skeptics say</h4><p>${esc(e.skeptics)}</p>`}
+      <h4>${sg ? 'Why it matters' : 'Why it endures'}</h4><p>${esc(e.endures)}</p>
       <h4>Sources</h4><ul class="src">${e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>
       ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}${WORLD[e.id] ? `<button class="lw-atlas" type="button" data-world="${WORLD[e.id]}">${PSI('globe','watch','psi-gap')}View on the Global Atlas</button>` : ''}
-      <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>${PSI('left','watch','psi-gap')}Earlier</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Later →</small>${next ? esc(next.title) : ''}</button></div>`;
+      <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>${PSI('left','watch','psi-gap')}Previous</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Next →</small>${next ? esc(next.title) : ''}</button></div>`;
     renderHero(e, 0, true);
     { const sb = sheet.querySelector('.lw-sheet-body'); try { window.PSNav && window.PSNav.rail(sb, 'watch', e.id, sb.querySelector('.lw-sheet-nav')); } catch {} }
     sheet.querySelector('.lw-sheet-body').scrollTop = 0;
