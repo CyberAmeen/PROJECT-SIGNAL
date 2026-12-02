@@ -26,3 +26,10 @@ Public-opinion figures (Gallup 2021: 41%; Pew: 51%) are quoted from the Wikipedi
 | Mick West | 1385797766 | https://en.wikipedia.org/wiki/Mick_West |
 | Unidentified flying object | 1387987060 | https://en.wikipedia.org/wiki/Unidentified_flying_object |
 | Barney and Betty Hill incident | 1387383621 | https://en.wikipedia.org/wiki/Barney_and_Betty_Hill_incident |
+
+## Added 2026-12-01 (audit pass 3)
+- Public-opinion figures now cite the pollsters directly: Gallup, "Larger Minority in U.S. Says Some UFOs Are Alien Spacecraft" (July 2021 survey) https://news.gallup.com/poll/353420/larger-minority-says-ufos-alien-spacecraft.aspx ; Pew Research Center, "Most Americans believe in intelligent life beyond Earth" (June 2021 survey) https://www.pewresearch.org/short-reads/2021/06/30/most-americans-believe-in-intelligent-life-beyond-earth-few-see-ufos-as-a-major-national-security-threat/
+- "NASA weighs in": NASA UAP Independent Study Team final report (Sept 2023).
+- "The files open": Department of War release announcement (8 May 2026) and the PURSUE portal.
+- Rubio quote corrected to the CBS4 Miami wording (July 2020): "we don't know what it is and it isn't ours"; his role is given as it was then.
+- Hill case: "Missing time" is tagged claimed (it is the couple's own account), and "kept consistent accounts" was removed from the verdict.

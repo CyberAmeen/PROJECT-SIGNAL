@@ -2,7 +2,7 @@
    its state (new → in progress → BRIEFED), and the lazy loader for the deck itself. Deep link: #first-contact. */
 (() => {
   'use strict';
-  const V = '20261201a1';
+  const V = '20261201b1';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let loading = null;
   const css = () => new Promise(res => { if (document.getElementById('fc-css')) return res(); const l = document.createElement('link'); l.id = 'fc-css'; l.rel = 'stylesheet'; l.href = 'first-contact.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
