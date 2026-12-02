@@ -43,13 +43,13 @@
           { k: 'documented', t: 'A light near the Moon', body: 'Driving home on Route 3 around 10:30 p.m. on 19 September 1961, Betty sees a bright light move up from below the Moon and Jupiter.' },
           { k: 'claimed', t: 'Through binoculars', body: 'Betty sees an odd-shaped craft with flashing lights cross the Moon. Barney thinks “airliner” — until it descends toward them.' },
           { k: 'claimed', t: 'Above the car', body: 'South of Indian Head the craft hovers 80–100 ft above them. Barney says he saw eight to eleven figures at its windows.' },
-          { k: 'documented', t: 'Missing time', body: 'They hear beeping, fall into a daze and come to near Concord. The trip took about seven hours — three more than it should have.' },
+          { k: 'claimed', t: 'Missing time', body: 'They hear beeping, fall into a daze and come to near Concord. The trip took about seven hours — three more than it should have.' },
           { k: 'claimed', t: 'Under hypnosis', body: 'Sessions with psychiatrist Benjamin Simon produce accounts of being taken aboard and examined. Simon’s own conclusion: a singular psychological aberration.' },
           { k: 'skeptic', t: 'The skeptics', body: 'Jim Macdonald argues the “craft” matches the aircraft-warning beacon on Cannon Mountain, appearing and disappearing along their route; others note a TV alien with similar eyes aired weeks before Barney’s first session.' }
         ],
         clock: { expect: 4, took: 7, note: 'A 178-mile drive that should take about four hours took about seven.' },
         starmap: { fish: 'In 1968, amateur astronomer Marjorie Fish built a 3-D model and matched Betty’s sketch to the Zeta Reticuli system.', sagan: 'Carl Sagan and Steven Soter argued it was a random alignment of points — remove the lines and the match disappears. Later Hipparcos data moved some of Fish’s stars much farther away.' },
-        verdict: { doc: 'Documented: a couple reported a sighting and a gap in time, told investigators within weeks, and kept consistent accounts.', open: 'Still open: what they saw, and what happened in those hours.', skeptic: 'Skeptics: a beacon, stress, and memories shaped under hypnosis.' },
+        verdict: { doc: 'Documented: a couple reported a sighting and a gap in time, and told investigators about it within weeks.', open: 'Still open: what they saw, and what happened in those hours.', skeptic: 'Skeptics: a beacon, stress, and memories shaped under hypnosis.' },
         src: [W('Barney_and_Betty_Hill_incident')], recon: 'ps-034', atlas: 'ps-034' },
 
       { id: 'tictac', n: 4, title: 'The Tic Tac', kicker: 'USS NIMITZ · 2004', mins: 3,
@@ -77,10 +77,10 @@
           { y: 2021, d: '25 Jun 2021', t: 'Intelligence report', body: 'The Director of National Intelligence reports on 144 military sightings: one identified, 143 unexplained, 18 with unusual flight characteristics.', src: [W('UFO_Report_(U.S._Intelligence)')], vault: 'odni-2021' },
           { y: 2022, d: '2022', t: 'AARO is created', body: 'The Pentagon sets up the All-domain Anomaly Resolution Office to collect and investigate UAP reports across the government.', src: [W('All-domain_Anomaly_Resolution_Office')], vault: 'aaro-fy2023' },
           { y: 2023, d: '26 Jul 2023', t: 'Testimony under oath', body: 'At a House Oversight hearing, former intelligence officer David Grusch testifies about a crash-retrieval programme he says he was denied access to. The Defense Department and NASA deny it; no evidence has been presented.', src: [W('David_Grusch_UFO_whistleblower_claims')] },
-          { y: 2023, d: 'Sep 2023', t: 'NASA weighs in', body: 'NASA’s independent study team says the biggest problem is poor data and calls for systematic, calibrated observation.', src: [], vault: 'nasa-2023' },
+          { y: 2023, d: 'Sep 2023', t: 'NASA weighs in', body: 'NASA’s independent study team says the biggest problem is poor data and calls for systematic, calibrated observation.', src: [{ label: 'NASA — UAP Independent Study Team final report (Sept 2023)', url: 'https://smd-cms.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf' }], vault: 'nasa-2023' },
           { y: 2023, d: 'Dec 2023', t: 'A law on UAP records', body: 'Congress passes provisions led by Senators Chuck Schumer and Mike Rounds directing the National Archives to collect government records on UAP.', src: [W('National_Defense_Authorization_Act_for_Fiscal_Year_2024')], vault: 'disclosure-act-2023' },
           { y: 2024, d: 'Mar 2024', t: 'The historical review', body: 'AARO’s Historical Record Report finds no empirical evidence of alien technology in any government programme.', src: [W('All-domain_Anomaly_Resolution_Office')], vault: 'aaro-hrr-2024' },
-          { y: 2026, d: '8 May 2026', t: 'The files open', body: 'The Pentagon begins publishing UAP files on WAR.GOV/UFO — State Department cables, FBI documents, NASA transcripts and military imagery.', src: [], vault: 'pursue-2026' }
+          { y: 2026, d: '8 May 2026', t: 'The files open', body: 'The Pentagon begins publishing UAP files on WAR.GOV/UFO — State Department cables, FBI documents, NASA transcripts and military imagery.', src: [{ label: 'Department of War — release announcement, 8 May 2026', url: 'https://www.war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t/' }, { label: 'PURSUE portal — war.gov/ufo', url: 'https://www.war.gov/ufo/' }], vault: 'pursue-2026' }
         ],
         outro: 'Read that again: hearings, laws, reports and released footage — and an official finding of no alien technology. The acknowledgment is of unidentified things, not of visitors.' },
 
@@ -94,7 +94,7 @@
           { n: 'Chuck Schumer & Mike Rounds', r: 'U.S. Senators', did: 'Led UAP records legislation in 2023, modelled on the JFK records law; provisions directing the National Archives to collect UAP records became law.', src: [W('National_Defense_Authorization_Act_for_Fiscal_Year_2024')] },
           { n: 'Barack Obama', r: '44th U.S. President', did: 'Said in 2021 that there is footage and there are records of objects in the skies that “we don’t know exactly what they are”.', src: [W('UFO_Report_(U.S._Intelligence)')] },
           { n: 'Jimmy Carter', r: '39th U.S. President', did: 'Filed a formal report in 1973 about a self-luminous light that changed colour, watched by him and about a dozen others in 1969.', src: [W('Jimmy_Carter_UFO_incident')] },
-          { n: 'Marco Rubio', r: 'U.S. Senator, Intelligence Committee chair', did: 'Said he feared the objects in the Navy videos might be Chinese or Russian technology — a security worry, not an alien one.', src: [W('Pentagon_UFO_videos')] },
+          { n: 'Marco Rubio', r: 'Then U.S. Senator and acting Intelligence Committee chair (2020)', did: 'Said he feared the objects in the Navy videos might be Chinese or Russian technology — a security worry, not an alien one.', src: [W('Pentagon_UFO_videos')] },
           { n: 'Sean Kirkpatrick', r: 'Physicist, first director of AARO', did: 'Led the office that investigates UAP — and later wrote that claims of a cover-up are largely circular reporting from a small group of people.', src: [W('David_Grusch_UFO_whistleblower_claims')] },
           { n: 'Mick West', r: 'Skeptical investigator', did: 'Analyses UAP footage frame by frame and argues many cases are planes, balloons or camera effects — while agreeing unknowns in restricted airspace are a real problem.', src: [W('Pentagon_UFO_videos'), W('Mick_West')] }
         ],
@@ -106,7 +106,7 @@
           { s: 'Balloons and drones', sx: 'In the 2022 intelligence update, 163 of 366 new reports were balloon-like and 26 drone-like.', r: 'The 2021 report flagged 18 incidents that appeared to hover in high winds, move against the wind or accelerate without visible propulsion.', src: [V('odni-2022', 'ODNI 2022 Annual Report'), V('odni-2021', 'ODNI 2021')] },
           { s: 'Camera artifacts', sx: 'Analysts argue GIMBAL’s “rotation” is the camera’s gimbal and glare, and GOFAST’s speed is a parallax effect.', r: 'The Nimitz case was not only video — it involved ship radar and four aircrew who saw the object with their own eyes.', src: [V('navy-videos-2020', 'Navy videos'), W('Pentagon_UFO_videos')] },
           { s: 'Planets and stars', sx: 'Bright planets fool even experienced pilots: Jupiter and Mars were where the JAL 1628 captain saw two of his lights.', r: 'Blue Book still left 701 cases unexplained after its analysts applied every astronomical check they had.', src: [W('Project_Blue_Book')] },
-          { s: 'Secret human aircraft', sx: 'Many 1950s–60s reports were U-2 and A-12 spy-plane flights; Roswell was a secret balloon train.', r: 'Senator Marco Rubio said of recent objects: “we don’t know who it is and it’s not ours.” A rival with that technology would itself be a serious concern.', src: [W('Project_Blue_Book'), W('Roswell_incident'), W('UFO_Report_(U.S._Intelligence)')] },
+          { s: 'Secret human aircraft', sx: 'Many 1950s–60s reports were U-2 and A-12 spy-plane flights; Roswell was a secret balloon train.', r: 'Senator Marco Rubio said of recent objects: “we don’t know what it is and it isn’t ours.” A rival with that technology would itself be a serious concern.', src: [W('Project_Blue_Book'), W('Roswell_incident'), W('UFO_Report_(U.S._Intelligence)')] },
           { s: 'Hoaxes and bad memory', sx: 'The famous Belgian triangle photo was a confessed hoax; Westall’s witnesses were only interviewed decades later.', r: 'Hoaxes explain some photographs, not radar tracks logged by the military.', src: [W('Belgian_UFO_wave'), W('Westall_UFO')] },
           { s: 'Whistleblower claims', sx: 'Claims of crash-retrieval programmes come with no public evidence; the Defense Department, NASA and AARO deny them.', r: 'Here, the skeptics win this round. Unverified testimony is not evidence — and an honest agent says so.', src: [W('David_Grusch_UFO_whistleblower_claims'), V('aaro-hrr-2024', 'AARO Historical Record')] }
         ],
@@ -121,10 +121,10 @@
           { id: 'visited', t: 'We are being visited' }
         ],
         public: [
-          { k: '41%', t: 'of Americans said some UFOs involve alien spacecraft', w: 'Gallup, 2021' },
-          { k: '51%', t: 'said UFOs are likely evidence of intelligent life outside Earth', w: 'Pew Research' }
+          { k: '41%', t: 'of Americans said some UFOs involve alien spacecraft', w: 'Gallup, July 2021' },
+          { k: '51%', t: 'said UFOs are likely evidence of intelligent life outside Earth', w: 'Pew Research Center, June 2021' }
         ],
-        publicSrc: [W('Unidentified_flying_object')],
+        publicSrc: [{ label: 'Gallup — Larger Minority in U.S. Says Some UFOs Are Alien Spacecraft (2021)', url: 'https://news.gallup.com/poll/353420/larger-minority-says-ufos-alien-spacecraft.aspx' }, { label: 'Pew Research Center — Most Americans believe in intelligent life beyond Earth (2021)', url: 'https://www.pewresearch.org/short-reads/2021/06/30/most-americans-believe-in-intelligent-life-beyond-earth-few-see-ufos-as-a-major-national-security-threat/' }],
         landing: 'This is real, it’s documented, and nobody has explained it — yet.' }
     ]
   };

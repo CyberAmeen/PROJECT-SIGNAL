@@ -171,3 +171,8 @@ From the 30 Nov audit. Visual and navigation fixes only; no content changed.
 - index.html: the 12 scene backgrounds (.env-*) were inline base64 (447 KB). They are now files in env/*.webp, fetched only when a scene that uses them is on screen. index.html: 962 KB -> 515 KB raw, about 494 KB -> 157 KB gzipped.
 - Not precached by the service worker on purpose (they were not seen in use in the current Intel Deck); offline, a scene that wants one falls back to its solid colour.
 - Still open: Atlas/Intel/audio scripts load eagerly (about 337 KB gzipped). They sit at the end of <body>, so they do not block first paint; lazy-loading them needs the 143 KB inline script split first.
+
+## AUDIT PASS 3 — content corrections (2026-12-01, branch audit-pass-3)
+- First Contact: Rubio's role dated and his quote corrected to the CBS4 wording; Hill "Missing time" tagged claimed and the verdict line softened; sources added for "NASA weighs in" and "The files open"; Gallup and Pew cited directly with dates (see FIRST-CONTACT-SOURCES.md).
+- Long Watch: duplicate "Original artwork" credit removed; Foo fighters location fixed.
+- Still open (owner decisions): Atlas ranking source (BetUS via VICE), the 68 raw NUFORC submissions, Intel outlet filter. Also open: primary sources for the ~30 Wikipedia-only Long Watch entries, 1200x630 share card, lazy-loading Atlas/Intel scripts.

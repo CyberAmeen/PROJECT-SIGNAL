@@ -141,7 +141,7 @@ const EVENTS = [
   badge: 'explained', skeptics: 'Officials soon called it a false alarm brought on by war nerves, possibly set off by a weather balloon. The famous photograph was heavily retouched for publication.',
   endures: 'A city firing at the sky shows how fear shapes what we think we see.',
   motifs: ['military'], sources: [{ label: 'Battle of Los Angeles (Wikipedia)', url: W('Battle_of_Los_Angeles') }, { label: 'California State Military Museum', url: 'https://www.militarymuseum.org/BattleofLA.html' }] },
-{ id: 'foo', era: 'bluebook', year: 1944, date: 'Late 1944 – 1945', place: 'Over the Rhine and the Pacific', region: 'Western Europe', continent: 'Europe', lat: 49.0, lon: 7.6,
+{ id: 'foo', era: 'bluebook', year: 1944, date: 'Late 1944 – 1945', place: 'Over the Rhine, later the Pacific', region: 'Germany and France', continent: 'Europe', lat: 49.0, lon: 7.6,
   title: 'Foo fighters', hook: 'Balls of light that paced Allied night fighters.',
   reported: 'Crews of the US 415th Night Fighter Squadron and other units reported glowing orange, red or white balls of light that followed their aircraft, matched their manoeuvres and then vanished. They borrowed a cartoon catchphrase and called them "foo fighters".',
   badge: 'unresolved', skeptics: 'Suggestions include St. Elmo\'s fire, ball lightning, reflections, flares and fatigue. Each side suspected the other\'s secret weapons; no such weapon was found after the war.',
