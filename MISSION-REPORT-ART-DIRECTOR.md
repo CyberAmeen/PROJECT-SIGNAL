@@ -5,7 +5,7 @@ _2 December 2026. Live at https://cyberameen.github.io/PROJECT-SIGNAL/_
 ## 1. Needs from the owner (read this first)
 
 1. **Look at the type on your phone.** 267 text sizes were raised to the 11 px floor in one sweep. Six decks were checked at iPhone size and nothing clipped, but two hub labels now wrap onto a second line (the "Observation Deck / Online" strip and the First Contact tile eyebrow). Intel stories could not be checked without the live feed.
-2. **Still open from the Art Bible audit (section 11):** one body font across decks (item 2), button letter-spacing (3), corner radii down to five values (4), near-white text colours (8), hub tile gradients keyed to each deck's colour (10), glass on glass (15), glow on body text (16), scan lines over text in the Atlas dossier and Daily Decrypt (17), First Contact chip tap targets (6). Each is a judgment call on look, so they were left for a pass you can watch.
+2. **Still open from the Art Bible audit (section 11):** button letter-spacing (3), near-white text colours (8), glass on glass (15), glow on body text (16), First Contact chip tap targets (6), multi-value corner radii. Done since the first version of this report: hub tiles lit by each deck's key colour, 228 corner radii snapped to four sizes, scan lines removed from the Atlas dossier, Long Watch share cards now show each record's own picture.
 3. **Phase 5 illustration upgrade is partial.** Done: Vault paper textures and real thumbnails, Codex rarity cards, 25 new Long Watch renderings. Not done: redrawing the older Long Watch renderings, a matching scene family for Intel, the capture-card rarity frame.
 4. **Real images for the Long Watch** need commons.wikimedia.org and upload.wikimedia.org allowed in your network settings.
 

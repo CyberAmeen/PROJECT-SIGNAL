@@ -1,15 +1,15 @@
 /* PROJECT SIGNAL — HOOKED (eager): AGENT pill, DAILY strip, signal interrupt */
-.ag-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:30px;border:1px solid #5fdcae66;background:linear-gradient(135deg,rgba(16,70,52,.55),rgba(8,40,34,.5));color:#dfffee;font:700 11px 'Oxanium',sans-serif;letter-spacing:1.6px;cursor:pointer;white-space:nowrap;box-shadow:0 0 18px rgba(60,255,170,.12);transition:transform .2s cubic-bezier(.2,.9,.3,1),box-shadow .2s}
+.ag-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:22px;border:1px solid #5fdcae66;background:linear-gradient(135deg,rgba(16,70,52,.55),rgba(8,40,34,.5));color:#dfffee;font:700 11px 'Oxanium',sans-serif;letter-spacing:1.6px;cursor:pointer;white-space:nowrap;box-shadow:0 0 18px rgba(60,255,170,.12);transition:transform .2s cubic-bezier(.2,.9,.3,1),box-shadow .2s}
 .ag-pill:hover{box-shadow:0 0 22px rgba(80,255,180,.3)}
 .ag-pill:active{transform:scale(.95)}
 .ag-pill:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
-.ag-pill i{width:9px;height:9px;border-radius:2px;background:#7dffc8;box-shadow:0 0 8px #7dffc8;transform:rotate(45deg)}
+.ag-pill i{width:9px;height:9px;border-radius:4px;background:#7dffc8;box-shadow:0 0 8px #7dffc8;transform:rotate(45deg)}
 .ag-pill.is-loading i{animation:agSpin .8s linear infinite}
 @keyframes agSpin{to{transform:rotate(405deg)}}
 
 /* DAILY strip: slim, under the portals; the portals stay the stars */
 .hk-daily{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 2px}
-.hk-tile{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1fr;grid-template-areas:"k" "t" "s" "c";align-content:start;gap:4px;min-height:62px;padding:10px 14px;border-radius:14px;cursor:pointer;overflow:hidden;
+.hk-tile{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1fr;grid-template-areas:"k" "t" "s" "c";align-content:start;gap:4px;min-height:62px;padding:10px 14px;border-radius:16px;cursor:pointer;overflow:hidden;
   border:1px solid rgba(110,255,190,.22);background:linear-gradient(150deg,rgba(6,34,26,.6),rgba(4,16,14,.66));color:#dfffee;transition:border-color .25s,transform .2s cubic-bezier(.2,.9,.3,1);-webkit-tap-highlight-color:transparent}
 .hk-tile:hover{border-color:rgba(140,255,205,.55)}
 .hk-tile:active{transform:scale(.985)}

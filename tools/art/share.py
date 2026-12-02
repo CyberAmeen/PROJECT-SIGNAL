@@ -34,7 +34,7 @@ def items():
         out['other-earths/' + w['id']] = (q, '#other-earths/' + w['id'], f'{w["name"]} · Other Earths · Project Signal', w['hook'])
     # Vault files, Long Watch entries (via node, since the data files are browser scripts) and Atlas cases
     import subprocess, re
-    js = "global.window={};require('./vault-data.js');require('./long-watch-data.js');require('./long-watch-more.js');console.log(JSON.stringify({v:window.PSVaultData.docs.map(d=>({id:d.id,t:d.t,year:d.year,agency:d.agency,status:d.status,short:d.short})),w:window.LW_DATA.events.map(e=>({id:e.id,title:e.title,date:e.date,hook:e.hook,badge:e.badge,place:e.place})),b:Object.fromEntries(Object.entries(window.LW_DATA.badges).map(([k,v])=>[k,v.label]))}))"
+    js = "global.window={};require('./vault-data.js');require('./long-watch-data.js');require('./long-watch-visuals.js');require('./long-watch-more.js');require('./long-watch-visuals-2.js');console.log(JSON.stringify({v:window.PSVaultData.docs.map(d=>({id:d.id,t:d.t,year:d.year,agency:d.agency,status:d.status,short:d.short})),w:window.LW_DATA.events.map(e=>({id:e.id,title:e.title,date:e.date,hook:e.hook,badge:e.badge,place:e.place,img:((window.LW_VISUALS[e.id]||[])[0]||{}).key||'',real:!!((window.LW_VISUALS[e.id]||[])[0]||{}).real})),b:Object.fromEntries(Object.entries(window.LW_DATA.badges).map(([k,v])=>[k,v.label]))}))"
     d = json.loads(subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     VS = {'record': 'Official record', 'explained': 'Explained', 'unresolved': 'Unresolved', 'contested': 'Contested', 'claim': 'Unverified claim'}
     clip = lambda s, n: s if len(s) <= n else s[:n - 1].rsplit(' ', 1)[0] + '…'
@@ -43,7 +43,7 @@ def items():
         q = urllib.parse.urlencode({'deck': 'vault', 'label': f'Vault Deck · {clip(agency, 22)} · {v["year"]}', 'title': clip(v['t'], 58), 'line': clip(v['short'], 150), 'badge': VS.get(v['status'], 'Official record'), 'seed': 300 + i})
         out['vault/' + v['id']] = (q, '#vault/' + v['id'], f'{clip(v["t"], 70)} · The Vault · Project Signal', v['short'])
     for i, e in enumerate(d['w']):
-        q = urllib.parse.urlencode({'deck': 'watch', 'label': f'Watch Deck · {clip(e["date"], 26)}', 'title': clip(e['title'], 52), 'line': clip(e['hook'], 150), 'badge': d['b'].get(e['badge'], ''), 'seed': 500 + i})
+        q = urllib.parse.urlencode({'deck': 'watch', 'label': f'Watch Deck · {clip(e["date"], 26)}', 'title': clip(e['title'], 52), 'line': clip(e['hook'], 150), 'badge': d['b'].get(e['badge'], ''), 'seed': 500 + i, **({'img': '../../lw/img/' + e['img'] + '-640.webp', 'tag': 'PERIOD IMAGE OR PHOTOGRAPH' if e.get('real') else "ARTIST'S RENDERING"} if e.get('img') else {})})
         out['long-watch/' + e['id']] = (q, '#long-watch/' + e['id'], f'{e["title"]} · The Long Watch · Project Signal', e['hook'])
     h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(); a0 = h.index('const archive=['); a1 = h.index('];', a0)
     for i, c in enumerate(json.loads(h[a0 + len('const archive='):a1 + 1])):

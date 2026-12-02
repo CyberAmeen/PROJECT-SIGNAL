@@ -26,14 +26,14 @@
 .an-cardwrap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;background:rgba(2,8,7,0);transition:background .35s;perspective:900px}
 .an-cardwrap.in{background:rgba(2,8,7,.55)}
 .an-cardwrap.bye{opacity:0;transition:opacity .4s}
-.an-card{position:relative;display:grid;justify-items:center;gap:8px;width:min(280px,78vw);padding:22px 18px 18px;border-radius:18px;text-align:center;overflow:hidden;isolation:isolate;
+.an-card{position:relative;display:grid;justify-items:center;gap:8px;width:min(280px,78vw);padding:22px 18px 18px;border-radius:16px;text-align:center;overflow:hidden;isolation:isolate;
   background:linear-gradient(160deg,#0b1f1a,#060d0c 60%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 80px rgba(0,0,0,.6),0 0 50px color-mix(in srgb,var(--c) 25%,transparent);
   transform:rotateY(-180deg) scale(.7);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.25,1.05),opacity .25s;will-change:transform}
 .an-cardwrap.in .an-card{transform:none;opacity:1}
 .an-card .an-art.big{width:118px;height:118px;color:var(--c);filter:drop-shadow(0 0 14px var(--c))}
 .an-card b{font:700 19px/1.1 'Oxanium',sans-serif;letter-spacing:.06em;color:#fff}
 .an-card p{margin:0;font:500 13px/1.45 'Space Grotesk',sans-serif;color:#cfeee0}
-.an-tier{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.26em;color:var(--c);padding:4px 9px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.an-tier{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.26em;color:var(--c);padding:4px 9px;border-radius:22px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
 .an-file{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#dfffee;margin-top:4px}
 .an-card small{font:600 11px/1.35 'Space Grotesk',sans-serif;color:rgba(210,240,228,.6)}
 .an-foil{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;overflow:hidden}
@@ -46,7 +46,7 @@
 
 /* Codex (inside the Agent File) */
 .cx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
-.cx-c{all:unset;box-sizing:border-box;position:relative;display:grid;justify-items:center;gap:4px;padding:10px 6px 9px;border-radius:12px;overflow:hidden;isolation:isolate;cursor:pointer;text-align:center;
+.cx-c{all:unset;box-sizing:border-box;position:relative;display:grid;justify-items:center;gap:4px;padding:10px 6px 9px;border-radius:10px;overflow:hidden;isolation:isolate;cursor:pointer;text-align:center;
   background:linear-gradient(160deg,#0a1a16,#050b0a);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
 .cx-c:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
 .cx-c .an-art{width:54px;height:54px;color:var(--c);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 70%,transparent))}
@@ -65,7 +65,7 @@
 .cx-c{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-content:start;gap:7px;aspect-ratio:5/7;padding:10px 8px 9px;border-radius:16px;border:1.5px solid transparent;overflow:hidden;isolation:isolate;text-align:center;cursor:pointer;
   background:linear-gradient(165deg,#0d1a22,#060d0c 70%) padding-box,linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 25%,#0a1414) 45%,var(--c)) border-box;
   box-shadow:0 10px 26px rgba(0,0,0,.45)}
-.cx-c::before{content:'';position:absolute;inset:5px;border-radius:11px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);pointer-events:none}
+.cx-c::before{content:'';position:absolute;inset:5px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);pointer-events:none}
 .cx-plate{position:relative;display:grid;place-items:center;width:68px;height:68px;margin-top:6px;border-radius:50%;
   background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 34%,transparent),transparent 68%);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 0 5px rgba(6,13,12,.9),inset 0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
@@ -76,7 +76,7 @@
 .cx-c small{font-size:11px;line-height:1.2}
 .cx-c em{font-size:11px;right:9px;top:9px}
 /* rarity frames */
-.cx-rare::after,.cx-legendary::after,.cx-mythic::after{content:'';position:absolute;inset:9px;pointer-events:none;border-radius:6px;
+.cx-rare::after,.cx-legendary::after,.cx-mythic::after{content:'';position:absolute;inset:9px;pointer-events:none;border-radius:10px;
   background:linear-gradient(var(--c),var(--c)) 0 0/10px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/1.5px 10px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/10px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 10px no-repeat}
 .cx-legendary{background:linear-gradient(165deg,#1d1a10,#0b0905 70%) padding-box,linear-gradient(135deg,#fff3c4,#ffd98a 30%,#8a6420 55%,#ffd98a 80%,#fff3c4) border-box;border-width:2px}
 .cx-mythic{background:linear-gradient(165deg,#161226,#07060f 70%) padding-box,conic-gradient(from 210deg,#78e8ff,#b99ce8,#ff9fe0,#ffd98a,#7dffc8,#78e8ff) border-box;border-width:2px}

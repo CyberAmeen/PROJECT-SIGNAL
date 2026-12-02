@@ -181,11 +181,12 @@ Measured from the shipped CSS and JS. "Fixed" marks what this mission has alread
    Vault 21, Other Earths 15, Codex 6). The worst are 8–8.5 px eyebrows on hub tiles and Intel cards.
    *Fixed 2026-12-02: 267 declarations in the stylesheets raised to 11 px. Text sized from JavaScript or inside SVG was not swept.*
 2. Body font is inconsistent: Space Grotesk in Intel, Atlas, Vault; `ui-sans-serif` in First Contact and
-   Other Earths; `system-ui` in parts of the Atlas map.
+   Other Earths; `system-ui` in parts of the Atlas map. *First Contact now asks for Space Grotesk first (2026-12-02).*
 3. Button tracking ranges from .04em to .24em.
 
 **Shape**
 4. Corner radii: 15 to 22 distinct values per deck (bible allows 5). Common strays: 6, 8, 12, 13, 14, 18, 20, 30.
+   *Fixed 2026-12-02: 228 single-value radii in the stylesheets snapped to 4 / 10 / 16 / 22. Multi-value radii and radii set from JavaScript were not swept.*
 5. Icon stroke widths in CSS range .6 to 2.4 outside the icon family.
 6. Tap targets under 44 px remained in First Contact chips, Vault viewer controls, Long Watch header buttons
    (hub, Intel and Atlas were fixed in audit pass 1). *Vault viewer controls fixed 2026-12-02; First Contact chips still open.*
@@ -194,7 +195,7 @@ Measured from the shipped CSS and JS. "Fixed" marks what this mission has alread
 7. Four different greens act as "signal": `#7DFFC8`, `#3DFFB2`, `#5DFFBE`, `#3DFFA0`. *Fixed 2026-12-02: all four are now `#7DFFC8`.*
 8. First Contact, Other Earths and the Codex each define their own near-white text colour.
 9. The Vault uses signal green for chrome; the bible gives it steel and stamp red.
-10. Mission Control tiles use five unrelated gradients; they should be the destination deck's key colour.
+10. Mission Control tiles use five unrelated gradients; they should be the destination deck's key colour. *Fixed 2026-12-02: dark tiles lit by each deck's key colour.*
 
 **Icons**
 11. The Intel toolbar showed the same star for "order: top stories" and "saved". *Fixed: saved is a bookmark.*
@@ -205,7 +206,7 @@ Measured from the shipped CSS and JS. "Fixed" marks what this mission has alread
 **Light and texture**
 15. Glass on glass in Intel (card on scene panel on shell) and on the hub (tile panel inside hero card).
 16. Glow on body-size text in the hub hero and the Atlas title.
-17. Scan lines run over text in the Atlas dossier and the Daily Decrypt sheet.
+17. Scan lines run over text in the Atlas dossier and the Daily Decrypt sheet. *Atlas dossier fixed 2026-12-02; The Signal sheet still has a faint line texture.*
 18. Vault thumbnails are blurred placeholders rather than paper objects. *Fixed: real page thumbnails on manila folders.*
 
 **Illustration**
