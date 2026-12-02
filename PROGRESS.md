@@ -166,3 +166,8 @@ From the 30 Nov audit. Visual and navigation fixes only; no content changed.
 - deck-routes.js (new): #intel, #atlas, #other-earths addresses with Back support and deep links.
 - index.html: real title, meta description, canonical, Open Graph and Twitter tags (image = app/icon-512.png; a 1200x630 share card is still to do).
 - Still open from the audit: page weight (pass 2), content corrections (pass 3), Atlas ranking source, raw NUFORC submissions, Intel outlet filter (owner decisions).
+
+## AUDIT PASS 2 — page weight (2026-12-01, branch audit-pass-2)
+- index.html: the 12 scene backgrounds (.env-*) were inline base64 (447 KB). They are now files in env/*.webp, fetched only when a scene that uses them is on screen. index.html: 962 KB -> 515 KB raw, about 494 KB -> 157 KB gzipped.
+- Not precached by the service worker on purpose (they were not seen in use in the current Intel Deck); offline, a scene that wants one falls back to its solid colour.
+- Still open: Atlas/Intel/audio scripts load eagerly (about 337 KB gzipped). They sit at the end of <body>, so they do not block first paint; lazy-loading them needs the 143 KB inline script split first.
