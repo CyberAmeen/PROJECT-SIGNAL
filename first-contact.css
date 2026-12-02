@@ -229,3 +229,10 @@ html.fc-open,html.fc-open body{overflow:hidden}
 .fc-bar i{position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,rgba(92,180,255,.35),rgba(159,210,255,.15));transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
 .fc-bar span,.fc-bar b{position:relative;z-index:1}.fc-bar b{font:800 14px/1.2 Oxanium,ui-sans-serif}
 .fc-bar.me{box-shadow:0 0 0 1px rgba(160,215,255,.6)}
+
+/* AUDIT PASS 1 (2026-12-01) */
+.fc-view{overflow-x:hidden;overflow-x:clip} /* an answered card flies off-screen; it must not make the chapter scroll sideways */
+.fc .fc-view>*{margin-left:auto;margin-right:auto} /* centre every block on wide screens (some blocks reset their own margins) */
+.fc .fc-view>.fc-foot,.fc .fc-view>.fc-next,.fc .fc-view>.fc-go{margin-top:18px}
+.fc-srcl{position:relative}
+.fc-srcl::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}

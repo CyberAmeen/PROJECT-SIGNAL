@@ -188,7 +188,7 @@
       const card = deck.querySelector('.fc-card'); let x0 = 0, dx = 0, drag = false;
       const answer = a => {
         if (deck.dataset.lock) return; deck.dataset.lock = 1; const ok = a === q.a; if (ok) right++;
-        card.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s'; card.style.transform = `translateX(${a === 'fact' ? 140 : -140}%) rotate(${a === 'fact' ? 12 : -12}deg)`; card.style.opacity = '0';
+        card.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s'; card.style.transform = `translateX(${a === 'fact' ? 140 : -140}%) rotate(${a === 'fact' ? 12 : -12}deg)`; card.style.opacity = '0'; setTimeout(() => { card.style.display = 'none'; }, 360); /* collapse the answered card so it leaves no gap */
         tone(ok ? 880 : 220, .12, .02, ok ? 'sine' : 'square');
         if (ok) { const cr = (deck.querySelector('.fc-card') || deck).getBoundingClientRect(); sky.shimmer(cr.left + cr.width / 2, cr.top + cr.height / 2); }
         const r = deck.querySelector('.fc-reveal'); r.className = 'fc-reveal on ' + (ok ? 'ok' : 'no');

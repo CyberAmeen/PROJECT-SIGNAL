@@ -1,0 +1,26 @@
+/* PROJECT SIGNAL — POLISH (audit pass 1, 2026-12-01). Loaded last. Small, visual-only fixes:
+   phone hub layout, the update pill, and 44px touch targets. No behaviour lives here. */
+
+/* --- touch targets: grow the hit area to at least 44px without changing how the control looks --- */
+.ag-pill,.sb-toggle,.pn-random,.ix-tool,.ix-chip,.ix-btn,.atlas-exit,#zoom-in,#zoom-out,#us-view,#world-view,.sb-atlas-toggle,.ps-pill button,.stream-close{position:relative}
+.ag-pill::after,.sb-toggle::after,.pn-random::after,.ix-tool::after,.ix-chip::after,.ix-btn::after,.atlas-exit::after,#zoom-in::after,#zoom-out::after,#us-view::after,#world-view::after,.sb-atlas-toggle::after,.ps-pill button::after,.stream-close::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+
+@media (max-width:600px){
+  /* header: one-line wordmark */
+  header>div:first-child{flex:0 0 auto}
+  .brand{white-space:nowrap;font-size:clamp(18px,5.4vw,27px)!important}
+  /* hero eyebrow: readable over the planet */
+  .bridge-kicker{letter-spacing:2px!important;color:#e4e2ff!important;text-shadow:0 1px 2px rgba(8,6,30,.95),0 0 12px rgba(8,6,30,.9)!important}
+  /* First Contact tile: the eyebrow and sub-line stay clear of the arrow */
+  .fc-launch .ps-portal-text{min-width:0}
+  .fc-launch .ps-portal-text .ps-deck-tag{white-space:normal!important;letter-spacing:.14em!important;line-height:1.35!important}
+  .fc-launch .ps-portal-text b{white-space:normal!important;letter-spacing:.08em!important}
+  /* hooked tiles: nothing clipped */
+  .hk-tile .k{white-space:normal;overflow:visible;line-height:1.5}
+  .hk-tile .s{white-space:normal;overflow:visible;text-overflow:clip}
+  .hk-tx .s{padding-right:18px}
+  /* the update pill sits at the bottom edge so it never covers the wordmark */
+  .ps-pill.update{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translate(-50%,140%)}
+  .ps-pill.update.show{transform:translate(-50%,0)}
+  .ps-pill.update button{padding:9px 14px}
+}
