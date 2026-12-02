@@ -1,0 +1,65 @@
+/* PROJECT SIGNAL — MOTION RESTRAINT (loaded last; this file is the motion law in code).
+   1. One hero animation per screen. Everything else is calm.
+   2. Reading surfaces stay still: dossiers, Vault files, Long Watch records, Intel stories.
+   3. Nothing idles for attention. A button or tile may move only to signal something:
+      loading, live, new, recording, locked on, "scroll".
+   4. Ambient layers are slow (30 s or longer) and faint.
+   5. Deck entrances play in full once per session, then a short version.
+   To revert the whole pass, remove the calm.css link from index.html. */
+
+/* ── HUB: the space scene is the hero; the console in front of it holds still ── */
+.bridge-content h2,.bridge-content h2 span{animation:none!important}
+.cosmic-bridge .refresh,.cosmic-bridge .refresh::before,.cosmic-bridge .refresh::after,.refresh:after{animation:none!important}
+.cosmic-bridge .refresh:not(.is-scanning) .scan-glyph,.cosmic-bridge .refresh:not(.is-scanning) .scan-glyph *{animation:none!important}
+.bridge-pulse,.bridge-crosshair,.hero>.panel:before,.scope,.scope:after,.fleet,.hs-engines circle{animation:none!important}
+.bridge-console .ps-portal.ps-portal:not(.is-loading):not(.is-new),.bridge-console .ps-portal.ps-portal:not(.is-loading)::before{animation:none!important}
+.ps-portal:not(.is-loading) .scan-glyph,.ps-portal:not(.is-loading) .scan-glyph *,
+.ps-portal .lw-molten,.ps-portal .lw-glyph-orbit,.ps-portal .lw-glyph-star,
+.ps-portal .atlas-insignia-ring,.ps-portal .atlas-insignia-craft,.atlas-insignia-ring,.atlas-insignia-craft,
+.fc-insignia .fc-orbit,.fc-holo::after,.oe-aurora,
+.ps-portal--vault .vault-glyph-dial,.ps-portal--vault .vault-glyph-led,.ps-portal--vault .vault-sheen:before,
+.pse .pse-spin,.pse .pse-turn,.pse .pse-ring,.pse .pse-pulse,.pse .pse-drift,
+.atlas-launch,.atlas-launch:before,.psi--intel .dk.f{animation:none!important}
+/* the old CSS scene (WebGL fallback): keep the star drift, hold the rest */
+.bridge-ship,.bridge-moon{animation:none!important}
+.bridge-planet{animation-duration:40s!important}
+.bridge-nebula{animation-duration:40s!important}
+
+/* ── POWER GATE: one breathing power button; the rings turn slowly ── */
+.pg-cta{animation:none!important}
+.pg-orbit{animation-duration:24s!important}
+.pg-r3{animation-duration:60s!important}
+.pg-r1{animation-duration:120s!important}
+.pg-power{animation-duration:4.5s!important}
+
+/* ── INTEL: only the story on screen moves, and only its scene; chrome is still ── */
+.stream-slide:not(.is-visible) [class^="nx-"],.stream-slide:not(.is-visible) [class^="nx-"] *,
+.stream-slide:not(.is-visible) [class^="fx-"],.stream-slide:not(.is-visible) [class^="sx-"],.stream-slide:not(.is-visible) [class^="bx-"],
+.stream-slide:not(.is-visible) [class^="dx-"],.stream-slide:not(.is-visible) [class^="gx-"],.stream-slide:not(.is-visible) [class^="cx-"],
+.stream-slide:not(.is-visible) [class^="kx-"],.stream-slide:not(.is-visible) [class^="hx-"],.stream-slide:not(.is-visible) [class^="ox-"],
+.stream-slide:not(.is-visible) [class^="cosmos-"],.stream-slide:not(.is-visible) [class^="scene-"]{animation-play-state:paused!important}
+.ix .stream-top:after,.ix-sotd-banner span,.ix-sotd .ix-core:after,.stream-scanline,.stream-art:before,.stream-art:after,
+.cosmos-crosshair,.cosmos-orbit,.cosmos-haze,.cosmos-moon,.scene-station,.sx-noise,.sx-data em,.fx-callout,.dx-stamp{animation:none!important}
+.ai-core-ring.r2,.ai-core-ring.r3,.ai-core-scan,.ai-core:before{animation:none!important}
+.ai-core-ring.r1{animation-duration:60s!important}
+.ix-stars.s1,.ix-stars.s2,.cosmos-stars,.ai-visual:before{animation-duration:120s!important}
+.ix-nebula,.scene-nebula{animation-duration:90s!important}
+
+/* ── ATLAS: the globe is the hero; markers do not pulse, overlays do not sweep ── */
+.atlas-map-frame:after,.axl-radar,.axl-scan::after,.ax-ping,.rc-open-ic,.ax-density.on circle,
+.atlas-city .ax-ring,.atlas-city .atlas-city-halo{animation:none!important}
+.atlas-city.atlas-gold .atlas-city-halo{animation:goldBeacon 5s ease-in-out infinite!important}
+.ax-ring{animation-duration:24s!important}
+.ax-aurora i{animation-duration:30s!important}
+.axl-motes{animation-duration:80s!important}
+
+/* ── LONG WATCH: the falling year is the hero; backdrops and records hold still ── */
+.lw-fx .grain,.lw-fx .track,.lw-bg--deep .f1,.lw-bg--sensor .f1,
+.lt-fire:before,.lt-torch:before,.lt-torch:after,.lt-street:before,.lt-head:after,.lt-blink:before,.atm-bluebook,
+.lw-hs:after{animation:none!important}
+.atm-woodblock,.atm-sensor,.atm-medieval{animation-duration:90s!important}
+
+/* ── VAULT, CODEX, POCKET: no idle glints ── */
+.vs-arcbtn:after,.cx-plate::before,.ps-sheet .s-emb i,.sg-art .roll{animation:none!important}
+.an .an-art{animation-duration:3.6s!important}
+.an-glow{animation-duration:4.5s!important}
