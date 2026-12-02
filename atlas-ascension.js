@@ -94,7 +94,7 @@
     const defs = $('defs', svg);
     const rg = svgEl('radialGradient', { id: 'axDens' }, defs);
     svgEl('stop', { offset: '0', 'stop-color': '#c8ff7a', 'stop-opacity': '.85' }, rg);
-    svgEl('stop', { offset: '.45', 'stop-color': '#3dffa0', 'stop-opacity': '.35' }, rg);
+    svgEl('stop', { offset: '.45', 'stop-color': '#7DFFC8', 'stop-opacity': '.35' }, rg);
     svgEl('stop', { offset: '1', 'stop-color': '#0aa36b', 'stop-opacity': '0' }, rg);
   }
   const maxCount = Math.max(...A.cities.map(hubCount));

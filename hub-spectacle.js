@@ -25,7 +25,7 @@
     // A — Emerald Dawn: jade oceans, champagne continents, green aurora light
     emerald: { bg0: '#03100e', bg1: '#0a2b2c', nA: '#1d9c78', nB: '#2a5f9e', oc: '#0d5a5f', ld: '#b8c98b', hi: '#f2e8c6', cl: '#eafcf5', at: '#5ff3c6', nt: '#4dffb4', rg: '#c2ebd8', sun: '#ffe9bd', gg: '#7fc9a8' },
     // B — Pastel Odyssey: the current Observation Deck look pushed further, with emerald signal lights
-    odyssey: { bg0: '#060a1a', bg1: '#1b2453', nA: '#7a5ad6', nB: '#e07aa9', oc: '#35569f', ld: '#e8b8a3', hi: '#fff0da', cl: '#f6f1ff', at: '#a4dcff', nt: '#3dffb2', rg: '#f2dbc4', sun: '#ffd9a8', gg: '#c9a3d9' },
+    odyssey: { bg0: '#060a1a', bg1: '#1b2453', nA: '#7a5ad6', nB: '#e07aa9', oc: '#35569f', ld: '#e8b8a3', hi: '#fff0da', cl: '#f6f1ff', at: '#a4dcff', nt: '#7DFFC8', rg: '#f2dbc4', sun: '#ffd9a8', gg: '#c9a3d9' },
     // C — Abyssal Signal: cobalt night world, magenta nebula, razor cyan rim
     abyssal: { bg0: '#02040c', bg1: '#0b0f2f', nA: '#3b2cb8', nB: '#b2306f', oc: '#101b4c', ld: '#3e5192', hi: '#a1b8ff', cl: '#c8d6ff', at: '#4fc4ff', nt: '#3affa2', rg: '#8fa3d9', sun: '#cad9ff', gg: '#6a7fc4' }
   };

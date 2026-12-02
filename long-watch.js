@@ -499,6 +499,7 @@
       ${sg ? `<details class="lw-side"${/^(explained|hoax|modern)$/.test(e.badge) ? ' open' : ''}><summary><b>The other side</b><span>${esc(e.skeptics.split(/(?<=[.!?])\s/)[0])}</span></summary><p>${esc(e.skeptics)}</p></details>` : `<h4>What skeptics say</h4><p>${esc(e.skeptics)}</p>`}
       <h4>${sg ? 'Why it matters' : 'Why it endures'}</h4><p>${esc(e.endures)}</p>${moreHTML(i)}
       <h4>Sources</h4><ul class="src">${e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>
+      <button type="button" class="ps-share-btn" data-ps-share="long-watch/${esc(e.id)}" data-title="${esc(e.title)}">${PSI('share','watch','psi-gap')}Share this record</button>
       ${e.atlas ? `<button class="lw-atlas" type="button" data-atlas="${esc(e.atlas)}">◈ View in Encounter Atlas</button>` : ''}${WORLD[e.id] ? `<button class="lw-atlas" type="button" data-world="${WORLD[e.id]}">${PSI('globe','watch','psi-gap')}View on the Global Atlas</button>` : ''}
       <div class="lw-sheet-nav"><button type="button" data-go="${i - 1}" ${prev ? '' : 'disabled'}><small>${PSI('left','watch','psi-gap')}Previous</small>${prev ? esc(prev.title) : ''}</button><button type="button" data-go="${i + 1}" ${next ? '' : 'disabled'}><small>Next →</small>${next ? esc(next.title) : ''}</button></div>`;
     renderHero(e, 0, true);
