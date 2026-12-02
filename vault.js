@@ -61,16 +61,45 @@
     if (F.q) { const hay = [d.t, d.agency, d.year, d.summary, d.place || '', (d.tags || []).join(' ')].join(' ').toLowerCase(); if (!F.q.split(/\s+/).every(w => hay.includes(w))) return false; }
     return true;
   }
+  /* NEWCOMER GUIDANCE — reading time for what is in the Vault (the plain-English story plus the scanned pages), a
+     START HERE shelf, and a Blue Book guide. Static markup only: nothing here animates (motion restraint). */
+  function readMins(d) {
+    const words = [].concat(d.summary || [], d.why || '', d.short || '').join(' ').split(/\s+/).length;
+    return Math.max(1, Math.round(words / 200 + (d.pages ? d.pages.length : 0) * .75));
+  }
+  // Deep dives: long reports, hearings and multi-part files. The Vault holds the story and key pages; the full original is linked.
+  const DEEP = new Set(['condon-1969', 'robertson-1953', 'sign-1949', 'grudge-1949', 'mcdonald-1968', 'hasc-1966', 'nasa-2023', 'aaro-hrr-2024', 'aaro-fy2023', 'odni-2022', 'caseclosed-1997', 'cia-haines-1997', 'disclosure-act-2023', 'pursue-2026', 'pbsr1-1951', 'pbsr8-1952', 'pbsr10-1953', 'au-580-1958', 'au-569-1966', 'usaf-summary-1969']);
+  const readTag = d => { const m = readMins(d), deep = DEEP.has(d.id) || m >= 5; return `<span class="vs-rt ${deep ? 'deep' : 'quick'}">${deep ? `DEEP DIVE · ${m} MIN HERE, FULL REPORT LINKED` : `QUICK READ · ${m} MIN`}</span>`; };
+  const START = [
+    ['twining-1947', 'The Air Force general who told Washington the flying discs were “something real.” This memo started the official investigations.'],
+    ['roswell-teletype-1947', 'One page, sent the evening the Roswell story broke. It is what the FBI was told that night.'],
+    ['robertson-1953', 'The CIA’s panel of scientists. It recommended “training and debunking”, and policy turned from investigating to managing public interest.'],
+    ['bluebook-end-1969', 'The Air Force closes its UFO project: 12,618 sightings, 701 left unidentified. Every later argument starts from that number.'],
+    ['odni-2021', 'The modern restart. U.S. intelligence reports to Congress on 144 sightings and explains one.']
+  ];
+  const BB_PROGRAM = ['bluebook-1966', 'pbsr8-1952', 'afr200-2-1962', 'condon-1969', 'bluebook-end-1969'];
+  const BB_CASES = ['bb-michigan-1966', 'socorro-1964', 'exeter-1965', 'bb-lubbock-1951', 'bb-boianai-1959', 'bb-phoenix-1947'];
+  const isBB = d => d.drawer === 'cases' || /Blue Book/i.test(d.agency) || /Blue Book/i.test(d.t) || BB_PROGRAM.includes(d.id);
+  const pick = id => DOCS.find(d => d.id === id);
+  function guideHTML() {
+    const li = (d, line, n) => d ? `<li><button type="button" class="vs-g-item" data-doc="${d.id}">${n ? `<span class="n">${n}</span>` : ''}<span class="tx"><b>${esc(d.t)}</b><span>${esc(line)}</span><span class="row">${readTag(d)}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''} SCANNED` : 'SUMMARY · LINK'}</span></span></span></button></li>` : '';
+    const bb = DOCS.filter(isBB), bbPages = bb.reduce((s, d) => s + (d.pages ? d.pages.length : 0), 0);
+    return `<section class="vs-guide" aria-label="Start here"><header><b>START HERE</b><span>New to the files? Read these five, in this order.</span></header><ol>${START.map(([id, line], k) => li(pick(id), line, k + 1)).join('')}</ol></section>
+      <section class="vs-guide vs-guide--bb" aria-label="Project Blue Book guide"><header><b>PROJECT BLUE BOOK</b><span>The U.S. Air Force’s public UFO investigation, 1952 to 1969. The full archive is enormous, so it is split up here: ${bb.length} files, ${bbPages} scanned pages in the Vault.</span></header>
+      <h5>What the project was</h5><ol>${BB_PROGRAM.map(id => { const d = pick(id); return li(d, d ? d.short : ''); }).join('')}</ol>
+      <h5>The most notable case files</h5><ol>${BB_CASES.map(id => { const d = pick(id); return li(d, d ? d.short : ''); }).join('')}</ol></section>`;
+  }
   function card(d, solved) {
     const st = solved[d.id];
     const th = d.pages && d.pages[0] ? `<span class="vs-thumb" aria-hidden="true" style="background-image:url(${d.pages[0].lq});aspect-ratio:${d.pages[0].w}/${d.pages[0].h}"><img src="${d.pages[0].f}-160.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>` : '';
-    return `<button type="button" class="vs-file${th ? ' has-th' : ''}" data-doc="${d.id}" data-year="${d.year}">${th}<span class="ag">${esc(d.agency)}</span><b>${esc(d.t)}</b><p>${esc(d.short)}</p><span class="row"><span class="vs-st ${d.status}">${STATUS[d.status]}</span>${d.cls ? `<span class="vs-cls">${esc(d.cls)}</span>` : ''}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''}` : 'SUMMARY · LINK'}</span></span>${st ? `<span class="vs-stamp">DECRYPTED BY<br>${esc(agentId())}</span>` : ''}</button>`;
+    return `<button type="button" class="vs-file${th ? ' has-th' : ''}" data-doc="${d.id}" data-year="${d.year}">${th}<span class="ag">${esc(d.agency)}</span><b>${esc(d.t)}</b><p><i class="vs-wis">What it says</i>${esc(d.short)}</p><span class="row">${readTag(d)}<span class="vs-st ${d.status}">${STATUS[d.status]}</span>${d.cls ? `<span class="vs-cls">${esc(d.cls)}</span>` : ''}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''}` : 'SUMMARY · LINK'}</span></span>${st ? `<span class="vs-stamp">DECRYPTED BY<br>${esc(agentId())}</span>` : ''}</button>`;
   }
   function renderList() {
     paintChips(); const solved = solvedDocs(); let n = 0;
     const html = D.drawers.map(dr => { const list = DOCS.filter(d => d.drawer === dr.id && match(d)).sort((a, b) => (a.sort || a.year * 100) - (b.sort || b.year * 100) || a.t.localeCompare(b.t)); n += list.length; if (!list.length) return '';
       return `<section class="vs-drawer"><header class="vs-dh"><b>${esc(dr.label)}</b><span>${esc(dr.sub || '')}</span><em>${list.length} FILE${list.length > 1 ? 'S' : ''}</em></header><div class="vs-files">${list.map(d => card(d, solved)).join('')}</div></section>`; }).join('');
-    shell.querySelector('.vs-drawers').innerHTML = html || '<p class="vs-empty">No files match. Clear a filter to see more.</p>';
+    const plain = !F.q && !F.agency && !F.decade && !F.motif && !F.status;
+    shell.querySelector('.vs-drawers').innerHTML = html ? (plain ? guideHTML() : '') + html : '<p class="vs-empty">No files match. Clear a filter to see more.</p>';
     shell.querySelector('.vs-count').textContent = `${n} / ${DOCS.length} FILES`;
     if (!RM() && 'IntersectionObserver' in window) { if (!dio) dio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); dio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }); shell.querySelectorAll('.vs-drawer').forEach(d => dio.observe(d)); }
     else shell.querySelectorAll('.vs-drawer').forEach(d => d.classList.add('in'));
