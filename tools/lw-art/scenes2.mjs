@@ -122,7 +122,7 @@ export const SCENES2 = {
     b += stars(81, 60, { maxY: 480, color: PAPER, min: 2, max: 4, op: [.9, 1] }).replace(/<circle/g, `<circle stroke="${INK}" stroke-width="1.5"`);
     b += `<circle cx="1250" cy="470" r="13" fill="#fff1c0" stroke="${INK}" stroke-width="4"/>` + rays(1250, 470, 22, 40, 10, INK, 3, 10) + `<path d="M1250 520 v20 M1250 420 v-20" stroke="${INK}" stroke-width="3" stroke-dasharray="5 6"/>`;
     b += sea(580, { n: 34, seed: 9 }) + sailship(520, 700, 1.9) + sailship(210, 640, .8) + sailship(900, 630, .7) + `<circle cx="672" cy="652" r="9" fill="${INK}"/><path d="M664 662 h16 l2 30 h-20Z" fill="${INK}"/>`;
-    return { svg: svgDoc(defs, b + F.close), hotspots: [hs(1250, 470, 'A light "like a wax candle rising and falling"'), hs(672, 660, 'Columbus on the sterncastle, at ten at night'), hs(210, 600, 'Land was sighted four hours later, at two in the morning')], cap: 'Three ships at night, and one small light rising and falling on the horizon.' };
+    return { svg: svgDoc(defs, b + F.close), hotspots: [hs(1250, 470, 'A small light that rose and fell, like a candle being lifted'), hs(672, 660, 'Columbus on the sterncastle, at ten at night'), hs(210, 600, 'Land was sighted four hours later, at two in the morning')], cap: 'Three ships at night, and one small light rising and falling on the horizon.' };
   },
   robozero() {
     const defs = [], hz = hatch(defs, { gap: 7, w: 2.2, angle: -35 }), F = woodcut(defs, { tint: [[860, 300, 260, '#e0562a', .5], [860, 760, 200, '#f0a030', .3]] }); let b = F.open;
@@ -135,7 +135,7 @@ export const SCENES2 = {
     const defs = [], F = woodcut(defs, { skyH: 600, gap: 5, tint: [[1000, 240, 200, '#8fb0c8', .5]] }); let b = F.open;
     b += stars(91, 50, { maxY: 520, color: PAPER, min: 2, max: 3.6, op: [.9, 1] }) + bolide(1040, 240, 46, 560, -.12, INK, '#eaf2f6', 3);
     b += land(700) + `<g fill="${PAPER}" stroke="${INK}" stroke-width="6"><rect x="150" y="600" width="520" height="130"/>${Array.from({ length: 11 }, (_, i) => `<rect x="${154 + i * 47}" y="578" width="26" height="24"/>`).join('')}<rect x="330" y="470" width="150" height="260"/>${Array.from({ length: 4 }, (_, i) => `<rect x="${334 + i * 39}" y="450" width="22" height="22"/>`).join('')}</g><path d="M405 450 v-70 l50 14 l-50 14" stroke="${INK}" stroke-width="5" fill="${INK}"/>` + `<rect x="700" y="760" width="760" height="14" fill="${INK}"/>` + fig(6, 800, 756, 50, 1.9, INK);
-    return { svg: svgDoc(defs, b + F.close), hotspots: [hs(1040, 240, 'A luminous ball, bright enough to light the whole landscape'), hs(700, 290, 'It broke into several smaller bodies, each with a tail'), hs(920, 720, 'The party on the castle terrace. A rumble arrived about ten minutes later')], cap: 'A brilliant fireball breaking into pieces above a castle terrace and its watchers.' };
+    return { svg: svgDoc(defs, b + F.close), hotspots: [hs(1040, 240, 'A roundish luminous body, about half the apparent width of the Moon'), hs(700, 290, 'It broke into several smaller bodies, each with a tail'), hs(920, 720, 'The party on the castle terrace. A rumble arrived about ten minutes later')], cap: 'A brilliant fireball breaking into pieces above a castle terrace and its watchers.' };
   },
   denison() {
     const defs = [], hz = hatch(defs, { gap: 7, w: 1.8, angle: -35, color: NAVY }), F = press(defs); let b = F.open;
@@ -198,7 +198,7 @@ export const SCENES2 = {
     b += stars(141, 50, { maxY: 600, color: NEWS, min: 1.6, max: 3, op: [.8, 1] });
     for (let i = 0; i < 11; i++) { const x = 1380 - i * 112, y = 230 + i * 14 + (i % 2) * 22, r = 22 - (i % 3) * 5; b += `<path d="M${x} ${y} L${x - 150} ${y + 14}" stroke="#f6c070" stroke-width="${r * .9}" stroke-linecap="round" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffe2a0" stroke="${NAVY}" stroke-width="4"/>`; }
     b += `<rect x="70" y="760" width="${W - 140}" height="184" fill="${NEWS}"/>` + sil.roofs(142, 780, 0, NAVY, { w: 110 }) + `<rect x="70" y="780" width="${W - 140}" height="164" fill="${NEWS}"/><path d="M70 780 H${W - 70}" stroke="${NAVY}" stroke-width="5"/>` + church(1250, 780, 1.1, NAVY, NEWS) + fig(8, 380, 900, 60, 2, NAVY);
-    return { svg: svgDoc(defs, b + F.close), hotspots: [hs(1380, 240, 'Fireballs in a line, slow and level, group after group'), hs(600, 340, 'Each followed the same track. The procession took minutes to pass'), hs(600, 880, 'It was seen from western Canada to ships off Brazil')], cap: 'A long, level line of slow fireballs crossing the night sky over a town.' };
+    return { svg: svgDoc(defs, b + F.close), hotspots: [hs(1380, 240, 'Fireballs in a line, slow and level, group after group'), hs(600, 340, 'Each followed the same track. The procession took minutes to pass'), hs(600, 880, 'It was seen from Canada to ships off Brazil')], cap: 'A long, level line of slow fireballs crossing the night sky over a town.' };
   },
   fatima() {
     const defs = [], hz = hatch(defs, { gap: 7, w: 1.8, angle: -35, color: NAVY }), F = press(defs); let b = F.open;
