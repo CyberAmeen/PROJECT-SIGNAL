@@ -2,7 +2,7 @@
 .an-layer{position:fixed;inset:0;z-index:1100;pointer-events:none;overflow:hidden;contain:strict}
 .an{all:unset;position:absolute;left:0;top:0;width:60px;height:60px;display:grid;place-items:center;pointer-events:auto;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
 .an:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:50%}
-.an--common{--c:#7dffc8}.an--uncommon{--c:#7fe3ff}.an--rare{--c:#c496ff}.an--legendary{--c:#eef3ff}.an--mythic{--c:#ff9fe0}
+.an--common{--c:#7dffc8}.an--uncommon{--c:#7fe3ff}.an--rare{--c:#c496ff}.an--legendary{--c:#eef5ff}.an--mythic{--c:#ff9fe0}
 .an .an-art{width:42px;height:42px;color:var(--c);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px color-mix(in srgb,var(--c) 50%,transparent));animation:anBob 1.6s ease-in-out infinite alternate}
 .an-glow{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%);animation:anGlow 2.2s ease-in-out infinite alternate}
 .an--mythic .an-art{animation:anBob 1.6s ease-in-out infinite alternate,anHue 3s linear infinite}
@@ -33,7 +33,7 @@
 .an-card .an-art.big{width:118px;height:118px;color:var(--c);filter:drop-shadow(0 0 14px var(--c))}
 .an-card b{font:700 19px/1.1 'Oxanium',sans-serif;letter-spacing:.06em;color:#fff}
 .an-card p{margin:0;font:500 13px/1.45 'Space Grotesk',sans-serif;color:#cfeee0}
-.an-tier{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.26em;color:var(--c);padding:4px 9px;border-radius:22px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.an-tier{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:var(--c);padding:4px 9px;border-radius:22px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
 .an-file{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#dfffee;margin-top:4px}
 .an-card small{font:600 11px/1.35 'Space Grotesk',sans-serif;color:rgba(210,240,228,.6)}
 .an-foil{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;overflow:hidden}
@@ -51,7 +51,7 @@
 .cx-c:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
 .cx-c .an-art{width:54px;height:54px;color:var(--c);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 70%,transparent))}
 .cx-c b{font:700 11px/1.15 'Oxanium',sans-serif;letter-spacing:.04em;color:#fff}
-.cx-c span{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.18em;color:var(--c)}
+.cx-c span{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:var(--c)}
 .cx-c em{position:absolute;right:6px;top:6px;font:700 11px/1 'Oxanium',sans-serif;font-style:normal;color:#dfffee;opacity:.8}
 .cx-c.no{border-style:dashed;border-color:rgba(160,200,190,.2);cursor:default}
 .cx-c.no .an-art{color:#000;filter:none;opacity:.9}
@@ -92,3 +92,13 @@
 .cx-c.no .cx-plate{background:none;box-shadow:inset 0 0 0 1px rgba(160,200,190,.14)}
 .cx-c.no .cx-plate::after{opacity:.25}
 .cx-c.no>span:not(.an-foil){background:none;color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+
+/* ART DIRECTOR — the capture card wears its rarity: the same five frames as the Codex */
+.an-card::after{content:'';position:absolute;inset:8px;border-radius:10px;pointer-events:none;border:1px solid transparent}
+.an--uncommon .an-card::after{border-color:color-mix(in srgb,var(--c) 30%,transparent)}
+.an--rare .an-card::after{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),inset 0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent)}
+.an--legendary .an-card{border:2px solid transparent;background:linear-gradient(165deg,#1d1a10,#0b0905 70%) padding-box,linear-gradient(135deg,#fff3c4,#ffd98a 30%,#8a6420 55%,#ffd98a 80%,#fff3c4) border-box}
+.an--legendary .an-card::after{border-color:rgba(255,217,138,.5)}
+.an--mythic .an-card{border:2px solid transparent;background:linear-gradient(165deg,#161226,#07060f 70%) padding-box,conic-gradient(from 210deg,#78e8ff,#b99ce8,#ff9fe0,#ffd98a,#7dffc8,#78e8ff) border-box}
+.an--mythic .an-card::after{border-color:rgba(255,159,224,.5)}
+.an-card .an-tier{position:relative;z-index:1}

@@ -5,8 +5,8 @@ _2 December 2026. Live at https://cyberameen.github.io/PROJECT-SIGNAL/_
 ## 1. Needs from the owner (read this first)
 
 1. **Look at the type on your phone.** 267 text sizes were raised to the 11 px floor in one sweep. Six decks were checked at iPhone size and nothing clipped, but two hub labels now wrap onto a second line (the "Observation Deck / Online" strip and the First Contact tile eyebrow). Intel stories could not be checked without the live feed.
-2. **Still open from the Art Bible audit (section 11):** button letter-spacing (3), near-white text colours (8), glass on glass (15), glow on body text (16), First Contact chip tap targets (6), multi-value corner radii. Done since the first version of this report: hub tiles lit by each deck's key colour, 228 corner radii snapped to four sizes, scan lines removed from the Atlas dossier, Long Watch share cards now show each record's own picture.
-3. **Phase 5 illustration upgrade is partial.** Done: Vault paper textures and real thumbnails, Codex rarity cards, 25 new Long Watch renderings. Not done: redrawing the older Long Watch renderings, a matching scene family for Intel, the capture-card rarity frame.
+2. **Art Bible audit (section 11): closed except two items.** Still open: glass on glass in Intel (15), which needs the live feed to check, and multi-value corner radii. Closed in the last passes: type floor, one green, corner radii, hub tiles, tap targets, button tracking capped at .16em, near-white text unified in First Contact, Other Earths and the Codex, scan lines off the Atlas dossier, glow off hub body text.
+3. **Phase 5 illustration upgrade: two items not done.** The capture card now wears the same five rarity frames as the Codex. Not done: redrawing the 27 older Long Watch renderings, and a new scene family for Intel. Both are fresh illustration work, not fixes, and Intel cannot be checked without the live feed.
 4. **Real images for the Long Watch** need commons.wikimedia.org and upload.wikimedia.org allowed in your network settings.
 
 ## 2. What shipped

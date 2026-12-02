@@ -362,7 +362,7 @@
 .ixl-freq{position:absolute;left:0;right:0;top:33%;text-align:center}
 .ixl-freq b{display:block;font-size:clamp(22px,6.4vw,30px);font-weight:700;letter-spacing:1px;color:#fff;text-shadow:0 0 16px rgba(61,139,255,.9);font-variant-numeric:tabular-nums}
 .ixl-freq small{font-size:11px;letter-spacing:2px;color:rgba(160,215,255,.75)}
-.ixl-title{position:relative;font-weight:800;font-size:clamp(20px,5.6vw,30px);letter-spacing:.26em;color:#fff;text-shadow:0 0 24px rgba(61,139,255,.8);white-space:nowrap}
+.ixl-title{position:relative;font-weight:800;font-size:clamp(20px,5.6vw,30px);letter-spacing:.16em;color:#fff;text-shadow:0 0 24px rgba(61,139,255,.8);white-space:nowrap}
 .ixl-title:before,.ixl-title:after{content:attr(data-text);position:absolute;inset:0;opacity:0}
 .ixl-locked .ixl-title:before{color:#7fd6ff;animation:ixlGlitch .5s steps(2) 3;clip-path:inset(0 0 55% 0)}
 .ixl-locked .ixl-title:after{color:#ff7ad9;animation:ixlGlitch .5s steps(2) reverse 3;clip-path:inset(55% 0 0 0)}
@@ -390,9 +390,9 @@
 .ixl-skip{margin-top:4px;border:1px solid rgba(127,214,255,.35);background:rgba(10,24,56,.5);color:#cfe9ff;font:700 11px 'Oxanium',sans-serif;letter-spacing:2.5px;padding:9px 18px;border-radius:999px;cursor:pointer}
 .ixl-skip:hover{border-color:#7fd6ff;box-shadow:0 0 16px rgba(61,139,255,.5)}
 .ixl-stamp{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
-.ixl-stamp span{font-weight:800;font-size:clamp(26px,8vw,54px);letter-spacing:.24em;color:#fff;padding:14px 26px;border:2px solid rgba(127,214,255,.9);border-radius:10px;background:rgba(4,14,40,.55);backdrop-filter:blur(6px);text-shadow:0 0 30px #3d8bff,0 0 4px #7fd6ff;box-shadow:0 0 60px rgba(61,139,255,.6),inset 0 0 30px rgba(61,139,255,.35);opacity:0;transform:scale(1.7);white-space:nowrap}
+.ixl-stamp span{font-weight:800;font-size:clamp(26px,8vw,54px);letter-spacing:.16em;color:#fff;padding:14px 26px;border:2px solid rgba(127,214,255,.9);border-radius:10px;background:rgba(4,14,40,.55);backdrop-filter:blur(6px);text-shadow:0 0 30px #3d8bff,0 0 4px #7fd6ff;box-shadow:0 0 60px rgba(61,139,255,.6),inset 0 0 30px rgba(61,139,255,.35);opacity:0;transform:scale(1.7);white-space:nowrap}
 .ixl-locked .ixl-stamp span{animation:ixlStamp .55s cubic-bezier(.2,1.5,.4,1) forwards}
-@keyframes ixlStamp{0%{opacity:0;transform:scale(1.7);letter-spacing:.6em}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:scale(1);letter-spacing:.24em}}
+@keyframes ixlStamp{0%{opacity:0;transform:scale(1.7);letter-spacing:.16em}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:scale(1);letter-spacing:.16em}}
 .ixl-weak .ixl-stamp span{color:#ffe2a8;border-color:#ffc46b;text-shadow:0 0 30px #ffc46b;box-shadow:0 0 60px rgba(255,196,107,.5)}
 .ixl-locked .ixl-ring{stroke:#dff6ff;transition:stroke .3s}
 .ixl-locked .ixl-core{animation:ixlThump .6s ease-out}
@@ -519,7 +519,7 @@ body.stream-active > .wrap{content-visibility:hidden}
 .stream-slide.is-visible .ix-echoes:before{animation:ixEchoSheen 2.4s 1s ease-out both}
 @keyframes ixEchoSheen{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-30% 0}}
 .ix-echo-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 7px;min-width:0}
-.ix-echo-h b{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.2em;color:#7dffc8;text-shadow:0 0 10px rgba(80,255,170,.6);flex:0 0 auto}
+.ix-echo-h b{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#7dffc8;text-shadow:0 0 10px rgba(80,255,170,.6);flex:0 0 auto}
 .ix-echo-h small{font:500 11px/1.2 'Space Grotesk',sans-serif;color:rgba(200,255,228,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ix-echo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .ix-echo-row.n1{grid-template-columns:minmax(0,1fr)}.ix-echo-row.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
