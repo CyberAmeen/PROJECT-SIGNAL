@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8"><title>Project Signal share card</title>
+<!-- PROJECT SIGNAL share-card template (ART DIRECTOR). Rendered at 1200x630 by tools/art/share.py.
+     ?deck=hub|fc|intel|atlas|watch|vault|oe  &label=  &title=  &line=  &badge=  &big=1 (deck card: brand wordmark title) -->
+<style>
+html,body{margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;background:#02060f;color:#eef5ff;font-family:'Inter',ui-sans-serif,system-ui,sans-serif}
+.bg,.bg i,.grain{position:absolute;inset:0}
+.bg i:nth-child(1){background:radial-gradient(70% 90% at 78% 46%,var(--k2),transparent 62%)}
+.bg i:nth-child(2){background:radial-gradient(60% 80% at 8% 0%,var(--k3),transparent 60%)}
+.bg i:nth-child(3){background:linear-gradient(90deg,rgba(2,6,15,.86) 0%,rgba(2,6,15,.55) 46%,rgba(2,6,15,0) 70%)}
+.grain{opacity:.07;mix-blend-mode:screen}
+.frame{position:absolute;inset:18px;border:1px solid rgba(255,255,255,.14);border-radius:22px}
+.left{position:absolute;left:64px;top:62px;width:600px}
+.label{font:700 19px/1 ui-monospace,'DejaVu Sans Mono',monospace;letter-spacing:.2em;color:var(--k);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.label b{width:11px;height:11px;transform:rotate(45deg);border:2px solid var(--k);display:inline-block}
+.title{margin-top:26px}
+.title.txt{font:800 60px/1.04 'Inter Display','Inter',sans-serif;letter-spacing:-.015em;color:#fff;max-height:190px;overflow:hidden}
+.line{margin-top:22px;font:500 25px/1.36 'Inter',sans-serif;color:rgba(226,238,255,.82);max-width:560px}
+.badge{display:inline-block;margin-top:24px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--k);color:var(--k);font:700 16px/1 ui-monospace,'DejaVu Sans Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+.sig{position:absolute;left:64px;bottom:52px;display:flex;align-items:center;gap:14px}
+.sig img{width:46px;height:46px}
+.tag{position:absolute;right:44px;bottom:42px;font:700 13px/1 ui-monospace,'DejaVu Sans Mono',monospace;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.art{position:absolute;right:56px;top:55px;width:520px;height:520px}
+.art svg{width:100%;height:100%;overflow:visible}
+</style>
+<div class="bg"><i></i><i></i><i></i></div>
+<svg class="grain" width="1200" height="630"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter><rect width="1200" height="630" filter="url(#n)"/></svg>
+<svg id="stars" style="position:absolute;inset:0" width="1200" height="630"></svg>
+<div class="art" id="art"></div>
+<div class="left"><div class="label"><b></b><span id="label"></span></div><div class="title" id="title"></div><div class="line" id="line"></div><div id="badge"></div></div>
+<div class="sig"><img src="../../app/emblem.svg" alt=""><span id="sig"></span></div>
+<div class="tag" id="tag">ARTWORK</div><div class="frame"></div>
+<script src="../../ps-insignia.js"></script>
+<script>
+const q=new URLSearchParams(location.search),deck=q.get('deck')||'hub';
+const DECKS={hub:{k:'#7dffc8',k2:'rgba(125,90,230,.42)',k3:'rgba(20,224,204,.22)',label:'Mission Control',title:['PROJECT','SIGNAL'],line:'UFO and UAP intelligence, an atlas of encounters, ten thousand years of sightings and the real declassified files.'},
+fc:{k:'#9fd2ff',k2:'rgba(42,111,240,.5)',k3:'rgba(255,217,138,.14)',label:'First Contact · Cadet training',title:['FIRST','CONTACT'],line:'New to all this? Eight short missions, and every claim comes with its receipt.'},
+intel:{k:'#7fd6ff',k2:'rgba(61,139,255,.42)',k3:'rgba(255,196,107,.14)',label:'Intel Deck',title:['INTEL','DECK'],line:'Today’s UAP coverage, grouped by story and labelled by who published it.'},
+atlas:{k:'#3dffa0',k2:'rgba(30,160,110,.4)',k3:'rgba(200,255,122,.12)',label:'Atlas Deck',title:['ENCOUNTER','ATLAS'],line:'Sourced cases on the map: the United States hub by hub, and the whole globe.'},
+watch:{k:'#e3b65a',k2:'rgba(210,69,47,.3)',k3:'rgba(227,182,90,.18)',label:'Watch Deck',title:['THE LONG','WATCH'],line:'What people said they saw in the sky, from carved rock to declassified files.'},
+vault:{k:'#e9eef2',k2:'rgba(155,28,50,.36)',k3:'rgba(107,83,49,.3)',label:'Vault Deck',title:['THE','VAULT'],line:'Real government records, page by page, with the key passages marked.'},
+oe:{k:'#5fe3d4',k2:'rgba(141,116,255,.42)',k3:'rgba(95,227,212,.16)',label:'Other Earths',title:['OTHER','EARTHS'],line:'Ten real rocky worlds in habitable zones, drawn from NASA’s exoplanet archive.'}};
+const D=DECKS[deck]||DECKS.hub;for(const k of['k','k2','k3'])document.body.style.setProperty('--'+k,D[k]);
+/* the brand's own chamfered lettering (same table as tools/brand/build.py) */
+const L={P:'M0 10V0H4.5L6 1.5V4L4.5 5.5H0',R:'M0 10V0H4.5L6 1.5V4L4.5 5.5H0M3.2 5.5L6 10',O:'M1.5 0H4.5L6 1.5V8.5L4.5 10H1.5L0 8.5V1.5Z',J:'M1.5 0H6V8.5L4.5 10H1.5L0 8.5V7',E:'M6 0H0V10H6M0 5H4.5',C:'M6 0H1.5L0 1.5V8.5L1.5 10H6',T:'M0 0H6M3 0V10',S:'M6 0H1.5L0 1.5V3.5L1.5 5H4.5L6 6.5V8.5L4.5 10H0',I:'M0 0V10',G:'M6 0H1.5L0 1.5V8.5L1.5 10H4.5L6 8.5V5.5H3.5',N:'M0 10V0L6 10V0',A:'M0 10V3L3 0L6 3V10M0 6.2H6',L:'M0 0V10H6',B:'M0 0H4.5L6 1.5V3.5L4.5 5H0M4.5 5L6 6.5V8.5L4.5 10H0V0',D:'M0 0H4L6 2V8L4 10H0Z',K:'M0 0V10M6 0L0 6M2.2 4.4L6 10',M:'M0 10V0L3 4.2L6 0V10',V:'M0 0L3 10L6 0',W:'M0 0L1.5 10L3 5L4.5 10L6 0',U:'M0 0V8.5L1.5 10H4.5L6 8.5V0',H:'M0 0V10M6 0V10M0 5H6',F:'M6 0H0V10M0 5H4.5',Y:'M0 0L3 4.5L6 0M3 4.5V10'};
+function word(text,cap,sw,stroke){const u=cap/10,tr=2.4;let x=0,o='';for(const ch of text){const w=ch==='I'?0:ch===' '?3.5:6;if(L[ch])o+=`<path transform="translate(${x.toFixed(1)} 0) scale(${u})" d="${L[ch]}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter" stroke-miterlimit="1.6" stroke-linecap="square"/>`;x+=(w+tr)*u}return `<svg width="${Math.ceil(x)}" height="${cap+8}" viewBox="-4 -4 ${Math.ceil(x)+8} ${cap+8}" style="display:block;overflow:visible"><defs><linearGradient id="wm" gradientUnits="userSpaceOnUse" x1="0" y1="${cap}" x2="${Math.ceil(x)}" y2="0"><stop offset="0" stop-color="#cfc2ff"/><stop offset=".5" stop-color="#dff8ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>${o}</svg>`}
+label.textContent=q.get('label')||D.label;
+if(q.get('title')){title.className='title txt';title.textContent=q.get('title');const n=q.get('title').length;if(n>34)title.style.fontSize='46px';else if(n>22)title.style.fontSize='54px'}
+else title.innerHTML=D.title.map(t=>`<div style="margin-bottom:16px">${word(t,t.length>8?58:66,1.5,'url(#wm)')}</div>`).join('');
+line.textContent=q.get('line')||D.line;
+if(q.get('badge'))badge.innerHTML=`<span class="badge">${q.get('badge').replace(/[<>&]/g,'')}</span>`;
+sig.innerHTML=word('PROJECT SIGNAL',15,1.5,'#dfeaff');
+if(q.get('tag'))tag.textContent=q.get('tag');
+/* seeded stars */
+let s=q.get('seed')?+q.get('seed'):deck.length*97+7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;let st='';for(let i=0;i<90;i++){st+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*630).toFixed(0)}" r="${(.5+rnd()*1.4).toFixed(1)}" fill="#dfeaff" opacity="${(.15+rnd()*.55).toFixed(2)}"/>`}stars.innerHTML=st;
+/* signature art, 520 box */
+const K=D.k;const P=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
+const ART={
+hub:()=>`<svg viewBox="0 0 520 520"><defs><radialGradient id="pl" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#9ad7ff"/><stop offset=".35" stop-color="#3a66d8"/><stop offset=".75" stop-color="#1a1f5c"/><stop offset="1" stop-color="#070a22"/></radialGradient><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd98a" stop-opacity="0"/><stop offset=".5" stop-color="#ffe9c0"/><stop offset="1" stop-color="#b99ce8" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="260" cy="285" rx="255" ry="62" fill="none" stroke="url(#rg)" stroke-width="16" opacity=".5" transform="rotate(-14 260 285)"/>
+<circle cx="260" cy="270" r="170" fill="url(#pl)"/><circle cx="260" cy="270" r="170" fill="none" stroke="#bfe3ff" stroke-opacity=".5" stroke-width="2"/>
+<path d="M12 318a255 62 -14 0 0 496-124" fill="none" stroke="url(#rg)" stroke-width="16" opacity=".95"/>
+<image href="../../app/emblem.svg" x="120" y="120" width="290" height="290"/></svg>`,
+fc:()=>`<div style="position:absolute;left:70px;top:40px;width:380px;height:380px;filter:drop-shadow(0 0 50px rgba(92,180,255,.55))">${PSInsignia.crest()}</div><div style="position:absolute;left:40px;top:350px;width:150px;height:150px">${PSInsignia.rank('cadet')}</div><div style="position:absolute;right:40px;top:350px;width:150px;height:150px">${PSInsignia.rank('agent')}</div><div style="position:absolute;left:205px;top:392px;width:110px;height:110px">${PSInsignia.briefed()}</div>`,
+intel:()=>{let r='';for(const k of[70,130,190,245])r+=`<circle cx="260" cy="260" r="${k}" fill="none" stroke="${K}" stroke-opacity="${k==245?.7:.28}" stroke-width="${k==245?2.5:1.2}"/>`;let t='';for(let a=0;a<360;a+=10){const[x0,y0]=P(260,260,a%30?238:230,a),[x1,y1]=P(260,260,245,a);t+=`M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`}let sc='';for(let y=20;y<500;y+=6)sc+=`M10 ${y}H510`;
+return `<svg viewBox="0 0 520 520"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${K}" stop-opacity=".55"/><stop offset="1" stop-color="${K}" stop-opacity="0"/></linearGradient><clipPath id="cc"><circle cx="260" cy="260" r="245"/></clipPath></defs>
+<circle cx="260" cy="260" r="245" fill="rgba(6,20,60,.55)"/>${r}<path d="${t}" stroke="${K}" stroke-opacity=".6" stroke-width="1.4"/><path d="M15 260H505M260 15V505" stroke="${K}" stroke-opacity=".22"/>
+<g clip-path="url(#cc)"><path d="M260 260L${P(260,260,246,62).map(n=>n.toFixed(1)).join(' ')}A246 246 0 0 0 ${P(260,260,246,118).map(n=>n.toFixed(1)).join(' ')}Z" fill="url(#sw)"/><path d="${sc}" stroke="#fff" stroke-opacity=".035"/></g>
+<path d="M260 260L${P(260,260,245,62).map(n=>n.toFixed(1)).join(' ')}" stroke="#fff" stroke-width="2.5"/>
+<circle cx="335" cy="150" r="8" fill="#ffc46b"/><circle cx="335" cy="150" r="20" fill="none" stroke="#ffc46b" stroke-opacity=".6" stroke-width="2"/><circle cx="170" cy="330" r="5" fill="${K}"/><circle cx="330" cy="350" r="4" fill="${K}" opacity=".7"/><circle cx="205" cy="190" r="4" fill="${K}" opacity=".5"/><circle cx="260" cy="260" r="6" fill="#fff"/></svg>`},
+atlas:()=>{let m='';for(const rx of[60,125,185,230])m+=`<ellipse cx="260" cy="260" rx="${rx}" ry="240" fill="none" stroke="${K}" stroke-opacity=".3" stroke-width="1.2"/>`;let p='';for(const y of[-180,-120,-60,0,60,120,180]){const w=Math.sqrt(240*240-y*y);p+=`<path d="M${(260-w).toFixed(1)} ${260+y}Q260 ${260+y+ (y/240)*-34} ${(260+w).toFixed(1)} ${260+y}" fill="none" stroke="${K}" stroke-opacity=".3" stroke-width="1.2"/>`}
+const pin=(x,y,c,r=7)=>`<circle cx="${x}" cy="${y}" r="${r*2.6}" fill="none" stroke="${c}" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`;
+return `<svg viewBox="0 0 520 520"><defs><radialGradient id="gl" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#0f5a44"/><stop offset=".6" stop-color="#062019"/><stop offset="1" stop-color="#010806"/></radialGradient></defs><circle cx="260" cy="260" r="240" fill="url(#gl)"/>${m}${p}<circle cx="260" cy="260" r="240" fill="none" stroke="${K}" stroke-width="2.5"/>
+<path d="M260 6v22M260 492v22M6 260h22M492 260h22" stroke="${K}" stroke-width="2.5"/>${pin(190,205,K)}${pin(318,168,'#c8ff7a',6)}${pin(352,300,K,6)}${pin(232,338,'#ff9aa6',8)}${pin(150,300,K,5)}${pin(300,236,K,5)}</svg>`},
+watch:()=>{let rays='';for(let a=0;a<360;a+=15){const[x0,y0]=P(260,235,a%30?112:104,a),[x1,y1]=P(260,235,a%30?150:185,a);rays+=`M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`}let tk='';for(let i=0;i<=40;i++)tk+=`M${40+i*11} ${i%5?462:452}V472`;
+return `<svg viewBox="0 0 520 520"><rect x="20" y="20" width="480" height="480" rx="16" fill="#f3ead8"/><rect x="34" y="34" width="452" height="452" rx="8" fill="none" stroke="#3a2a18" stroke-width="2.5"/>
+<path d="${rays}" stroke="#e3b65a" stroke-width="7" stroke-linecap="square"/><circle cx="260" cy="235" r="92" fill="#e3b65a" stroke="#3a2a18" stroke-width="3"/>
+<ellipse cx="350" cy="150" rx="56" ry="17" fill="#d2452f" stroke="#3a2a18" stroke-width="3" transform="rotate(-12 350 150)"/><path d="M300 164l-34 30M322 170l-20 40M346 172l-6 44" stroke="#d2452f" stroke-width="4" stroke-linecap="square"/>
+<path d="M34 380q60-50 120-18t110-22 100 14 122-30V486H34z" fill="#3a2a18"/><path d="M34 412q70-34 130-12t120-14 202-20" fill="none" stroke="#f3ead8" stroke-opacity=".35" stroke-width="2"/>
+<path d="${tk}" stroke="#f3ead8" stroke-width="2"/><path d="M118 400v-22M112 388h12M118 372a5 5 0 1 0 .1 0" stroke="#f3ead8" stroke-width="3" fill="none"/></svg>`},
+vault:()=>`<svg viewBox="0 0 520 520"><defs><linearGradient id="mn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9bd8a"/><stop offset="1" stop-color="#8f7245"/></linearGradient></defs>
+<g transform="rotate(-5 260 260)"><path d="M40 120h150l28 30h262v300H40z" fill="#6b5331"/><rect x="74" y="92" width="356" height="330" rx="4" fill="#f3ead8" transform="rotate(4 252 257)"/>
+<g transform="rotate(4 252 257)" stroke="#3d434a" stroke-width="5" stroke-linecap="square"><path d="M106 140h180M106 168h292M106 194h292M106 220h120M106 272h292M106 298h292"/><path d="M240 220h158M106 246h210" stroke="#0b0b0c" stroke-width="15"/></g>
+<path d="M40 190h440v260H40z" fill="url(#mn)"/><path d="M40 190h440" stroke="#f3ead8" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(140 300) rotate(-9)"><rect x="-8" y="-12" width="262" height="62" rx="4" fill="none" stroke="#9b1c32" stroke-width="5"/><g transform="translate(10 6)">${word('OFFICIAL RECORD',27,1.9,'#9b1c32').replace(/<svg[^>]*>|<\/svg>|<defs>.*?<\/defs>/g,'')}</g></g>
+<path d="M392 96c22 0 34 14 34 30v70" fill="none" stroke="#e9eef2" stroke-width="6" stroke-linecap="round"/><path d="M406 110v84" stroke="#e9eef2" stroke-width="6" stroke-linecap="round"/></g></svg>`,
+oe:()=>`<svg viewBox="0 0 520 520"><defs><radialGradient id="w" cx="34%" cy="30%" r="82%"><stop offset="0" stop-color="#c9fff4"/><stop offset=".3" stop-color="#3fc9b8"/><stop offset=".62" stop-color="#3d2e8f"/><stop offset="1" stop-color="#05061a"/></radialGradient><radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffd6c4"/><stop offset="1" stop-color="#ff8f6a" stop-opacity="0"/></radialGradient><clipPath id="pc"><circle cx="275" cy="285" r="180"/></clipPath></defs>
+<circle cx="92" cy="98" r="86" fill="url(#sg)"/><circle cx="92" cy="98" r="15" fill="#fff"/>
+<ellipse cx="275" cy="285" rx="250" ry="70" fill="none" stroke="${K}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 8" transform="rotate(-18 275 285)"/>
+<circle cx="275" cy="285" r="180" fill="url(#w)"/><g clip-path="url(#pc)" fill="#eafffb" opacity=".22"><path d="M110 230q70-34 150 0t150-6v34q-80 30-150 0t-150 8z"/><path d="M130 330q60-20 120 4t130-10v22q-70 26-130 4t-120 6z"/></g>
+<circle cx="275" cy="285" r="180" fill="none" stroke="#bff6ee" stroke-opacity=".6" stroke-width="2"/><circle cx="486" cy="196" r="13" fill="#d5eef2"/></svg>`};
+art.innerHTML=(ART[q.get('art')||deck]||ART.hub)();
+</script>

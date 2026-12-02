@@ -274,7 +274,7 @@
         ${echoHTML(c)}
         <div class="ix-actions">
           <a class="ix-btn ix-primary" href="${h(c.url)}" target="_blank" rel="noopener noreferrer">${PSI('ext','intel', 'psi-gap')}Full report</a>
-          <button class="ix-btn" type="button" data-ix-save="${h(c.id)}" aria-pressed="${isSaved(c.id)}">${isSaved(c.id) ? PSI('star', 'intel', 'psi-gap') + 'Saved' : PSI('star-o', 'intel', 'psi-gap') + 'Save'}</button>
+          <button class="ix-btn" type="button" data-ix-save="${h(c.id)}" aria-pressed="${isSaved(c.id)}">${isSaved(c.id) ? PSI('bookmark', 'intel', 'psi-gap') + 'Saved' : PSI('bookmark-o', 'intel', 'psi-gap') + 'Save'}</button>
           <button class="ix-btn" type="button" data-ix-share="${h(c.id)}">${PSI('share','intel', 'psi-gap')}Share</button>
           ${at ? `<button class="ix-btn ix-atlas" type="button" data-ix-atlas="${h(at.id)}">◈ ${h(at.label)} on Atlas</button>` : ''}
         </div>
@@ -329,7 +329,7 @@
           <small class="ix-rank-next">${next ? `${next[1] - rank.n} more transmissions to ${next[0]}` : 'Highest rank reached'}</small></div>
         ${model.filtered ? `<p class="ix-end-note">${model.filtered} off-topic ${model.filtered === 1 ? 'item was' : 'items were'} filtered out of this scan.</p>` : ''}
         <p class="ix-end-note">${h(document.getElementById('snapshot-state')?.textContent || '')}</p>
-        <div class="ix-end-actions"><button class="ix-btn ix-primary" type="button" data-ix-top>${PSI('up','intel','psi-gap')}Back to first signal</button><button class="ix-btn" type="button" data-ix-saved>${PSI('star','intel', 'psi-gap')}Saved (<span class="ix-saved-count">${saved.length}</span>)</button><button class="ix-btn" type="button" data-ix-atlas-open>◈ Open the Atlas</button></div>
+        <div class="ix-end-actions"><button class="ix-btn ix-primary" type="button" data-ix-top>${PSI('up','intel','psi-gap')}Back to first signal</button><button class="ix-btn" type="button" data-ix-saved>${PSI('bookmark','intel', 'psi-gap')}Saved (<span class="ix-saved-count">${saved.length}</span>)</button><button class="ix-btn" type="button" data-ix-atlas-open>◈ Open the Atlas</button></div>
         <div class="ix-journey"><div class="ix-end-kicker">${PSI('clock','intel','psi-gap')}THE INTEL ARCHIVE</div><p>You’re caught up. The feed never really ends — travel back through past weeks of transmissions.</p><button class="ix-btn ix-primary" type="button" data-ix-archive>${PSI('replay','intel','psi-gap')}Journey back</button></div>
       </div></article>`;
   }
@@ -347,7 +347,7 @@
       <button type="button" class="ix-tool" data-ix-order aria-label="Change order"></button>
       <button type="button" class="ix-tool" data-ix-sound aria-label="Sound effects" aria-pressed="false"></button>
       <button type="button" class="ix-tool" data-ix-tilt aria-label="Tilt parallax" hidden>${PSI('target','intel')}</button>
-      <button type="button" class="ix-tool" data-ix-saved aria-label="Saved transmissions">${PSI('star','intel')}<span class="ix-saved-n"></span></button>
+      <button type="button" class="ix-tool" data-ix-saved aria-label="Saved transmissions">${PSI('bookmark','intel')}<span class="ix-saved-n"></span></button>
       <button type="button" class="ix-tool" data-ix-archive aria-label="The Intel Archive: past weeks">${PSI('clock','intel')}</button>`;
     controls.insertBefore(btns, $('#stream-close', controls));
     const close = $('#stream-close', controls); if (close) { close.innerHTML = PSI('home', 'intel') + '<span class="ix-hide-sm">&nbsp;HUB</span>'; close.setAttribute('aria-label', 'Close and return to Mission Control'); }
@@ -377,9 +377,9 @@
     const n = $('.ix-rail-n b', rail); if (n) n.textContent = pad(Math.min(idx + 1, list.length));
   }
   function renderSheet() {
-    sheet.innerHTML = `<div class="ix-sheet-head"><b>${PSI('star','intel', 'psi-gap')}SAVED TRANSMISSIONS</b><button type="button" data-ix-sheet-close aria-label="Close saved">${PSI('close','intel')}</button></div>` +
+    sheet.innerHTML = `<div class="ix-sheet-head"><b>${PSI('bookmark','intel', 'psi-gap')}SAVED TRANSMISSIONS</b><button type="button" data-ix-sheet-close aria-label="Close saved">${PSI('close','intel')}</button></div>` +
       (saved.length ? `<ul>${saved.map(s => `<li><a href="${h(s.url)}" target="_blank" rel="noopener noreferrer"><small>${h(s.label || '')} · ${h(s.outlet || '')}</small>${h(s.title)}</a><button type="button" data-ix-unsave="${h(s.id)}" aria-label="Remove">${PSI('close','intel')}</button></li>`).join('')}</ul>`
-        : `<p class="ix-sheet-empty">Nothing saved yet. Tap <b>${PSI('star-o','intel', 'psi-gap')}Save</b> on any transmission and it'll be kept here on this device.</p>`);
+        : `<p class="ix-sheet-empty">Nothing saved yet. Tap <b>${PSI('bookmark-o','intel', 'psi-gap')}Save</b> on any transmission and it'll be kept here on this device.</p>`);
   }
   /* ---------------------------------------------------------------- INTEL ARCHIVE: past weeks (daily snapshot file + this device's own history) */
   let arcData = null, arcWeek = 0;
@@ -471,7 +471,7 @@
     const c = list.find(x => x.id === (t.dataset.ixSave || t.dataset.ixShare));
     if (t.matches('[data-ix-save]') && c) {
       if (isSaved(c.id)) saved = saved.filter(s => s.id !== c.id);
-      else { saved.unshift({ id: c.id, title: c.title, url: c.url, outlet: c.outlet, date: c.newest, label: c.label.text }); toast(PSI('star', 'intel', 'psi-gap') + 'Saved to this device'); }
+      else { saved.unshift({ id: c.id, title: c.title, url: c.url, outlet: c.outlet, date: c.newest, label: c.label.text }); toast(PSI('bookmark', 'intel', 'psi-gap') + 'Saved to this device'); }
       persistSaved(); syncSaveButtons(); refreshTools(); return;
     }
     if (t.matches('[data-ix-share]') && c) {
@@ -481,7 +481,7 @@
       return;
     }
   }
-  function syncSaveButtons() { $$('[data-ix-save]', view).forEach(b => { const on = isSaved(b.dataset.ixSave); b.innerHTML = on ? PSI('star', 'intel', 'psi-gap') + 'Saved' : PSI('star-o', 'intel', 'psi-gap') + 'Save'; b.setAttribute('aria-pressed', String(on)); }); $$('.ix-saved-n', shell).forEach(n => { n.textContent = saved.length ? String(saved.length) : ''; }); $$('.ix-saved-count', shell).forEach(n => { n.textContent = String(saved.length); }); }
+  function syncSaveButtons() { $$('[data-ix-save]', view).forEach(b => { const on = isSaved(b.dataset.ixSave); b.innerHTML = on ? PSI('bookmark', 'intel', 'psi-gap') + 'Saved' : PSI('bookmark-o', 'intel', 'psi-gap') + 'Save'; b.setAttribute('aria-pressed', String(on)); }); $$('.ix-saved-n', shell).forEach(n => { n.textContent = saved.length ? String(saved.length) : ''; }); $$('.ix-saved-count', shell).forEach(n => { n.textContent = String(saved.length); }); }
 
   /* ---------------------------------------------------------------- ORDER, RENDER, NAVIGATION */
   /* "Top stories" blend: coverage (how many outlets) + who published (official/major press above web/tabloid)
