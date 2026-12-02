@@ -58,3 +58,37 @@
 .cx-c.no .an-art .k,.cx-c.no .an-art .s,.cx-c.no .an-art .w{fill:#16201d;stroke:#16201d}
 .cx-c.no b{color:rgba(200,225,215,.45)}
 .cx-c .an-foil i:first-child{opacity:.22}
+
+/* ================================================================ ART DIRECTOR: Codex cards (Art Bible §8)
+   A dark plate, one line emblem in a medallion, a foil sweep, and a frame that carries rarity. */
+.cx-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.cx-c{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-content:start;gap:7px;aspect-ratio:5/7;padding:10px 8px 9px;border-radius:16px;border:1.5px solid transparent;overflow:hidden;isolation:isolate;text-align:center;cursor:pointer;
+  background:linear-gradient(165deg,#0d1a22,#060d0c 70%) padding-box,linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 25%,#0a1414) 45%,var(--c)) border-box;
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.cx-c::before{content:'';position:absolute;inset:5px;border-radius:11px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);pointer-events:none}
+.cx-plate{position:relative;display:grid;place-items:center;width:68px;height:68px;margin-top:6px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 34%,transparent),transparent 68%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 0 5px rgba(6,13,12,.9),inset 0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.cx-plate::after{content:'';position:absolute;inset:-5px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 60%,transparent) 0 1.2deg,transparent 1.2deg 15deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 68%,transparent 69%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 68%,transparent 69%)}
+.cx-c .an-art{width:44px;height:44px}
+.cx-c b{align-self:center;font:700 11.5px/1.15 'Oxanium',sans-serif;letter-spacing:.03em}
+.cx-c>span:not(.an-foil){font:800 11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#06100e;background:var(--c);padding:4px 7px 3px;border-radius:999px}
+.cx-c small{font-size:11px;line-height:1.2}
+.cx-c em{font-size:11px;right:9px;top:9px}
+/* rarity frames */
+.cx-rare::after,.cx-legendary::after,.cx-mythic::after{content:'';position:absolute;inset:9px;pointer-events:none;border-radius:6px;
+  background:linear-gradient(var(--c),var(--c)) 0 0/10px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/1.5px 10px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/10px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 10px no-repeat}
+.cx-legendary{background:linear-gradient(165deg,#1d1a10,#0b0905 70%) padding-box,linear-gradient(135deg,#fff3c4,#ffd98a 30%,#8a6420 55%,#ffd98a 80%,#fff3c4) border-box;border-width:2px}
+.cx-mythic{background:linear-gradient(165deg,#161226,#07060f 70%) padding-box,conic-gradient(from 210deg,#78e8ff,#b99ce8,#ff9fe0,#ffd98a,#7dffc8,#78e8ff) border-box;border-width:2px}
+.cx-mythic>span:not(.an-foil){background:linear-gradient(90deg,#78e8ff,#b99ce8,#ff9fe0,#ffd98a)}
+.cx-mythic .cx-plate{background:radial-gradient(circle at 50% 42%,rgba(255,159,224,.3),rgba(120,232,255,.14) 45%,transparent 70%)}
+/* the foil sweep lives on captured rare-and-up cards only, and only moves when motion is allowed */
+.cx-c:not(.no).cx-rare .cx-plate::before,.cx-c:not(.no).cx-legendary .cx-plate::before,.cx-c:not(.no).cx-mythic .cx-plate::before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);background-size:260% 100%;mix-blend-mode:screen;animation:cx-sweep 5.5s ease-in-out infinite}
+@keyframes cx-sweep{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.cx-plate::before{animation:none!important;background-position:30% 0!important}}
+/* not yet captured: a sealed card */
+.cx-c.no{cursor:default;border-style:solid;background:linear-gradient(165deg,#0a1210,#060a09) padding-box,linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#0c1614),#0c1614) border-box;box-shadow:none}
+.cx-c.no::before{border-style:dashed;border-color:rgba(160,200,190,.16)}
+.cx-c.no .cx-plate{background:none;box-shadow:inset 0 0 0 1px rgba(160,200,190,.14)}
+.cx-c.no .cx-plate::after{opacity:.25}
+.cx-c.no>span:not(.an-foil){background:none;color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}

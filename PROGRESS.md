@@ -3,9 +3,9 @@ On every wake-up: read this first, never redo finished work, continue from **NEX
 
 ## NEXT STEP
 **Current mission: "ART DIRECTOR"** (started 2026-12-02 ~02:45Z). Mode: fully autonomous — branch, PR, merge, verify the Pages deploy, never ask. Read PROJECT-SIGNAL-ART-BIBLE.md first; every piece of art must obey it.
-Shipped: Phase 1 (Art Bible + audit), Phase 2 (icon family v2), Phase 3a (Commander Bean crest, rank insignia, BRIEFED seal), Phase 4a (share cards for 7 decks + 10 planets, share pages under /s/).
+Shipped: Phase 1 (Art Bible + audit), Phase 2 (icon family v2), Phase 3a (Commander Bean crest, rank insignia, BRIEFED seal), Phase 3b (Codex cards with rarity frames), Phase 4a (share cards for 7 decks + 10 planets, share pages under /s/).
 Do next, in this order, one PR per item, critic pass (10+ fixes) after each:
-1. Phase 3b — Anomaly Codex card art: holographic card per anomaly with rarity frames (bible §8). Look at anomalies.js / anomalies-fx.js / agent-file.js for the current card markup.
+1. (done) Phase 3b — Codex cards. Remaining polish: give the capture card (.an-card in anomalies-fx.js) the same rarity frame.
 2. Phase 3c — Mission Control deck tiles: richer signature emblem per tile in the destination deck's key colour (bible §3.2, audit item 10). Keep 60fps; transform/opacity only.
 3. Phase 3d — App icon + launch screens: refine BEACON depth (keep the mark), regenerate every size in app/ with tools/brand/build.py (it needs rsvg-convert; if missing, render the SVG with headless Chrome as tools/art/share.py does).
 4. Phase 4b — per-item share cards with tools/art/share.py items(): Atlas cases (73), Vault files (69), Long Watch entries (67), Daily Decrypt result. Give each planet its own palette from other-earths.js. Add share pages under /s/<deck>/<id>/ and point in-app Share buttons at them.
@@ -211,3 +211,6 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
   Share cards (tools/art/share.html + share.py): 1200x630 JPG, 70-100 KB each, in share/; share pages in s/<deck>/ (OG tags + redirect). index.html now previews with share/hub.jpg.
   Critic pass, share (done): 1 zero-width "I" lost its gradient (fixed, userSpaceOnUse) · 2 stamp refitted to the folder · 3 ARTWORK tag on every card · 4 planet cards tagged ARTISTIC VISUALIZATION · 5 seeded stars per deck · 6 4% grain · 7 one key colour per card · 8 titles in the brand lettering · 9 text column capped at 600px · 10 BEACON signature bottom left. Still to do: per-planet palettes.
   Revert: `git revert -m 1 <merge commit of PR "Art Director 1">`.
+- 2026-12-02 PR "Art Director 2": Anomaly Codex cards (anomalies.css + agent-file.js): 5:7 cards, medallion plate with tick ring, rarity colours from the bible, corner brackets for rare and up, gold-leaf and prismatic borders, foil sweep on captured rare+ cards, sealed style for uncaptured ones.
+  Critic pass, codex (done): 1 tier label was colouring the foil layer (selector fixed) · 2 text raised to 11px · 3 rarity colours moved to bible tokens · 4 sweep only on captured rare+ · 5 sweep stops under reduced motion · 6 uncaptured cards read as sealed, not broken · 7 count badge moved inside the frame · 8 one emblem size (44px) · 9 grid min 104px so three fit on a phone · 10 border is a gradient, not a glow.
+  Revert: `git revert -m 1 <merge commit of PR "Art Director 2">`.
