@@ -143,6 +143,19 @@ corner brackets · Legendary gold `#FFD98A`, gold-leaf border and foil sweep · 
 
 ## 9. Motion
 
+**Restraint is the first principle.** The site should feel premium and serious; a wow moment lands because the
+rest is quiet. `calm.css` (loaded last) enforces these rules in code.
+
+- **One hero animation per screen.** Hub: the space scene. Atlas: the globe. Long Watch: the falling year.
+  Intel: the scene of the story on screen. Everything else on that screen holds still.
+- **Reading surfaces are still.** Dossiers, Vault files, Long Watch records and Intel stories do not animate
+  once they have arrived.
+- **Nothing idles for attention.** No shimmer, pulse, breath or glow on a button or tile unless it signals a
+  state: loading, live, new, recording, locked on, or "scroll".
+- **Ambient is slow and faint.** 30 s or longer per cycle. Scripted ambient events on the hub fire every 50–90 s.
+- **Entrances play in full once per session,** then a short version (Hub, Atlas, Vault, First Contact, Long Watch).
+- **Before adding a loop, ask what it signals.** If the answer is "it looks alive", leave it out.
+
 - **Purposeful:** motion explains where something came from or where it went. Nothing loops for decoration
   inside a reading view.
 - **Curves:** enter `cubic-bezier(.2,.8,.2,1)` 350–450 ms; exit 200 ms ease-in; reward `cubic-bezier(.2,1.6,.3,1)`.

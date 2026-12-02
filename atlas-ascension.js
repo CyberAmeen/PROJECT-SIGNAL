@@ -459,6 +459,7 @@
     if (boot || shell.hidden) return;
     let skipPref = false; try { skipPref = sessionStorage.getItem('ps-atlas-intro') === 'skip'; } catch {}
     if (reduced() || skipPref) { signalPulse(); return; }
+    try { sessionStorage.setItem('ps-atlas-intro', 'skip'); } catch {} // MOTION RESTRAINT: the full ascent plays once per session
     let el, ctx;
     try {
       el = buildBoot(); shell.append(el);

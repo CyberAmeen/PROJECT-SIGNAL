@@ -2,7 +2,7 @@
    A living deep-space scene for the hub, drawn by one WebGL canvas (one GPU layer):
    hero planet (rotating surface, clouds, terminator, night-side emerald lights, aurora, rings with planet shadow),
    two orbiting moons, a distant gas giant, a drifting nebula band, three parallax star layers with twinkle,
-   and ambient events (shooting stars, a comet, aurora pulses, signal pings, ship flybys) every ~20–40s.
+   and ambient events (shooting stars, a comet, aurora pulses, signal pings, ship flybys) every ~50–90s (MOTION RESTRAINT: rare, so each one lands).
    Textures are baked once on the GPU, so each frame is mostly texture lookups.
    Performance: capped pixel ratio, adaptive quality, paused when hidden / off-screen, GPU released when
    Intel or Atlas covers the hub. Falls back to the original CSS scene if WebGL is missing.
@@ -263,7 +263,7 @@
     let k = bag.findIndex(x => x !== lastEv); if (k < 0) k = 0; const e = bag.splice(k, 1)[0]; lastEv = e; fire(e);
     scheduleEvent();
   }
-  function scheduleEvent(first) { clearTimeout(evTimer); if (reduced()) return; evTimer = setTimeout(() => { if (running) nextEvent(); else scheduleEvent(); }, first ? 6000 + Math.random() * 4000 : 20000 + Math.random() * 20000); }
+  function scheduleEvent(first) { clearTimeout(evTimer); if (reduced()) return; evTimer = setTimeout(() => { if (running) nextEvent(); else scheduleEvent(); }, first ? 14000 + Math.random() * 6000 : 50000 + Math.random() * 40000); }
   function fire(e) {
     const W = cssW, Hh = cssH, s = SA(), loud = audible();
     if (e === 'shoot') { const fromLeft = Math.random() < .5; ev.sh = [fromLeft ? W * (.05 + Math.random() * .3) : W * (.6 + Math.random() * .35), Hh * (.04 + Math.random() * .25), fromLeft ? .35 + Math.random() * .3 : Math.PI - .35 - Math.random() * .3, 0]; if (loud) s.tone({ f: 2400, to: 900, dur: 0.9, gain: 0.012, type: 'sine', a: 0.05, pan: fromLeft ? .4 : -.4, rev: 0.8, dly: 0.3 }); }
