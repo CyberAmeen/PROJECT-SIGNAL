@@ -33,9 +33,9 @@
 .an-card .an-art.big{width:118px;height:118px;color:var(--c);filter:drop-shadow(0 0 14px var(--c))}
 .an-card b{font:700 19px/1.1 'Oxanium',sans-serif;letter-spacing:.06em;color:#fff}
 .an-card p{margin:0;font:500 13px/1.45 'Space Grotesk',sans-serif;color:#cfeee0}
-.an-tier{font:700 9.5px/1 'Oxanium',sans-serif;letter-spacing:.26em;color:var(--c);padding:4px 9px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
-.an-file{font:700 10px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#dfffee;margin-top:4px}
-.an-card small{font:600 10px/1.35 'Space Grotesk',sans-serif;color:rgba(210,240,228,.6)}
+.an-tier{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.26em;color:var(--c);padding:4px 9px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.an-file{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#dfffee;margin-top:4px}
+.an-card small{font:600 11px/1.35 'Space Grotesk',sans-serif;color:rgba(210,240,228,.6)}
 .an-foil{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;overflow:hidden}
 .an-foil i{position:absolute;display:block}
 .an-foil i:first-child{left:-60%;top:-60%;width:220%;height:220%;opacity:.32;mix-blend-mode:color-dodge;
@@ -50,9 +50,9 @@
   background:linear-gradient(160deg,#0a1a16,#050b0a);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
 .cx-c:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
 .cx-c .an-art{width:54px;height:54px;color:var(--c);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 70%,transparent))}
-.cx-c b{font:700 10.5px/1.15 'Oxanium',sans-serif;letter-spacing:.04em;color:#fff}
-.cx-c span{font:700 8px/1 'Oxanium',sans-serif;letter-spacing:.18em;color:var(--c)}
-.cx-c em{position:absolute;right:6px;top:6px;font:700 9px/1 'Oxanium',sans-serif;font-style:normal;color:#dfffee;opacity:.8}
+.cx-c b{font:700 11px/1.15 'Oxanium',sans-serif;letter-spacing:.04em;color:#fff}
+.cx-c span{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.18em;color:var(--c)}
+.cx-c em{position:absolute;right:6px;top:6px;font:700 11px/1 'Oxanium',sans-serif;font-style:normal;color:#dfffee;opacity:.8}
 .cx-c.no{border-style:dashed;border-color:rgba(160,200,190,.2);cursor:default}
 .cx-c.no .an-art{color:#000;filter:none;opacity:.9}
 .cx-c.no .an-art .k,.cx-c.no .an-art .s,.cx-c.no .an-art .w{fill:#16201d;stroke:#16201d}

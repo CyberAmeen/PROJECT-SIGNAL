@@ -179,6 +179,7 @@ Measured from the shipped CSS and JS. "Fixed" marks what this mission has alread
 **Type**
 1. Text under 11 px: 209 CSS declarations (hub 36, First Contact 19, Intel 43, Atlas 45, Long Watch 24,
    Vault 21, Other Earths 15, Codex 6). The worst are 8–8.5 px eyebrows on hub tiles and Intel cards.
+   *Fixed 2026-12-02: 267 declarations in the stylesheets raised to 11 px. Text sized from JavaScript or inside SVG was not swept.*
 2. Body font is inconsistent: Space Grotesk in Intel, Atlas, Vault; `ui-sans-serif` in First Contact and
    Other Earths; `system-ui` in parts of the Atlas map.
 3. Button tracking ranges from .04em to .24em.
@@ -187,10 +188,10 @@ Measured from the shipped CSS and JS. "Fixed" marks what this mission has alread
 4. Corner radii: 15 to 22 distinct values per deck (bible allows 5). Common strays: 6, 8, 12, 13, 14, 18, 20, 30.
 5. Icon stroke widths in CSS range .6 to 2.4 outside the icon family.
 6. Tap targets under 44 px remained in First Contact chips, Vault viewer controls, Long Watch header buttons
-   (hub, Intel and Atlas were fixed in audit pass 1).
+   (hub, Intel and Atlas were fixed in audit pass 1). *Vault viewer controls fixed 2026-12-02; First Contact chips still open.*
 
 **Colour**
-7. Four different greens act as "signal": `#7DFFC8`, `#3DFFB2`, `#5DFFBE`, `#3DFFA0`.
+7. Four different greens act as "signal": `#7DFFC8`, `#3DFFB2`, `#5DFFBE`, `#3DFFA0`. *Fixed 2026-12-02: all four are now `#7DFFC8`.*
 8. First Contact, Other Earths and the Codex each define their own near-white text colour.
 9. The Vault uses signal green for chrome; the bible gives it steel and stamp red.
 10. Mission Control tiles use five unrelated gradients; they should be the destination deck's key colour.
@@ -205,7 +206,7 @@ Measured from the shipped CSS and JS. "Fixed" marks what this mission has alread
 15. Glass on glass in Intel (card on scene panel on shell) and on the hub (tile panel inside hero card).
 16. Glow on body-size text in the hub hero and the Atlas title.
 17. Scan lines run over text in the Atlas dossier and the Daily Decrypt sheet.
-18. Vault thumbnails are blurred placeholders rather than paper objects.
+18. Vault thumbnails are blurred placeholders rather than paper objects. *Fixed: real page thumbnails on manila folders.*
 
 **Illustration**
 19. Atlas reconstructions are sparse (two or three dots on an empty sky) and place lights under the header.

@@ -40,3 +40,12 @@
 
 @media (max-width:600px){.brand{font-size:clamp(17px,4.7vw,27px)!important}header{gap:8px}}
 @media (max-width:600px){.brand{font-size:clamp(16px,4.4vw,27px)!important}.sb-head .status{display:none!important}.sb-head .ag-pill{padding:0 8px!important}}
+
+/* ART DIRECTOR — one Share button and its toast */
+.ps-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.05);color:inherit;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ps-share-btn:active{background:rgba(255,255,255,.12)}
+.ps-share-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:2147483000;max-width:86vw;padding:10px 16px;border-radius:999px;background:#0c1422;border:1px solid rgba(120,232,255,.4);color:#eef5ff;font:600 13px/1.2 Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.ps-share-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ART BIBLE §11.6 — Vault viewer controls reach 44 px */
+.vv-btn{min-width:44px;min-height:44px}

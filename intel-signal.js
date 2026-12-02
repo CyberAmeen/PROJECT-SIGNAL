@@ -157,7 +157,7 @@
      their own colours. Accent colours were checked for WCAG AA (≥4.5:1) against each region's panel and HUD chip. */
   const ORDER_UI = { top: { icon: 'star', label: 'Top stories', text: 'top stories first' }, latest: { icon: 'latest', label: 'Latest first', text: 'latest first' }, shuffle: { icon: 'shuffle', label: 'Shuffled', text: 'shuffled' } };
   const REGIONS = [
-    { name: 'Emerald Core', code: 'EC', hue: -62, sat: 1.05, bri: 1.00, a: '#0b4a39', b: '#3dffb2', c: '#8affd9', acc: '#7dffc8', pan: '#03120e' },
+    { name: 'Emerald Core', code: 'EC', hue: -62, sat: 1.05, bri: 1.00, a: '#0b4a39', b: '#7DFFC8', c: '#8affd9', acc: '#7dffc8', pan: '#03120e' },
     { name: 'Rose Nebula', code: 'RN', hue: 112, sat: 1.10, bri: 1.02, a: '#57123f', b: '#ff6fb5', c: '#ffb3d9', acc: '#ffa3d1', pan: '#14040e' },
     { name: 'Violet Deep', code: 'VD', hue: 44, sat: 1.15, bri: 0.96, a: '#1f1063', b: '#8f6bff', c: '#c3b1ff', acc: '#bfadff', pan: '#080418' },
     { name: 'Pulsar Ice', code: 'PI', hue: -26, sat: 0.55, bri: 1.14, a: '#0b3550', b: '#bff4ff', c: '#ffffff', acc: '#c6f5ff', pan: '#03101a' },

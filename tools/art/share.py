@@ -16,6 +16,13 @@ DECKS = {  # name: (query, hash, title, description)
  'vault': ('deck=vault', '#vault', 'The Vault · Project Signal', 'Real government records, page by page, with the key passages marked.'),
  'other-earths': ('deck=oe', '#other-earths', 'Other Earths · Project Signal', 'Ten real rocky worlds in habitable zones, drawn from NASA’s exoplanet archive.'),
 }
+def planet_palette(w):
+    """Per-planet colours from the data: the planet by its equilibrium temperature, the star's glow by its temperature.
+    These are artistic choices keyed to real numbers; every card stays tagged ARTISTIC VISUALIZATION."""
+    t = w.get('Teq') or 240; k = w.get('teff') or 3300
+    p = ('#eef7ff', '#86b9ec', '#2a3f86') if t < 230 else ('#c9fff4', '#3fc9b8', '#3d2e8f') if t < 255 else ('#ffe9c4', '#d99a52', '#6e2c40')
+    s = ('#ffb49a', '#ff5a3a') if k < 3000 else ('#ffd6c4', '#ff8f6a') if k < 3600 else ('#fff0cc', '#ffc070')
+    return {'p1': p[0], 'p2': p[1], 'p3': p[2], 's1': s[0], 's2': s[1]}
 def items():
     """Per-item cards. Planets now; cases, Vault files and Long Watch entries use the same template (see PROGRESS.md)."""
     out = {}
@@ -23,7 +30,7 @@ def items():
     data = json.loads(src[src.index('window.OEData=') + len('window.OEData='):].rstrip().rstrip(';'))
     for i, w in enumerate(data['worlds']):
         q = urllib.parse.urlencode({'deck': 'oe', 'label': f'Other Earths · {i + 1:02d} / {len(data["worlds"])}', 'title': w['name'], 'line': w['hook'],
-                                    'badge': f'{w["ly"]:.1f} light-years · found {w["disc"]["year"]}', 'tag': 'ARTISTIC VISUALIZATION', 'seed': 100 + i})
+                                    'badge': f'{w["ly"]:.1f} light-years · found {w["disc"]["year"]}', 'tag': 'ARTISTIC VISUALIZATION', 'seed': 100 + i, **planet_palette(w)})
         out['other-earths/' + w['id']] = (q, '#other-earths/' + w['id'], f'{w["name"]} · Other Earths · Project Signal', w['hook'])
     # Vault files, Long Watch entries (via node, since the data files are browser scripts) and Atlas cases
     import subprocess, re
