@@ -137,8 +137,9 @@ One family, `ps-icons.js`, drawn on a 24-unit grid with a 2-unit safe margin.
   VISUALIZATION. Stars are drawn to their real colour temperature.
 - **Codex:** holographic cards: a dark plate, a single line emblem, a foil sweep, and a frame that carries rarity.
 
-Rarity frames: Common steel `#9FB3C8` · Uncommon signal `#7DFFC8` · Rare ice `#78E8FF` · Epic violet `#B99CE8` ·
-Legendary gold `#FFD98A` · Mythic prismatic (ice → violet → pink → gold).
+Rarity frames (five tiers): Common steel `#9FB3C8`, hairline frame · Uncommon signal `#7DFFC8` · Rare ice `#78E8FF`,
+corner brackets · Legendary gold `#FFD98A`, gold-leaf border and foil sweep · Mythic prismatic border
+(ice → violet → pink → gold). Uncaptured cards are sealed: dark plate, dashed inner frame, silhouette only.
 
 ## 9. Motion
 
