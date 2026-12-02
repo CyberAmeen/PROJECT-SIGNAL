@@ -5,7 +5,7 @@
   'use strict';
   const DATA = window.PSDecryptData, A = window.PSAgent, C = window.PSClock, H = window.PSHooked;
   if (!DATA || !A || !C) return;
-  const P = DATA.p, KEY = 'SIGNAL-47', MAXG = 6, URL_ = 'https://cyberameen.github.io/PROJECT-SIGNAL/';
+  const P = DATA.p, KEY = 'SIGNAL-47', MAXG = 6, URL_ = 'https://cyberameen.github.io/PROJECT-SIGNAL/s/decrypt/'; /* share page: carries the Daily Decrypt link preview */
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dec = (e, n) => { const b = atob(e); let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b.charCodeAt(i) ^ KEY.charCodeAt((i + n) % KEY.length) ^ ((n * 31 + i * 7) & 255)); return s; };
   const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };

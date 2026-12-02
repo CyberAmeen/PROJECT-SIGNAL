@@ -39,6 +39,14 @@
     mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     const e = shell(); if (e) mo.observe(e, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
     // a link straight to #intel or #atlas opens that deck once the power gate has finished
+    // links from the share pages: #atlas/<case id> and #long-watch/<entry id> open that exact record
+    const deep = location.hash.match(/^#(atlas|long-watch)\/([a-z0-9_-]+)$/i);
+    if (deep) {
+      try { history.replaceState(null, '', base()); } catch {}
+      const go = () => { try { window.PSNav && window.PSNav.go(deep[1] === 'atlas' ? 'atlas' : 'watch', deep[2]); } catch {} };
+      if (document.getElementById('power-gate')) addEventListener('pg:done', () => setTimeout(go, 500), { once: true }); else setTimeout(go, 450);
+      sync(); return;
+    }
     const k = mine(location.hash);
     if (k && DECKS[k].launch) {
       try { history.replaceState(null, '', base()); } catch {}
