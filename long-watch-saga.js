@@ -136,6 +136,51 @@
       dc1952: 'This time the radar saw it too.',
       phoenix: 'Every one of those people had to decide whether to say so.'
     },
+    /* THE REWRITES. Each entry keeps its record (title, date, badge, quote, sources, the skeptics' view) and gains a
+       new telling built only from facts already in that record:
+         headline  the hook        story  the scene        detail  one documented detail, stamped ON THE RECORD
+         hard      why it is hard to dismiss (strong cases only)        shape  'short' | 'deep' | 'quote'
+       Act I is done; the other acts still use the original wording until their rewrite ships. */
+    rewrites: {
+      obsequens: { shape: 'quote', headline: 'At sunset, a burning shield crosses the sky. Two Roman writers note it.',
+        story: 'Tarquinii, 100 BCE. The year’s list of omens is a strange one already: a blazing torch, seen far and wide, drops out of the sky. Then, toward sunset, something round. The scribe reaches for the nearest round thing a Roman knows, and writes that an orb like a shield was carried across the sky from west to east.',
+        detail: 'Pliny the Elder, writing separately, records a burning shield crossing the sky in the same consulship.' },
+      livy: { shape: 'quote', headline: 'Rome is losing a war. In the sky, people see ships.',
+        story: 'It is the winter after Hannibal crossed the Alps, and Rome is frightened. Reports of omens pour in from every direction. The Senate has them written down and orders rites to answer each one. On the list for that season, among the rest: ships, shining in the sky.',
+        detail: 'Livy’s Latin is five words long: navium speciem de caelo adfulsisse. The appearance of ships had shone from the sky.' },
+      ezekiel: { shape: 'deep', headline: 'A priest in exile sees wheels inside wheels. Twenty-five centuries later, a NASA engineer reads it as a machine.',
+        story: 'Babylonia, around 593 BCE. Ezekiel is among the exiles by the river Chebar when a storm wind comes out of the north: a great cloud, and fire. Inside it he sees four living creatures, and beside them gleaming wheels, and above them a throne. He does not leave the meaning open. The text names what he saw: the appearance of the glory of God.',
+        detail: 'The spacecraft reading is dated. It belongs to 1974, not to the prophet, and critics showed its author had adjusted the wording to fit his engineering.' },
+      tulli: { shape: 'short', headline: 'Circles of fire over a pharaoh’s army, in a papyrus nobody has ever seen.',
+        story: 'In 1953 a magazine prints what it calls a translation of an Egyptian papyrus. Circles of fire fill the sky in the reign of Thutmose III while the king and his army look on. The man who supplied it says he found a transcription among the papers of a dead Vatican Egyptologist, Alberto Tulli. That is the whole chain of evidence.',
+        detail: 'No original has ever been produced, photographed or examined. Tulli’s own successor at the Vatican Museums suspected a fake.' },
+      nebra: { shape: 'short', headline: 'Thirty centimetres of bronze and gold: the oldest known concrete picture of the sky.',
+        story: 'Someone in central Europe, about thirty-six centuries ago, takes a bronze disc and sets the sky into it in gold. A Sun or a full Moon. A crescent. A scatter of stars, with one tight cluster usually read as the Pleiades. Later hands add arcs to the rim, probably to mark the solstices. Nothing on it is strange. That is the point: these people knew the ordinary sky well enough to cast it in metal.',
+        detail: 'UNESCO entered the disc in its Memory of the World register in 2013.' },
+      valcamonica: { shape: 'short', headline: 'Before writing: two hundred thousand figures cut into rock, some with rays around their heads.',
+        story: 'An Alpine valley, the rock polished smooth by glaciers. For thousands of years people come here and carve: deer, hunters, ploughs, warriors, discs like suns. Some of the human figures have rayed or rounded heads. Archaeologists read them as people, gods and rituals from the carvers’ own world. The “astronaut” reading is ours, not theirs.',
+        detail: 'Between 200,000 and 300,000 carvings. In 1979 the valley became Italy’s first UNESCO World Heritage Site.' },
+      clonmacnoise: { shape: 'deep', headline: 'An Irish monk writes one line: ships, with their crews, were seen in the air.',
+        story: 'Ireland, the 740s. Several sets of annals carry the same short entry, and nothing more: ships with their crews were seen in the air. Then the story starts to travel. Over the next centuries it gains a ship above the assembly at Teltown, a crewman’s spear, an anchor that snags on the church at Clonmacnoise, and a sailor who comes down the rope and nearly drowns in our air.',
+        detail: 'The original record is a single line. Every detail people remember was added later.' },
+      sigiburg: { shape: 'short', headline: 'An army abandons a siege because of two shields in the sky.',
+        story: 'Saxony, 776. Saxon forces have a Frankish fortress surrounded at Sigiburg. Then, the Royal Frankish Annals say, they see two shields, red with flame, moving over the church. They take it as a sign against them. They run.',
+        detail: 'Researchers studying the strong solar storm of about 774–775 have examined this report as a possible aurora.' },
+      shenkuo: { shape: 'deep', headline: 'A huge glowing pearl opens over a Chinese lake, and trees cast shadows for miles.',
+        story: 'Around the lakes near Yangzhou, around 1060, residents and travellers keep seeing the same thing at night: a huge luminous “pearl”. One man sees it close. Its shell opens. Golden light pours out, then silver-white, bright enough that trees miles away throw shadows. Then it speeds off across the water. The man who writes it down, decades later, is Shen Kuo, and the witness was his friend.',
+        detail: 'It is recorded in the Dream Pool Essays, written around 1088, as something other people saw. Shen Kuo did not claim to have seen it himself.' },
+      azuma: { shape: 'short', headline: 'Lights loop through the night sky. The shogun’s astrologers are asked what they are.',
+        story: 'Japan, a clear night in 1235. In the south-west, lights are swinging and circling in loops, and they keep at it until early morning. A diviner reports it. He is questioned. The matter goes to the shogun’s astrologers, who return a verdict: it was only the wind, making the stars sway.',
+        detail: 'The chronicle that reports the lights also records the official explanation. An investigation with a mundane conclusion, in the thirteenth century.' },
+      nuremberg: { shape: 'deep', headline: 'At sunrise a whole city watches globes, crosses and tubes fight in the sky for an hour.',
+        story: 'Nuremberg, dawn, 14 April 1561. Around the rising Sun the sky fills with shapes: globes, crosses, long tube-like forms. To the people watching, they seem to be fighting each other. It goes on for about an hour. Then the shapes fall away in smoke. A printer named Hans Glaser puts it on a broadsheet, with a woodcut, and tells his readers it is a warning from God.',
+        detail: 'The broadsheet survives. This is a printed account made at the time, for people who had been there.',
+        hard: 'It is a contemporary printed source, not a later legend, and it describes an event seen by a city at once. What it cannot settle is what they were seeing: many researchers match the shapes to a sun-halo display.' },
+      basel: { shape: 'short', headline: 'Five years after Nuremberg, black spheres race across the dawn over Basel.',
+        story: 'Basel, the summer of 1566. The sunrises and sunsets have been strange all season. Then one dawn the sky is crossed by dark spheres, many of them, moving fast. Some turn red and fiery before they vanish. Samuel Coccius writes it up and prints it.',
+        detail: 'Like Nuremberg’s, the account comes from a broadsheet, a trade that sold on wonders.' }
+    },
     epilogue: { title: 'The Watch Continues', lines: ['Every generation has looked up.', 'They saw shields, ships, pearls, airships, saucers and lights in formation, and they wrote it down.', 'Some of it was Venus. Some of it was a hoax. Some of it still has no name.', 'What do you think they were looking at?'] }
   };
+  for (const e of D.events) { const r = D.saga.rewrites[e.id]; if (r) e.saga = r; }
 })();

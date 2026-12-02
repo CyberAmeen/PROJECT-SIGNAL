@@ -630,3 +630,21 @@ body.lw-arrived .hero.cosmic-bridge{transform:none;opacity:1;transition:transfor
 @media (prefers-reduced-motion:reduce){.lw-co .hint i:after{animation:none}}
 #lw-shell.lw-in-cold .lw-odo-era{font-size:0}
 #lw-shell.lw-in-cold .lw-odo-era::after{content:'Prologue';font-size:11px}
+
+/* THE SAGA: rewritten records */
+.lw-sheet-body .lw-headline{margin:14px 0 4px;font:400 clamp(21px,5.4vw,27px)/1.28 Optima,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:#fff3e0;text-wrap:balance}
+.lw-sheet-body .lw-story{font-size:17px;line-height:1.62}
+.lw-otr{position:relative;margin:20px 0 6px;padding:18px 16px 14px;border:1.5px solid rgba(233,166,110,.7);border-radius:4px;background:rgba(60,34,12,.35)}
+.lw-otr b{position:absolute;top:-10px;left:12px;padding:3px 9px;border:1.5px solid #e9a66e;border-radius:4px;background:#1a110a;font:800 11px/1 ui-monospace,'Courier New',monospace;letter-spacing:.18em;color:#ffcf9d;transform:rotate(-1.5deg)}
+.lw-otr p{margin:0!important;font-size:16px;line-height:1.5;color:#fff3e0}
+.lw-side{margin:20px 0 4px;border:1px solid rgba(255,236,214,.2);border-radius:10px;background:rgba(255,255,255,.04)}
+.lw-side summary{list-style:none;cursor:pointer;display:grid;gap:5px;padding:14px 40px 14px 14px;min-height:44px;position:relative}
+.lw-side summary::-webkit-details-marker{display:none}
+.lw-side summary::after{content:'+';position:absolute;right:14px;top:10px;font:400 24px/1 ui-sans-serif,system-ui;color:#e9a66e}
+.lw-side[open] summary::after{content:'–'}
+.lw-side summary b{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e9a66e}
+.lw-side summary span{font-size:14.5px;line-height:1.4;color:rgba(255,236,214,.8)}
+.lw-side[open] summary span{display:none}
+.lw-side>p{margin:0!important;padding:0 14px 14px}
+.lw-odo-era b{font-weight:700}.lw-odo-era b::after{content:' · '}.lw-odo-era i{font-style:normal}
+@media (max-width:700px){.lw-odo-era{white-space:nowrap;line-height:1.25;letter-spacing:.14em;max-width:none}.lw-odo-era b::after{content:''}.lw-odo-era b{display:none}.lw-odo-era i{display:block}}
