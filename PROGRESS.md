@@ -157,3 +157,12 @@ Checklist:
 - TECHNICOLOR shipped; report MISSION-REPORT-TECHNICOLOR.md. Mission complete.
 
 # BRAND: "BEACON" logo (2026-11-28) — tools/brand/build.py regenerates app/emblem.svg, icon.svg, all app icons, favicons, badge and launch screens.
+
+## AUDIT PASS 1 — layout bugs (2026-12-01, branch audit-pass-1, PR not auto-merged)
+From the 30 Nov audit. Visual and navigation fixes only; no content changed.
+- polish.css (new, loaded last): one-line wordmark and fitted header on phones; readable hero eyebrow; First Contact tile text clear of its arrow; Daily Decrypt / The Signal tiles no longer clipped; update pill moved to the bottom edge on phones; 44px hit areas for the Cadet pill, sound toggle, Random Signal, Intel toolbar/chips/buttons, Atlas exit and zoom controls.
+- first-contact.css/js: chapter no longer scrolls sideways after an answer; the answered card collapses (no gap); every block is centred on desktop; source chips get a 44px hit area.
+- vault.css: sticky search/filter bar is opaque (cards no longer show through).
+- deck-routes.js (new): #intel, #atlas, #other-earths addresses with Back support and deep links.
+- index.html: real title, meta description, canonical, Open Graph and Twitter tags (image = app/icon-512.png; a 1200x630 share card is still to do).
+- Still open from the audit: page weight (pass 2), content corrections (pass 3), Atlas ranking source, raw NUFORC submissions, Intel outlet filter (owner decisions).

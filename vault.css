@@ -209,3 +209,7 @@ body.vault-open{overflow:hidden}
 .vx-door.open .vx-frame{animation:vxPush 1.8s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes vxPush{to{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.vs-drawer{opacity:1;transform:none;transition:none}.vx-door.open .vx-frame{animation:none}}
+
+/* AUDIT PASS 1 (2026-12-01): the sticky search/filter bar is fully opaque, so cards never show through it */
+.vs-tools{background:var(--vs-bg)}
+.vs-tools::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;background:linear-gradient(180deg,var(--vs-bg),rgba(7,9,11,0))}
