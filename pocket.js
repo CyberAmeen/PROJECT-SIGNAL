@@ -257,7 +257,7 @@
     } else {
       status = '<p class="ps-status off"><i></i>ALERTS OFF</p>'; body = '<button type="button" class="ps-btn primary" data-on>TURN ON ALERTS</button>';
     }
-    const { sh, close } = openSheet(`<div class="s-kick">OBSERVATION NETWORK</div><h2>Alerts</h2>${status}${body}<button type="button" class="ps-btn ghost" data-close>CLOSE</button><p class="ps-msg" aria-live="polite"></p>`, 'Alert settings');
+    const { sh, close } = openSheet(`<div class="s-kick">OBSERVATION NETWORK</div><h2>Alerts</h2>${status}${body}<button type="button" class="ps-btn ghost" data-close>CLOSE</button><p class="ps-msg" aria-live="polite"></p><p class="ps-fine ps-legal"><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>`, 'Alert settings');
     const msg = sh.querySelector('.ps-msg');
     sh.querySelector('[data-close]').onclick = close;
     if (s) wireRows(sh, { ...s.prefs }, async p => { msg.textContent = 'Saving…'; try { await savePrefs(p); msg.textContent = 'Saved.'; } catch { msg.textContent = 'Couldn’t save — check your connection.'; } });
