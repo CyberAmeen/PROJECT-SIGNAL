@@ -433,7 +433,7 @@
     lastFocus = document.activeElement; el.hidden = false; document.documentElement.classList.add('fc-open');
     requestAnimationFrame(() => el.classList.add('on'));
     addEventListener('keydown', onKey, true);
-    try { history.pushState({ fc: 1 }, '', location.pathname + location.search + '#first-contact'); } catch {}
+    try { if (location.hash === '#first-contact') history.replaceState({ fc: 1 }, '', location.pathname + location.search + '#first-contact'); else history.pushState({ fc: 1 }, '', location.pathname + location.search + '#first-contact'); } catch {}
     addEventListener('popstate', onPop);
     let first = true; try { first = !sessionStorage.getItem('ps-fc-in'); sessionStorage.setItem('ps-fc-in', '1'); } catch {}
     map();
@@ -446,7 +446,9 @@
     if (!el || el.hidden) return;
     el.classList.remove('on'); document.documentElement.classList.remove('fc-open'); removeEventListener('keydown', onKey, true); removeEventListener('popstate', onPop);
     view.querySelectorAll('video').forEach(v => { try { v.pause(); } catch {} });
-    setTimeout(() => { if (!el.classList.contains('on')) { el.hidden = true; view.innerHTML = ''; } }, 420);
+    const clear = () => { if (!el.classList.contains('on')) view.innerHTML = ''; };
+    if (fromPop) { el.hidden = true; (window.requestIdleCallback || setTimeout)(clear, { timeout: 600 }); } // iOS is already animating: hide now, tidy later
+    else setTimeout(() => { if (!el.classList.contains('on')) { el.hidden = true; clear(); } }, 200);
     if (!fromPop) { try { if (location.hash === '#first-contact') history.back(); } catch {} }
     try { lastFocus && lastFocus.focus({ preventScroll: true }); } catch {}
   }

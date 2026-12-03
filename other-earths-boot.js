@@ -2,7 +2,7 @@
    porthole while the tile is on screen, and lazy-loads the deck. Deep link: #other-earths (or #other-earths/<world-id>). */
 (() => {
   'use strict';
-  const V = '20261202k1';
+  const V = '20261203x1';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const H5 = document.documentElement;
   const css = () => new Promise(res => { if (document.getElementById('oe-css')) return res(); const l = document.createElement('link'); l.id = 'oe-css'; l.rel = 'stylesheet'; l.href = 'other-earths.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });

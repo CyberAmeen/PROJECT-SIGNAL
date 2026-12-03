@@ -172,7 +172,7 @@
     if (opened) { if (opts.doc) openDoc(opts.doc); return; }
     opened = true; lastFocus = document.activeElement; renderList();
     shell.hidden = false; document.body.classList.add('vault-open');
-    try { history.pushState({ vault: 1 }, '', location.pathname + location.search + '#vault'); pushed = true; } catch {}
+    try { if (location.hash === '#vault') history.replaceState({ vault: 1 }, '', location.pathname + location.search + '#vault'); else history.pushState({ vault: 1 }, '', location.pathname + location.search + '#vault'); pushed = true; } catch {}
     let first = true; try { first = !sessionStorage.getItem('ps-vault-in'); sessionStorage.setItem('ps-vault-in', '1'); } catch {}
     if (first && !opts.doc) { if (!(await entrance3d())) await entrance(); } else sfx.drawer();
     shell.querySelector('.vs-x').focus({ preventScroll: true });

@@ -587,12 +587,15 @@
     const after = () => { if (!S) return; setTimeout(() => { if (S && window.PSAnomalies) window.PSAnomalies.visit('oe'); }, 5000); };
     if (!seen && !opts.id && !opts.noIntro) intro(after); else { const a = SA(); if (a) a.tone({ f: 220, to: 440, dur: 0.6, gain: 0.04, type: 'sine', rev: 0.5 }); after(); }
   }
-  function close() {
+  function close(o = {}) {
     if (!S) return; const s = S; S = null;
+    const instant = o.instant || RM(); // on Back iOS is already animating: hide now, release the GPU at idle
     cancelAnimationFrame(s.raf); cancelAnimationFrame(s.demoRaf); s.map3 && s.map3.stop(); s.ovMap && s.ovMap.stop(); s.ro && s.ro.disconnect(); clearTimeout(regionT);
     removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis);
+    if (instant) s.root.style.display = 'none'; else s.root.style.transition = 'opacity .18s ease';
     s.root.classList.remove('is-in'); H5.classList.remove('oe-open');
-    setTimeout(() => { try { s.gl && s.gl.dispose(); } catch {} s.root.remove(); }, RM() ? 0 : 420);
+    const release = () => { try { s.gl && s.gl.dispose(); } catch {} s.root.remove(); };
+    if (instant) (window.requestIdleCallback || (f => setTimeout(f, 60)))(release, { timeout: 700 }); else setTimeout(release, 200);
     const t = document.getElementById('oe-launch'); (t || s.back) && (t || s.back).focus && (t || s.back).focus({ preventScroll: true });
   }
   window.PSOtherEarths = { open, close, get state() { return S ? { i: S.i, id: W[S.i].id, surface: S.surface, jumping: !!S.jump, quality: S.gl && S.gl.quality } : null; } };
