@@ -712,7 +712,17 @@
     if (e.key === 'Escape' && sheet && !sheet.hidden) { e.stopImmediatePropagation(); e.preventDefault(); closeSheet(); }
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.defaultPrevented) { e.stopImmediatePropagation(); e.preventDefault(); go(idx + (e.key === 'ArrowDown' ? 1 : -1)); }
   }, true);
-  $('#stream-close')?.addEventListener('click', () => { clearResume(); clearInterval(ticker); clearTimeout(dwellTimer); if (sheet) { sheet.hidden = true; sheet.classList.remove('open'); } });
+  $('#stream-close')?.addEventListener('click', () => {
+    clearResume(); clearInterval(ticker); clearTimeout(dwellTimer); if (sheet) { sheet.hidden = true; sheet.classList.remove('open'); }
+    // leave quietly: no streak burst or colour veil left mid-flight, no loader overlay left behind
+    cancelAnimationFrame(burstRaf); if (warp) { warp.classList.remove('on'); try { warp.getContext('2d').clearRect(0, 0, warp.width, warp.height); } catch {} }
+    if (veil) veil.style.opacity = '0'; document.querySelectorAll('.ixl').forEach(n => n.remove());
+    // then release the story scenes a few at a time once Mission Control is on screen
+    const slots = [...view.querySelectorAll('.ix-scene-slot')].filter(n => n.firstElementChild);
+    const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 60));
+    const chunk = d => { if (!shell.hidden) return; let n = 0; while (slots.length && (n < 2 || d.timeRemaining() > 4)) { slots.shift().textContent = ''; n++; } if (slots.length) idle(chunk, { timeout: 500 }); };
+    idle(chunk, { timeout: 500 });
+  });
 
   /* ---------------------------------------------------------------- SIGNAL LOCK LOADER */
   function loaderHTML() {

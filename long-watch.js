@@ -842,6 +842,7 @@ gl_FragColor=vec4(c,1.);}`;
   let opened = false, pushed = false, resizeT = 0, busy = false;
   async function open(opts = {}) {
     if (opened || busy) return; busy = true; build();
+    if (location.hash === '#long-watch') pushed = true; // the address was set when the button was pressed
     try { window.SignalAudio && window.SignalAudio.unlock && audible() && window.SignalAudio.unlock(); } catch {}
     const mode = reduced() ? 'reduced' : (opts.instant ? 'none' : 'short'); // the cold open now does the rewind; the long tunnel would play it twice
     ss.set('ps-lw-intro', '1');
@@ -864,7 +865,7 @@ gl_FragColor=vec4(c,1.);}`;
   async function close(opts = {}) {
     if (!opened || busy) return; busy = true;
     closeSheet(); closeMotifs(); if (thread.motif) setMotif(thread.motif);
-    const fast = !!opts.fast || reduced();
+    const fast = true; // exits are quick and quiet; the descent is for entering
     if (!fast) { await new Promise(r => { ascent().then(r); setTimeout(() => { hideShell(); }, 520); }); }
     else hideShell();
     if (pushed && !opts.fromPop) { pushed = false; try { history.back(); } catch {} } else pushed = false;
@@ -883,13 +884,16 @@ gl_FragColor=vec4(c,1.);}`;
   }
   function hideShell() {
     if (!opened) return; opened = false; stopLoop(); unobserve();
+    shell.hidden = true; document.body.classList.remove('lw-open', 'lw-departing'); // hide first: the hub paints this frame
+    (window.requestIdleCallback || (f => setTimeout(f, 60)))(() => { if (opened) return;
     // release everything heavy: backdrops, particle pools, canvas backing stores
     for (const el of bgLayers.values()) el.remove(); bgLayers.clear(); pools.clear();
     pre.clear();
     amb.width = amb.height = 1; actx = null; gState.ctx = null; gState.visited.clear(); gState.cur = -1;
     if (fctx) { const cv = finale.querySelector('canvas'); cv.width = cv.height = 1; fctx = null; } finaleLit = false; finale.classList.remove('lit'); shell.querySelector('.lw-tl').classList.remove('lit');
     for (const it of items) it.el.classList.remove('in', 'done');
-    shell.hidden = true; document.body.classList.remove('lw-open', 'lw-departing');
+    }, { timeout: 800 });
+    if (window.PSRoutes && window.PSRoutes.popping) return; // no arrival flourish on Back
     document.body.classList.add('lw-arriving'); requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.remove('lw-arriving'); document.body.classList.add('lw-arrived'); setTimeout(() => document.body.classList.remove('lw-arrived'), 1100); }));
   }
   async function toAtlas(id) {
@@ -949,7 +953,7 @@ gl_FragColor=vec4(c,1.);}`;
     });
     addEventListener('resize', () => { if (!opened) return; clearTimeout(resizeT); resizeT = setTimeout(() => { measure(); dirtyScroll = true; }, 140); }, { passive: true });
     document.addEventListener('visibilitychange', () => { if (!opened) return; if (document.hidden) stopLoop(); else startLoop(); });
-    addEventListener('popstate', () => { if (opened && pushed) { pushed = false; close({ fromPop: true }); } });
+    addEventListener('popstate', () => { if (opened && pushed) { pushed = false; close({ fromPop: true, fast: true }); } });
     RM.addEventListener && RM.addEventListener('change', () => { if (opened) { sizeAmb(); for (const it of items) it.el.classList.add('in'); } });
   }
   function jumpEra(i) { const s = eraSecs[i]; if (!s) return; scroller.scrollTo({ top: Math.max(0, s.top - vh * .1), behavior: reduced() ? 'auto' : 'smooth' }); }
