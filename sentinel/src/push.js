@@ -3,6 +3,9 @@
  * implemented on WebCrypto so it runs inside the Worker with no dependencies.
  * Subscriptions are anonymous: the push endpoint + its keys, two on/off preferences and a time zone.
  * Secret (never in code): VAPID_JWK — the P-256 private key as a JWK. Tokens are derived from it.
+ * NATIVE (iPhone app): the same alerts through Apple's push service (APNs, token auth, HTTP/2 via fetch).
+ *   Subscriptions are an APNs device token + environment, stored alongside Web Push ones and sent by the same rules.
+ *   Secrets: APNS_KEY_P8 (the .p8 key text), APNS_KEY_ID, APNS_TEAM_ID. Var: APNS_TOPIC (the app's bundle ID).
  */
 
 const enc = new TextEncoder();
@@ -51,8 +54,41 @@ export async function vapidHeader(env, endpoint) {
 }
 async function tokenFor(env, id) { return b64u(await hmac(enc.encode('ps-push-token:' + jwkOf(env).d), enc.encode(id))).slice(0, 32); }
 
+/* ---------------------------------------------------------------- APNs (iPhone app) */
+let apnsJwt = null; // { key: kid+team, token, at } — reused for up to 50 minutes (Apple asks for 20–60)
+export const apnsReady = env => !!(env.APNS_KEY_P8 && env.APNS_KEY_ID && env.APNS_TEAM_ID && env.APNS_TOPIC);
+export async function apnsToken(env, nowMs = Date.now()) {
+  const id = env.APNS_KEY_ID + ':' + env.APNS_TEAM_ID;
+  if (apnsJwt && apnsJwt.key === id && nowMs - apnsJwt.at < 50 * 60e3) return apnsJwt.token;
+  const der = ub64(String(env.APNS_KEY_P8).replace(/-----[^-]+-----/g, '').replace(/\s+/g, '').replace(/\+/g, '-').replace(/\//g, '_'));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const h = b64u(enc.encode(JSON.stringify({ alg: 'ES256', kid: env.APNS_KEY_ID })));
+  const c = b64u(enc.encode(JSON.stringify({ iss: env.APNS_TEAM_ID, iat: Math.floor(nowMs / 1000) })));
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(h + '.' + c));
+  apnsJwt = { key: id, token: `${h}.${c}.${b64u(sig)}`, at: nowMs };
+  return apnsJwt.token;
+}
+export function apnsPayload(msg) {
+  return { aps: { alert: { title: msg.title, body: msg.body }, sound: 'default', 'thread-id': msg.kind || 'signal' }, url: msg.url, kind: msg.kind, at: msg.at };
+}
+/** Send to one iPhone. Returns an HTTP-like status: 200 sent, 410 gone (token no longer valid), other = error. */
+export async function sendApns(env, sub, msg, { ttl = 6 * 3600, urgency = 'normal', topic } = {}) {
+  if (!apnsReady(env)) return 503;
+  const host = sub.env === 'sandbox' ? 'https://api.sandbox.push.apple.com' : 'https://api.push.apple.com';
+  const headers = { authorization: 'bearer ' + await apnsToken(env), 'apns-topic': env.APNS_TOPIC, 'apns-push-type': 'alert',
+    'apns-priority': urgency === 'high' ? '10' : '5', 'apns-expiration': String(Math.floor(Date.now() / 1000) + ttl), 'content-type': 'application/json' };
+  if (topic) headers['apns-collapse-id'] = topic.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+  const r = await fetch(`${host}/3/device/${sub.device}`, { method: 'POST', headers, body: JSON.stringify(apnsPayload(msg)) });
+  if (r.status === 200) return 200;
+  let reason = ''; try { reason = (await r.json()).reason || ''; } catch {}
+  if (r.status === 410 || /^(BadDeviceToken|Unregistered|DeviceTokenNotForTopic)$/.test(reason)) return 410;
+  if (reason) console.error('apns refused', r.status, reason);
+  return r.status;
+}
+
 /** Send one message. Returns the push service's HTTP status (201 = accepted). */
 export async function sendPush(env, sub, msg, { ttl = 6 * 3600, urgency = 'normal', topic } = {}) {
+  if (sub.kind === 'apns') return sendApns(env, sub, msg, { ttl, urgency, topic });
   const body = await encryptPayload(JSON.stringify(msg), sub.keys.p256dh, sub.keys.auth);
   const headers = { TTL: String(ttl), Urgency: urgency, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', Authorization: await vapidHeader(env, sub.endpoint) };
   if (topic) headers.Topic = topic.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
@@ -159,6 +195,17 @@ export async function handlePush(request, env, url, respond) {
     const id = (await sha256hex(s.endpoint)).slice(0, 32);
     const old = await kv.get(K.sub + id, 'json');
     const sub = { ...(old || {}), endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth }, prefs: cleanPrefs(body.prefs), tz: validTz(body.tz) ? body.tz : 'UTC', created: old?.created || nowMs, sent: old?.sent || [], failures: 0 };
+    await kv.put(K.sub + id, JSON.stringify(sub));
+    return respond({ ok: true, id, token: await tokenFor(env, id), prefs: sub.prefs, rules: { maxPerDay: MAX_PER_DAY, quietHours: `${QUIET_FROM}:00–${String(QUIET_TO).padStart(2, '0')}:00 local` } });
+  }
+  if (path === '/v1/push/native/subscribe') {
+    if (!apnsReady(env)) return respond({ error: 'iPhone alerts are not configured yet' }, 503);
+    const device = String(body.deviceToken || '').toLowerCase();
+    if (body.platform !== 'ios' || !/^[0-9a-f]{64,200}$/.test(device)) return respond({ error: 'Not a recognised device token' }, 400);
+    const apnsEnv = body.env === 'sandbox' ? 'sandbox' : 'production';
+    const id = (await sha256hex('apns:' + device)).slice(0, 32);
+    const old = await kv.get(K.sub + id, 'json');
+    const sub = { ...(old || {}), kind: 'apns', device, env: apnsEnv, prefs: cleanPrefs(body.prefs), tz: validTz(body.tz) ? body.tz : 'UTC', created: old?.created || nowMs, sent: old?.sent || [], failures: 0 };
     await kv.put(K.sub + id, JSON.stringify(sub));
     return respond({ ok: true, id, token: await tokenFor(env, id), prefs: sub.prefs, rules: { maxPerDay: MAX_PER_DAY, quietHours: `${QUIET_FROM}:00–${String(QUIET_TO).padStart(2, '0')}:00 local` } });
   }

@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.cyberameen.projectsignal",
+  "appName": "Project Signal",
+  "webDir": "www",
+  "backgroundColor": "#01030a",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#01030a",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true,
+    "preferredContentMode": "mobile"
+  }
+}

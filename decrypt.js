@@ -112,6 +112,7 @@
         paintKeys(); busy = false;
         const won = g === st.ans, out = !won && st.rec.g.length >= MAXG;
         if (won || out) {
+          try { const PN = window.PSNative; if (PN && PN.isNative) { PN.haptic(won ? 'success' : 'warning'); setTimeout(() => PN.syncWidgets(), 300); } } catch {}
           A.update(s => { const d = s.decrypt.days[st.n]; d.ok = won; d.done = true; s.decrypt.last = st.n;
             if (won) s.docs[st.n] = { n: st.n, w: st.ans, title: st.p.src.title, agency: st.p.src.agency, date: st.p.src.date, url: st.p.src.url, page: st.p.src.page }; });
           A.recount(); st.rec = A.state.decrypt.days[st.n]; finish(true);

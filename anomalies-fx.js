@@ -83,6 +83,7 @@
     b.addEventListener('click', () => capture(a, where, tier, b, anim, done), { once: true });
   }
   function capture(a, where, tier, b, anim, done) {
+    try { const PN = window.PSNative; if (PN && PN.isNative) PN.haptic(tier === 'mythic' || tier === 'legendary' ? 'heavy' : 'success'); } catch {}
     const r = b.getBoundingClientRect(); if (anim) anim.pause();
     b.style.transform = `translate3d(${r.left}px,${r.top}px,0)`; if (anim) anim.cancel();
     b.classList.add('cap'); b.disabled = true; sound('cap');

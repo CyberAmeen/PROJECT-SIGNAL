@@ -6,15 +6,18 @@
  *   story clustering ("covered by N outlets"), credibility tags, and a once-a-day
  *   community slide from Reddit (OAuth, labelled unverified).
  * v5.2 (POCKET SIGNAL): anonymous Web Push alerts for Gold Signal and major breaking stories (see push.js).
+ * v5.3 (NATIVE): the iPhone app (origin capacitor://localhost) may read and vote; alerts also go out through APNs.
  * Secrets (never in code): SERPER_API_KEY, SENTINEL_ADMIN_TOKEN, REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, VAPID_JWK.
  */
 
 import { pushCheck, handlePush } from './push.js';
 import { handlePoll } from './poll.js';
 
-const VERSION = '5.2';
+const VERSION = '5.3';
 const ORIGIN = 'https://cyberameen.github.io';
 let extraOrigins = []; // staging only: local test pages
+const APP_ORIGINS = ['capacitor://localhost']; // the iPhone app (Capacitor serves the bundled site from this origin)
+const allowed = o => o === ORIGIN || APP_ORIGINS.includes(o) || extraOrigins.includes(o);
 const DAY_MS = 86400000;
 const WINDOW_DAYS = 10;
 const FAIL_AFTER_MS = DAY_MS;
@@ -621,7 +624,7 @@ function response(body, status = 200, request) {
  const origin = request?.headers.get('Origin');
  const path = request ? new URL(request.url).pathname : '';
  const headers = new Headers({'Content-Type':'application/json; charset=utf-8', 'Cache-Control': path.startsWith('/admin/') || path.startsWith('/v1/push') || path.startsWith('/v1/poll') ? 'no-store' : 'public, max-age=120', 'X-Content-Type-Options':'nosniff', Vary:'Origin'});
- if (origin === ORIGIN || extraOrigins.includes(origin)) headers.set('Access-Control-Allow-Origin', origin);
+ if (allowed(origin)) { headers.set('Access-Control-Allow-Origin', origin); headers.set('Vary', 'Origin'); }
  return new Response(JSON.stringify(body), {status, headers});
 }
 const strip = s => { const {sourceState, ...rest} = s; return rest; };
@@ -635,7 +638,7 @@ export default {
  async fetch(request, env) {
   const url = new URL(request.url);
   extraOrigins = env.KEY_PREFIX ? ['http://localhost:8080', 'http://127.0.0.1:8080'] : [];
-  if (request.method === 'OPTIONS') { const o = request.headers.get('Origin'); return new Response(null, {status:204, headers:{'Access-Control-Allow-Origin': extraOrigins.includes(o) ? o : ORIGIN,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400', Vary:'Origin'}}); }
+  if (request.method === 'OPTIONS') { const o = request.headers.get('Origin'); return new Response(null, {status:204, headers:{'Access-Control-Allow-Origin': allowed(o) ? o : ORIGIN, 'Vary':'Origin','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400', Vary:'Origin'}}); }
   if (url.pathname === '/admin/scan' && request.method === 'POST') return manualScan(request, env);
   if (url.pathname === '/admin/push/check' && request.method === 'POST') return manualPushCheck(request, env);
   if (url.pathname.startsWith('/v1/push/')) {
@@ -646,7 +649,7 @@ export default {
   if (url.pathname === '/v1/poll/fc') {
    if (!env.SENTINEL_KV) return response({error:'Missing SENTINEL_KV binding'}, 503, request);
    const o = request.headers.get('Origin');
-   try { return await handlePoll(request, env, (b, st = 200) => response(b, st, request), {originOk: o === ORIGIN || extraOrigins.includes(o)}); }
+   try { return await handlePoll(request, env, (b, st = 200) => response(b, st, request), {originOk: allowed(o)}); }
    catch (e) { console.error('poll route failed', e?.message || e); return response({error:'Poll service error'}, 500, request); }
   }
   if (request.method !== 'GET') return response({error:'Method not allowed'}, 405, request);

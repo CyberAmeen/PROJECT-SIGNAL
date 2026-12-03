@@ -13,12 +13,13 @@
 
   /* ---------------------------------------------------------------- audio (fails silent) */
   const SA = () => { const s = window.SignalAudio; return s && s.live && s.live() ? s : null; };
+  const PN = () => window.PSNative && window.PSNative.isNative ? window.PSNative : null; // haptics in the iPhone app
   const sfx = {
-    bolt(i) { const s = SA(); if (!s) return; s.tone({ f: 90 + i * 6, to: 55, dur: 0.18, gain: 0.08, type: 'square', lp: 900, a: 0.002, pan: Math.cos(i / 8 * 6.28) * 0.7 }); s.noise({ f: 2600, q: 3, dur: 0.05, gain: 0.05, a: 0.001, pan: Math.cos(i / 8 * 6.28) * 0.7 }); },
+    bolt(i) { { const p = PN(); p && p.haptic('rigid'); } const s = SA(); if (!s) return; s.tone({ f: 90 + i * 6, to: 55, dur: 0.18, gain: 0.08, type: 'square', lp: 900, a: 0.002, pan: Math.cos(i / 8 * 6.28) * 0.7 }); s.noise({ f: 2600, q: 3, dur: 0.05, gain: 0.05, a: 0.001, pan: Math.cos(i / 8 * 6.28) * 0.7 }); },
     tumbler() { const s = SA(); if (!s) return; for (let i = 0; i < 16; i++) s.noise({ at: i * 0.075, f: 3000 + (i % 3) * 600, q: 9, dur: 0.02, gain: 0.03, a: 0.001, pan: (i % 2 ? 0.3 : -0.3) }); s.tone({ f: 70, to: 110, dur: 1.3, gain: 0.05, type: 'sawtooth', lp: 400, a: 0.2 }); },
-    scan() { const s = SA(); if (!s) return; s.tone({ f: 1318.5, dur: 0.9, gain: 0.02, a: 0.01, rev: 0.6 }); s.tone({ at: 0.9, f: 1760, dur: 0.6, gain: 0.03, a: 0.004, rev: 0.7 }); s.tone({ at: 1.02, f: 2637, dur: 0.9, gain: 0.025, a: 0.004, rev: 0.8, dly: 0.25 }); },
-    hiss() { const s = SA(); if (!s) return; s.noise({ f: 5000, to: 1800, ft: 'highpass', dur: 1.6, gain: 0.09, a: 0.02, rev: 0.4 }); s.noise({ f: 200, to: 80, ft: 'lowpass', dur: 2.2, gain: 0.12, a: 0.05 }); },
-    open() { const s = SA(); if (!s) return; s.tone({ f: 48, to: 38, dur: 3.2, gain: 0.14, type: 'sawtooth', lp: 180, a: 0.4, rev: 0.5 }); s.noise({ f: 900, to: 300, q: 1.2, dur: 2.6, gain: 0.05, a: 0.4, rev: 0.6 }); s.impact && s.impact({ at: 1.6, gain: 0.25 }); },
+    scan() { { const p = PN(); p && p.haptic('selection'); } const s = SA(); if (!s) return; s.tone({ f: 1318.5, dur: 0.9, gain: 0.02, a: 0.01, rev: 0.6 }); s.tone({ at: 0.9, f: 1760, dur: 0.6, gain: 0.03, a: 0.004, rev: 0.7 }); s.tone({ at: 1.02, f: 2637, dur: 0.9, gain: 0.025, a: 0.004, rev: 0.8, dly: 0.25 }); },
+    hiss() { { const p = PN(); p && p.haptic('soft'); } const s = SA(); if (!s) return; s.noise({ f: 5000, to: 1800, ft: 'highpass', dur: 1.6, gain: 0.09, a: 0.02, rev: 0.4 }); s.noise({ f: 200, to: 80, ft: 'lowpass', dur: 2.2, gain: 0.12, a: 0.05 }); },
+    open() { { const p = PN(); p && p.haptic('heavy'); } const s = SA(); if (!s) return; s.tone({ f: 48, to: 38, dur: 3.2, gain: 0.14, type: 'sawtooth', lp: 180, a: 0.4, rev: 0.5 }); s.noise({ f: 900, to: 300, q: 1.2, dur: 2.6, gain: 0.05, a: 0.4, rev: 0.6 }); s.impact && s.impact({ at: 1.6, gain: 0.25 }); },
     drawer() { const s = SA(); if (!s) return; s.noise({ f: 1200, to: 500, q: 1.4, dur: 0.35, gain: 0.04, a: 0.03 }); s.tone({ at: 0.3, f: 140, to: 90, dur: 0.12, gain: 0.05, type: 'triangle', a: 0.002 }); },
     folder() { const s = SA(); if (!s) return; s.noise({ f: 500, to: 3200, q: 0.8, dur: 0.4, gain: 0.04, a: 0.03, rev: 0.3 }); s.tone({ at: 0.35, f: 1567.98, dur: 0.6, gain: 0.015, a: 0.004, rev: 0.6 }); },
     page() { const s = SA(); if (!s) return; s.noise({ f: 2200, to: 900, q: 0.8, dur: 0.22, gain: 0.035, a: 0.02 }); },
@@ -199,7 +200,7 @@
   const Z = { s: 1, x: 0, y: 0, fit: 1, w: 0, h: 0 };
   function openDoc(id) {
     const d = BY[id]; if (!d) return;
-    vv = shell.querySelector('.vv'); doc = d; pg = 0; note = -1; sfx.folder();
+    vv = shell.querySelector('.vv'); vv.dataset.doc = d.id; doc = d; pg = 0; note = -1; sfx.folder();
     const solved = solvedDocs()[d.id];
     const facts = [['AGENCY', d.agency], ['WRITTEN', d.written], ['CLASSIFICATION', d.cls || '—'], ['DECLASSIFIED', d.decl], ['RELEASED VIA', d.route], d.place && ['PLACE', d.place]].filter(Boolean);
     const links = (d.links || []).map(l => `<button type="button" data-link="${esc(l.k)}" data-id="${esc(l.id)}"><b>${esc(l.k === 'atlas' ? 'ATLAS' : l.k === 'lw' ? 'LONG WATCH' : l.k === 'doc' ? 'VAULT FILE' : l.k === 'world' ? 'GLOBAL ATLAS' : l.k.toUpperCase())}</b><span>${esc(l.label)}</span></button>`).join('');
