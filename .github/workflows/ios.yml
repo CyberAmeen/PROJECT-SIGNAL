@@ -1,0 +1,171 @@
+# PROJECT SIGNAL — iPhone app: build on a GitHub-hosted macOS runner (free for public repositories) and ship to TestFlight.
+#   verify      every push that touches the app: generate the Xcode project, compile for the Simulator (no signing),
+#               launch it in a Simulator and keep screenshots as an artifact.
+#   testflight  nightly when the app changed since the last upload, or on demand (Actions → iOS app → Run workflow):
+#               archive, sign automatically with the App Store Connect API key, and upload to TestFlight.
+# Secrets (Settings → Secrets and variables → Actions): APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the .p8 file's text).
+name: iOS app
+
+on:
+  push:
+    branches: [main, 'native-*']
+    paths: ['**.js', '**.css', '**.html', 'app/**', 'vault/**', 'lw/**', 'dc/**', 'fc/**', 'env/**', 'native/**', '.github/workflows/ios.yml']
+  schedule:
+    - cron: '17 11 * * *'   # 3:17 am Pacific: nightly TestFlight build if the app changed
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: 'Upload a TestFlight build now'
+        type: boolean
+        default: true
+
+concurrency:
+  group: ios-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+env:
+  BUNDLE_ID: io.github.cyberameen.projectsignal
+  APP_VERSION: '1.0.0'
+
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    runs-on: macos-15  # also ships Xcode 26; far more runner capacity than macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Select the newest Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] || { echo "::error::Xcode 26 not on this runner (Capacitor 8 and App Store uploads need it)"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+      - name: Install Capacitor
+        working-directory: native
+        run: npm install --no-audit --no-fund
+      - name: Bundle the site + widget data
+        run: node native/scripts/build-web.mjs
+      - name: Generate the iOS project
+        env: { BUILD_NUMBER: '${{ github.run_number }}' }
+        run: bash native/scripts/setup-ios.sh
+      - name: Compile for the Simulator (no signing)
+        run: |
+          set -o pipefail; mkdir -p build
+          xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/xcodebuild.log | grep -E "error:|warning: .*(SignalNative|SignalWidgets|MainViewController)|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build/xcodebuild.log
+      - name: Launch in a Simulator and take screenshots
+        run: |
+          APP=$(find build/dd/Build/Products -name "App.app" -maxdepth 3 | head -1); echo "app: $APP"
+          ls "$APP/PlugIns" || echo "no PlugIns folder"
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 1') and 'Pro Max' not in x['name']]; c=c or [x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; print(c[-1]['udid'])")
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl install "$DEV" "$APP"
+          mkdir -p build/shots
+          xcrun simctl launch --stdout="$PWD/build/shots/console.txt" --stderr="$PWD/build/shots/console-err.txt" "$DEV" "$BUNDLE_ID"; sleep 4; xcrun simctl io "$DEV" screenshot build/shots/1-launch.png
+          sleep 26; xcrun simctl io "$DEV" screenshot build/shots/2-hub.png
+          xcrun simctl openurl "$DEV" "projectsignal://open/decrypt"; sleep 8; xcrun simctl io "$DEV" screenshot build/shots/3-deeplink-decrypt.png
+          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "App"' --style compact 2>/dev/null | grep -iE "error|SignalNative|capacitor" | tail -60 > build/shots/app-log.txt || true
+      - name: Print the app console and small screenshots into the log (readable without downloading artifacts)
+        if: always()
+        run: |
+          echo "--- app console (stdout)"; tail -80 build/shots/console.txt 2>/dev/null || true
+          echo "--- app console (stderr)"; grep -iE "PSNative|error|⚡️" build/shots/console-err.txt 2>/dev/null | tail -60 || true
+          for f in build/shots/*.png; do [ -f "$f" ] || continue; sips -s format jpeg -s formatOptions 55 -Z 640 "$f" --out /tmp/t.jpg >/dev/null; echo "=== SHOT $(basename "$f") $(base64 -i /tmp/t.jpg | tr -d '\n')"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-verify
+          path: |
+            build/shots/
+            build/xcodebuild.log
+          retention-days: 14
+
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: g
+        env:
+          HAS: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' }}
+          EVENT: ${{ github.event_name }}
+          UPLOAD: ${{ inputs.upload }}
+        run: |
+          go=false
+          if [ "$HAS" != "true" ]; then echo "::notice::TestFlight upload skipped — App Store Connect secrets are not set yet";
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ "$UPLOAD" = "true" ]; then go=true;
+          elif [ "$EVENT" = "schedule" ]; then
+            last=$(git rev-parse -q --verify refs/tags/testflight-latest || true)
+            if [ -z "$last" ] || [ -n "$(git diff --name-only "$last" HEAD -- . ':(exclude)data' ':(exclude)*.md' ':(exclude)sentinel' ':(exclude)tools' | head -1)" ]; then go=true; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "TestFlight: $go"
+
+  testflight:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: macos-15  # also ships Xcode 26; far more runner capacity than macos-26
+    timeout-minutes: 60
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Select the newest Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] || { echo "::error::Xcode 26 not on this runner (Capacitor 8 and App Store uploads need it)"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+      - name: Install Capacitor
+        working-directory: native
+        run: npm install --no-audit --no-fund
+      - name: Bundle the site + widget data
+        run: node native/scripts/build-web.mjs
+      - name: Generate the iOS project
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          BUILD_NUMBER: ${{ github.run_number }}${{ github.run_attempt }}
+        run: bash native/scripts/setup-ios.sh
+      - name: App Store Connect API key
+        env: { KEY: '${{ secrets.ASC_KEY_P8 }}' }
+        run: |
+          mkdir -p build; printf '%s\n' "$KEY" > build/AuthKey.p8
+          cat > build/ExportOptions.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+      - name: Archive (automatic signing)
+        env:
+          AUTH: -allowProvisioningUpdates -authenticationKeyPath ${{ github.workspace }}/build/AuthKey.p8 -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/App.xcarchive $AUTH DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} archive 2>&1 | tee build/archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
+          grep -q "ARCHIVE SUCCEEDED" build/archive.log
+      - name: Upload to TestFlight
+        env:
+          AUTH: -allowProvisioningUpdates -authenticationKeyPath ${{ github.workspace }}/build/AuthKey.p8 -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/ExportOptions.plist -exportPath build/export $AUTH 2>&1 | tee build/export.log | tail -40
+          grep -qE "EXPORT SUCCEEDED|Upload succeeded|Uploaded" build/export.log
+      - name: Mark this commit as uploaded
+        run: git tag -f testflight-latest && git push -f origin refs/tags/testflight-latest
+      - name: Remove the key
+        if: always()
+        run: rm -f build/AuthKey.p8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testflight-logs
+          path: build/*.log
+          retention-days: 14

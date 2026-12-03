@@ -8,13 +8,16 @@
 (() => {
   'use strict';
   const html = document.documentElement;
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const nativePush = !!(window.PSNative && window.PSNative.isNative); // the iPhone app: APNs through native-bridge.js instead of Web Push
+  const standalone = nativePush || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (standalone) html.classList.add('ps-standalone');
   const ua = navigator.userAgent;
   const iOS = /iP(hone|od|ad)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const iOSSafari = iOS && /WebKit/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+  const iOSSafari = !nativePush && iOS && /WebKit/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
   const API = (typeof sentinel === 'string' && sentinel) || 'https://project-signal-sentinel.aminhersi10.workers.dev';
-  const pushable = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const pushable = nativePush || ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
+  const permNow = () => nativePush ? (window.PSNative.pushPerm || 'default') : Notification.permission;
+  let nativeReg = null;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (tag, cls, inner) => { const e = document.createElement(tag); if (cls) e.className = cls; if (inner != null) e.innerHTML = inner; return e; };
@@ -59,7 +62,7 @@
 
   /* ---------------------------------------------------------------- service worker + updates */
   let reg = null, applying = false;
-  const swOK = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') && !/[?&]nosw\b/.test(location.search);
+  const swOK = !nativePush && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') && !/[?&]nosw\b/.test(location.search);
   function offerUpdate(worker) {
     if (!worker || !navigator.serviceWorker.controller) return;
     showPill('update', '<i class="dot"></i><span>New transmission available</span><button type="button">TAP TO UPDATE</button>', () => applyUpdate(worker), true);
@@ -131,6 +134,14 @@
   const state = () => store.get('ps-push', null); // {id, token, prefs, key}
   async function swReg() { if (!swOK) throw new Error('Service worker unavailable'); return reg || await navigator.serviceWorker.ready; }
   async function subscribe(prefs) {
+    if (nativePush) { // iPhone app: an APNs device token, sent to SENTINEL with the same preferences and rules
+      const reg = nativeReg || await window.PSNative.push.register(); nativeReg = null;
+      if (!reg || !reg.granted || !reg.token) { window.PSNative.pushPerm = 'denied'; throw new Error('Notifications are turned off'); }
+      window.PSNative.pushPerm = 'granted';
+      const res = await api('/v1/push/native/subscribe', { platform: 'ios', deviceToken: reg.token, env: reg.env, prefs, tz });
+      const s = { id: res.id, token: res.token, prefs: res.prefs, native: true, device: reg.token, at: Date.now() };
+      store.set('ps-push', s); paintChip(); return s;
+    }
     const r = await swReg();
     const { publicKey } = await api('/v1/push/key');
     let sub = await r.pushManager.getSubscription();
@@ -145,7 +156,7 @@
   async function unsubscribe() {
     const s = state();
     try { if (s) await api('/v1/push/unsubscribe', { id: s.id, token: s.token }); } catch {}
-    try { const r = await swReg(); const sub = await r.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch {}
+    if (!nativePush) try { const r = await swReg(); const sub = await r.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch {}
     store.del('ps-push'); paintChip();
   }
   async function savePrefs(prefs) {
@@ -155,7 +166,13 @@
   }
   // keep the server's copy in step if the browser dropped or rotated the subscription
   async function reconcile() {
-    const s = state(); if (!s || !pushable || Notification.permission !== 'granted') { if (s && pushable && Notification.permission === 'denied') { store.del('ps-push'); paintChip(); } return; }
+    if (nativePush) { // the app: re-register at launch (tokens can change after a restore or an iOS update)
+      const s = state(); if (!s) return; const p = await window.PSNative.push.status(); window.PSNative.pushPerm = p;
+      if (p === 'denied') { store.del('ps-push'); paintChip(); return; }
+      if (p === 'granted') try { const reg = await window.PSNative.push.register(); if (reg && reg.token && reg.token !== s.device) { nativeReg = reg; await subscribe(s.prefs); } } catch {}
+      return;
+    }
+    const s = state(); if (!s || !pushable || permNow() !== 'granted') { if (s && pushable && permNow() === 'denied') { store.del('ps-push'); paintChip(); } return; }
     try { const r = await swReg(); const sub = await r.pushManager.getSubscription(); if (!sub) await subscribe(s.prefs); } catch {}
   }
 
@@ -199,8 +216,9 @@
     sh.querySelector('[data-later]').addEventListener('click', () => { const a = store.get('ps-push-ask', { n: 0 }); store.set('ps-push-ask', { n: a.n + 1, at: Date.now() }); close(); });
     go.addEventListener('click', async () => {
       go.disabled = true; msg.textContent = 'Requesting permission…';
-      let perm = Notification.permission;
-      try { if (perm === 'default') perm = await Notification.requestPermission(); } catch { perm = Notification.permission; }
+      let perm = permNow();
+      if (nativePush) { try { if (perm !== 'granted') { nativeReg = await window.PSNative.push.register(); perm = nativeReg && nativeReg.granted ? 'granted' : 'denied'; window.PSNative.pushPerm = perm; } } catch { perm = 'default'; } }
+      else { try { if (perm === 'default') perm = await Notification.requestPermission(); } catch { perm = Notification.permission; } }
       store.set('ps-push-ask', { n: 99, at: Date.now() }); // asked once: never offered again automatically
       if (perm !== 'granted') { msg.innerHTML = perm === 'denied' ? blockedHelp : 'No problem — you can turn alerts on later under ALERTS.'; go.disabled = false; go.textContent = 'CLOSE'; go.onclick = close; return; }
       msg.textContent = 'Linking this device to SENTINEL…';
@@ -226,9 +244,9 @@
   }
 
   function settings() {
-    const s = state(), perm = pushable ? Notification.permission : 'unsupported';
+    const s = state(), perm = pushable ? permNow() : 'unsupported';
     let status, body;
-    if (!pushable || !swOK) {
+    if (!pushable || (!swOK && !nativePush)) {
       status = '<p class="ps-status off"><i></i>NOT AVAILABLE HERE</p>';
       body = iOS && !standalone ? '<p class="s-lead">On iPhone, alerts work in the installed app. Tap <b>Share → Add to Home Screen</b>, then open Project Signal from your Home Screen.</p>' : '<p class="s-lead">This browser can’t receive alerts.</p>';
     } else if (s && perm === 'granted') {
@@ -239,7 +257,7 @@
     } else {
       status = '<p class="ps-status off"><i></i>ALERTS OFF</p>'; body = '<button type="button" class="ps-btn primary" data-on>TURN ON ALERTS</button>';
     }
-    const { sh, close } = openSheet(`<div class="s-kick">OBSERVATION NETWORK</div><h2>Alerts</h2>${status}${body}<button type="button" class="ps-btn ghost" data-close>CLOSE</button><p class="ps-msg" aria-live="polite"></p>`, 'Alert settings');
+    const { sh, close } = openSheet(`<div class="s-kick">OBSERVATION NETWORK</div><h2>Alerts</h2>${status}${body}<button type="button" class="ps-btn ghost" data-close>CLOSE</button><p class="ps-msg" aria-live="polite"></p><p class="ps-fine ps-legal"><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>`, 'Alert settings');
     const msg = sh.querySelector('.ps-msg');
     sh.querySelector('[data-close]').onclick = close;
     if (s) wireRows(sh, { ...s.prefs }, async p => { msg.textContent = 'Saving…'; try { await savePrefs(p); msg.textContent = 'Saved.'; } catch { msg.textContent = 'Couldn’t save — check your connection.'; } });
@@ -252,7 +270,7 @@
   /* header chip: ALERTS (installed app, or any browser that already has alerts on) */
   let chip = null;
   function paintChip() {
-    if (!chip) return; const on = !!state() && pushable && Notification.permission === 'granted';
+    if (!chip) return; const on = !!state() && pushable && permNow() === 'granted';
     chip.classList.toggle('on', on); chip.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a8.5 8.5 0 0 1 0-12M18 6a8.5 8.5 0 0 1 0 12M9 15a4.2 4.2 0 0 1 0-6M15 9a4.2 4.2 0 0 1 0 6"/><circle cx="12" cy="12" r="1.8"/></svg><i></i><span class="t">ALERTS ${on ? 'ON' : 'OFF'}</span>`; chip.setAttribute('aria-label', on ? 'Alerts on — open alert settings' : 'Alerts off — open alert settings');
   }
   function mountChip() {
@@ -264,7 +282,7 @@
   setTimeout(mountChip, 0); addEventListener('load', mountChip);
 
   function maybeOffer() {
-    if (!standalone || !pushable || !swOK || state() || Notification.permission !== 'default') return;
+    if (!standalone || !pushable || (!swOK && !nativePush) || state() || permNow() !== 'default') return;
     const ask = store.get('ps-push-ask', { n: 0, at: 0 });
     if (ask.n >= 2 || (ask.n === 1 && Date.now() - ask.at < 3 * 86400e3)) return; // "Not now" → one more offer after 3 days, then never
     if (!eng.explored || (eng.secs < 60 && eng.sessions < 2)) return;

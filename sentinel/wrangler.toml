@@ -5,6 +5,10 @@ compatibility_date = "2026-11-26"
 
 workers_dev = true
 
+# the iPhone app's bundle ID: the APNs topic for native alerts (not a secret)
+[vars]
+APNS_TOPIC = "io.github.cyberameen.projectsignal"
+
 [observability]
 enabled = true
 head_sampling_rate = 1
@@ -22,7 +26,7 @@ id = "583fb75aa30c45a4990a205e87b37e93"
 [env.staging]
 name = "project-signal-sentinel-staging"
 workers_dev = true
-vars = { KEY_PREFIX = "staging:" }
+vars = { KEY_PREFIX = "staging:", APNS_TOPIC = "io.github.cyberameen.projectsignal" }
 
 [env.staging.triggers]
 crons = ["*/10 * * * *"]

@@ -2,8 +2,13 @@
 On every wake-up: read this first, never redo finished work, continue from **NEXT STEP**. Mode: fully autonomous — merge, deploy, verify without asking.
 
 ## NEXT STEP
-**Two missions are open. Work on "THE LONG WATCH: THE SAGA" first (newest owner request), then finish "ART DIRECTOR" (list further down).**
+**NATIVE phase 1 is the newest (see below). Two older missions are open. Work on "THE LONG WATCH: THE SAGA" first (newest owner request), then finish "ART DIRECTOR" (list further down).**
 Mode for both: fully autonomous — branch, PR, merge, verify the Pages deploy, never ask. The owner prefers work to continue in the chat rather than through scheduled wake-ups.
+
+### Mission "NATIVE" phase 1 — iPhone app foundation (2026-12-03) — newest
+Shipped (branch native-phase1 → main): Capacitor 8 wrapper in native/ (site bundled offline; Xcode project generated in CI by native/scripts/setup-ios.sh + patch-ios.rb, never committed), custom plugin SignalNative (haptics, share sheet, APNs register, offline PDFs in Files, widget data), WidgetKit extension (Daily Decrypt, On This Day), launch screen + icon, native-bridge.js (no-op on the web), SENTINEL v5.3 (capacitor://localhost origin, APNs sends + /v1/push/native/subscribe), privacy.html + support.html, .github/workflows/ios.yml (simulator verify on every native change; TestFlight upload when secrets exist), listing + setup guide in native/APP-STORE.md, store screenshots in native/store/.
+Waiting on the owner: Apple Developer approval, then the 11 browser steps in native/APP-STORE.md Part 1 (six GitHub secrets).
+Phase 2 ideas: Intel Deck screenshot once off-topic archive items ("UFO Moviez", "Ben UFO") are filtered; Live Activity for Gold Signal; App Intents/Siri for today's Decrypt; iPad layout.
 
 ### Mission "THE LONG WATCH: THE SAGA" (started 2026-12-02 ~05:15Z)
 Brief: rewrite the Long Watch as a five-act saga; hook first; drama only from real, sourced details; honest badges and the skeptics' view stay on every event; 25-35 new pre-1940 events; two critic passes (documentary writer, skeptical historian).

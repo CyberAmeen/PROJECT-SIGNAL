@@ -107,3 +107,48 @@ assert.equal((await P.handlePush(...req('/v1/push/prefs', { id: s1.b.id, token: 
 assert.equal((await P.handlePush(...req('/v1/push/key', null, 'GET'))).b.publicKey, P.publicKeyOf(env0));
 console.log('✓ routes: host allow-list, token auth, test rate limit, prefs, unsubscribe');
 console.log('ALL PUSH TESTS PASSED');
+
+// ---------------------------------------------------------------- NATIVE: APNs (iPhone app)
+{
+  const ak = await subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const pk8 = Buffer.from(await subtle.exportKey('pkcs8', ak.privateKey)).toString('base64').replace(/(.{64})/g, '$1\n');
+  const envA = { ...env0, APNS_KEY_P8: `-----BEGIN PRIVATE KEY-----\n${pk8}\n-----END PRIVATE KEY-----\n`, APNS_KEY_ID: 'ABC123DEFG', APNS_TEAM_ID: 'TEAM123456', APNS_TOPIC: 'io.github.cyberameen.projectsignal' };
+  assert.ok(P.apnsReady(envA)); assert.ok(!P.apnsReady(env0));
+  const jwt = await P.apnsToken(envA); const [jh, jc, js] = jwt.split('.');
+  assert.deepEqual(JSON.parse(Buffer.from(ub64(jh)).toString()), { alg: 'ES256', kid: 'ABC123DEFG' });
+  assert.equal(JSON.parse(Buffer.from(ub64(jc)).toString()).iss, 'TEAM123456');
+  assert.ok(await subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, ak.publicKey, ub64(js), new TextEncoder().encode(jh + '.' + jc)), 'APNs JWT verifies with the key');
+  assert.equal(await P.apnsToken(envA), jwt, 'token reused within the hour');
+  console.log('✓ APNs provider token: ES256 over the .p8 key, verifies, cached');
+
+  const seen = []; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { seen.push({ url, init }); const dev = url.split('/').pop(); return dev.startsWith('dead') ? new Response(JSON.stringify({ reason: 'Unregistered' }), { status: 410 }) : new Response('', { status: 200 }); };
+  const devOk = 'a'.repeat(64);
+  const st = await P.sendPush(envA, { kind: 'apns', device: devOk, env: 'production' }, P.messageFor({ kind: 'gold', title: 'Pilots report a glowing object', url: 'https://x.test/a', id: 'gold-1', at: 1 }), { urgency: 'high', topic: 'gold-1' });
+  assert.equal(st, 200); const r0 = seen[0];
+  assert.equal(r0.url, `https://api.push.apple.com/3/device/${devOk}`);
+  assert.equal(r0.init.headers['apns-topic'], envA.APNS_TOPIC); assert.equal(r0.init.headers['apns-push-type'], 'alert'); assert.equal(r0.init.headers['apns-priority'], '10');
+  assert.match(r0.init.headers.authorization, /^bearer [\w-]+\.[\w-]+\.[\w-]+$/);
+  const body = JSON.parse(r0.init.body); assert.equal(body.aps.alert.title, '◆ Gold Signal'); assert.ok(body.url.endsWith('?story=' + encodeURIComponent('https://x.test/a') + '&via=alert'), body.url);
+  assert.equal(await P.sendPush(envA, { kind: 'apns', device: 'dead' + 'b'.repeat(60), env: 'sandbox' }, P.messageFor({ kind: 'test' })), 410);
+  assert.match(seen[1].url, /^https:\/\/api\.sandbox\.push\.apple\.com\//);
+  console.log('✓ APNs send: production/sandbox hosts, headers, payload, dead tokens → 410');
+
+  // native subscribe route + the scheduled check delivering through APNs
+  const store = new Map(); const kv = { get: async (k, t) => { const v = store.get(k); return v == null ? null : t === 'json' ? JSON.parse(v) : v; }, put: async (k, v) => { store.set(k, v); }, delete: async k => { store.delete(k); }, list: async ({ prefix }) => ({ keys: [...store.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })), list_complete: true }) };
+  const envK = { ...envA, SENTINEL_KV: kv };
+  const respond = (b, st = 200) => ({ b, st });
+  const call = (path, b) => P.handlePush(new Request('https://w.test' + path, { method: 'POST', body: JSON.stringify(b) }), envK, new URL('https://w.test' + path), respond);
+  let r = await call('/v1/push/native/subscribe', { platform: 'ios', deviceToken: 'zz', prefs: {} }); assert.equal(r.st, 400);
+  r = await call('/v1/push/native/subscribe', { platform: 'ios', deviceToken: devOk.toUpperCase(), env: 'production', prefs: { gold: true, major: false }, tz: 'America/Los_Angeles' });
+  assert.equal(r.st, 200); assert.ok(r.b.id && r.b.token); assert.deepEqual(r.b.prefs, { gold: true, major: false });
+  r = await P.handlePush(new Request('https://w.test/v1/push/native/subscribe', { method: 'POST', body: '{}' }), { ...envK, APNS_KEY_P8: '' }, new URL('https://w.test/v1/push/native/subscribe'), respond); assert.equal(r.st, 503);
+  const noon = Date.parse('2026-12-03T20:00:00Z'); // noon in Los Angeles
+  const sid = [...store.keys()].find(k => k.includes('push:sub:')); const sub0 = JSON.parse(store.get(sid)); sub0.created = noon - 3600e3; store.set(sid, JSON.stringify(sub0));
+  seen.length = 0;
+  const rep = await P.pushCheck(envK, { stories: [], clusters: [] }, { gold: { day: '2026-12-03', story: { url: 'https://x.test/gold', title: 'A Gold Signal story' } }, nowMs: noon });
+  assert.equal(rep.sent, 1); assert.equal(seen.length, 1); assert.match(seen[0].url, /api\.push\.apple\.com\/3\/device\/a{64}$/);
+  const after = JSON.parse(store.get(sid)); assert.equal(after.count, 1); assert.ok(after.sent[0].startsWith('gold-'));
+  console.log('✓ native subscribe (validation, 503 until configured) and the scheduled check delivers via APNs');
+  globalThis.fetch = realFetch;
+}
