@@ -72,7 +72,9 @@
   }
   const onNative = e => { const d = e && (e.detail || e); if (!d) return; if (d.type === 'openUrl') route(d.url); else if (d.type === 'pushOpened') route(d.url); };
   addEventListener('psnative', e => onNative(e));
-  call('ready').then(r => (r && r.events || []).forEach(onNative)).catch(() => {});
+  call('ready').then(r => { console.info('[PSNative] bridge ready, pending events: ' + ((r && r.events || []).length)); (r && r.events || []).forEach(onNative); }).catch(e => console.error('[PSNative] bridge failed', e && e.message));
+  addEventListener('error', e => console.error('[PSNative] page error: ' + (e.message || '') + ' @ ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || 0)));
+  addEventListener('unhandledrejection', e => console.error('[PSNative] unhandled: ' + ((e.reason && e.reason.message) || e.reason)));
 
   /* ---------- Home Screen widgets: today's Decrypt state and streak */
   N.syncWidgets = () => {
