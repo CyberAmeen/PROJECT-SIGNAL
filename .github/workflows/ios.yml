@@ -66,6 +66,12 @@ jobs:
           sleep 26; xcrun simctl io "$DEV" screenshot build/shots/2-hub.png
           xcrun simctl openurl "$DEV" "projectsignal://open/decrypt"; sleep 8; xcrun simctl io "$DEV" screenshot build/shots/3-deeplink-decrypt.png
           xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "App"' --style compact 2>/dev/null | grep -iE "error|SignalNative|capacitor" | tail -60 > build/shots/app-log.txt || true
+      - name: Print the app console and small screenshots into the log (readable without downloading artifacts)
+        if: always()
+        run: |
+          echo "--- app console (stdout)"; tail -80 build/shots/console.txt 2>/dev/null || true
+          echo "--- app console (stderr)"; grep -iE "PSNative|error|⚡️" build/shots/console-err.txt 2>/dev/null | tail -60 || true
+          for f in build/shots/*.png; do [ -f "$f" ] || continue; sips -s format jpeg -s formatOptions 55 -Z 640 "$f" --out /tmp/t.jpg >/dev/null; echo "=== SHOT $(basename "$f") $(base64 -i /tmp/t.jpg | tr -d '\n')"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
