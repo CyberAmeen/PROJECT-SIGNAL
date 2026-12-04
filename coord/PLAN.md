@@ -93,7 +93,7 @@ Status: TODO
 - Done when: STATUS.md states which of (a) and (b) were already correct and what changed.
 
 #### C1. First Contact: fix the lines a skeptic or a fan could screenshot
-Status: TODO
+Status: IN PROGRESS
 - Goal: First Contact is the first thing a new user reads. Every card must survive a hostile fact-check.
 - Spec (first-contact-data.js; keep the voice, change only what is listed):
   1. Glossary `GOFAST`: "skimming over the ocean" is the misreading that NASA and AARO both corrected. Replace with: "A 2015 Navy cockpit video of a small object that appears to race low over the ocean. NASA's 2023 study team and the Pentagon's UAP office later calculated it was about 13,000 ft up and moving at roughly the speed of the wind. What it was has not been identified." Sources: NASA UAP Independent Study Team report (Vault `nasa-2023`), AARO GoFast case resolution (https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports).
@@ -141,7 +141,7 @@ Status: TODO
 ### P1 — hooks, delight, and "what next"
 
 #### A1. The Daily Brief: one place on Mission Control that says what is new today
-Status: IN PROGRESS
+Status: DONE (2727886); Deep File row joins with A2
 - Goal: a returning user should see in two seconds what today offers and what they have left to do. Today the pieces exist (Decrypt tile, Transmission tile, Gold strip, On This Day only in Intel and the widget) but are scattered.
 - Spec: replace the DAILY strip under the deck tiles with a "TODAY" block of up to four rows, in this fixed order, each a full-width tappable row with a state on the right:
   1. DAILY DECRYPT #N: `Unsolved` / `Solved in 3/6`, streak count as a number with the word "day streak".

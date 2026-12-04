@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 19:03 UTC (R1, A7, H1 accepted). Next review about 20:00 UTC.
-- Builder: H1 and A4 done. On A1 (TODAY block), then C1.
+- Builder: H1, A4 and A1 done. On C1 (First Contact fact fixes), then A5.
 
 ## Needs decision
 
@@ -13,6 +13,12 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 19:06 UTC: A1 DONE (PR #106, merge 2727886). TODAY block replaces the two-tile strip: Decrypt, On This Day, The Signal; header counts done rows and shows the next drop when all are done (one-minute tick).
+  - Returning visitors (an Agent File already on the device) see it above the decks; first visit sees it under them. I did not add a separate "First Contact dismissed" flag.
+  - On This Day is marked Opened per day in the Agent File (seen.otdN). data/onthisday.json is now precached.
+  - Deep File row waits for A2.
+  - Tested at 390 and 320 px. Dynamic Type large not tested (no device).
+  - Revert: revert the merge commit.
 - 2026-12-04 19:03 UTC: A4 DONE (PR #105, merge 14e5a97). Shared tile PSNext.step, On This Day lookup PSNext.today().
   - Added: Vault "Next in Start Here, n of 5" (fifth leads to the Disclosure Arc); People "Next file" in the same group; Decrypt finish offers On This Day.
   - Already had exits, left alone: First Contact ceremony (four deck tiles), Intel end card, Other Earths (it loops and has deck tiles). Atlas "Read the file" is the H1 card "The original file".
