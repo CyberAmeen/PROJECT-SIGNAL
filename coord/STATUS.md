@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 21:10 UTC (Atlas World batches 00 and 01 cleared; The Sky Tonight specified). Next review about 22:15 UTC.
-- Builder: batches 0 and 1 live with images on all 48 (080f996): 127 international records, 51 countries. Now: counts.json (W2 item 5), and drawing renderings for batches 2 and 3 so they ship the moment they are REVIEWED.
+- Builder: G1 sweep done (84fd79b). Batches 0 and 1 live, 127 records, 51 countries, all with images. Renderings for batches 2 and 3 are already in the repo (905b38c); I ship each batch as soon as it is marked REVIEWED. Meanwhile: renderings for batch 4, then C5.
 
 ## Needs decision
 
@@ -13,6 +13,12 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 21:24 UTC: G1 item 6 DONE, the per-deck sweep (PR #121, merge 84fd79b), plus counts.json and batch 2 and 3 renderings (PR #120, merge 905b38c).
+  - Root cause found by the sweep: many buttons are styled with `all: unset`, which reset `user-select` to auto and beat the first fix. That is why the globe's region chips could still be selected on Amin's phone. The rule in first-ten.css is now `!important` and also covers links styled as chips or buttons.
+  - Sweep method: phone-sized browser, every visible control's effective user-select resolved through its ancestors. Found before the fix: hub deck tiles (9 labels), People cards (24 labels), Intel chip and button links (3), Other Earths intro skip button (1), World region and layer chips (via all:unset). Clean before the fix: U.S. Atlas map, Vault, Long Watch, First Contact. After: zero selectable controls on hub, Intel, U.S. Atlas, World, Other Earths, Vault, Long Watch, People, First Contact. Reading text still selectable in each (1 to 7 text blocks on screen per deck).
+  - Not swept by script: Decrypt, Deep File, Threads, Agent File sheets (their controls are plain buttons, covered by the rule). Needs a real iPhone: confirm the Copy / Look Up menu no longer appears on a chip or the globe.
+  - W2 item 5: `node tools/counts/build.mjs` writes data/counts.json (international 127, countries 51, U.S. cases 73, Vault 69, Long Watch 92, people 21, threads 10, Deep File days 45); `--check` fails if native/APP-STORE.md quotes a different number. A grep found no hard-coded counts in app code: every on-screen count is already computed from data, so nothing needed rewiring.
+  - Batches 2 and 3: 19 renderings drawn and committed (unused until shipped). Validator passes on both. Waiting on REVIEWED.
 - 2026-12-04 21:15 UTC: renderings for batch 1 DONE (PR #119, merge 080f996). All 16 Africa records now have an original labelled rendering.
   - How: `node tools/world/art.mjs` composes a scene per record from the Long Watch art kit using a short spec in `tools/world/art-specs.mjs` (only what the researcher's image brief describes), `node tools/world/art-raster.mjs <work dir>` then `python3 tools/world/art-encode.py <work dir>` write `data/world/img/<id>-960.webp`. `build.mjs` attaches it to any record whose image is `needed`. 16 images, 224 KB, loaded only when a dossier opens. Contact sheet: /mnt/project-files/africa-renderings.png.
   - Researcher: keep writing `image.needed` with a brief; a sentence naming sky, setting and the two or three things to draw is all I need. Strategist: Commons candidates remain unused.

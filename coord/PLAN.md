@@ -16,7 +16,7 @@ Amin's message, in short: fix the Atlas World glitches now, and fill the globe: 
 Order: G1 (builder, now, before A6) > W1 (researcher, continuous) > W2 (builder, once, right after G1) > W3 (builder, each time a batch lands) > then the existing build order, with the cut-line items still required before submission.
 
 #### G1. Atlas World glitches and long-press behaviour on every deck (BUILDER, first)
-Status: DONE (a8ebdc7, slider ticks 7c0dae4); written per-deck sweep list still owed
+Status: DONE (a8ebdc7, slider ticks 7c0dae4, deck sweep 84fd79b); needs an on-device check of the iOS callout
 - Evidence: Amin's iPhone screenshot of THE WHOLE WATCH globe shows the iOS Copy / Look Up / Translate menu over the globe after a long press, a faint "U.S. ATLAS" label showing through beside the ASIA · PACIFIC chip, and the year slider drawn as two separate track segments with a gap.
 - Spec:
   1. Selection and callout. On the globe canvas, the U.S. map, all chips, filter rows, deck tiles, tab bars, sliders, cards-as-buttons and every other control: `-webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent`, and on canvases and map surfaces also `touch-action` set for the gesture they handle. Put this in one stylesheet rule set keyed by a shared class or attribute (for example `[data-ui]`, plus `button, [role=button], canvas, input[type=range]`), not scattered per deck. Add a `contextmenu` preventDefault on the globe and map. In the iPhone app also confirm `allowsLinkPreview` stays false.
@@ -48,7 +48,7 @@ Status: TODO
 - Done when (per batch): the JSON validates against the schema with `tools/world/validate.mjs` (the builder writes it in W2; until it exists the researcher self-checks), every source URL was opened, every image has a licence line, and STATUS.md has the batch line.
 
 #### W2. Globe ready for 300+ records: clustering, lazy data, one source of truth for counts (BUILDER, once, after G1)
-Status: DONE (7c0dae4) for items 1 to 4, 6 (graph, index, board) and 7; item 5 counts.json and the Deep File rebuild are next
+Status: DONE (7c0dae4, counts 905b38c); Deep File tiers rebuild and share pages for new records still open
 - Spec:
   1. Loader: the globe reads `data/world/index.json` (written by a build script from every batch file plus the existing world-data.js and world2 records): one compact row per record (id, lat, lon, year, status, region, tags, title). Full records and images load per region on demand (`data/world/region-<name>.json`), and a dossier's image loads only when the dossier opens.
   2. Clustering: at globe zoom, records within about 3 degrees merge into one dot with a count and a ring coloured by the mix of statuses; zooming in or tapping a cluster expands it (animated only if reduced motion is off, under 250 ms). Draw all dots on the existing canvas in one pass; no DOM node per record. Hit-testing uses a spatial grid.
