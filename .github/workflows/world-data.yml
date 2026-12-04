@@ -1,0 +1,15 @@
+name: Atlas World data check
+on:
+  push:
+    paths: ['data/atlas-world/**', 'tools/world/**', 'world-data.js']
+  pull_request:
+    paths: ['data/atlas-world/**', 'tools/world/**', 'world-data.js']
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/world/validate.mjs

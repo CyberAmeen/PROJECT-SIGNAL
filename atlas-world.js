@@ -161,7 +161,7 @@
    * Records closer than the merge radius for the current zoom band share one dot with a count; zooming in (or tapping the
    * dot) splits it. Clusters are geographic, so they do not flicker while the globe turns, and are rebuilt only when the
    * zoom band, the year range or the selection changes. */
-  const BANDS = [[1.5, 4.5], [2.3, 2.2], [3.4, 1], [4.8, .4], [99, 0]];
+  const BANDS = [[1.5, 8], [2.3, 4.2], [3.4, 2.2], [4.8, 1], [6, .45], [99, 0]];
   let clKey = '', CL = [], CLBY = new Map(), clT = 0, grid = new Map();
   function clusters() {
     const bi = BANDS.findIndex(b => cam.z < b[0]), thr = BANDS[bi][1], key = bi + '|' + yr[0] + '|' + yr[1] + '|' + (sel ? sel.id : '');
@@ -235,7 +235,8 @@
       ${k.skeptic ? `<p class="wx-skeptic"><b>THE SKEPTIC'S READ</b>${esc(k.skeptic)}</p>` : ''}
       ${k.tags && k.tags.length ? `<div class="wx-tags">${k.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div>` : ''}
       ${links ? `<div class="wx-links">${links}</div>` : ''}
-      <div class="wx-src"><b>SOURCES</b>${(k.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>`;
+      <div class="wx-src"><b>SOURCES</b>${(k.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>
+      <div class="ax-next"><button type="button" class="ax-next-btn" data-wnext><span class="ax-next-t"><span class="ax-next-k">NEXT CASE</span><span class="ax-next-s">A surprise file, anywhere on the globe</span></span><span class="ax-next-go" aria-hidden="true">›</span></button></div>`;
   }
   function closeDossier() { const d = el.querySelector('.wx-dossier'); d.classList.remove('in'); setTimeout(() => { d.hidden = true; }, 260); sel = null; dirty = true; kick(); }
   function onClick(e) {
@@ -243,6 +244,7 @@
     if (t.closest('[data-us]')) { toUS(); return; }
     const lb = t.closest('[data-listbtn]'); if (lb) { const on = !el.classList.contains('show-list'); el.classList.toggle('show-list', on); lb.setAttribute('aria-expanded', String(on)); return; }
     if (t.closest('[data-dx]')) { closeDossier(); return; }
+    if (t.closest('[data-wnext]')) { const cur = sel, pool = CASES.filter(c => visible(c) && (!cur || c.id !== cur.id)), far = pool.filter(c => !cur || c.region !== cur.region || c.u[0] * cur.u[0] + c.u[1] * cur.u[1] + c.u[2] * cur.u[2] < .9), from = far.length ? far : pool; if (from.length) select(from[Math.floor(Math.random() * from.length)].id); return; }
     const rg = t.closest('[data-reg]'); if (rg) { const r = REGIONS[+rg.dataset.reg]; drift = false; flyTo(r[1], r[2], r[3]); try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui('wide'); } catch {} return; }
     const ly = t.closest('[data-layer]'); if (ly) { const k = ly.dataset.layer; L[k] = !L[k]; ly.setAttribute('aria-pressed', String(L[k])); dirty = true; kick(); try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui(L[k] ? 'layerOn' : 'layerOff', {}); } catch {} return; }
     const cs = t.closest('[data-case]'); if (cs) { el.classList.remove('show-list'); select(cs.dataset.case); return; }
