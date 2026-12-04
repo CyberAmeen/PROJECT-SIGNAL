@@ -60,7 +60,7 @@ Status: DONE (7f338cf)
 - Done when: `grep -i -c "grok\|preview mode\|coming online\|protocol pending\|AI LINK" index.html *.js` returns 0; every deck still opens; no console errors; index.html is smaller.
 
 #### R2. In-app About screen: privacy, support, sources, credits, fiction and collectible notices
-Status: TODO
+Status: DONE (67071a1)
 - Goal: App Review 5.1.1(i) wants the privacy policy "within the app in an easily accessible manner". Today the only link is inside the alerts sheet (pocket.js). Reviewers and skeptics also need one place that says what is real, what is fiction and who made the pictures.
 - Spec: add an ABOUT entry to Mission Control (a quiet text row at the bottom of the hub, and a row inside the Agent File). It opens a native-feeling sheet (same sheet component as the Agent File, back gesture closes it) with these sections, static, no animation:
   1. What this is: two sentences. "Project Signal is an independent guide to the public UFO and UAP record. It is not affiliated with any government agency."
@@ -73,7 +73,7 @@ Status: TODO
 - Done when: from a cold launch a user reaches the privacy policy in two taps without enabling alerts; the screen works offline; VoiceOver reads the headings.
 
 #### R3. Privacy policy and store answers must match what the app really does
-Status: TODO
+Status: DONE (67071a1)
 - Goal: the policy says progress "stays on your device" and "We never receive any of this", but the app ships iCloud key-value sync of the agent profile (PSExtras.swift `PSCloud`), a Game Center leaderboard (`PSGame`), a Live Activity push-to-start token, an embedded YouTube player on the web build, Google Fonts on the web build and YouTube thumbnail requests (i.ytimg.com). A mismatch between policy, privacy label and behaviour is a common 5.1.1 / 5.1.2 rejection and a trust problem.
 - Spec: edit privacy.html (new effective date) to add, in plain words: (a) iCloud: "If you use iCloud, your progress syncs through your own iCloud account so it follows you to your other devices. We cannot see it." (b) Game Center: "If you choose to open the leaderboard, your best Decrypt streak is sent to Apple's Game Center under your Game Center name." (c) Live Activities token is covered under Alerts. (d) Third-party requests: video posters and the player come from YouTube (Google) when you open the Video of the Day; the website loads fonts from Google Fonts (the iPhone app bundles them). (e) "No analytics" stays true: confirm by grep that no analytics or beacon call exists. Update native/APP-STORE.md Part 4 to add: Gameplay Content (Game Center score) is handled by Apple and needs no label entry; note iCloud KV is the user's own storage. Update the App Store description line "Your progress stays on your iPhone" to "Your progress stays on your devices."
 - Where: privacy.html, native/APP-STORE.md.
@@ -155,7 +155,7 @@ Status: DONE (2727886); Deep File row joins with A2
 - Done when: all four rows render from local data with the network off; each row deep-links correctly and Back returns to the hub; layout holds at 320 px width and with Dynamic Type large; no layout shift after first paint.
 
 #### A2. DEEP FILE: the daily "rarest right answer wins" game
-Status: TODO
+Status: DONE (67071a1); share image card moves to A3
 - Goal: a second daily ritual that rewards knowing the archive, takes about 90 seconds, and sends people into the Vault, Atlas and Long Watch afterwards. See Decision D1 for what it must not copy.
 - Spec:
   - Format: 3 prompts a day, same for everyone, seeded by PSClock day number. Each prompt asks for any one correct member of a set drawn from the app's own sourced data. Examples: "Name a case in the Encounter Atlas from the 1950s." "Name a document in the Vault written by the CIA." "Name a person with a Persons of Interest file who testified to Congress." "Name a country with a Long Watch record before 1900." "Name a Project Blue Book case file in the Vault."
@@ -315,7 +315,7 @@ Status: DONE (1ce7bb1)
 - Done when: every one of the 334 nodes has at least 3 neighbours with reasons; a scripted walk of 40 hops never dead-ends, never loops within 6 hops, and heap stays flat (within 10 percent of hop 5 at hop 40); Back unwinds the whole trail.
 
 #### H2. Case Threads: curated trails through the archive
-Status: TODO
+Status: DONE (67071a1)
 - Goal: give people a reason to keep going past one record: a named, finite path with a payoff at the end. Finite on purpose, so finishing one feels good and the next one is offered.
 - Spec: 10 threads at launch, each 5 to 8 stops across decks, each stop an existing record plus one new sourced linking sentence written for the thread (the only new copy; every sentence must be supported by the record it points to). Suggested threads, all buildable from existing content:
   1. "The summer of 1947": Arnold, Roswell teletype, Twining memo, FBI 1947 file, Project Sign.

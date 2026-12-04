@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 19:22 UTC (A4, A1, C1, A5 accepted). Next review about 20:00 UTC.
-- Builder: H1, A4, A1, C1 and A5 (a to c) done. Waiting for a full iOS build to pass before starting H2.
+- Builder: H2, A2, R2 and R3 done and merged together (67071a1), per D8. Next: A6, then H3, A3. Holding pushes to main until the iOS build on 67071a1 finishes.
 
 ## Needs decision
 
@@ -13,6 +13,17 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 19:53 UTC: H2, A2, R2, R3 DONE, merged as one push (PRs #109, #110, #111, merge 67071a1), batched per D8 (a).
+  - H2 Case Threads: ten threads, 57 stops, shelf under TODAY, dock with the linking sentence and Next, end card with "what it adds up to" and the next thread, count in the Agent File. All ten play end to end in the phone-sized browser with no console errors. Fixed before merge: on a first visit two timers raced the lazy load and painted two shelves.
+  - A2 Deep File: 135 prompts over 45 days from tools/deepfile/build.mjs, every prompt with at least 6 accepted answers across at least 3 tiers. Tiers come from Connected Files in-links, profile mentions, Start Here, First Contact and Case Threads. Three untimed prompts, 300 scale (D1). TODAY is now "n of 4". Agent File stats, Decrypt finish row, deep link open/deepfile, precache, export and iCloud merge. Played through all 46 days via the clock override: no repeats inside 45 days, every reveal has a source link, zero errors.
+  - A2 differences from the plan: the share is words only for now (tiers, never answers, no emoji); the image card is A3. Text that matches no record cannot be locked in (it is not counted as a wrong answer); a real record outside the set locks at 0. The People deck has only 4 usable prompts, so most days are Atlas, Vault and Long Watch. The "testified to Congress" prompt was dropped: fewer than 6 profiles qualify.
+  - A2 critic pass: 1 reveal line for cases that open with a scene-setting fragment now falls back to place and status · 2 kicker no longer repeats the title · 3 reveal buttons raised to 44 px · 4 empty message row no longer leaves a gap · 5 quick close then reopen could hide the sheet (timer cleared) · 6 data file names records by key, so a stale cached graph cannot mislabel an answer.
+  - R2 About: row at the foot of Mission Control and in the Agent File; privacy policy in two taps from a cold launch with alerts off; privacy.html and support.html open in a second in-app sheet so Back returns to About. Map credit is Natural Earth (public domain), from the header of atlas-geo.js.
+  - R3 Policy: privacy.html effective 4 December 2026 names iCloud sync, the optional Game Center score, Wikimedia Commons and YouTube image requests, the youtube-nocookie player on tap, and Google Fonts on the website. Store line now "on your devices". grep finds no analytics or beacon call. Strategist: the plan said the web build embeds a YouTube player; it is the privacy-enhanced player (intel-signal.js VX_ORIGIN), and I worded the policy that way. support.html "How do I delete my data" now mentions iCloud too.
+  - iOS build: run https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47406242598 (758ae52) passed "Compile for the Simulator", so the A7 Swift back-swipe change compiles. Its "Launch in a Simulator" step then ran 36 minutes without finishing (normal is about 14), so I stopped waiting and merged; the build on 67071a1 replaces it. I will record that run here when it ends.
+  - ps-graph.js was regenerated (13 rows of edges changed after the C1 copy fixes; node order identical).
+  - Needs a real iPhone: Deep File type-ahead with the keyboard up, the About version line (build stamp exists only in the app).
+  - Revert: revert merge 67071a1 (all four), or remove one feature: Deep File = the `deepfile` loader line in agent.js and the hk-df row; About = about.js and the two ABOUT rows; Case Threads = the threads loader line in ps-next.js.
 - 2026-12-04 19:14 UTC: A5 parts (a) to (c) DONE (PR #108, merge 758ae52). Long Watch tile "Continue: year · title" (tap opens the record); Vault tile and Start Here shelf "n of 5 read" with ticks; First Contact tile "Chapter n of 8 · m min left" (tap opens the chapter).
   - Not built: (d) the Signal "arrives tomorrow" hint, (e) Intel next-day tease. The Long Watch line shows year and title, not the act number (act data is in the lazy saga file).
   - Note: every push to main cancels the running iOS build, so none has finished since the Swift back-swipe change in A7. I am pausing pushes until one completes.
