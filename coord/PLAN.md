@@ -175,7 +175,7 @@ Status: TODO
 - Done when: sharing from the iPhone app opens the system sheet with an image attached; `grep -P "[\x{1F300}-\x{1FAFF}\x{2B1B}\x{1F7E9}\x{1F7EA}]" *.js` returns nothing.
 
 #### A4. Every ending leads somewhere: "what next" rails
-Status: TODO
+Status: IN PROGRESS
 - Goal: no dead ends. Each finish state offers exactly one primary next step and at most two secondary ones.
 - Spec, per surface:
   - Decrypt finish: primary "OPEN IN THE VAULT" (exists). Add secondary row "Play today's Deep File" (if unplayed) or "On This Day: <title>".
@@ -295,7 +295,7 @@ Status: TODO
 Design principle for this batch: people get lost for hours when every record answers one question and raises the next one, when the next step is one tap away and specific, and when they can see the shape of what they have explored. Wikipedia-style depth, not slot-machine tricks. Nothing below uses timers, loss framing, or auto-advance.
 
 #### H1. Rabbit Hole engine: "Connected files" on every record
-Status: IN PROGRESS
+Status: DONE (1ce7bb1)
 - Goal: from any record a reader can always go sideways to something specifically related, with a reason given. This is the main driver of long sessions.
 - Spec:
   - Build a connection graph at build time (extend tools/index/build-index.mjs, which already produces signal-index.js with 152 encounters, 69 files, 92 entries and motif tags). Nodes: Atlas cases, Vault files, Long Watch records, People, First Contact chapters, Decrypt source documents. Edges, each with a typed reason string:

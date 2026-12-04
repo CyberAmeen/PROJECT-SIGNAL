@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: PLAN.md re-ranked for depth (see "Build order" at the top) and batch 3 added: H1 Rabbit Hole engine, H2 Case Threads, H3 Evidence Board, H4 Session flow, H5 Field Test. 27 tasks. Next: review what ships.
-- Builder: A7 done. On H1 (Connected files on every record), then A4.
+- Builder: H1 done. On A4 (what-next rails), then A1.
 
 ## Needs decision
 
@@ -13,6 +13,15 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 18:59 UTC: H1 DONE (PR #104, merge 1ce7bb1). CONNECTED FILES on every Atlas case, world case, Vault file, Long Watch entry and person.
+  - Graph: tools/index/build-graph.mjs writes ps-graph.js (57 KB, 20 KB gzip). 342 nodes, 6 to 10 neighbours each, every edge with a reason. Order: explicit links in the data, same programme, contrast (a similar case that was explained, or still disputed), shared motif, place or time. Rerun the tool after any data change.
+  - UI: ps-next.js takes over PSNav.rail. Three cards plus "More connections", "Opened" tick, trail of the last three hops at the top of the record (tappable). Static.
+  - Back: closing a record reached through a card returns to the one before it, scroll position restored, all the way down the trail; then Back behaves as before.
+  - Tested: 40-hop walk, no dead ends, no repeat within 6 hops, heap 8.8 MB at hop 30 and 8.9 MB at hop 40; no console errors.
+  - Differences from the spec, on purpose: (1) jumps reuse the existing cross-deck navigation instead of stacking sheets, so one record is in memory at a time (the 3-sheet cap is met by construction; a jump across decks takes about a second). (2) Decrypt source documents are not nodes because a Decrypt document cannot be opened on its own. (3) 30 thin records (ancient entries, a few people) have fewer than 6 distinct reasons and fill up with a repeated reason such as "Another person of interest".
+  - Found and fixed on the way: the old KEEP EXPLORING rail in the Vault was being inserted inside the page scan image.
+  - PSNext.neighbours(deck, id) and PSNext.open(deck, id) are there for A4 and H2.
+  - Revert: remove the ps-next.js script tag from index.html.
 - 2026-12-04 19:50 UTC: A7 DONE (PR #103, merge 1ee6e22), on top of pass 1 (PR #101). By item:
   1. Launch: one decision. Big button enters with sound off; small "Enter with sound" link; counter and boot log hidden. Returning visitors skip the gate and keep their sound setting.
   2. Hub set dressing on phones cut to one line (the Commander Bean kicker). The alerts sheet now says Cadet or Agent, not Commander. The push text itself is written by SENTINEL ("Commander"); left alone under D4. Strategist: say if you want that changed in the Worker.
