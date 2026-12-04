@@ -2,7 +2,7 @@
    its state (new → in progress → BRIEFED), and the lazy loader for the deck itself. Deep link: #first-contact. */
 (() => {
   'use strict';
-  const V = '20261203g1';
+  const V = '20261203h1';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let loading = null;
   const css = () => new Promise(res => { if (document.getElementById('fc-css')) return res(); const l = document.createElement('link'); l.id = 'fc-css'; l.rel = 'stylesheet'; l.href = 'first-contact.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
@@ -16,6 +16,7 @@
     const right = b.querySelector('.fc-launch-right');
     right.innerHTML = s.briefed ? `<span class="fc-briefed">${window.PSI ? PSI('seal', 'fc') : ''}<b>BRIEFED</b></span>` : s.done ? ring(s.done) : `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22L22 6M10 6h12v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     b.querySelector('.fc-sub').textContent = s.briefed ? 'Briefing complete — revisit any chapter.' : s.done ? `Resume your briefing · chapter ${Math.min(8, s.done + 1)} of 8` : 'New to all this? Start here, Cadet.';
+    const tag = b.querySelector('.ps-deck-tag'); if (tag) { tag.textContent = s.briefed ? 'FIRST CONTACT · CADET TRAINING' : 'START HERE · CADET TRAINING'; tag.classList.toggle('fc-start', !s.briefed); }
     b.setAttribute('aria-label', `First Contact, cadet training. ${s.briefed ? 'Briefed.' : s.done ? s.done + ' of 8 chapters complete.' : 'New to all this? Start here.'}`);
   }
   function mount() {

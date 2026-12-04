@@ -15,7 +15,7 @@
   /* ---------- live mini planet in the tile (only while visible; one tiny GL context, released when the deck opens) ---------- */
   const mini = { gl: null, raf: 0, on: false, i: 0, t0: 0, last: 0, swap: 0 };
   const coveredByDeck = () => H5.classList.contains('oe-open') || H5.classList.contains('fc-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('hk-lock') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || document.body.classList.contains('lw-open') || !!document.querySelector('.wx:not([hidden])') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden);
-  function miniName() { const s = document.querySelector('#oe-launch .oe-sub'); if (s && window.OEData) s.textContent = 'In the porthole: ' + window.OEData.worlds[mini.i].name + ' · ' + window.OEData.worlds[mini.i].ly.toFixed(1) + ' light-years'; }
+  function miniName() { const s = document.querySelector('#oe-launch .oe-sub'); if (s && window.OEData) s.title = 'In the porthole: ' + window.OEData.worlds[mini.i].name + ' · ' + window.OEData.worlds[mini.i].ly.toFixed(1) + ' light-years'; } // the line itself stays a plain description
   function miniStop(release) {
     cancelAnimationFrame(mini.raf); mini.raf = 0;
     if (release && mini.gl) { try { mini.gl.dispose(); } catch {} mini.gl = null; const w = document.querySelector('#oe-launch .oe-mini'); w && w.classList.remove('is-live'); const c = w && w.querySelector('canvas'); if (c) { const n = c.cloneNode(); c.replaceWith(n); } }

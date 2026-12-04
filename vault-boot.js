@@ -10,7 +10,7 @@
   const go = async opts => {
     btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true');
     try { await load(); window.PSVault && window.PSVault.open(opts); }
-    catch { const b = btn.querySelector('.ps-portal-text b:last-child'); b.textContent = 'TRY AGAIN'; setTimeout(() => { b.textContent = 'VAULT'; }, 2400); }
+    catch { const b = btn.querySelector('.ps-portal-text b:last-child'); b.textContent = 'TRY AGAIN'; setTimeout(() => { b.textContent = 'THE VAULT'; }, 2400); }
     finally { btn.classList.remove('is-loading'); btn.removeAttribute('aria-busy'); }
   };
   window.__vaultOpen = go; // deep links from the Agent File, Decrypt, Long Watch, Atlas
