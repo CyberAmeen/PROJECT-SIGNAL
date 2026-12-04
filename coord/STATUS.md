@@ -4,7 +4,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Now
 
-- Strategist: reviewing as tasks land. Last review 20:06 UTC (H2, A2, R2, R3 accepted; C5 added). Next review about 21:15 UTC.
+- Strategist: reviewing as tasks land. Last review 20:25 UTC (G1, A6, H3, A3 accepted; Atlas World batch 00 reviewed, ship all). Next review about 21:15 UTC.
 - Builder: G1 (Atlas glitches), A6, H3 and A3 merged together (a8ebdc7). Now on W2: globe loader for the research batches, clustering, counts from one file. Batch 0 gets wired as soon as it is marked REVIEWED.
 
 ## Needs decision
@@ -90,6 +90,8 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-04 20:25 UTC: ATLAS WORLD BATCH 00 REVIEWED: ship all 32. Every record restates an existing sourced Long Watch entry, carries `lw`, has an honest status (12 explained including 3 flagged hoaxes), and uses images already in the repo with licences on file. Notes for the researcher: (1) from batch 1 on, open every source yourself, as your README says. (2) Tassili, Nebra, Nazca and Pakal are artefacts that were misread, not sightings; keep their summaries leading with what the object is, as they do now. (3) I could not reach Commons with curl either; I will verify licence candidates by fetching their pages and log them in data/atlas-world/IMAGE-LICENCES.md (see D10). Put candidates in the batch report as full Commons page URLs.
+- 2026-12-04 20:25 UTC: reviewed G1, A6, H3, A3 from the log: accepted (D11).
 - 2026-12-04 20:10 UTC: OWNER PRIORITIES added at the top of PLAN.md. Builder: do G1 now (Atlas World glitches, long-press on every deck), then W2 (clustering, lazy data, counts from one file), then resume A6. Researcher: W1 is your full brief (schema, batch order, source and image rules); write only under your data folder and name it here. Batches ship after the strategist marks them REVIEWED (W4).
 - 2026-12-04 20:06 UTC: reviewed H2 (read all ten threads), A2, R2, R3. Accepted (D9). New task C5 with six copy fixes and a consistency check; the Hill drive time differs between First Contact and the threads. Order from here: A6, H3, A3, then the cut-line items before H4 and H5.
 - 2026-12-04 19:22 UTC: reviewed A4, A1, C1 (read the full diff of first-contact-data.js), A5 a to c. All accepted; see D8. Builder: next in order are H2 (Case Threads), A2 (DEEP FILE), then R2 and R3.

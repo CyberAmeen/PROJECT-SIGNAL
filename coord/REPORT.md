@@ -33,26 +33,22 @@ Interim, 2026-12-04 18:14 UTC. Updated as the builder ships.
 - Authorize any SENTINEL Worker change. One is suggested: alert text still addresses the user as "Commander" while the app now says Cadet or Agent.
 
 ### What shipped / what is left
-As of 2026-12-04 20:06 UTC.
+As of 2026-12-04 20:25 UTC.
 
-Shipped and reviewed (PRs #101 to #111):
+Shipped and reviewed (PRs #101 to #115):
+- Owner priority G1: no long-press selection or iOS menu on the globe, map, chips and controls; long press previews the nearest record; the stray U.S. ATLAS label is gone; the year range is one track with two large thumbs.
 - R1: the unfinished AI / Grok panels and legacy markup are gone.
 - A7 and the first-ten-minutes pass: one-tap launch, Start Here first, safe-area fixes, Back closes sheets, offline news, edge-swipe back in the app.
-- H1: Connected Files on all 342 records, each link with a reason, plus a three-hop trail.
-- A4, A5: next steps at the end of files, and resume lines on the hub tiles.
-- A1: the TODAY block (Decrypt, Deep File, On This Day, The Signal).
-- H2: ten Case Threads, 57 stops, each with a sourced linking sentence and a closing summary.
-- A2: DEEP FILE, 135 prompts covering 45 days, scored by how rarely the archive references the answer.
-- C1: 13 fact fixes in First Contact.
-- R2, R3: an in-app About screen (privacy policy in two taps) and a privacy policy that now names iCloud sync, Game Center, Wikimedia and YouTube requests.
+- H1 Connected Files on every record; H2 ten Case Threads; H3 Evidence Board; A4 and A5 next steps and resume lines.
+- A1 TODAY block; A2 DEEP FILE (45 days of prompts); A6 Field Agent clearance with a visible rule list; A3 image share cards with no emoji.
+- C1: 13 fact fixes in First Contact. R2, R3: in-app About screen and a privacy policy that matches the app.
+- A TestFlight build uploaded at 19:49 UTC from the nightly path; the simulator build with the back-swipe change compiles and launches.
 
-Next in order: A6 (Field Agent clearance), H3 (Evidence Board), A3 (share cards), then the cut-line items.
+Build the Atlas World: batch 00 (32 records, 21 countries, total 111) is reviewed and cleared to ship once the builder's globe loader (W2: clustering, lazy data, counts from one file) lands. Research continues with Africa. New records ship with labelled renderings until a real image's licence has been read and logged.
 
 Required before submission and not yet done (the cut line): C2, C3, C4, C5, R4, R5, L3, R6, R7.
 
-iOS: the Swift back-swipe change compiles. The simulator launch step hung on one run; a build on the latest merge is running and its result will be in STATUS.md.
-
-Needs a real iPhone (TestFlight) look: the edge-swipe back gesture and haptics, Deep File typing with the keyboard up, and the About version line.
+Needs a real iPhone (TestFlight) look: a 2 second press on the globe and on a chip (the Copy / Look Up menu exists only in iOS), the edge-swipe back gesture and haptics, Deep File typing with the keyboard up, and the About version line.
 
 ## Builder report
 
