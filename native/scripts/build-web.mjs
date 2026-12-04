@@ -91,3 +91,15 @@ writeFileSync(join(WIDGET, 'onthisday.json'), JSON.stringify({ days }));
 // the web Intel Deck uses the same picks for its "From the archive" slide on slow news days
 writeFileSync(join(ROOT, 'data', 'onthisday.json'), JSON.stringify({ days }));
 console.log(`widget data: ${puzzles.length} decrypt puzzles (launch ${launch.join('-')}), ${pool.length} dated records, ${exact}/366 days with an exact anniversary`);
+
+// ---------- Spotlight: every Vault file and Long Watch event, searchable from the iPhone home screen ----------
+{
+  const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
+  const items = [];
+  for (const d of load('vault-data.js').PSVaultData.docs) items.push({ id: 'vault/' + d.id, url: 'projectsignal://open/vault/' + d.id, title: d.t,
+    text: clip(d.short || d.summary || d.why, 240), keywords: [...new Set([...(d.tags || []), 'UFO', 'UAP', 'declassified', String(d.year || ''), (d.agency || '').split(/[\s—(]/)[0]].filter(Boolean))], kind: 'File' });
+  for (const e of load('long-watch-data.js').LW_DATA.events) items.push({ id: 'lw/' + e.id, url: 'projectsignal://open/lw/' + e.id, title: e.title,
+    text: clip([e.date, e.place].filter(Boolean).join(' · ') + (e.hook ? ' — ' + e.hook : ''), 240), keywords: [...new Set(['UFO', 'sighting', String(e.year || ''), e.place, ...(e.motifs || [])].filter(Boolean))], kind: 'Encounter' });
+  writeFileSync(join(WWW, 'spotlight.json'), JSON.stringify({ v: 1, items }));
+  console.log(`spotlight: ${items.length} items`);
+}

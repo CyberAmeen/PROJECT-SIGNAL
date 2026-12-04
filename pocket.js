@@ -138,8 +138,9 @@
       const reg = nativeReg || await window.PSNative.push.register(); nativeReg = null;
       if (!reg || !reg.granted || !reg.token) { window.PSNative.pushPerm = 'denied'; throw new Error('Notifications are turned off'); }
       window.PSNative.pushPerm = 'granted';
-      const res = await api('/v1/push/native/subscribe', { platform: 'ios', deviceToken: reg.token, env: reg.env, prefs, tz });
-      const s = { id: res.id, token: res.token, prefs: res.prefs, native: true, device: reg.token, at: Date.now() };
+      const live = (window.PSNative && window.PSNative.liveToken) || undefined; // Gold Signal Live Activity (push-to-start)
+      const res = await api('/v1/push/native/subscribe', { platform: 'ios', deviceToken: reg.token, env: reg.env, prefs, tz, liveToken: live });
+      const s = { id: res.id, token: res.token, prefs: res.prefs, native: true, device: reg.token, live: live || null, at: Date.now() };
       store.set('ps-push', s); paintChip(); return s;
     }
     const r = await swReg();

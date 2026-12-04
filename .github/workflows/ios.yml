@@ -75,6 +75,7 @@ jobs:
           xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "App"' --style compact 2>/dev/null | grep -iE "error|SignalNative|capacitor" | tail -60 > build/shots/app-log.txt || true
       - name: iPhone Duo simulator screenshot (best effort)
         continue-on-error: true
+        timeout-minutes: 6
         run: |
           DUO=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'Duo' in x['name']]; print(c[-1] if c else '')")
           if [ -z "$DUO" ]; then echo "No iPhone Duo simulator on this runner"; exit 0; fi
@@ -158,6 +159,7 @@ jobs:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           python3 native/scripts/asc_sign.py setup
+          python3 native/scripts/asc_gamecenter.py || echo "::warning::Game Center leaderboard setup did not finish (the app still builds)"
           ruby native/scripts/sign-manual.rb
       - name: Archive
         run: |

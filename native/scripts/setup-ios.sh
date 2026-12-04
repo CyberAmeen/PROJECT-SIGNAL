@@ -16,7 +16,7 @@ APP=ios/App/App
 PB=/usr/libexec/PlistBuddy
 
 # ---- native sources
-cp ios-src/App/MainViewController.swift ios-src/App/SignalNativePlugin.swift "$APP/"
+cp ios-src/App/MainViewController.swift ios-src/App/SignalNativePlugin.swift ios-src/App/PSExtras.swift ios-src/Shared/GoldActivity.swift "$APP/"
 if grep -q "didRegisterForRemoteNotificationsWithDeviceToken" "$APP/AppDelegate.swift"; then
   echo "template AppDelegate already forwards push tokens"
 else
@@ -27,6 +27,22 @@ grep -q "import UserNotifications" "$APP/AppDelegate.swift" || sed -i '' 's/^imp
 import UserNotifications/' "$APP/AppDelegate.swift"
 perl -0pi -e 's/(didFinishLaunchingWithOptions[^{]*\{)/$1\n        UNUserNotificationCenter.current().delegate = PSNotify.shared/' "$APP/AppDelegate.swift"
 grep -q "PSNotify.shared" "$APP/AppDelegate.swift" || echo "warning: could not set the notification delegate in AppDelegate (plugin load sets it instead)"
+
+# ---- Spotlight results arrive as an NSUserActivity: hand ours to PSSpotlight before Capacitor's own handling.
+echo "template: $(ls "$APP" | tr '\n' ' ')"
+grep -n "continue userActivity\|willConnectTo\|func scene" "$APP"/*.swift || true
+perl -0pi -e 's/(continue userActivity: NSUserActivity, restorationHandler: \@escaping \(\[UIUserActivityRestoring\]\?\) -> Void\) -> Bool \{)/$1\n        if PSSpotlight.handle(userActivity) { return true }/' "$APP/AppDelegate.swift"
+grep -q "PSSpotlight.handle" "$APP/AppDelegate.swift" && echo "Spotlight: AppDelegate patched" || echo "Spotlight: AppDelegate has no continue-activity method"
+if [ -f "$APP/SceneDelegate.swift" ]; then
+  if grep -q "func scene(_ scene: UIScene, continue userActivity: NSUserActivity)" "$APP/SceneDelegate.swift"; then
+    perl -0pi -e 's/(func scene\(_ scene: UIScene, continue userActivity: NSUserActivity\)[^{]*\{)/$1\n        if PSSpotlight.handle(userActivity) { return }/' "$APP/SceneDelegate.swift"
+  else
+    cp ios-src/App/SceneDelegateSpotlight.swift "$APP/"
+  fi
+  # cold launch from a Spotlight result
+  perl -0pi -e 's/(willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions\)[^{]*\{)/$1\n        connectionOptions.userActivities.forEach { _ = PSSpotlight.handle(\$0) }/' "$APP/SceneDelegate.swift"
+  grep -c "PSSpotlight.handle" "$APP/SceneDelegate.swift" | sed 's/^/Spotlight: SceneDelegate hooks: /'
+fi
 
 # ---- root view controller → MainViewController (registers SignalNative)
 perl -pi -e 's/customClass="CAPBridgeViewController" customModule="Capacitor"/customClass="MainViewController" customModule="App" customModuleProvider="target"/' "$APP/Base.lproj/Main.storyboard"
@@ -50,6 +66,7 @@ set_kv UIFileSharingEnabled bool true
 set_kv LSSupportsOpeningDocumentsInPlace bool true
 set_kv UIUserInterfaceStyle string Dark
 set_kv UIStatusBarStyle string UIStatusBarStyleLightContent
+set_kv NSSupportsLiveActivities bool true
 $PB -c "Delete :CFBundleURLTypes" "$P" 2>/dev/null || true
 $PB -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLName string ${BUNDLE_ID}" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string projectsignal" "$P"
@@ -60,7 +77,7 @@ $PB -c "Add :UISupportedInterfaceOrientations array" -c "Add :UISupportedInterfa
 
 # ---- the widget extension
 W=ios/App/SignalWidgets; mkdir -p "$W"
-cp ios-src/SignalWidgets/SignalWidgets.swift "$W/"
+cp ios-src/SignalWidgets/SignalWidgets.swift ios-src/Shared/GoldActivity.swift "$W/"
 sed "s/__APP_GROUP__/${APP_GROUP}/" ios-src/SignalWidgets/Info.plist > "$W/Info.plist"
 sed "s/__APP_GROUP__/${APP_GROUP}/" ios-src/SignalWidgets/SignalWidgets.entitlements > "$W/SignalWidgets.entitlements"
 cp build/widget/decrypt-widget.json build/widget/onthisday.json "$W/"

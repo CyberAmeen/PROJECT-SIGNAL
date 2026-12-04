@@ -79,10 +79,25 @@ export async function sendApns(env, sub, msg, { ttl = 6 * 3600, urgency = 'norma
     'apns-priority': urgency === 'high' ? '10' : '5', 'apns-expiration': String(Math.floor(Date.now() / 1000) + ttl), 'content-type': 'application/json' };
   if (topic) headers['apns-collapse-id'] = topic.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
   const r = await fetch(`${host}/3/device/${sub.device}`, { method: 'POST', headers, body: JSON.stringify(apnsPayload(msg)) });
-  if (r.status === 200) return 200;
+  if (r.status === 200) { if (msg.kind === 'gold' && sub.liveToken) { try { await sendLiveStart(env, sub, msg); } catch {} } return 200; }
   let reason = ''; try { reason = (await r.json()).reason || ''; } catch {}
   if (r.status === 410 || /^(BadDeviceToken|Unregistered|DeviceTokenNotForTopic)$/.test(reason)) return 410;
   if (reason) console.error('apns refused', r.status, reason);
+  return r.status;
+}
+
+/** Gold Signal Live Activity: push-to-start (iOS 17.2+). The headline is the publisher's, unchanged. */
+export function liveStartPayload(msg, nowS = Math.floor(Date.now() / 1000)) {
+  return { aps: { timestamp: nowS, event: 'start', 'attributes-type': 'GoldActivityAttributes', attributes: { kind: 'gold' },
+    'content-state': { headline: msg.headline || msg.body, outlet: msg.outlet || '', url: msg.url, at: nowS },
+    'stale-date': nowS + 6 * 3600, alert: { title: 'Gold Signal', body: msg.headline || msg.body } } };
+}
+export async function sendLiveStart(env, sub, msg) {
+  if (!apnsReady(env) || !sub.liveToken) return 0;
+  const host = sub.env === 'sandbox' ? 'https://api.sandbox.push.apple.com' : 'https://api.push.apple.com';
+  const r = await fetch(`${host}/3/device/${sub.liveToken}`, { method: 'POST', body: JSON.stringify(liveStartPayload(msg)), headers: {
+    authorization: 'bearer ' + await apnsToken(env), 'apns-topic': env.APNS_TOPIC + '.push-type.liveactivity', 'apns-push-type': 'liveactivity',
+    'apns-priority': '10', 'apns-expiration': String(Math.floor(Date.now() / 1000) + 6 * 3600), 'content-type': 'application/json' } });
   return r.status;
 }
 
@@ -110,7 +125,7 @@ const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').rep
 const storyLink = (url, id) => SITE + '?story=' + encodeURIComponent(url) + (id ? '&sid=' + encodeURIComponent(id) : '') + '&via=alert';
 
 export function messageFor(ev) {
-  if (ev.kind === 'gold') return { title: '◆ Gold Signal', body: 'A Gold Signal just came in, Commander. ' + trim(ev.title, 140), url: storyLink(ev.url, ev.storyId), tag: ev.id, kind: 'gold', at: ev.at };
+  if (ev.kind === 'gold') return { headline: trim(ev.title, 160), outlet: ev.outlet || '', title: '◆ Gold Signal', body: 'A Gold Signal just came in, Commander. ' + trim(ev.title, 140), url: storyLink(ev.url, ev.storyId), tag: ev.id, kind: 'gold', at: ev.at };
   if (ev.kind === 'test') return { title: 'Test transmission', body: 'Uplink confirmed, Commander. Alerts from the Observation Network will reach this device.', url: SITE + '?via=alert-test', tag: 'ps-test', kind: 'test', at: Date.now() };
   return { title: 'Major transmission', body: `A major story is breaking, Commander — reported by ${ev.count} outlets. ` + trim(ev.title, 120), url: storyLink(ev.url, ev.storyId), tag: ev.id, kind: 'major', at: ev.at };
 }
@@ -124,7 +139,7 @@ export function detectEvents(snapshot, gold, prev, nowMs = Date.now()) {
   const seen = (urls, title) => list.some(e => e.urls?.some(u => urls.includes(u)) || (title && norm(e.title) === norm(title)));
   if (gold?.story?.url) {
     const id = 'gold-' + gold.day;
-    if (!list.some(e => e.id === id)) fresh.push({ id, kind: 'gold', title: gold.story.title, url: gold.story.url, storyId: gold.story.id || null, urls: [gold.story.url], at: nowMs });
+    if (!list.some(e => e.id === id)) fresh.push({ id, kind: 'gold', title: gold.story.title, outlet: gold.story.outlet || gold.story.source || '', url: gold.story.url, storyId: gold.story.id || null, urls: [gold.story.url], at: nowMs });
   }
   const stories = Array.isArray(snapshot?.stories) ? snapshot.stories : [];
   for (const c of (snapshot?.clusters || [])) {
@@ -205,7 +220,8 @@ export async function handlePush(request, env, url, respond) {
     const apnsEnv = body.env === 'sandbox' ? 'sandbox' : 'production';
     const id = (await sha256hex('apns:' + device)).slice(0, 32);
     const old = await kv.get(K.sub + id, 'json');
-    const sub = { ...(old || {}), kind: 'apns', device, env: apnsEnv, prefs: cleanPrefs(body.prefs), tz: validTz(body.tz) ? body.tz : 'UTC', created: old?.created || nowMs, sent: old?.sent || [], failures: 0 };
+    const liveToken = /^[0-9a-f]{32,400}$/i.test(String(body.liveToken || '')) ? String(body.liveToken).toLowerCase() : (old?.liveToken || null);
+    const sub = { ...(old || {}), kind: 'apns', device, env: apnsEnv, liveToken, prefs: cleanPrefs(body.prefs), tz: validTz(body.tz) ? body.tz : 'UTC', created: old?.created || nowMs, sent: old?.sent || [], failures: 0 };
     await kv.put(K.sub + id, JSON.stringify(sub));
     return respond({ ok: true, id, token: await tokenFor(env, id), prefs: sub.prefs, rules: { maxPerDay: MAX_PER_DAY, quietHours: `${QUIET_FROM}:00–${String(QUIET_TO).padStart(2, '0')}:00 local` } });
   }

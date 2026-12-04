@@ -83,13 +83,14 @@
     on(f) { subs.add(f); return () => subs.delete(f); },
     recount() { recount(A); save(); },
     exportCode, importCode,
+    mergeIn(v) { if (!v || v.v !== 1) return A; A = merge(A, v); save(); return A; }, // iCloud sync (iPhone app): union, never loses progress
     exportFile() { const b = new Blob([JSON.stringify(A, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `project-signal-agent-${A.id}.psagent`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); },
     async importFile(file) { const v = JSON.parse(await file.text()); if (!v || v.v !== 1) throw new Error('Not an agent file.'); A = merge(A, v); save(); return A; },
   };
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261203n2', loaded = {};
+  const V = '20261203n3', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {

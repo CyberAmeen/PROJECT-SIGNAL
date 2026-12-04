@@ -152,3 +152,27 @@ console.log('ALL PUSH TESTS PASSED');
   console.log('✓ native subscribe (validation, 503 until configured) and the scheduled check delivers via APNs');
   globalThis.fetch = realFetch;
 }
+
+// ---------------------------------------------------------------- NATIVE: Gold Signal Live Activity (push-to-start)
+{
+  const ak = await subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const pk8 = Buffer.from(await subtle.exportKey('pkcs8', ak.privateKey)).toString('base64');
+  const envA = { ...env0, APNS_KEY_P8: pk8, APNS_KEY_ID: 'K1', APNS_TEAM_ID: 'T1', APNS_TOPIC: 'io.github.cyberameen.projectsignal' };
+  const seen = []; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { seen.push({ url, init }); return new Response('', { status: 200 }); };
+  const msg = P.messageFor({ kind: 'gold', title: 'Pilots report a glowing object over the base', outlet: 'Reuters', url: 'https://x.test/a', id: 'gold-1', at: 1 });
+  assert.equal(msg.headline, 'Pilots report a glowing object over the base'); assert.equal(msg.outlet, 'Reuters');
+  const st = await P.sendPush(envA, { kind: 'apns', device: 'a'.repeat(64), env: 'production', liveToken: 'b'.repeat(80) }, msg, { urgency: 'high' });
+  assert.equal(st, 200); assert.equal(seen.length, 2, 'alert + live activity');
+  assert.match(seen[1].url, /\/3\/device\/b{80}$/);
+  assert.equal(seen[1].init.headers['apns-push-type'], 'liveactivity');
+  assert.equal(seen[1].init.headers['apns-topic'], 'io.github.cyberameen.projectsignal.push-type.liveactivity');
+  const body = JSON.parse(seen[1].init.body);
+  assert.equal(body.aps.event, 'start'); assert.equal(body.aps['attributes-type'], 'GoldActivityAttributes');
+  assert.equal(body.aps['content-state'].headline, 'Pilots report a glowing object over the base'); assert.ok(body.aps['stale-date'] > body.aps.timestamp);
+  seen.length = 0;
+  await P.sendPush(envA, { kind: 'apns', device: 'a'.repeat(64), env: 'production', liveToken: 'b'.repeat(80) }, P.messageFor({ kind: 'major', title: 'x', count: 4, url: 'https://x.test/b', id: 'm1' }));
+  assert.equal(seen.length, 1, 'major stories do not start a Live Activity');
+  globalThis.fetch = realFetch;
+  console.log('✓ Gold Signal Live Activity: push-to-start payload, topic and push type; only for Gold');
+}

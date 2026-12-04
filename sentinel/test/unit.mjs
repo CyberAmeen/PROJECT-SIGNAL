@@ -86,11 +86,11 @@ console.log('unit tests passed:', n);
   const now = Date.parse('2026-12-03T20:00:00Z');
   const entry = (id, title, ago, views) => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${new Date(now - ago * 3600e3).toISOString()}</published><media:group><media:description>d</media:description><media:community><media:statistics views="${views}"/></media:community></media:group></entry>`;
   const xml = '<feed>' + entry('aaaaaaaaaaa', 'Pentagon releases new UFO files &amp; radar video', 5, 9000) + entry('bbbbbbbbbbb', 'Weather update: storm hits Chicago', 2, 50000)
-    + entry('ccccccccccc', 'Former Air Force member describes UFO encounter | Reality Check', 30, 120000) + entry('ddddddddddd', 'UFO sighting footage from 2019 revisited', 24 * 6, 999999) + '</feed>';
+    + entry('ccccccccccc', 'Former Air Force member describes UFO encounter | Reality Check', 30, 120000) + entry('ddddddddddd', 'UFO sighting footage from 2019 revisited', 24 * 8, 999999) + '</feed>';
   const vids = T.parseYtFeed(xml, { name: 'NewsNation', handle: 'newsnationtv' });
   ok(vids.length === 4 && vids[0].title.includes('&') && vids[0].url === 'https://www.youtube.com/watch?v=aaaaaaaaaaa', 'parse yt feed');
   const pick = T.pickVideo(vids, now);
-  ok(pick && pick.id === 'ccccccccccc', 'pick: on-topic, recent (<4 days), most watched');
+  ok(pick && pick.id === 'ccccccccccc', 'pick: on-topic, within a week, most watched');
   ok(T.pickVideo(vids.filter(v => v.id === 'bbbbbbbbbbb'), now) === null, 'no off-topic pick');
   console.log('video tests passed');
 }

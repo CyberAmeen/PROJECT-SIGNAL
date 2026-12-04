@@ -396,8 +396,13 @@ function pickRedditPosts(listings, nowMs) {
    One on-topic video a day from a short list of credible channels, read from YouTube's public per-channel feed
    (no API key). Channels are named by their public handle; the channel ID is read from the channel page and cached.
    A video must pass the same relevance rules as news headlines. Nothing is shown if no channel can be confirmed. */
-const VIDEO_CHANNELS = [{handle: 'newsnationtv', name: 'NewsNation'}, {handle: 'NASA', name: 'NASA'}];
-const VIDEO_EVERY_MS = 3 * 3600e3, VIDEO_MAX_AGE_MS = 4 * DAY_MS, VIDEO_KEEP_MS = 7 * DAY_MS;
+const VIDEO_CHANNELS = [
+ // NewsNation's Reality Check (Ross Coulthart's weekly UAP show) playlist; accepted only if YouTube names NewsNation as the author
+ {playlist: 'PL6PrA6lo8rJLRExhMvX6wKyNzy0hr_QM3', name: 'NewsNation · Reality Check', author: /^NewsNation\b/i},
+ {handle: 'newsnationtv', name: 'NewsNation'},
+ {handle: 'NASA', name: 'NASA'}
+];
+const VIDEO_EVERY_MS = 3 * 3600e3, VIDEO_MAX_AGE_MS = 7 * DAY_MS, VIDEO_KEEP_MS = 7 * DAY_MS;
 const YT_UA = {'User-Agent': 'Mozilla/5.0 (compatible; ProjectSignalSentinel/' + VERSION + ')', 'Accept-Language': 'en-US,en;q=0.8'};
 async function ytChannelId(kv, keys, handle, nowMs) {
  const cache = (await kv.get(keys.ytchan, 'json')) || {};
@@ -436,10 +441,12 @@ async function videoOfDay(env, kv, keys, nowMs) {
  const all = [], errors = [];
  for (const ch of VIDEO_CHANNELS) {
   try {
-   const cid = await ytChannelId(kv, keys, ch.handle, nowMs);
-   const r = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + cid, {headers: YT_UA});
+   const feed = ch.playlist ? 'playlist_id=' + ch.playlist : 'channel_id=' + await ytChannelId(kv, keys, ch.handle, nowMs);
+   const r = await fetch('https://www.youtube.com/feeds/videos.xml?' + feed, {headers: YT_UA});
    if (!r.ok) throw new Error(ch.name + ' feed HTTP ' + r.status);
-   all.push(...parseYtFeed(await r.text(), ch));
+   const xml = await r.text();
+   if (ch.author) { const who = plain((xml.match(/<author>\s*<name>([^<]+)<\/name>/) || [])[1] || ''); if (!ch.author.test(who)) throw new Error(ch.name + ': unexpected author "' + who.slice(0, 40) + '"'); }
+   all.push(...parseYtFeed(xml, ch));
   } catch (e) { errors.push(String(e.message || e).slice(0, 120)); }
  }
  const pick = pickVideo(all, nowMs);
@@ -650,7 +657,7 @@ async function collect(env, {force = false} = {}) {
  const dSeen = new Set(), dropped = [];
  for (const d of [...drops, ...prevDropped]) { if (dSeen.has(d.url)) continue; dSeen.add(d.url); dropped.push(d); if (dropped.length >= MAX_DROPPED) break; }
 
- const feedStatus = [...SOURCES.map(s => statusOf(s, srcState[s.id], nowMs)), serperStatus, {id:'video-day', name:'YouTube · Video of the Day (NewsNation, NASA)', tier:'press', status: vid?.video ? 'ok' : (vid?.errors?.length ? 'failing' : 'ok'), ok: !!vid?.video || !vid?.errors?.length, reason: vid?.errors?.join('; ') || (vid?.video ? 'Picked: ' + vid.video.title : 'No on-topic video in the last few days'), count: vid?.video ? 1 : 0}, {id:'reddit-daily', name:'Reddit · r/UFOs + r/aliens (about 3× a day)', tier:'community', ...comm.status, count: comm.state?.posts?.length || 0}];
+ const feedStatus = [...SOURCES.map(s => statusOf(s, srcState[s.id], nowMs)), serperStatus, {id:'video-day', name:'YouTube · Video of the Day (NewsNation Reality Check, NewsNation, NASA)', tier:'press', status: vid?.video ? 'ok' : (vid?.errors?.length ? 'failing' : 'ok'), ok: !!vid?.video || !vid?.errors?.length, reason: (vid?.errors?.length ? vid.errors.join('; ') + ' · ' : '') + (vid?.video ? 'Picked: ' + vid.video.title : 'No on-topic video in the last week') + (vid?.scanned != null ? ' · scanned ' + vid.scanned : ''), count: vid?.video ? 1 : 0}, {id:'reddit-daily', name:'Reddit · r/UFOs + r/aliens (about 3× a day)', tier:'community', ...comm.status, count: comm.state?.posts?.length || 0}];
  const scanSucceeded = results.some(r => r.status === 'fulfilled') || !due.length;
  const updatedAt = scanSucceeded ? now : previous?.updatedAt || null;
  const snapshot = {
