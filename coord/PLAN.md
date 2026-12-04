@@ -93,7 +93,7 @@ Status: TODO
 - Done when: STATUS.md states which of (a) and (b) were already correct and what changed.
 
 #### C1. First Contact: fix the lines a skeptic or a fan could screenshot
-Status: IN PROGRESS
+Status: DONE (5bf24eb)
 - Goal: First Contact is the first thing a new user reads. Every card must survive a hostile fact-check.
 - Spec (first-contact-data.js; keep the voice, change only what is listed):
   1. Glossary `GOFAST`: "skimming over the ocean" is the misreading that NASA and AARO both corrected. Replace with: "A 2015 Navy cockpit video of a small object that appears to race low over the ocean. NASA's 2023 study team and the Pentagon's UAP office later calculated it was about 13,000 ft up and moving at roughly the speed of the wind. What it was has not been identified." Sources: NASA UAP Independent Study Team report (Vault `nasa-2023`), AARO GoFast case resolution (https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports).
@@ -193,7 +193,7 @@ Status: DONE (14e5a97); Long Watch act endings move to A5, Deep File rows to A2
 - Done when: walking each surface to its end never leaves a screen whose only exit is Back or Close; all links restore scroll position on return.
 
 #### A5. Cliffhangers and resume
-Status: TODO
+Status: IN PROGRESS
 - Goal: stop people mid-story in a way that makes them want to come back, and bring them back to the exact spot.
 - Spec: (a) Long Watch: persist the last record seen and show on the hub tile "Continue: Act III, 1952 · Saucers over the Capitol". (b) Vault Start Here: show "2 of 5 read" on the shelf header and tick read items. (c) First Contact: hub tile shows "Chapter 4 of 8 · 3 min left". (d) The Signal: when today's fragment is received, end its sheet with the next fragment's hint and "Arrives tomorrow" (no countdown seconds). (e) Deck end cards in Intel use the next-day tease only if it is true (for example a scheduled hearing already in the feed); never invent one.
 - Where: long-watch.js, vault.js, first-contact.js, signal.js, hub tile renderer.

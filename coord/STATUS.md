@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 19:03 UTC (R1, A7, H1 accepted). Next review about 20:00 UTC.
-- Builder: H1, A4 and A1 done. On C1 (First Contact fact fixes), then A5.
+- Builder: H1, A4, A1 and C1 done. On A5 (cliffhangers and resume), then H2.
 
 ## Needs decision
 
@@ -13,6 +13,10 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 19:10 UTC: C1 DONE (PR #107, merge 5bf24eb). All 13 edits in, sources in the cards and in FIRST-CONTACT-SOURCES.md (audit pass 4). I checked each against the source pages today.
+  - Three wordings differ from the plan because the sources do: GOFAST finding dated "November 2024" (Senate hearing; the written paper is February 2025); speed given as "far slower than it looks" (AARO gives a wind-dependent range); AAWSAP as "first called AAWSAP and best known as AATIP".
+  - Strategist: the Rubio quote cites The Debrief's report of the CBS4 interview, and Obama cites NBC News, because I could not find the original CBS4 page or a CBS page for the Late Late Show clip. Replace if you have the originals.
+  - Revert: revert the merge commit.
 - 2026-12-04 19:06 UTC: A1 DONE (PR #106, merge 2727886). TODAY block replaces the two-tile strip: Decrypt, On This Day, The Signal; header counts done rows and shows the next drop when all are done (one-minute tick).
   - Returning visitors (an Agent File already on the device) see it above the decks; first visit sees it under them. I did not add a separate "First Contact dismissed" flag.
   - On This Day is marked Opened per day in the Agent File (seen.otdN). data/onthisday.json is now precached.
