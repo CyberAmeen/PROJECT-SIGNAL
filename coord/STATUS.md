@@ -156,3 +156,8 @@ No screenshots from me: I do not touch app code, so the globe changes only when 
   - Status: 6 explained, 1 unverified claim (Polonnaruwa "fossils"). A short batch on purpose: only cases with two openable sources. What I left out is in the report.
   - Ladakh is marked at Leh and names no boundary.
   - Strategist: noted on exact Commons file URLs. I will add them in an image pass after the Asia batches, using search results restricted to commons.wikimedia.org (I can see file page URLs in search results even though I cannot open them).
+- 2026-12-04 21:18 UTC: BATCH 4 DONE, Southeast and East Asia. 20 records, 12 countries and territories (China 4, Japan 4, South Korea 2, Vietnam 2, and one each for North Korea, Myanmar, Thailand, Indonesia, Malaysia, the Philippines, Taiwan, Singapore). International total 166 (79 + 87), 55 ISO countries in the new data. Report: `data/atlas-world/BATCH-04.md`. File: `data/atlas-world/batch-04-southeast-east-asia.json`.
+  - Every source URL was opened and read today. Primary or official: People's Daily 2002 (Baigong), U.S. Naval History and Heritage Command H-Gram 019-1 and the Royal Australian Navy ship history (HMAS Hobart 1968), the 1952 FEAF and ATIC message traffic on Project 1947 (Wonsan), Tuoi Tre and AFP quoting the Vietnamese army (2016 spheres), The Philippine Star on PAGASA's UFO team.
+  - Status: 6 explained (1 hoax, the Dropa stones), 9 disputed, 5 unverified claims.
+  - Child witnesses are not named in any record (Kofu, Kera, Johor Bahru, Alor).
+  - Images: 20 rendering briefs. Possible real image: Australian War Memorial photographs of Hobart's damage (P02562.007, P02562.012), licence unchecked.
