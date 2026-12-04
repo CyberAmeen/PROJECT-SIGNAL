@@ -6,9 +6,9 @@
   "file": "world-data.js",
   "count": 79
  },
- "added": 147,
- "totalInternational": 226,
- "countriesInNewRecords": 87,
+ "added": 156,
+ "totalInternational": 235,
+ "countriesInNewRecords": 88,
  "isoCodes": [
   "AM",
   "AQ",
@@ -38,6 +38,7 @@
   "FM",
   "FR",
   "GB",
+  "GL",
   "GT",
   "GY",
   "HT",
@@ -100,8 +101,8 @@
  ],
  "byRegion": {
   "africa-me": 28,
-  "polar": 1,
-  "americas": 33,
+  "polar": 2,
+  "americas": 41,
   "asia-pacific": 51,
   "europe": 34
  },
@@ -119,7 +120,7 @@
   "Bosnia and Herzegovina": 1,
   "Brazil": 2,
   "Bulgaria": 1,
-  "Canada": 1,
+  "Canada": 9,
   "Chile": 3,
   "China": 5,
   "Colombia": 1,
@@ -132,6 +133,7 @@
   "Fiji": 1,
   "France": 2,
   "Germany": 3,
+  "Greenland": 1,
   "Guatemala": 1,
   "Guyana": 1,
   "Haiti": 1,
@@ -198,16 +200,16 @@
   "Zimbabwe": 1
  },
  "byStatus": {
-  "Conventional explanation documented": 62,
-  "Reported event · explanation disputed": 50,
+  "Conventional explanation documented": 64,
+  "Reported event · explanation disputed": 54,
   "Allegation · not independently verified": 24,
-  "Official record / proceeding": 11
+  "Official record / proceeding": 14
  },
  "hoaxesMarked": 11,
  "images": {
   "real": 6,
   "renderingInRepo": 26,
-  "renderingToMake": 115
+  "renderingToMake": 124
  },
  "batches": [
   {
@@ -271,6 +273,13 @@
    "name": "Eastern Europe, the Balkans, Nordic and Baltic states",
    "file": "data/atlas-world/batch-08-eastern-europe-nordics.json",
    "count": 16,
+   "date": "2026-12-04"
+  },
+  {
+   "n": 9,
+   "name": "Canada, Greenland and the Arctic",
+   "file": "data/atlas-world/batch-09-canada-greenland-arctic.json",
+   "count": 9,
    "date": "2026-12-04"
   }
  ]

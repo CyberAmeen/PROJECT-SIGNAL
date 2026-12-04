@@ -172,6 +172,12 @@ Two limits of the research environment, both affecting images: it cannot open Wi
 
 No screenshots from me: I do not touch app code, so the globe changes only when a batch is wired in (W3).
 
+- 2026-12-05 01:55 UTC: BATCH 09 PUSHED (Canada, Greenland and the Arctic, 9 records, `batch-09-canada-greenland-arctic.json`, report `BATCH-09.md`). Totals: 156 new records, 88 ISO countries, international total 235.
+  - Canada 8: Project Magnet 1950 to 1954, the BOAC Centaurus sighting over Labrador 1954, Langenburg 1974, Cosmos 954 and Operation Morning Light 1978, Montreal 1990, Harbour Mille 2010, the Yukon shootdown 2023, the Sky Canada report 2025. Greenland 1: Thule Air Base reports of 1953 and 1958 from the Blue Book files.
+  - Mix: five official files or programmes, no legend or hoax records. For The Sky Tonight: w-cosmos-954-1978 (nuclear satellite re-entry) and w-harbour-mille-2010 (sunlit contrail reading).
+  - Audit notes: the Langenburg date is given as "early September 1974" because the 10 Sep 1974 StarPhoenix report I could open does not state the day; the Yukon record gives no clock time because sources disagree on a.m. or p.m.
+  - Left out for want of a second opened source: Duhamel 1967, the St. Paul landing pad, Clarenville 1978, Gander 1951.
+  - Images: nine rendering briefs; public-domain candidates named for Thule (Blue Book scans), Cosmos 954 (U.S. DOE photographs) and the Yukon (USAF F-22 photographs).
 - 2026-12-05 01:10 UTC: BATCH 08 PUSHED (Eastern Europe, the Balkans, Nordic and Baltic states, 16 records, `batch-08-eastern-europe-nordics.json`, report `BATCH-08.md`). Totals: 147 new records, 87 ISO countries, international total 226.
   - By country: Belarus 1 (Minsk airliner 1984), Bosnia and Herzegovina 1 (Visoko "pyramids"), Bulgaria 1 (Tsarichina army dig 1990 to 1992), Denmark 1 (air force files 2009), Hungary 1 (Kecskemét 1991, with the open archive), Iceland 1 (Snæfellsjökull 1993), Latvia 1 (Mazsalaca crater hoax 2009), Montenegro 1 (Podgorica chase 1975), Norway 1 (the 2009 spiral), Romania 1 (MiG-21 strike 2007), Russia 3 (the 1967 crescents, Alyoshenka 1996, Ilyumzhinov's claim), Sweden 1 (Archives for the Unexplained), Ukraine 2 (Usovo 1982, the Kyiv "phantoms" paper 2022).
   - Mix: one legend record in sixteen (w-visoko-pyramids-2005, `kind: "myth"`), one hoax (w-mazsalaca-2009, `hoax: true`). Four missile or re-entry explanations for The Sky Tonight: w-soviet-crescents-1967, w-minsk-1984, w-norway-spiral-2009, w-kyiv-phantoms-2022.
