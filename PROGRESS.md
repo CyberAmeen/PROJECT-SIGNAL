@@ -302,3 +302,11 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
 - Backfilled with the eight 2026 PURSUE releases (8 May … 20 Nov), each with sources; seeded entries never notify.
 - Shown on Mission Control (strip above the daily tiles), the Intel Deck (pinned 2nd card) and the Atlas panel. Push only for a genuinely new Gold Signal.
 - Revert: git revert the "Gold Signal v2" merge; SENTINEL redeploys from main automatically.
+
+## 2026-12-04 — Video of the Day: its own cinema screen
+- The video slide no longer reuses the story layout: no scene/saucer, no region readout, no "artist render" tag, no auto-pick note. Deep crimson design; big "VIDEO OF THE DAY" title card; the official privacy-enhanced YouTube embed (youtube-nocookie.com) as the hero; full title; meta row channel · views · duration · upload date; "Watch on YouTube" button. No YouTube marks are drawn.
+- Player lifecycle: created only when the slide is current or a neighbour, removed (src blanked) when 3+ slides away; leaving the slide pauses it; closing the deck or hiding the page stops it; playing ducks the site audio to silence and restores it on pause. Red ambient light lifts while playing.
+- SENTINEL now reads the video's duration from the public watch page.
+- In the iPhone app the poster opens YouTube (embeds inside the app's WebView are unreliable).
+- Gold Signal on the Atlas: the latest Gold Signal is pinned to its hub; federal acts (PURSUE releases, hearings) sit on the Washington, D.C. hub.
+- Revert: git revert the "Video of the Day: cinema screen" merge.

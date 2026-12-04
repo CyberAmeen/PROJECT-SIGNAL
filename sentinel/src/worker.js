@@ -472,6 +472,13 @@ async function videoOfDay(env, kv, keys, nowMs) {
  if (video) history.push(video.id);
  history = history.slice(-VIDEO_HISTORY);
  if (video) delete video.onTopic;
+ // duration for the slide's meta row, read once from the public watch page (no API key)
+ if (video && !(video.duration > 0)) {
+  try {
+   const r = await fetch('https://www.youtube.com/watch?v=' + video.id, {headers: YT_UA});
+   if (r.ok) { const m = (await r.text()).match(/"lengthSeconds":"(\d+)"/); if (m) video.duration = Number(m[1]); }
+  } catch {}
+ }
  const state = {checkedAt: new Date(nowMs).toISOString(), day: day(nowMs), video, history, scanned: all.length, candidates: videoCandidates(all, nowMs).length, errors};
  await kv.put(keys.video, JSON.stringify(state));
  return state;
@@ -575,35 +582,35 @@ const GOLD_COOLDOWN_MS = 20 * 3600e3, GOLD_NEW_MS = 48 * 3600e3, GOLD_LOG_MAX = 
 const GOLD_SEED = [
  {id:'g-2026-11-20-pursue8', issuedAt:'2026-11-20T21:00:00Z', kind:'official', title:'Pentagon publishes the eighth PURSUE release of UAP files',
   summary:'43 new records — 40 documents and three military videos from the Middle East — including a 1952 CIA evaluation of flying-saucer reports and Project Blue Book material. The archive now holds about 521 files across eight releases since May. No release so far has confirmed extraterrestrial craft.',
-  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'WAR.GOV/UFO (official release collection)', url:'https://www.war.gov/UFO/', tier:'official'},{name:'EarthSky', url:'https://earthsky.org/human-world/pentagon-uap-files-part-8-radar-track-analysis/', tier:'press'},{name:'FOX 5 Atlanta', url:'https://www.fox5atlanta.com/news/pentagon-releases-eighth-batch-declassified-ufo-files.amp', tier:'press'},{name:'Interesting Engineering', url:'https://interestingengineering.com/culture/pentagon-1953-dark-elliptical-ufo-lockheed-engineer', tier:'press'}]},
  {id:'g-2026-10-23-pursue7', issuedAt:'2026-10-23T21:00:00Z', kind:'official', title:'Seventh PURSUE release: federal agents’ report of a silent black triangle',
   summary:'The Department of War added a seventh tranche of declassified UAP records, including an account by federal agents of a silent, matte-black triangular shape.',
-  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'WAR.GOV/UFO', url:'https://www.war.gov/UFO/', tier:'official'},{name:'The National Desk', url:'https://thenationaldesk.com/news/americas-news-now/federal-agents-reported-seeing-silent-black-triangle-in-latest-ufo-file-release-defense-department-presidential-unsealing-reporting-system-uap-encounters-fbi-extraterrestrial-activity', tier:'press'},{name:'IFLScience', url:'https://www.iflscience.com/new-batch-of-declassified-ufo-files-detail-a-matte-black-triangular-shape-over-us-airspace-in-2026-85032', tier:'press'}]},
  {id:'g-2026-09-18-pursue6', issuedAt:'2026-09-18T21:00:00Z', kind:'official', title:'Sixth PURSUE release of declassified UAP files',
   summary:'A sixth batch of records, including a 1952 video of a swarm of objects over Utah and a 2010 report discussing injuries to human observers.',
-  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'WAR.GOV/UFO', url:'https://www.war.gov/UFO/', tier:'official'},{name:'IBTimes UK', url:'https://www.ibtimes.co.uk/new-pentagon-uap-files-2010-human-injury-report-1820757', tier:'press'}]},
  {id:'g-2026-08-07-pursue5', issuedAt:'2026-08-07T21:00:00Z', kind:'official', title:'Fifth PURSUE release: 41 files, including 2026 sightings',
   summary:'The Pentagon posted 41 declassified files — documents, images and videos — including FBI records and renderings of a reported 2026 incident in the western U.S.',
-  url:'https://war.gov/UFO/release/03/', outlet:'U.S. Department of War',
+  url:'https://war.gov/UFO/release/03/', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'WAR.GOV/UFO', url:'https://war.gov/UFO/release/03/', tier:'official'},{name:'Newsweek', url:'https://www.newsweek.com/new-ufo-files-details-fbi-records-of-2026-sightings-12296595', tier:'press'},{name:'Ground News', url:'https://ground.news/daily-briefing/1b0f8a6d-235f-48b1-93f5-23bc0527fde0', tier:'web'}]},
  {id:'g-2026-07-10-pursue4', issuedAt:'2026-07-10T21:00:00Z', kind:'official', title:'Fourth PURSUE release: 40 files, 19 of them videos',
   summary:'Records from the Pentagon, NASA, CIA, FBI and Energy Department dating from 1948 to 2020, including an aviator’s account of an object “unlike anything I had seen.”',
-  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'NewsNation', url:'https://www.newsnationnow.com/space/ufo/pentagon-ufo-files-fourth-release/amp', tier:'press'},{name:'The Debrief', url:'https://thedebrief.org/defense/pentagon-releases-new-batch-of-uap-videos-and-historical-files-but-clarity-remains-elusive', tier:'specialist'},{name:'MeriTalk', url:'https://www.meritalk.com/?p=208339', tier:'press'}]},
  {id:'g-2026-06-12-pursue3', issuedAt:'2026-06-12T21:00:00Z', kind:'official', title:'Third PURSUE release: 72 files, including recent orb videos',
   summary:'Six videos, 53 documents, 10 images and three audio files, including an FBI report of a February 2026 backyard sighting. The government called all the cases unresolved.',
-  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'EarthSky', url:'https://earthsky.org/human-world/pentagon-uap-files-ufos-pursue/', tier:'press'},{name:'Quartz', url:'https://qz.com/pentagon-third-ufo-uap-files-release-no-evidence-071126', tier:'press'},{name:'KTVU', url:'https://www.ktvu.com/news/third-batch-ufo-files-released-pentagon', tier:'press'}]},
  {id:'g-2026-05-22-pursue2', issuedAt:'2026-05-22T21:00:00Z', kind:'official', title:'Second PURSUE release: 51 military videos',
   summary:'The second batch added 51 videos and 13 documents and images, including infrared footage from military platforms and first-hand testimony.',
-  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'WAR.GOV/UFO', url:'https://www.war.gov/UFO/', tier:'official'},{name:'NewsNation (timeline of releases)', url:'https://www.newsnationnow.com/space/ufo/pentagon-ufo-files-fourth-release/amp', tier:'press'}]},
  {id:'g-2026-05-08-pursue1', issuedAt:'2026-05-08T21:00:00Z', kind:'official', title:'The Pentagon opens WAR.GOV/UFO with its first release of UAP files',
   summary:'About 160 never-before-public files from the State Department, FBI, NASA and the military, published under a new presidential transparency system (PURSUE). Two-thirds were partly redacted.',
-  url:'https://war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t', outlet:'U.S. Department of War',
+  url:'https://war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'Department of War news release', url:'https://war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t', tier:'official'},{name:'The Debrief', url:'https://thedebrief.org/the-intelligence-brief/pentagon-launches-uap-transparency-effort-with-first-pursue-file-release', tier:'specialist'},{name:'The Next Web', url:'https://thenextweb.com/news/pentagon-ufo-files-war-gov-pursue', tier:'press'}]}
 ].map(g => ({...g, seeded: true}));
 function goldIncident(story) {
@@ -637,7 +644,7 @@ function pickGold(stories, clusters, log, nowMs) {
   if (nowMs - Date.parse(cl.newest) > 36 * 3600e3) continue;
   const r = goldRoute(cl, byCluster.get(cl.id) || []); if (!r) continue;
   const item = {id: 'g-' + day(nowMs) + '-' + hash(cl.url), issuedAt: new Date(nowMs).toISOString(), kind: r.kind, why: r.why, title: cl.title,
-   summary: String(cl.description || '').slice(0, 420), url: cl.url, outlet: cl.leadOutlet || '', cityId: r.cityId || cl.cityId || null,
+   summary: String(cl.description || '').slice(0, 420), url: cl.url, outlet: cl.leadOutlet || '', cityId: r.cityId || cl.cityId || (r.kind === 'official' ? 'dc' : null), // federal acts sit on the Washington, D.C. hub
    sources: (cl.outlets || []).slice().sort((a, b) => (strongTier(b.tier) ? 1 : 0) - (strongTier(a.tier) ? 1 : 0)).slice(0, 6).map(o => ({name: o.name, url: o.url, tier: o.tier})), score: r.score};
   if (log.some(g => goldSame(g, item))) continue;
   c.push(item);
@@ -648,6 +655,9 @@ function pickGold(stories, clusters, log, nowMs) {
 async function goldLog(kv, keys) {
  let log = (await kv.get(keys.goldlog, 'json')) || [];
  const have = new Set(log.map(g => g.id)); let changed = false;
+ // seeded entries are owned by this file: keep them in step with GOLD_SEED
+ const seedById = new Map(GOLD_SEED.map(g => [g.id, g]));
+ log = log.map(g => { const sd = g.seeded && seedById.get(g.id); if (sd && JSON.stringify(sd) !== JSON.stringify(g)) { changed = true; return sd; } return g; });
  for (const sd of GOLD_SEED) if (!have.has(sd.id)) { log.push(sd); changed = true; }
  if (changed) log.sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt));
  return {log, changed};

@@ -324,19 +324,76 @@
       newest: Date.parse(v.published) || Date.now(), cityId: null, desc: '', text: v.title };
   }
   function videoHTML(c, i, total) {
-    const v = c.video, views = v.views ? (v.views >= 1e6 ? (v.views / 1e6).toFixed(1) + 'M' : v.views >= 1e3 ? Math.round(v.views / 1e3) + 'K' : v.views) + ' views · ' : '';
-    return `<article ${rgAttr(i)} class="stream-slide ix-slide ix-video" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Video of the day. Transmission ${i + 1} of ${total}">
-      <div class="ix-scene-slot" data-slot="${i}"></div>
-      <div class="ix-panel">
-        <div class="ix-kicker"><span class="ix-label t-calm">◆ VIDEO OF THE DAY</span><span class="ix-num">TX ${pad(i + 1)}/${pad(total)}</span></div>
-        <button type="button" class="ix-vid" data-ix-video="${h(v.id)}" data-ix-url="${h(v.url)}" aria-label="Play: ${h(v.title)}">
-          <img src="${h(v.thumb || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ix-vid-play" aria-hidden="true"></span></button>
-        <h2 class="ix-title ix-vid-title">${h(v.title)}</h2>
-        <p class="ix-vid-meta">${h(v.channel || 'YouTube')} · ${h(views)}${h(ago(Date.parse(v.published)))}</p>
-        <p class="ix-brief ix-cc-note">Picked automatically from credible channels' public uploads. Claims in videos are the speakers' own and are not verified here.</p>
-        ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
+    const v = c.video;
+    const views = v.views ? (v.views >= 1e6 ? (v.views / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : v.views >= 1e3 ? Math.round(v.views / 1e3) + 'K' : v.views) + ' views' : '';
+    const dur = v.duration > 0 ? (v.duration >= 3600 ? Math.floor(v.duration / 3600) + ':' + String(Math.floor(v.duration / 60) % 60).padStart(2, '0') : Math.floor(v.duration / 60)) + ':' + String(v.duration % 60).padStart(2, '0') : '';
+    const up = Date.parse(v.published), date = up ? new Date(up).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    const meta = [v.channel || 'YouTube', views, dur, date].filter(Boolean);
+    const today = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
+    return `<article class="stream-slide ix-slide ix-video vx" data-index="${i}" data-cluster="${h(c.id)}" data-vx-slide="${i}" aria-label="Video of the day: ${h(v.title)}. Transmission ${i + 1} of ${total}">
+      <div class="vx-bg" aria-hidden="true"><i></i><b></b></div>
+      <div class="vx-wrap">
+        <div class="vx-card"><span class="vx-k"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12" rx="2.5"/><path d="M8.2 7.4v5.2l4.4-2.6z"/></svg>VIDEO OF THE DAY</span><span class="vx-d">${h(today)} · TX ${pad(i + 1)}/${pad(total)}</span></div>
+        <div class="vx-screen" data-vx-id="${h(v.id)}" data-vx-url="${h(v.url)}">
+          <button type="button" class="vx-poster" aria-label="Play: ${h(v.title)}"><img alt="" decoding="async" referrerpolicy="no-referrer" data-src="https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg"><span class="vx-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></span></button>
+        </div>
+        <h2 class="vx-title">${h(v.title)}</h2>
+        <p class="vx-meta">${meta.map(x => `<span>${h(x)}</span>`).join('<i aria-hidden="true">·</i>')}</p>
+        <a class="vx-btn" href="${h(v.url)}" target="_blank" rel="noopener noreferrer">Watch on YouTube<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13l6-6M8 7h5v5"/></svg></a>
+        ${i < total - 1 ? '<div class="ix-swipe vx-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
       </div></article>`;
   }
+  /* The player: the official privacy-enhanced embed, created only while the slide is the current one or a neighbour,
+     removed (not hidden) when it is further away, so swiping never accumulates players. Leaving the slide pauses it;
+     playing it silences the site's own audio until it pauses again. In the iPhone app the poster opens YouTube. */
+  const VX_ORIGIN = 'https://www.youtube-nocookie.com';
+  let vxPlaying = null;
+  function vxCmd(f, func) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), VX_ORIGIN); } catch {} }
+  function vxDuck(on) {
+    const S = window.SignalAudio; if (!S || !S.master || !S.ctx) return;
+    try { S.master.gain.setTargetAtTime(on ? 0 : (S.enabled ? S.level : 0), S.ctx.currentTime, 0.12); } catch {}
+  }
+  function vxSet(slide, playing) {
+    slide.classList.toggle('is-playing', playing);
+    if (playing) { vxPlaying = slide; vxDuck(true); } else if (vxPlaying === slide) { vxPlaying = null; vxDuck(false); }
+  }
+  function vxFrame(screen, autoplay) {
+    if (screen.querySelector('iframe')) return;
+    const id = screen.dataset.vxId; if (!/^[\w-]{11}$/.test(id)) return;
+    const f = document.createElement('iframe');
+    f.className = 'vx-frame'; f.title = 'Video of the day (YouTube)'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; f.loading = 'eager';
+    f.src = VX_ORIGIN + '/embed/' + id + '?enablejsapi=1&playsinline=1&rel=0&modestbranding=1' + (autoplay ? '&autoplay=1' : '') + '&origin=' + encodeURIComponent(location.origin);
+    f.addEventListener('load', () => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'vx' }), VX_ORIGIN); } catch {} });
+    screen.appendChild(f); screen.classList.add('has-frame');
+  }
+  function vxDrop(screen) {
+    const f = screen.querySelector('iframe'); if (!f) return;
+    const slide = screen.closest('.vx'); if (slide) vxSet(slide, false);
+    f.src = 'about:blank'; f.remove(); screen.classList.remove('has-frame');
+  }
+  function vxMount(center) {
+    $$('.vx', view).forEach(slide => {
+      const k = Number(slide.dataset.vxSlide), d = Math.abs(k - center), screen = $('.vx-screen', slide), img = $('.vx-poster img', slide);
+      if (d <= 1 && img && !img.getAttribute('src')) img.src = img.dataset.src;
+      if (!screen) return;
+      if (k !== center) { const f = screen.querySelector('iframe'); if (f) vxCmd(f, 'pauseVideo'); vxSet(slide, false); }
+      if (nativeApp()) return;
+      if (d <= 1) vxFrame(screen, false); else if (d > 2) vxDrop(screen);
+    });
+  }
+  // closing the deck (button, Back, or leaving the page) stops and removes the player
+  const vxAll = () => { try { $$('.vx-screen', view).forEach(vxDrop); } catch {} };
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#stream-close')) vxAll(); }, true);
+  addEventListener('pagehide', vxAll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) $$('.vx-frame', view).forEach(f => vxCmd(f, 'pauseVideo')); });
+  addEventListener('message', e => {
+    if (e.origin !== VX_ORIGIN) return;
+    let m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    const st = m && m.info && typeof m.info.playerState === 'number' ? m.info.playerState : null; if (st === null) return;
+    const f = $$('.vx-frame', view).find(x => x.contentWindow === e.source); if (!f) return;
+    const slide = f.closest('.vx'); if (slide) vxSet(slide, st === 1 || st === 3);
+  });
   /* FROM THE ARCHIVE — on slow news days, one real historical record from the Vault or the Long Watch tied to today's date.
      Clearly labelled as history, never as news. */
   let otd = null;
@@ -536,15 +593,11 @@
     const t = e.target.closest('button,a'); if (!t || !shell.contains(t)) return;
     if (t.matches('[data-ix-go]')) return go(Number(t.dataset.ixGo));
     if (t.matches('[data-ix-top]')) return go(0);
-    const vb = t.closest && t.closest('[data-ix-video]');
-    if (vb) {
-      const vid = vb.dataset.ixVideo;
-      if (nativeApp() || !/^[\w-]{11}$/.test(vid)) { const a = document.createElement('a'); a.href = vb.dataset.ixUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click(); return; }
-      const f = document.createElement('iframe');
-      f.className = 'ix-vid-frame'; f.title = 'Video of the day'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
-      vb.replaceWith(f); return;
+    const vp = t.closest && t.closest('.vx-poster');
+    if (vp) {
+      const screen = vp.closest('.vx-screen');
+      if (nativeApp() || !screen) { const a = document.createElement('a'); a.href = screen ? screen.dataset.vxUrl : '#'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click(); return; }
+      const f = screen.querySelector('iframe'); if (f) vxCmd(f, 'playVideo'); else vxFrame(screen, true); return;
     }
     const ao = t.closest && t.closest('[data-ix-archive-open]');
     if (ao && window.PSNav) { window.PSNav.go(ao.dataset.ixArchiveOpen === 'vault' ? 'vault' : 'watch', ao.dataset.ixArchiveId); return; }
@@ -629,7 +682,7 @@
   function setIndex(i, initial) {
     const s = slides(); if (!s.length) return; i = Math.max(0, Math.min(i, s.length - 1)); if (i === idx) return;
     const prev = idx; idx = i; try { streamIndex = i; } catch {}
-    mountScenes(i); saveResume(); foilKick();
+    mountScenes(i); vxMount(i); saveResume(); foilKick();
     s.forEach((el, k) => el.classList.toggle('is-visible', k === i));
     const el = s[i];
     if (!initial && !reduced()) { burst(i > prev ? 1 : -1, regionOf(i), Math.abs(swipeV) > 1.6); Sound.play('whoosh', { dir: i > prev ? 1 : -1 }); el.classList.remove('ix-arrive'); void el.offsetWidth; el.classList.add('ix-arrive'); }
