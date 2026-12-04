@@ -207,7 +207,7 @@
   function offerAlerts(force) {
     const prefs = { gold: true, major: true };
     const { sh, close } = openSheet(`<div class="s-emb"><img src="${EMBLEM}" alt=""><i></i><i></i><i></i></div>
-      <div class="s-kick">OBSERVATION NETWORK · ALERTS</div><h2>Stay on frequency, Commander</h2>
+      <div class="s-kick">OBSERVATION NETWORK · ALERTS</div><h2>Stay on frequency, ${(window.PSAgent && PSAgent.rank) === 'agent' ? 'Agent' : 'Cadet'}</h2>
       <p class="s-lead">Get a ping when something big comes through — and nothing else.</p>
       ${rowsHTML(prefs)}
       <p class="ps-fine">At most 3 a day · silent 10 pm–8 am your time · turn off anytime under ALERTS.<br>No account, no personal data.</p>

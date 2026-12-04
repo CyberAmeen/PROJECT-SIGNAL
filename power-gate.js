@@ -89,13 +89,22 @@
     try { cv.width = cv.height = 0; } catch {}
     setTimeout(() => { try { window.dispatchEvent(new Event('pg:done')); } catch {} }, 60);
     document.documentElement.classList.remove('pg-lock');
+    try { localStorage.setItem('ps-entered', '1'); } catch {}
     gate.classList.add('pg-done');
     setTimeout(() => { gate.remove(); if (SA && SA.zone) SA.zone(true); }, 320);
     try { document.getElementById('refresh')?.focus({ preventScroll: true }); } catch {}
   }
   // opened from an alert (POCKET SIGNAL): skip the ceremony, keep the person's audio setting untouched
   window.addEventListener('ps:quickboot', () => { if (busy) return; busy = true; gate.classList.add('pg-opening'); setTimeout(finish, 320); });
-  power.addEventListener('click', () => boot(true));
-  silent.addEventListener('click', () => boot(false));
+  // one decision on the first screen: the big button enters quietly, the small one enters with sound
+  power.addEventListener('click', () => boot(SA && localStorage.getItem('ps-entered') ? SA.enabled : false));
+  silent.addEventListener('click', () => boot(true));
+  // returning visitors go straight to Mission Control with their own sound setting; audio wakes on their first touch
+  try {
+    if (localStorage.getItem('ps-entered') && !sessionStorage.getItem('ps-intel-resume')) {
+      busy = true; gate.style.display = 'none'; finish();
+      if (SA) addEventListener('pointerdown', () => { try { SA.unlock(); SA.zone && SA.zone(true); } catch {} }, { once: true, capture: true });
+    }
+  } catch {}
   gate.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); boot(false); } });
 })();
