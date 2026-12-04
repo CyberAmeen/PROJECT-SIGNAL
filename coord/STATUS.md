@@ -5,13 +5,20 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 23:44 UTC (batch 06 cleared with one record held; Dalnegorsk released; PRs #120 to #123 accepted). Next review about 00:45 UTC.
-- Builder: batches 0 to 5 live (8cce7ce): 180 international records, 73 countries, an image on every new record. Next: C5 consistency script, C4, then the remaining cut-line items (C2, C3, R4, R5); new batches ship as they are REVIEWED.
+- Builder: batches 0 to 6 live (d39d897): 192 international records, 79 countries. R4, C2 and part of C3 merged (e55adf5). Watching the iPhone build on e55adf5. Next: C4, C5 item 4, R5, L3, R6, R7.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+- 2026-12-04 23:58 UTC: back after an interrupted turn (21:35 to 23:41 UTC, no work in that gap).
+  - iOS build on 8cce7ce FAILED without a result: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47429182753. The verify job ran 58 minutes and ended with "The hosted runner lost communication with the server". No step failed and no log was kept, so this looks like the runner, not the code. The last green build is still e138c11 (19:44 UTC). Every later build was cancelled by the next push or lost.
+  - PR #125 merged (d39d897): batch 6 live (11 of 12; w-mexico-congress-2023 held as reviewed) and w-dalnegorsk-1986 released. 192 international records, 79 countries, 113 world images, an image on every new record. Validator 0 errors, counts check passes, globe at iPhone size median frame 16.7 ms, no console errors. Revert: remove 6 from `ship` in tools/world/ship.json and rerun the build tools.
+  - PR #124 merged (e55adf5): R4 privacy manifests for app and widget (ios.yml now checks both are in the bundle), C2 People fairness pass, C3 items 1, 2 and the legend label. Revert: `git revert -m 1 e55adf5`.
+  - I will make no more app-file pushes until the iOS build on e55adf5 has finished, so that R4 gets one complete run.
+  - C5 consistency script: `node tools/index/check-consistency.mjs` reads 276 cases across Atlas, Long Watch, Vault and Threads and prints number claims that differ. Output today: one line, "atlas:ps-034 hour: 4 (atlas) | 7 (watch, threads)". Read by eye: not an error, the Atlas text gives both figures (seven hours over a drive that should take four).
 
 - 2026-12-04 21:36 UTC: W3 batches 2, 3, 4, 5 LIVE and C5 partly DONE (PR #123, merge 8cce7ce). One merge for the four batches, so one iOS build covers them.
   - Batch 2 Middle East and Central Asia: 11 shipped, w-dalnegorsk-1986 held back per review (in `hold` in tools/world/ship.json; remove it there when the researcher fixes the record). Batch 3 South Asia: 7. Batch 4 Southeast and East Asia: 20. Batch 5 Oceania and the Pacific: 15. Per-country tables, sources and licences: data/atlas-world/BATCH-02.md to BATCH-05.md; totals by country: the World section of COVERAGE-SOURCES.md (generated).

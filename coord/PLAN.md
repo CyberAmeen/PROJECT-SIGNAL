@@ -60,7 +60,7 @@ Status: DONE (7c0dae4, counts 905b38c); Deep File tiers rebuild and share pages 
 - Done when: the existing 79 records render through the new loader with clustering on, counts come from counts.json everywhere (grep shows no literal "79"), and the validator runs in CI.
 
 #### W3. Wire in each research batch (BUILDER, repeating)
-Status: IN PROGRESS: batches 0 to 5 live (8cce7ce), 180 records, 73 countries; w-dalnegorsk-1986 held back
+Status: IN PROGRESS: batches 0 to 6 live (d39d897), 192 records, 79 countries; w-mexico-congress-2023 held back
 - Spec: when STATUS.md shows a new batch and the strategist has marked it REVIEWED in the Strategist log: run the validator, rebuild index, regions, counts, graph and coverage log, merge and deploy, and log before and after screenshots of the globe (same three rotations each time: Africa and Europe, Asia and the Pacific, the Americas) with records added by country. One merge per batch so the globe fills visibly. If the strategist lists records to hold back, ship the batch without them.
 - Done when: each batch is live and logged. This task stays open until the researcher stops.
 
@@ -145,7 +145,7 @@ Status: DONE (67071a1)
 - Done when: every network destination found by `grep -o "https://[a-z0-9.-]*" *.js native/ios-src -rh | sort -u` is either the app's own (GitHub Pages, SENTINEL), a source link opened on tap, or named in the policy.
 
 #### R4. Add privacy manifests for the app and the widget
-Status: TODO
+Status: DONE (e55adf5); the CI bundle check has not yet run to the end, see STATUS
 - Goal: Apple requires a `PrivacyInfo.xcprivacy` declaring required-reason API use. The app uses `UserDefaults` (PSExtras.swift, SignalNativePlugin.swift) and the widget uses App Group `UserDefaults` (SignalWidgets.swift). Neither target ships a manifest; uploads without one draw ITMS-91053 warnings and can be rejected.
 - Spec: add `native/ios-src/App/PrivacyInfo.xcprivacy` and `native/ios-src/SignalWidgets/PrivacyInfo.xcprivacy` with `NSPrivacyTracking` false, empty `NSPrivacyTrackingDomains`, `NSPrivacyCollectedDataTypes` matching APP-STORE.md Part 4 (Device ID, not linked, not tracking, app functionality; Other Data likewise), and `NSPrivacyAccessedAPITypes` with `NSPrivacyAccessedAPICategoryUserDefaults` reasons `CA92.1` (app) and `1C8F.1` (App Group, both targets). If the plugin reads file timestamps or disk space for the SAVED list, add `C617.1` / `E174.1` as applicable. Wire both files as resources in native/scripts/setup-ios.sh and patch-ios.rb.
 - Where: native/ios-src, native/scripts.
@@ -179,7 +179,7 @@ Status: DONE (5bf24eb)
 - Done when: all 13 edits are in, every new statement has its source in the card, and FIRST-CONTACT-SOURCES.md lists them.
 
 #### C2. Persons of Interest: fairness pass on living people
-Status: TODO
+Status: DONE except item 1, the Los Alamos line (e55adf5)
 - Goal: critical but fair, specific rather than sneering. Taglines are what get screenshotted.
 - Spec (people-data.js):
   1. Bob Lazar `line`: "His credentials have never checked out." becomes "The degrees and the job he describes have never been confirmed." Add to `verified`: "A 1982 Los Alamos Monitor article described him as a physicist at the Los Alamos Meson Physics Facility; the lab has said he worked there for a contractor." Only add it if the builder can link a source for both halves; otherwise leave `verified` as is.
@@ -194,7 +194,7 @@ Status: TODO
 - Done when: the six edits are in, the build script has been re-run, and share pages for changed taglines are regenerated.
 
 #### C3. Long Watch and Vault opening: small precision fixes
-Status: TODO
+Status: IN PROGRESS: items 1, 2 and the legend label DONE (e55adf5); items 3 to 5 open
 - Spec:
   1. long-watch-saga.js bridge `obsequens`: "a Roman scribe is listing the year's omens" implies a contemporary; Obsequens wrote about 450 years later. Use "Twenty-seven years earlier, the Roman record of that year's omens." Act V cliff "the same one a Roman scribe had" becomes "the same one the Roman record asks".
   2. long-watch-data.js `obsequens` skeptics: "about 400 years later" becomes "more than four centuries later".
@@ -423,7 +423,7 @@ Status: TODO
 ### Batch 4 (added 2026-12-04 20:06 UTC)
 
 #### C5. Case Threads and cross-deck consistency fixes (cut-line item)
-Status: IN PROGRESS: items 1, 2, 3, 5, 6 DONE (8cce7ce); item 4 waits for C4; consistency script not written
+Status: IN PROGRESS: items 1, 2, 3, 5, 6 DONE (8cce7ce); consistency script added (tools/index/check-consistency.mjs); item 4 waits for C4
 - Spec:
   1. Hill timing is inconsistent across the app. threads-data.js `taken` says the couple "arrive home about two hours late"; First Contact chapter 3 says the drive "took about seven hours, three more than it should have" (`clock: { expect: 4, took: 7 }`); check what the Long Watch `hill` record and Atlas `ps-034` say. Pick the figure given in the pinned Wikipedia revision (or better, in the 1961 NICAP report by Walter Webb if it can be linked), use it everywhere, and cite it in each place.
   2. threads `taken`, Hill stop: "came out under hypnosis three years later" becomes "came out under hypnosis in 1964, more than two years later, after Betty had described vivid dreams".
