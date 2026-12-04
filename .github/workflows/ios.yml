@@ -130,7 +130,10 @@ jobs:
       - name: App Store Connect API key
         env: { KEY: '${{ secrets.ASC_KEY_P8 }}' }
         run: |
-          mkdir -p build; printf '%s\n' "$KEY" > build/AuthKey.p8
+          mkdir -p build
+          # Rebuild a clean PEM whatever the paste did (Windows line endings, lost line breaks, stray spaces). Never prints the key.
+          printf '%s' "$KEY" | python3 -c "import sys,re,textwrap; t=sys.stdin.read(); b=re.sub(r'-----[^-]*-----','',t); b=re.sub(r'[^A-Za-z0-9+/=]','',b); print('-----BEGIN PRIVATE KEY-----'); print('\\n'.join(textwrap.wrap(b,64))); print('-----END PRIVATE KEY-----')" > build/AuthKey.p8
+          if openssl pkey -in build/AuthKey.p8 -noout 2>/dev/null; then echo "App Store Connect key: readable"; else echo "::error::ASC_KEY_P8 is not a readable .p8 key ($(wc -c < build/AuthKey.p8) bytes after cleanup). Re-paste the whole AuthKey file text into the ASC_KEY_P8 secret."; exit 1; fi
           cat > build/ExportOptions.plist <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
