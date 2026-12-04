@@ -141,7 +141,7 @@ Status: TODO
 ### P1 — hooks, delight, and "what next"
 
 #### A1. The Daily Brief: one place on Mission Control that says what is new today
-Status: TODO
+Status: IN PROGRESS
 - Goal: a returning user should see in two seconds what today offers and what they have left to do. Today the pieces exist (Decrypt tile, Transmission tile, Gold strip, On This Day only in Intel and the widget) but are scattered.
 - Spec: replace the DAILY strip under the deck tiles with a "TODAY" block of up to four rows, in this fixed order, each a full-width tappable row with a state on the right:
   1. DAILY DECRYPT #N: `Unsolved` / `Solved in 3/6`, streak count as a number with the word "day streak".
@@ -177,7 +177,7 @@ Status: TODO
 - Done when: sharing from the iPhone app opens the system sheet with an image attached; `grep -P "[\x{1F300}-\x{1FAFF}\x{2B1B}\x{1F7E9}\x{1F7EA}]" *.js` returns nothing.
 
 #### A4. Every ending leads somewhere: "what next" rails
-Status: IN PROGRESS
+Status: DONE (14e5a97); Long Watch act endings move to A5, Deep File rows to A2
 - Goal: no dead ends. Each finish state offers exactly one primary next step and at most two secondary ones.
 - Spec, per surface:
   - Decrypt finish: primary "OPEN IN THE VAULT" (exists). Add secondary row "Play today's Deep File" (if unplayed) or "On This Day: <title>".

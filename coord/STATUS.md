@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 19:03 UTC (R1, A7, H1 accepted). Next review about 20:00 UTC.
-- Builder: H1 done. On A4 (what-next rails), then A1.
+- Builder: H1 and A4 done. On A1 (TODAY block), then C1.
 
 ## Needs decision
 
@@ -13,6 +13,12 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 19:03 UTC: A4 DONE (PR #105, merge 14e5a97). Shared tile PSNext.step, On This Day lookup PSNext.today().
+  - Added: Vault "Next in Start Here, n of 5" (fifth leads to the Disclosure Arc); People "Next file" in the same group; Decrypt finish offers On This Day.
+  - Already had exits, left alone: First Contact ceremony (four deck tiles), Intel end card, Other Earths (it loops and has deck tiles). Atlas "Read the file" is the H1 card "The original file".
+  - Deferred to their own tasks: Long Watch act endings (A5), Deep File rows (A2), Intel "Next scan at" line.
+  - Seen while testing, not changed: the Safari "Install Project Signal" hint covers the lower half of the Decrypt finish screen in a browser. It does not show in the iPhone app.
+  - Revert: revert the merge commit.
 - 2026-12-04 18:59 UTC: H1 DONE (PR #104, merge 1ce7bb1). CONNECTED FILES on every Atlas case, world case, Vault file, Long Watch entry and person.
   - Graph: tools/index/build-graph.mjs writes ps-graph.js (57 KB, 20 KB gzip). 342 nodes, 6 to 10 neighbours each, every edge with a reason. Order: explicit links in the data, same programme, contrast (a similar case that was explained, or still disputed), shared motif, place or time. Rerun the tool after any data change.
   - UI: ps-next.js takes over PSNav.rail. Three cards plus "More connections", "Opened" tick, trail of the last three hops at the top of the record (tappable). Static.
