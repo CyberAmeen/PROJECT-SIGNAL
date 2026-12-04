@@ -6,6 +6,12 @@
 
 import WidgetKit
 import SwiftUI
+#if canImport(ActivityKit)
+import ActivityKit
+#endif
+#if canImport(AppIntents)
+import AppIntents
+#endif
 
 // MARK: - data
 struct DecryptPuzzle: Decodable { let n: Int; let t: String; let l: Int; let agency: String; let date: String }
@@ -171,7 +177,90 @@ struct OnThisDayWidget: Widget {
     }
 }
 
+// MARK: - Gold Signal Live Activity (Lock Screen + Dynamic Island). Started by SENTINEL via push-to-start.
+#if canImport(ActivityKit)
+let psGold = Color(red: 1.0, green: 0.80, blue: 0.36)
+
+@available(iOS 16.2, *)
+struct GoldLiveActivity: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: GoldActivityAttributes.self) { ctx in
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Image(systemName: "dot.radiowaves.left.and.right").font(.caption.weight(.bold)).foregroundColor(psGold)
+                    Text("GOLD SIGNAL").font(.caption2.weight(.heavy)).tracking(1.6).foregroundColor(psGold)
+                    Spacer()
+                    Text(Date(timeIntervalSince1970: ctx.state.at), style: .relative).font(.caption2.monospacedDigit()).foregroundColor(.white.opacity(0.6))
+                }
+                Text(ctx.state.headline).font(.headline).foregroundColor(.white).lineLimit(2)
+                Text(ctx.state.outlet).font(.caption).foregroundColor(.white.opacity(0.65)).lineLimit(1)
+            }
+            .padding(14)
+            .activityBackgroundTint(Color(red: 0.02, green: 0.04, blue: 0.09))
+            .activitySystemActionForegroundColor(psGold)
+            .widgetURL(goldURL(ctx.state.url))
+        } dynamicIsland: { ctx in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) {
+                    Label("GOLD", systemImage: "dot.radiowaves.left.and.right").font(.caption.weight(.heavy)).foregroundColor(psGold)
+                }
+                DynamicIslandExpandedRegion(.trailing) {
+                    Text(Date(timeIntervalSince1970: ctx.state.at), style: .relative).font(.caption2.monospacedDigit()).foregroundColor(.white.opacity(0.6))
+                }
+                DynamicIslandExpandedRegion(.bottom) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(ctx.state.headline).font(.subheadline.weight(.semibold)).lineLimit(2)
+                        Text(ctx.state.outlet).font(.caption2).foregroundColor(.white.opacity(0.6)).lineLimit(1)
+                    }
+                }
+            } compactLeading: {
+                Image(systemName: "dot.radiowaves.left.and.right").foregroundColor(psGold)
+            } compactTrailing: {
+                Text("GOLD").font(.caption2.weight(.heavy)).foregroundColor(psGold)
+            } minimal: {
+                Image(systemName: "dot.radiowaves.left.and.right").foregroundColor(psGold)
+            }
+            .widgetURL(goldURL(ctx.state.url))
+        }
+    }
+    private func goldURL(_ story: String) -> URL? {
+        var c = URLComponents(string: "projectsignal://open/story")
+        c?.queryItems = [URLQueryItem(name: "url", value: story)]
+        return c?.url
+    }
+}
+#endif
+
+// MARK: - Control Center / Lock Screen control (iOS 18)
+#if canImport(AppIntents)
+@available(iOS 18.0, *)
+struct OpenDecryptControlIntent: AppIntent {
+    static let title: LocalizedStringResource = "Open Daily Decrypt"
+    static let description = IntentDescription("Opens today's Daily Decrypt in Project Signal.")
+    func perform() async throws -> some IntentResult & OpensIntent {
+        .result(opensIntent: OpenURLIntent(URL(string: "projectsignal://open/decrypt")!))
+    }
+}
+@available(iOS 18.0, *)
+struct DecryptControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "DailyDecryptControl") {
+            ControlWidgetButton(action: OpenDecryptControlIntent()) {
+                Label("Daily Decrypt", systemImage: "lock.open")
+            }
+        }
+        .displayName("Daily Decrypt")
+        .description("Open today's Daily Decrypt.")
+    }
+}
+#endif
+
 @main
 struct SignalWidgets: WidgetBundle {
-    var body: some Widget { DailyDecryptWidget(); OnThisDayWidget() }
+    var body: some Widget {
+        DailyDecryptWidget()
+        OnThisDayWidget()
+        if #available(iOS 16.2, *) { GoldLiveActivity() }
+        if #available(iOS 18.0, *) { DecryptControl() }
+    }
 }

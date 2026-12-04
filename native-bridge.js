@@ -61,6 +61,17 @@
       if (what === 'lw' && id && window.PSNav) return window.PSNav.go('watch', id);
       if (what === 'vault' && id && window.PSNav) return window.PSNav.go('vault', id);
       if (what === 'saved') return N.showSaved();
+      if (what === 'vault' && window.PSNav) { const b = document.getElementById('vault-launch'); if (b) b.click(); return; }
+      if (what === 'intel') { const b = document.getElementById('nav-stream'); if (b) b.click(); return; }
+      if (what === 'onthisday') {
+        try {
+          const days = (await (await fetch('data/onthisday.json')).json()).days || {}, d = new Date();
+          const r = days[String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')];
+          if (r && window.PSNav) return window.PSNav.go(r.kind === 'vault' ? 'vault' : 'watch', r.id);
+        } catch {}
+        return;
+      }
+      if (what === 'story') { const target = u.searchParams.get('url'); if (target && /^https:\/\//.test(target)) return route(target); return; }
       return;
     }
     // a story link from a notification: same page, story parameters → let the site open it
@@ -70,7 +81,12 @@
       location.replace(target);
     }
   }
-  const onNative = e => { const d = e && (e.detail || e); if (!d) return; if (d.type === 'openUrl') route(d.url); else if (d.type === 'pushOpened') route(d.url); };
+  const onNative = e => {
+    const d = e && (e.detail || e); if (!d) return;
+    if (d.type === 'openUrl' || d.type === 'pushOpened') route(d.url);
+    else if (d.type === 'cloudChanged') cloudPull();
+    else if (d.type === 'liveToken') liveToken(d.token);
+  };
   addEventListener('psnative', e => onNative(e));
   call('ready').then(r => { console.info('[PSNative] bridge ready, pending events: ' + ((r && r.events || []).length)); (r && r.events || []).forEach(onNative); }).catch(e => console.error('[PSNative] bridge failed', e && e.message));
   addEventListener('error', e => console.error('[PSNative] page error: ' + (e.message || '') + ' @ ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || 0)));
@@ -87,6 +103,46 @@
   };
   addEventListener('load', () => setTimeout(N.syncWidgets, 2500));
   document.addEventListener('visibilitychange', () => { if (document.hidden) N.syncWidgets(); });
+
+  /* ---------- iCloud: the agent profile (streaks, codex, Vault progress, First Contact) follows the person between devices.
+     Merge is a union (PSAgent.mergeIn), so syncing can only add progress, never lose it. */
+  let cloudT = 0, lastPushed = '';
+  async function cloudPull() {
+    const A = window.PSAgent; if (!A || !A.mergeIn) return;
+    try { const r = await call('cloudGet', { key: 'agent' }); if (r && r.value) { const v = JSON.parse(r.value); if (v && v.v === 1) { lastPushed = r.value; A.mergeIn(v); } } } catch {}
+  }
+  function cloudPush() {
+    const A = window.PSAgent; if (!A || !A.state) return;
+    try { const v = JSON.stringify(A.state); if (v === lastPushed) return; lastPushed = v; call('cloudSet', { key: 'agent', value: v }).catch(() => {}); } catch {}
+  }
+  function cloudStart() {
+    const A = window.PSAgent; if (!A || !A.on) return setTimeout(cloudStart, 800);
+    cloudPull().then(() => { A.on(() => { clearTimeout(cloudT); cloudT = setTimeout(cloudPush, 4000); }); cloudPush(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cloudPush(); else cloudPull(); });
+  }
+  addEventListener('load', () => setTimeout(cloudStart, 1200));
+
+  /* ---------- Game Center: best Daily Decrypt streak on the leaderboard. Signs in only when the person taps the trophy. */
+  const best = () => { try { return (window.PSAgent.state.decrypt || {}).best || 0; } catch { return 0; } };
+  let lastBest = -1;
+  function gcWatch() {
+    const A = window.PSAgent; if (!A || !A.on) return setTimeout(gcWatch, 900);
+    lastBest = best();
+    A.on(() => { const b = best(); if (b > lastBest) { lastBest = b; call('gcSubmit', { best: b }).catch(() => {}); } });
+  }
+  addEventListener('load', () => setTimeout(gcWatch, 1500));
+  N.leaderboard = () => call('gcShow', { best: best() }).then(r => { if (r && !r.authenticated) toast('Game Center is off. Sign in under Settings › Game Center to see the leaderboard.'); }).catch(() => {});
+  const TROPHY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/></svg>';
+
+  /* ---------- Gold Signal Live Activity: the push-to-start token rides along with the alert subscription */
+  function liveToken(t) {
+    if (!t || !/^[0-9a-f]{32,400}$/i.test(t)) return;
+    N.liveToken = t;
+    try {
+      const sub = JSON.parse(localStorage.getItem('ps-push') || 'null');
+      if (sub && sub.native && sub.live !== t && window.PocketSignal && window.PocketSignal.subscribe) window.PocketSignal.subscribe(sub.prefs).catch(() => {});
+    } catch {}
+  }
 
   /* ---------- Save to device: Vault files and Long Watch chapters as PDFs (Files › On My iPhone › Project Signal) */
   function toast(text, action) {
@@ -150,6 +206,7 @@
   function decorate(root) {
     root.querySelectorAll('.vv-head').forEach(h => { if (h.querySelector('.psn-save')) return; const vv = h.closest('.vv'); const id = vv && vv.dataset.doc; if (!id) return; const b = mk('psn-save', 'SAVE', 'Save this file to your iPhone'); b.addEventListener('click', () => N.save(vaultPayload(id), b)); h.appendChild(b); });
     root.querySelectorAll('.vs-top').forEach(t => { if (t.querySelector('.psn-saved')) return; const b = mk('psn-saved', 'SAVED', 'Saved on this iPhone'); b.addEventListener('click', () => N.showSaved()); const x = t.querySelector('.vs-x'); t.insertBefore(b, x || null); });
+    root.querySelectorAll('.hk-dc-modal .hk-head, .hk-head').forEach(h => { if (!h.querySelector('.hk-stats') || h.querySelector('.psn-gc')) return; const b = mk('psn-gc', '', 'Game Center leaderboard: best streaks'); b.innerHTML = TROPHY; b.addEventListener('click', () => N.leaderboard()); h.insertBefore(b, h.querySelector('.hk-x')); });
     root.querySelectorAll('section.lw-era[data-era] > .lw-era-card').forEach(c => { if (c.querySelector('.psn-save')) return; const id = c.parentElement.dataset.era; const b = mk('psn-save psn-lw', 'SAVE CHAPTER', 'Save this chapter to your iPhone'); b.addEventListener('click', e => { e.stopPropagation(); N.save(lwPayload(id), b); }); c.appendChild(b); });
   }
   new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) decorate(n.parentElement || n); }).observe(document.documentElement, { childList: true, subtree: true });
@@ -170,6 +227,7 @@
   .psn-open{all:unset;cursor:pointer;flex:1;min-width:0} .psn-open small{display:block;font:700 9.5px 'Oxanium',ui-sans-serif;letter-spacing:.16em;color:#78e8ff} .psn-open b{display:block;font-size:14px;line-height:1.3}
   .psn-ic{all:unset;cursor:pointer;font:700 10px 'Oxanium',ui-sans-serif;letter-spacing:.12em;color:#bfe8f0;padding:8px;border-radius:10px;border:1px solid rgba(120,232,255,.2)}
   .psn-done{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;padding:14px;border-radius:14px;background:linear-gradient(110deg,#0f6f74,#3d2e8f);font:800 12px 'Oxanium',ui-sans-serif;letter-spacing:.16em}
+  .hk-head .psn-gc{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;margin-right:8px;border-radius:50%;color:#ffd27a;border:1px solid rgba(255,210,122,.4)}
   html.ps-native .ps-hint{display:none!important}`;
   document.head.appendChild(st);
 })();

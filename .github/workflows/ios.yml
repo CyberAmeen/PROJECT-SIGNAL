@@ -158,6 +158,7 @@ jobs:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           python3 native/scripts/asc_sign.py setup
+          python3 native/scripts/asc_gamecenter.py || echo "::warning::Game Center leaderboard setup did not finish (the app still builds)"
           ruby native/scripts/sign-manual.rb
       - name: Archive
         run: |

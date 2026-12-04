@@ -61,6 +61,12 @@ public class SignalNativePlugin: CAPPlugin, CAPBridgedPlugin, QLPreviewControlle
         CAPPluginMethod(name: "openSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shareSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "deleteSaved", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "cloudGet", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "cloudSet", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "gcSubmit", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "gcShow", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "gcStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveStatus", returnType: CAPPluginReturnPromise),
     ]
 
     var webReady = false
@@ -88,6 +94,10 @@ public class SignalNativePlugin: CAPPlugin, CAPBridgedPlugin, QLPreviewControlle
             if let obj = n.object as? [String: Any], let url = obj["url"] as? URL { PSEvents.shared.emit("openUrl", ["url": url.absoluteString]) }
         })
         if let launch = ApplicationDelegateProxy.shared.lastURL { PSEvents.shared.emit("openUrl", ["url": launch.absoluteString]) }
+        // the iPhone-only layer (PSExtras.swift)
+        PSCloud.shared.start()
+        PSSpotlight.indexIfNeeded()
+        PSLive.start()
     }
 
     deinit { observers.forEach { NotificationCenter.default.removeObserver($0) } }
@@ -117,6 +127,43 @@ public class SignalNativePlugin: CAPPlugin, CAPBridgedPlugin, QLPreviewControlle
     @objc func ready(_ call: CAPPluginCall) {
         DispatchQueue.main.async { self.webReady = true; call.resolve(["events": PSEvents.shared.drain()]) }
     }
+
+    // MARK: iCloud (agent profile sync)
+    @objc func cloudGet(_ call: CAPPluginCall) {
+        let key = call.getString("key") ?? "agent"
+        call.resolve(["value": PSCloud.shared.get(key) as Any, "signedIn": PSCloud.shared.signedIn])
+    }
+    @objc func cloudSet(_ call: CAPPluginCall) {
+        guard let key = call.getString("key"), let value = call.getString("value") else { call.reject("key and value required"); return }
+        PSCloud.shared.set(key, value); call.resolve()
+    }
+
+    // MARK: Game Center (best Daily Decrypt streak)
+    @objc func gcStatus(_ call: CAPPluginCall) { call.resolve(["authenticated": PSGame.shared.authenticated]) }
+    @objc func gcSubmit(_ call: CAPPluginCall) {
+        let best = call.getInt("best") ?? 0
+        let ask = call.getBool("ask") ?? false
+        DispatchQueue.main.async {
+            if PSGame.shared.authenticated { PSGame.shared.submit(best: best); call.resolve(["authenticated": true]); return }
+            if !ask { call.resolve(["authenticated": false]); return }
+            PSGame.shared.authenticate(from: self.bridge?.viewController) { ok in
+                if ok { PSGame.shared.submit(best: best) }
+                call.resolve(["authenticated": ok])
+            }
+        }
+    }
+    @objc func gcShow(_ call: CAPPluginCall) {
+        let best = call.getInt("best") ?? 0
+        DispatchQueue.main.async {
+            PSGame.shared.authenticate(from: self.bridge?.viewController) { ok in
+                if ok { PSGame.shared.submit(best: best); PSGame.shared.show(from: self.bridge?.viewController) }
+                call.resolve(["authenticated": ok])
+            }
+        }
+    }
+
+    // MARK: Live Activities
+    @objc func liveStatus(_ call: CAPPluginCall) { call.resolve(["enabled": PSLive.enabled]) }
 
     // MARK: haptics
     @objc func haptic(_ call: CAPPluginCall) {

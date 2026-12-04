@@ -12,7 +12,7 @@ app = proj.targets.find { |t| t.name == 'App' } or abort 'App target not found'
 app_group = proj.main_group.children.find { |g| g.respond_to?(:path) && g.path == 'App' } || proj.main_group['App'] or abort 'App group not found'
 
 # ---- app sources
-%w[MainViewController.swift SignalNativePlugin.swift AppDelegatePush.swift].each do |f|
+%w[MainViewController.swift SignalNativePlugin.swift AppDelegatePush.swift PSExtras.swift GoldActivity.swift SceneDelegateSpotlight.swift].each do |f|
   next unless File.exist?("ios/App/App/#{f}")
   next if app_group.files.any? { |r| r.path == f }
   app.add_file_references([app_group.new_reference(f)])
@@ -40,7 +40,7 @@ end
 # ---- widget extension
 widget = proj.new_target(:app_extension, 'SignalWidgets', :ios, deploy, nil, :swift)
 wg = proj.main_group.new_group('SignalWidgets', 'SignalWidgets')
-widget.add_file_references([wg.new_reference('SignalWidgets.swift')])
+widget.add_file_references([wg.new_reference('SignalWidgets.swift'), wg.new_reference('GoldActivity.swift')])
 wg.new_reference('Info.plist'); wg.new_reference('SignalWidgets.entitlements')
 widget.add_resources(%w[decrypt-widget.json onthisday.json].map { |f| wg.new_reference(f) })
 widget.add_system_frameworks(%w[WidgetKit SwiftUI])
