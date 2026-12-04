@@ -33,6 +33,8 @@ Amin's instruction at 18:19 UTC: "emphasize making this app addicting, people ca
 18. H5 (Field Test: endless untimed quiz from the archive)
 19. A8, L1, L2, A9, A10
 
+Added 20:06 UTC: C5 goes with item 14 (credibility). After A6, H3 and A3, go to the cut-line items (C2 to C5, R4, R5, L3, R6, R7) before H4 and H5: the depth features that matter most are now in, and submission safety comes next.
+
 If time or usage runs short, the cut line for a safe submission is: items 1, 2, 6, 10, 14, 15, 17 must all be done before App Store submission regardless of what else ships.
 
 ## Decisions
@@ -44,6 +46,7 @@ If time or usage runs short, the cut line for a safe submission is: items 1, 2, 
 - D6 (19:03 UTC, answers the builder's A7 note). The word "Commander" in SENTINEL's push text stays for now. Changing it means a Worker change, which needs Amin's authorization (D4); it is listed for him in REPORT.md. Do not touch sentinel/.
 - D7 (19:03 UTC, review of R1, A7, H1). Accepted as built, including the three stated differences in H1. Follow-ups: (a) H1: when A4 lands, the Decrypt finish screen should call PSNext for the Vault file it came from, so Decrypt still feeds the graph even though it is not a node. (b) H1: for the 30 thin records, prefer showing fewer cards over repeating a reason; three honest connections beat six padded ones. (c) A7 item 6: give the Atlas dossier a history entry too, so the edge swipe closes it; do it inside A4. (d) Please log times in UTC from `date -u`; two entries are an hour ahead of their commits.
 - D8 (19:22 UTC, review of A4, A1, C1, A5). All accepted. C1: the three wording changes that follow the sources are right, and The Debrief and NBC News are acceptable secondary sources for the Rubio and Obama quotes since they name the original interview; no change needed. A5 (d) and (e) stay open as low priority and fold into A10. Follow-ups: (a) Pushes under coord/ do not match the iOS workflow's path filter, so they do not cancel a build; app pushes do. To stop losing builds, batch app merges (finish two or three tasks on branches, merge together) rather than pausing work, and after the next green build record its run URL in STATUS.md. (b) A1: when A2 ships, the header count becomes "n of 4". (c) The Safari install hint covering the Decrypt finish screen on the website: suppress the hint while any sheet is open. Small, do it with A3.
+- D9 (20:06 UTC, review of H2, A2, R2, R3). All accepted, including the stated A2 differences and the privacy-enhanced player wording. I read every Case Threads sentence; they are careful and each unresolved stop carries its skeptical reading. Six copy fixes, see task C5.
 - D5. When a task changes factual copy, the source link named in the task goes into that card's `src`/`sources` list in the same commit.
 
 ## Tasks
@@ -354,3 +357,17 @@ Status: TODO
 - Spec: generated at build time from sourced fields only: "Which came first?" (two dated records), "Which agency wrote this?" (a Vault short line with the agency removed), "Explained or unresolved?" (using the Vault status badge and Long Watch badge, with the badge explainer shown after), "Where was this?" (pick the hub on a mini map), "Who said it?" (on-record quotes from people-data.js). At least 400 questions. No timer, no lives. After each answer: correct or not, one sourced sentence, and "Open the file". Running score per session and an all-time count in the Agent File; no leaderboard. Questions whose answer the user got wrong come back once, later, as review. Name in the UI: "ARCHIVE DIVE" is too close to the Krillion dive theme (D1); call it "FIELD TEST".
 - Where: tools/fieldtest/build.mjs, fieldtest-data.js + fieldtest.js (lazy), entry points: hub PLAY row beside Decrypt and Deep File, and the end of Deep File.
 - Done when: 400+ generated questions pass a script check that every answer is derivable from a sourced field; 100 questions in a row play without a repeat, offline, with flat memory.
+
+### Batch 4 (added 2026-12-04 20:06 UTC)
+
+#### C5. Case Threads and cross-deck consistency fixes (cut-line item)
+Status: TODO
+- Spec:
+  1. Hill timing is inconsistent across the app. threads-data.js `taken` says the couple "arrive home about two hours late"; First Contact chapter 3 says the drive "took about seven hours, three more than it should have" (`clock: { expect: 4, took: 7 }`); check what the Long Watch `hill` record and Atlas `ps-034` say. Pick the figure given in the pinned Wikipedia revision (or better, in the 1961 NICAP report by Walter Webb if it can be linked), use it everywhere, and cite it in each place.
+  2. threads `taken`, Hill stop: "came out under hypnosis three years later" becomes "came out under hypnosis in 1964, more than two years later, after Betty had described vivid dreams".
+  3. threads `nuclear`, Kirtland stop and its end point: "Air Force agents later admitted feeding a civilian false documents" and "Air Force agents admitted planting false stories" must match the record. If the Atlas record names one agent (Richard Doty of AFOSI), write "A former Air Force special investigator later said he passed the man false information", and make sure the record carries a source for that admission.
+  4. threads `solved`, last stop: a thread titled "Solved" should not end on a stop that says "still unidentified" without the official finding. After C4 lands, use: "The Pentagon's own UAP office found that GOFAST shows no unusual speed. What the object was is still not identified, so call this one half solved." Keep the AARO source on the Vault record.
+  5. threads `scientists`, Hynek stop: "He was hired to explain reports away" is editorial. Use "He was brought in to check reports against astronomical explanations, and came to argue they deserved real science."
+  6. threads `before`, Obsequens stop: "about 400 years after" becomes "more than four centuries after" (same fix as C3 item 2).
+- Also: add a script check (`tools/index/check-consistency.mjs`) that prints every number-bearing claim that appears with different values for the same case id across decks (durations, counts, dates), and run it once. Report the output in STATUS.md; fix real conflicts, ignore false positives.
+- Done when: the six edits are in with sources and the consistency report is in STATUS.md.

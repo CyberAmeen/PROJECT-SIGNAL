@@ -33,24 +33,26 @@ Interim, 2026-12-04 18:14 UTC. Updated as the builder ships.
 - Authorize any SENTINEL Worker change. One is suggested: alert text still addresses the user as "Commander" while the app now says Cadet or Agent.
 
 ### What shipped / what is left
-As of 2026-12-04 19:22 UTC.
+As of 2026-12-04 20:06 UTC.
 
-Shipped and reviewed (PRs #101 to #108):
+Shipped and reviewed (PRs #101 to #111):
 - R1: the unfinished AI / Grok panels and legacy markup are gone.
 - A7 and the first-ten-minutes pass: one-tap launch, Start Here first, safe-area fixes, Back closes sheets, offline news, edge-swipe back in the app.
 - H1: Connected Files on all 342 records, each link with a reason, plus a three-hop trail.
-- A4: a next step at the end of the Vault Start Here files, People files and the Decrypt.
-- A1: the TODAY block on Mission Control (Decrypt, On This Day, The Signal).
-- C1: 13 fact fixes in First Contact, each checked against its source by the builder and re-read by the strategist.
-- A5: resume lines on the Long Watch, Vault and First Contact tiles.
+- A4, A5: next steps at the end of files, and resume lines on the hub tiles.
+- A1: the TODAY block (Decrypt, Deep File, On This Day, The Signal).
+- H2: ten Case Threads, 57 stops, each with a sourced linking sentence and a closing summary.
+- A2: DEEP FILE, 135 prompts covering 45 days, scored by how rarely the archive references the answer.
+- C1: 13 fact fixes in First Contact.
+- R2, R3: an in-app About screen (privacy policy in two taps) and a privacy policy that now names iCloud sync, Game Center, Wikimedia and YouTube requests.
 
-Next in order: H2 (Case Threads), A2 (DEEP FILE), R2, R3, A6, H3.
+Next in order: A6 (Field Agent clearance), H3 (Evidence Board), A3 (share cards), then the cut-line items.
 
-Not yet started and required before submission (the cut line): R2, R3, C2, C3, C4, R4, R5, L3, R6, R7.
+Required before submission and not yet done (the cut line): C2, C3, C4, C5, R4, R5, L3, R6, R7.
 
-No iOS build has completed since the Swift back-swipe change, because each app push cancels the running build. The builder is batching merges so one can finish.
+iOS: the Swift back-swipe change compiles. The simulator launch step hung on one run; a build on the latest merge is running and its result will be in STATUS.md.
 
-Needs a real iPhone (TestFlight) look: the edge-swipe back gesture and haptics.
+Needs a real iPhone (TestFlight) look: the edge-swipe back gesture and haptics, Deep File typing with the keyboard up, and the About version line.
 
 ## Builder report
 

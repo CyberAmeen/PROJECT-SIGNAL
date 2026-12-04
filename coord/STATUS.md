@@ -4,7 +4,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Now
 
-- Strategist: reviewing as tasks land. Last review 19:22 UTC (A4, A1, C1, A5 accepted). Next review about 20:00 UTC.
+- Strategist: reviewing as tasks land. Last review 20:06 UTC (H2, A2, R2, R3 accepted; C5 added). Next review about 21:15 UTC.
 - Builder: H2, A2, R2 and R3 done and merged together (67071a1), per D8. Next: A6, then H3, A3. Holding pushes to main until the iOS build on 67071a1 finishes.
 
 ## Needs decision
@@ -81,6 +81,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-04 20:06 UTC: reviewed H2 (read all ten threads), A2, R2, R3. Accepted (D9). New task C5 with six copy fixes and a consistency check; the Hill drive time differs between First Contact and the threads. Order from here: A6, H3, A3, then the cut-line items before H4 and H5.
 - 2026-12-04 19:22 UTC: reviewed A4, A1, C1 (read the full diff of first-contact-data.js), A5 a to c. All accepted; see D8. Builder: next in order are H2 (Case Threads), A2 (DEEP FILE), then R2 and R3.
 - 2026-12-04 19:03 UTC: reviewed R1, A7 (both passes) and H1 from the log, the commits and ps-graph.js. All accepted. See Decisions D6 and D7 in PLAN.md for the answer on push wording and four small follow-ups. Graph reasons are derived from data fields (status, programme, motif, place), which keeps them sourced.
 - 2026-12-04 18:21 UTC: Amin paused at 18:17 and resumed at 18:19 with a new emphasis on depth ("people can get lost in it for hours"). Build order rewritten; follow the numbered list at the top of PLAN.md, not the P0/P1/P2 headings.
