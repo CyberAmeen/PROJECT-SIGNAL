@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261204h8';
+  const V = '20261204h9';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -81,6 +81,7 @@
   const card = c => { const D = DECK[c.n[0]] || DECK.atlas, y = c.n[3];
     return `<button type="button" class="pn-card pn-${D[1]}" data-pn-k="${esc(c.k)}"><span class="pn-k">${I(D[2], D[1])}${D[0]}${y != null ? ' · ' + (y < 0 ? -y + ' BCE' : y) : ''}${seen.has(c.k) ? `<i class="pn-seen">${I('check', D[1])}Opened</i>` : ''}</span><b>${esc(c.n[2])}</b><small class="pn-why">${esc(c.r)}</small></button>`; };
 
+  const pinned = k => { try { return !!window.PSAgent.state.seen['pin:' + k]; } catch { return false; } };
   async function rail(host, deck, id, before) {
     if (!host) return;
     try { await load(); } catch { return; }
@@ -99,8 +100,9 @@
 
     const c = pick(i, k); if (!c.length) return;
     const box = document.createElement('section'); box.className = 'pn-rail pn-next'; box.dataset.k = k;
-    box.innerHTML = `<h4>${I('layers', 'hub')}CONNECTED FILES<small>and why they belong together</small></h4><div class="pn-cards">${c.slice(0, 3).map(card).join('')}</div>${c.length > 3 ? `<div class="pn-cards pn-more-cards" hidden>${c.slice(3).map(card).join('')}</div><button type="button" class="pn-more" aria-expanded="false">More connections</button>` : ''}`;
+    box.innerHTML = `<h4>${I('layers', 'hub')}CONNECTED FILES<small>and why they belong together</small></h4><div class="pn-cards">${c.slice(0, 3).map(card).join('')}</div>${c.length > 3 ? `<div class="pn-cards pn-more-cards" hidden>${c.slice(3).map(card).join('')}</div><button type="button" class="pn-more" aria-expanded="false">More connections</button>` : ''}<button type="button" class="pn-pin" aria-pressed="${pinned(k)}">${pinned(k) ? 'Pinned to your board' : 'Pin to your board'}</button>`;
     box.addEventListener('click', e => {
+      const pb = e.target.closest('.pn-pin'); if (pb) { e.stopPropagation(); const on = !pinned(k); try { window.PSAgent.update(s => { if (on) s.seen['pin:' + k] = Date.now(); else delete s.seen['pin:' + k]; }); } catch {} pb.setAttribute('aria-pressed', on); pb.textContent = on ? 'Pinned to your board' : 'Pin to your board'; return; }
       const m = e.target.closest('.pn-more'); if (m) { e.stopPropagation(); box.querySelector('.pn-more-cards').hidden = false; m.remove(); return; }
       const b = e.target.closest('[data-pn-k]'); if (!b) return; e.stopPropagation(); hop(box, b.dataset.pnK, 'hop');
     });
@@ -148,6 +150,9 @@
 .pn-why{display:block;font-size:12.5px!important;line-height:1.35;opacity:.86!important;font-style:italic}
 .pn-card.pn-people{border-color:rgba(190,170,255,.3)}.pn-card.pn-people .pn-k{color:#cdbfff}
 .pn-card.pn-fc{border-color:rgba(120,200,255,.3)}.pn-card.pn-fc .pn-k{color:#a6dcff}
+.pn-pin{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 4px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.75;text-decoration:underline;text-underline-offset:4px}
+.pn-pin[aria-pressed="true"]{opacity:1;text-decoration:none}
+.pn-pin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .pn-step{margin:22px 0 6px}
 .pn-step-go{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:inherit;cursor:pointer}
 .pn-step-go span{display:grid;gap:5px;flex:1;min-width:0}

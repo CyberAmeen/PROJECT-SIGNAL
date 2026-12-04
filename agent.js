@@ -126,7 +126,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261204h8', loaded = {};
+  const V = '20261204h9', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -134,6 +134,7 @@
     async decrypt() { css('hooked.css'); await js('decrypt-data.js'); await js('decrypt.js'); return window.PSDecrypt; },
     async deepfile() { css('hooked.css'); await Promise.all([js('deepfile-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('deepfile.js'); return window.PSDeepFile; },
     async promo() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },
+    async board() { css('hooked.css'); await Promise.all([js('board-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('board.js'); return window.PSBoard; },
     async about() { css('hooked.css'); await js('about.js'); return window.PSAbout; },
     async signal() { css('hooked.css'); await js('signal-data.js'); await js('signal.js'); return window.PSSignal; },
     async file() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },
@@ -229,6 +230,8 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'hk-about'; b.textContent = 'About · Privacy · Sources';
     b.addEventListener('click', async () => (await PSHooked.about()).open());
     con.parentNode.insertBefore(b, con.nextSibling);
+    // YOUR BOARD (plan H3): shown once something has been opened; no counts or percentages on the hub
+    if (Object.keys(A.seen).some(k => k.startsWith('r:'))) { const y = document.createElement('button'); y.type = 'button'; y.className = 'hk-about hk-board'; y.textContent = 'Your board · everything you have opened'; y.addEventListener('click', async () => (await PSHooked.board()).open()); con.parentNode.insertBefore(y, b); }
   }
   // PROMOTION (plan A6): one card, once per grade, shown on Mission Control when nothing else is open
   let promoT = 0;
