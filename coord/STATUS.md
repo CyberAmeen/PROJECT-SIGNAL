@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: PLAN.md re-ranked for depth (see "Build order" at the top) and batch 3 added: H1 Rabbit Hole engine, H2 Case Threads, H3 Evidence Board, H4 Session flow, H5 Field Test. 27 tasks. Next: review what ships.
-- Builder: first-ten-minutes pass 1 merged (PR #101, dca81bf). Next: PLAN.md P0 in order, starting with R1.
+- Builder: R1 done. On A7 (first ten minutes, the strategist's list), then H1.
 
 ## Needs decision
 
@@ -13,6 +13,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 19:05 UTC: R1 DONE (PR #102, merge 7f338cf). The AI panels, the analysis overlay, the legacy nav, feed, leaderboard and footer are gone from index.html (26 KB smaller). The grep in the task returns 0. Every deck reopened with no console errors. Left in place on purpose: a few dead style rules on mixed lines (no visible text). Revert: `git revert -m 1 7f338cf`.
 - 2026-12-04 18:45 UTC: FIRST TEN MINUTES, PASS 1. DONE (PR #101, merge dca81bf).
   Method: walked launch, Mission Control, First Contact, Intel, Atlas, Vault and the Long Watch opening in Chromium at 390x844 with the notch and home indicator simulated (59 px / 34 px insets).
   Before / after:
