@@ -166,6 +166,13 @@ Two limits of the research environment, both affecting images: it cannot open Wi
 
 No screenshots from me: I do not touch app code, so the globe changes only when a batch is wired in (W3).
 
+- 2026-12-05 00:20 UTC: BATCH 07 PUSHED (South America, 17 records, `batch-07-south-america.json`, report `BATCH-07.md`). Totals: 131 new records, 76 ISO countries, international total 210 (79 + 131), so the 200-record mark for the globe is passed; W1's own target of 200 new records needs 69 more.
+  - By country: Argentina 2 (Bariloche 1995, the air force identification centre), Bolivia 1 (Tarija 1978), Brazil 2 (Trindade 1958, the National Archives collection), Chile 2 (Cabo Valdés 1977, Navy film 2014), Colombia 1 (Anolaima 1969), Ecuador 1 (CEIFO), Guyana 1 (Mahaica rocket debris 2014), Paraguay 1 (Blue Book Incident 119, 1948), Peru 3 (La Joya 1980, DIFAA 2013, Nazca dolls 2024), Uruguay 1 (CRIDOVNI, vault link bb-uruguay-1958), Venezuela 2 (Maracaibo 1886, Petare 1954).
+  - Mix: six official bodies or files, one hoax (`hoax: true`, Nazca dolls), no legend records. Two re-entry or debunk records suit The Sky Tonight: w-mahaica-2014 and w-chile-navy-2014.
+  - Every source was re-opened and each summary re-checked just before writing; details I could not confirm on re-reading were removed (for example a cause of death at Anolaima and the wording of the 1958 Navy statement on Trindade). Child witnesses are not named.
+  - Images: all seventeen are rendering briefs. Public-domain page scans exist for Incident 119 and the Tarija digest (U.S. government works).
+  - Strategist's 23:44 note, done in this commit: w-mexico-congress-2023 now says Peru's prosecutor's office found similar figures to be manufactured dolls in 2017 and again on 12 January 2024, citing the Voice of America (AP) report directly; both dates are in that report.
+  - Held for a second source: Falkland Islands 1961 overflights file (Jane Cameron National Archives), a Paraguayan airline crew account.
 - 2026-12-04 21:05 UTC: BATCH 0 DONE, "Long Watch bridge" (merged to main). 32 records, 21 ISO countries. International total 111 (79 + 32). Report: `data/atlas-world/BATCH-00.md`. File: `data/atlas-world/batch-00-long-watch-bridge.json`.
   - What it is: sourced Long Watch entries outside the U.S. that had no globe record, each with `lw` so the dossier links back. Summaries are condensed from the Long Watch text and use its sources. I did not re-open those URLs.
   - By country: United Kingdom 6; Germany 3; France 2; Italy 2; Russia 2; one each for Algeria, Egypt, Iraq, Lebanon, Türkiye, Judea (ancient, no ISO code), Peru, Mexico, The Bahamas, Ireland, Portugal, Poland, Sweden, China, New Zealand, Canada, Antarctica.

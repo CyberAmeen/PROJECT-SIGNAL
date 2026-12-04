@@ -1,0 +1,698 @@
+{
+ "v": 1,
+ "batch": 7,
+ "name": "South America",
+ "note": "New research. Every source URL was opened and read on 2026-12-04 or 05. Images are rendering briefs.",
+ "date": "2026-12-04",
+ "count": 17,
+ "records": [
+  {
+   "id": "w-bariloche-1995",
+   "y": 1995,
+   "date": "31 Jul 1995",
+   "title": "Flight 674",
+   "place": "San Carlos de Bariloche airport, Argentina",
+   "country": "Argentina",
+   "iso": "AR",
+   "region": "americas",
+   "lat": -41.15,
+   "lon": -71.16,
+   "cat": "Close encounter",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "orb",
+    "official",
+    "vehicle"
+   ],
+   "summary": "On 31 July 1995 Aerolíneas Argentinas flight 674, a Boeing 727 with 102 passengers, was on approach to Bariloche when Captain Jorge Polanco reported a bright light ahead. As he lined up with the runway an object with flashing lights flew alongside on his right; the airport’s lighting and part of the city’s power failed, and he went around. \"We think it is a flying saucer,\" he told the tower. The crew of a Gendarmería aircraft on a medical flight are said to have seen it too. The tower conversations were declassified in September 2020 at the request of a civilian group, Cefora.",
+   "skeptic": "A government report on the case in 2018 ruled out an extraterrestrial craft, and the blackout has not been shown to be connected to the light.",
+   "sources": [
+    {
+     "label": "La Capital (Rosario), \"Desclasificaron documentos sobre el avistamiento de un ovni en Bariloche en 1995\", 18 Sep 2020",
+     "url": "https://www.lacapital.com.ar/desclasificaron-documentos-el-avistamiento-un-ovni-bariloche-1995-n2610537.html"
+    },
+    {
+     "label": "Buenos Aires Times, \"Bariloche sighting cited in newly released Pentagon files on UFOs\", 11 May 2026",
+     "url": "https://batimes.com.ar/news/world/bariloche-sighting-cited-in-newly-released-pentagon-files-on-ufos.phtml"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A Boeing 727 on night approach over a dark lake and snow hills, a white light off its wing, the town below with no lights.",
+    "brief": "A Boeing 727 on night approach over a dark lake and snow hills, a white light off its wing, the town below with no lights."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-ciae-argentina-2011",
+   "y": 2011,
+   "date": "Since 6 May 2011",
+   "title": "One hundred per cent explained",
+   "place": "Edificio Cóndor, Buenos Aires, Argentina",
+   "country": "Argentina",
+   "iso": "AR",
+   "region": "americas",
+   "lat": -34.59,
+   "lon": -58.37,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "On 6 May 2011 the Argentine Air Force created a commission to study aerospace phenomena, reshaped in April 2019 into an identification centre, CIAE, with a staff of three in the force’s headquarters. Its director, the retired pilot Commodore Rubén Lianza, publishes a report each year. The 2019 report resolved all 24 cases it took: birds and insects, lens flares, balloons, Venus, the space station and a train of Starlink satellites seen from an airliner. By 2023, Clarín reported, more than 350 cases had been explained. Lianza says the centre does not do ufology, which it regards as a pseudoscience.",
+   "skeptic": "Cases without enough information are set aside rather than counted, so the perfect record covers only the reports the centre accepts.",
+   "sources": [
+    {
+     "label": "Centro de Identificación Aeroespacial, case resolution report for 2019",
+     "url": "https://desafiospublicos.argentina.gob.ar/sites/default/files/informe_de_resolucion_de_casos_2019_0.pdf"
+    },
+    {
+     "label": "La Nación (Argentina), profile of Rubén Lianza and the centre, 30 Mar 2022",
+     "url": "https://www.lanacion.com.ar/lifestyle/quien-es-y-como-trabaja-el-piloto-militar-que-estudia-los-posibles-avistamientos-en-el-pais-nid30032022/"
+    },
+    {
+     "label": "Clarín, 12 Aug 2023, as republished by the Argentine government",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2023/10/ciae_-_la_fuerza_aerea_explico_cual_es_el_origen_de_mas_de_350_avistajes_de_ovnis_registrados_en_el_pais.pdf"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A small office with two monitors showing an enlarged photograph of a blurred dot, and beside it the same dot resolved into a bird.",
+    "brief": "A small office with two monitors showing an enlarged photograph of a blurred dot, and beside it the same dot resolved into a bird."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-tarija-1978",
+   "y": 1978,
+   "date": "6 May 1978",
+   "title": "The Tarija fall",
+   "place": "Near Mecoya, Tarija, on the Argentine border, Bolivia",
+   "country": "Bolivia",
+   "iso": "BO",
+   "region": "americas",
+   "lat": -22.2,
+   "lon": -64.6,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "crash",
+    "cylinder",
+    "official"
+   ],
+   "summary": "On 6 May 1978 villagers along the border between Bolivia and Argentina saw a glowing metallic object, by one account a cylinder, cross the sky, and then heard an explosion that was felt in Argentina too. Radio stations reported a mechanical object some 24 metres across on a hill in Tarija, the area cordoned off, and argued over whether it was a satellite, a meteorite or a false alarm. An American intelligence digest of 17 May, \"Bolivia reports conflict on details of fallen object\", recorded the confusion and noted that Bolivia had asked NASA for help. Villagers later said \"the gringos\" took the remains away.",
+   "skeptic": "No wreckage has ever been shown and no official finding was published; a meteor or a re-entering satellite was suggested at the time.",
+   "sources": [
+    {
+     "label": "U.S. intelligence digest of Bolivian and Chilean radio, \"Bolivia reports conflict on details of fallen object\", 17 May 1978 (declassified scan)",
+     "url": "https://www.ufoscans.com/bolivia-reports-conflict-on-details-of-fallen-object/"
+    },
+    {
+     "label": "Inexplicata, \"Bolivia: Remembering the Tarija UFO Crash (6 May 1978)\", 2016, from El Deber and El Tribuno",
+     "url": "https://inexplicata.blogspot.com/2016/05/bolivia-remembering-tarija-ufo-crash-6.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A forested Andean foothill with a pale smoke trail slanting down behind the ridge, villagers looking up from a dirt road.",
+    "brief": "A forested Andean foothill with a pale smoke trail slanting down behind the ridge, villagers looking up from a dirt road.",
+    "candidates": [
+     "The declassified summary is a U.S. government work (public domain); a page scan could serve as the image"
+    ]
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-trindade-1958",
+   "y": 1958,
+   "date": "16 Jan 1958, about midday",
+   "title": "The Trindade photographs",
+   "place": "Trindade Island, South Atlantic, Brazil",
+   "country": "Brazil",
+   "iso": "BR",
+   "region": "americas",
+   "lat": -20.51,
+   "lon": -29.32,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "disc",
+    "military",
+    "official"
+   ],
+   "summary": "On 16 January 1958 the Brazilian Navy ship Almirante Saldanha lay off Trindade Island, far out in the Atlantic, on scientific work. A civilian photographer on deck, Almiro Baraúna, photographed what he said was a ringed, Saturn-shaped object that swept in over the island and away; he produced four pictures showing it. The Navy made a statement on the case on 24 February. Later Navy papers showed that only one officer said he had seen anything. On 15 August 2010 the television programme Fantástico broadcast a former friend’s account that he had confessed to faking them, and in 2011 his nephew said the same.",
+   "skeptic": "The Harvard astronomer Donald Menzel called it a hoax, and a former friend said he had confessed to photographing two joined spoons against a refrigerator door.",
+   "sources": [
+    {
+     "label": "Patrick Gross, Trindade Island case file, with the Navy statement of 24 Feb 1958",
+     "url": "https://ufologie.patrickgross.org/htm/trindade58.htm"
+    },
+    {
+     "label": "Prensa Mercosur, on the Trindade photographs and the 2010 confession claim, 16 Mar 2026",
+     "url": "https://prensamercosur.org/2026/03/16/el-caso-ovni-que-engano-al-mundo-durante-50-anos-la-sorprendente-verdad-de-las-fotos-de-la-isla-trinidad/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A steep volcanic island seen from a ship’s deck under broken cloud, a small grey ringed disc above the peak.",
+    "brief": "A steep volcanic island seen from a ship’s deck under broken cloud, a small grey ringed disc above the peak.",
+    "candidates": [
+     "The 1958 photographs were published worldwide; their copyright status in Brazil must be confirmed before use"
+    ]
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-brazil-ufo-archive-2009",
+   "y": 2009,
+   "date": "25 Sep 2009 – 24 Jun 2022",
+   "title": "The National Archives collection",
+   "place": "Arquivo Nacional, Brasília, Brazil",
+   "country": "Brazil",
+   "iso": "BR",
+   "region": "americas",
+   "lat": -15.79,
+   "lon": -47.88,
+   "cat": "UFO/UAP archive",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military",
+    "radar"
+   ],
+   "summary": "Brazil has put more of its military files on unidentified objects into public hands than almost any other country. The air force ran an investigation unit, SIOANI, as early as 1969. On 25 September 2009 the dossier on the night of 19 May 1986, when twenty-one objects were reported over four states and five fighters were scrambled, was released; the air minister had held a press conference about it four days after the event. The National Archives says its UFO collection is the most visited it holds. On 24 June 2022 the Senate held a public hearing on the subject, called by Senator Eduardo Girão.",
+   "skeptic": "The files record reports, radar plots and pursuit orders, not conclusions; the air force has never said the objects were anything but unidentified.",
+   "sources": [
+    {
+     "label": "Government of Brazil, \"Official UFO Night in Brazil\", 20 May 2022",
+     "url": "https://www.gov.br/en/government-of-brazil/latest-news/2022/official-ufo-night-in-brazil"
+    },
+    {
+     "label": "The Debrief, \"Unidentified Aerial Phenomena Becomes Focus of Recent Brazilian Senate Hearings\"",
+     "url": "https://thedebrief.org/unidentified-aerial-phenomena-becomes-focus-of-recent-brazilian-senate-hearings/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Grey archive boxes on steel shelving, one open to show typed air force forms and a radar plot.",
+    "brief": "Grey archive boxes on steel shelving, one open to show typed air force forms and a radar plot.",
+    "candidates": [
+     "Documents of the Arquivo Nacional collection are public records; exact item and terms to be logged in the image pass"
+    ]
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-cabo-valdes-1977",
+   "y": 1977,
+   "date": "25 Apr 1977, about 4:15 am",
+   "title": "The corporal’s fifteen minutes",
+   "place": "Pampa Lluscuma, near Putre, Chile",
+   "country": "Chile",
+   "iso": "CL",
+   "region": "americas",
+   "lat": -18.2,
+   "lon": -69.56,
+   "cat": "Close encounter",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "missing",
+    "military",
+    "orb"
+   ],
+   "summary": "Before dawn on 25 April 1977 an army patrol of a corporal and seven conscripts was camped near Putre, by the Bolivian border, when two violet lights came down the hillside. The corporal, Armando Valdés, walked toward one and, his men said, vanished. About fifteen minutes later he reappeared, dazed, and collapsed. His men reported that he had several days’ growth of beard and that the calendar on his watch showed 30 April. By one account he said that people would never know who they were or where they came from, but that they would return. Within weeks the story was in newspapers as far away as France.",
+   "skeptic": "There is no evidence beyond the soldiers’ testimony; the watch and the beard were never independently examined.",
+   "sources": [
+    {
+     "label": "El Mercurio Online (Emol), special on the Cabo Valdés case",
+     "url": "https://www.emol.com/especiales/ovnis/cabovaldez.htm"
+    },
+    {
+     "label": "Le Provençal, 18 May 1977, reproduced by Patrick Gross",
+     "url": "https://ufologie.patrickgross.org/press/leprovencal18mai1977.htm"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A small campfire and a ring of soldiers on a bare altiplano at night, two violet lights on the slope, one man walking away from the fire.",
+    "brief": "A small campfire and a ring of soldiers on a bare altiplano at night, two violet lights on the slope, one man walking away from the fire."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-chile-navy-2014",
+   "y": 2014,
+   "date": "11 Nov 2014, about 1:52 pm",
+   "title": "The Navy helicopter film",
+   "place": "Off the coast between San Antonio and Quintero, Chile",
+   "country": "Chile",
+   "iso": "CL",
+   "region": "americas",
+   "lat": -33.2,
+   "lon": -71.8,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "military",
+    "official",
+    "radar"
+   ],
+   "summary": "At about 1:52 p.m. on 11 November 2014 a Chilean Navy Cougar helicopter on patrol off the central coast filmed a distant object in infrared for about ten minutes: two joined hot spots that twice left a long trail. It did not answer the radio, and controllers in Santiago had no traffic there. Chile’s official committee, CEFAA, studied the film for about two years, ruled out aircraft and contrails, and released it in January 2017 as an unidentified aerial phenomenon. Within five days amateur analysts on the Metabunk site had matched it to an Iberia airliner whose engines showed as blobs in infrared.",
+   "skeptic": "The object was Iberia flight 6830, a four-engined Airbus A340 leaving contrails much farther away than the crew estimated, so radar operators looked in the wrong place.",
+   "sources": [
+    {
+     "label": "Universe Today, \"Chilean Government Releases Declassified UFO Video\", Jan 2017",
+     "url": "https://www.universetoday.com/articles/chilean-government-releases-declassified-ufo-video"
+    },
+    {
+     "label": "Skeptoid episode 838, on the Chilean Navy film",
+     "url": "https://skeptoid.com/episodes/838"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A black-and-white infrared frame: two bright blobs side by side over a cloud deck, trailing a long ragged plume.",
+    "brief": "A black-and-white infrared frame: two bright blobs side by side over a cloud deck, trailing a long ragged plume.",
+    "candidates": [
+     "The film was released by the Chilean government body CEFAA; reuse terms to be confirmed before a still is used"
+    ]
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-anolaima-1969",
+   "y": 1969,
+   "date": "4 Jul 1969, about 7 pm",
+   "title": "The light at Anolaima",
+   "place": "Anolaima, Cundinamarca, Colombia",
+   "country": "Colombia",
+   "iso": "CO",
+   "region": "americas",
+   "lat": 4.76,
+   "lon": -74.46,
+   "cat": "Close encounter",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "orb",
+    "mass"
+   ],
+   "summary": "At about seven on the evening of 4 July 1969 children playing at a farm between Anolaima and Cachipay, west of Bogotá, shouted that a light was moving over the fields. The adults came out; fourteen people in all are said to have watched a sphere of amber light that cast no shadow. The farm’s owner, Arcesio Bermúdez, aged 53, walked toward it, although some witnesses said a figure signalled him to keep away. Afterwards he fell ill, vomiting and unable to stand. He was taken to hospital in Bogotá and died a few days later. Newspapers across Colombia reported it.",
+   "skeptic": "The cause of his illness was never established, most witnesses were children, and the accounts published are largely second-hand.",
+   "sources": [
+    {
+     "label": "Colombia.com, on Arcesio Bermúdez and the Anolaima case, 2021",
+     "url": "https://www.colombia.com/tecnologia/paranormal/casos-ovnis-arcesio-bermudez-317213"
+    },
+    {
+     "label": "El Tiempo, \"50 años del misterio de la aparición de un ovni en Anolaima\", 21 May 2019 (via vLex)",
+     "url": "https://vlex.com.co/vid/50-anos-misterio-aparicion-785451813"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A hillside coffee farm at dusk, a group of people in a yard watching an orange light low over the next field, one man walking toward it.",
+    "brief": "A hillside coffee farm at dusk, a group of people in a yard watching an orange light low over the next field, one man walking toward it."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-ceifo-ecuador-2005",
+   "y": 2005,
+   "date": "2005 – 2007",
+   "title": "Ecuador’s commission",
+   "place": "Quito, Ecuador",
+   "country": "Ecuador",
+   "iso": "EC",
+   "region": "americas",
+   "lat": -0.21,
+   "lon": -78.5,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "From 2005 to 2007 Ecuador’s Ministry of Defence had a commission for the investigation of the UFO phenomenon, CEIFO, led by the civilian researcher Jaime Rodríguez and set up to open what the defence archives held. The ministry had 412 photographs and videos; the commission analysed 44. Among its cases were a film of an erratic object over Guayaquil in 1992, a colonel’s report of a light near a border post in Loja in 1995, an air force pilot’s account of two rhomboid objects over Crucita in 1998 and footage of about fifty bright circles over Quito in 2005. It closed in 2007.",
+   "skeptic": "No official finding was published, most of the material was never analysed, and its leader concedes there is no physical evidence.",
+   "sources": [
+    {
+     "label": "Expreso (Ecuador), on Ecuador’s official records and military witnesses",
+     "url": "https://www.expreso.ec/buenavida/ovnis-ecuador-registros-oficiales-testigos-militares-revelan-encuentros-235688.html"
+    },
+    {
+     "label": "Extra (Ecuador), on the Ministry of Defence evidence and CEIFO",
+     "url": "https://www.extra.ec/noticia/ecuador/avistamientos-ovni-ecuador-ministerio-defensa-evidencias-123644.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A desk in a government office in Quito stacked with video cassettes and photographs, the volcano Pichincha through the window.",
+    "brief": "A desk in a government office in Quito stacked with video cassettes and photographs, the volcano Pichincha through the window."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-mahaica-2014",
+   "y": 2014,
+   "date": "27 Mar 2014, about 9:30 am",
+   "title": "The thing on the foreshore",
+   "place": "Mahaica, East Coast Demerara, Guyana",
+   "country": "Guyana",
+   "iso": "GY",
+   "region": "americas",
+   "lat": 6.72,
+   "lon": -57.92,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "crash",
+    "official"
+   ],
+   "summary": "At about half past nine on the morning of 27 March 2014 a man fishing and catching crabs with his family at the mouth of the Mahaica River found a curved panel some fifteen feet long and seven wide washed up on the mud, marked with the letters YN. It was first reported as part of an aeroplane, but no aircraft was missing. The head of the civil aviation authority and the minister of public works both said it was probably shielding from a rocket launched on 22 March from Kourou in French Guiana, which falls into the sea. A similar piece had come ashore three years earlier.",
+   "skeptic": "Officials identified it within a day as launch debris from the European spaceport along the coast.",
+   "sources": [
+    {
+     "label": "Stabroek News, \"Object believed to be rocket booster part washes up at Mahaica\", 28 Mar 2014",
+     "url": "https://stabroeknews.com/2014/03/28/news/guyana/object-believed-rocket-booster-part-washes-mahaica"
+    },
+    {
+     "label": "Kaieteur News, \"Mahaica debris could be part of a space rocket – GCAA\", 28 Mar 2014",
+     "url": "https://www.kaieteurnewsonline.com/2014/03/28/mahaica-debris-could-be-part-of-a-space-rocket-gcaa/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A large curved white panel half buried in grey tidal mud among mangrove roots, a few people standing round it.",
+    "brief": "A large curved white panel half buried in grey tidal mud among mangrove roots, a few people standing round it."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-paraguay-1948",
+   "y": 1948,
+   "date": "20 Feb 1948, about 7 am",
+   "title": "Incident 119",
+   "place": "Asunción, Areguá and the Chaco, Paraguay",
+   "country": "Paraguay",
+   "iso": "PY",
+   "region": "americas",
+   "lat": -25.28,
+   "lon": -57.63,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "disc",
+    "official",
+    "mass"
+   ],
+   "summary": "At about seven on the morning of 20 February 1948 a woman in the south of Asunción saw an oval object cross the sky from west to east, trailing green, yellow and orange. A bank employee saw it at the same hour from Areguá; a rancher in the Chaco and his labourers described an intensely green disc with a halo, slower than an aeroplane. The newspaper La Tribuna concluded that flying saucers might have crossed Paraguay. An American officer sent the clippings to Washington, where they were filed by the Air Force’s saucer project as Incident 119, the earliest of three Paraguayan cases in its files.",
+   "skeptic": "The reporting officer judged the accounts contradictory but most consistent with a slow meteor or fireball seen over a wide area.",
+   "sources": [
+    {
+     "label": "U.S. Air Force, Incident 119, \"Flying Saucers Reported Over Asuncion, Paraguay, 20 February 1948\" (declassified scan)",
+     "url": "https://www.ufoscans.com/1948-02-9670030-illegible-119/"
+    },
+    {
+     "label": "Última Hora (Paraguay), \"Fuerza Aérea de EEUU investigó avistamientos de ovnis en Paraguay\", 4 Jun 2016",
+     "url": "https://www.ultimahora.com/fuerza-area-eeuu-investigo-avistamientos-ovnis-paraguay-n997022"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Early morning over a low colonial city on a wide river, a green oval with a tricolour wake crossing the sky.",
+    "brief": "Early morning over a low colonial city on a wide river, a green oval with a tricolour wake crossing the sky.",
+    "candidates": [
+     "The Incident 119 file is a U.S. government work (public domain); a page scan could serve as the image"
+    ]
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-la-joya-1980",
+   "y": 1980,
+   "date": "11 Apr 1980, morning",
+   "title": "Sixty-four rounds",
+   "place": "La Joya air base, Arequipa, Peru",
+   "country": "Peru",
+   "iso": "PE",
+   "region": "americas",
+   "lat": -16.79,
+   "lon": -71.89,
+   "cat": "Close encounter",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "military",
+    "orb",
+    "official"
+   ],
+   "summary": "On the morning of 11 April 1980, the Peruvian Air Force pilot Oscar Santa María was ordered up in a Sukhoi 22 to destroy what looked like a spy balloon over La Joya. He says he fired sixty-four 30 mm shells at it without effect, then chased it up to about 19,000 metres. Close up, he said, it was a sphere with a dark metal dome and a wide base, with no wings, windows or antennas; air force radar never showed it. A United States defence attaché message of 1980 briefly reports the chase, though researchers read it as dating it to May and describing two passes.",
+   "skeptic": "The only document, the American message, is second-hand and differs from the pilot’s account on the date and the number of passes.",
+   "sources": [
+    {
+     "label": "La República (Peru), \"Piloto se enfrentó a OVNI en Arequipa\", 14 Oct 2008",
+     "url": "https://larepublica.pe/sociedad/374004-piloto-se-enfrento-a-ovni-en-arequipa"
+    },
+    {
+     "label": "Kevin Randle, \"Comandante Huertas Revisited\", on the defence attaché message and its discrepancies, 25 May 2013",
+     "url": "https://kevinrandle.blogspot.com/2013/05/comandante-huertas-revisited.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A swing-wing Sukhoi fighter climbing over a pale desert toward a small cream-coloured dome hanging in a dark blue sky.",
+    "brief": "A swing-wing Sukhoi fighter climbing over a pale desert toward a small cream-coloured dome hanging in a dark blue sky."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-difaa-peru-2013",
+   "y": 2013,
+   "date": "19 Oct 2013",
+   "title": "Peru reopens its office",
+   "place": "Lima, Peru",
+   "country": "Peru",
+   "iso": "PE",
+   "region": "americas",
+   "lat": -12.05,
+   "lon": -77.04,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "In October 2013 the Peruvian Air Force announced that it was reviving its Department for the Investigation of Anomalous Aerial Phenomena, DIFAA, which had lapsed some years earlier. Colonel Julio Vucetich said the reason was a rise in sightings that people were reporting to the media; that week villagers in the central Andes had described lights over several days. Sociologists, archaeologists and astronomers were to advise it. The first such office had been founded by Commander Julio Chamorro, whose men at La Joya air base told of a light that returned each December. The defence minister called unidentified objects a possible hazard to aviation.",
+   "skeptic": "The office collects reports and images from the public; it has announced no case it could not explain.",
+   "sources": [
+    {
+     "label": "AFP via Phys.org, \"Peru air force brings back its UFO probe team\", 19 Oct 2013",
+     "url": "https://phys.org/news/2013-10-peru-air-ufo-probe-team.html"
+    },
+    {
+     "label": "BBC Mundo via El Mostrador, \"Por qué Perú reabrió su oficina de búsqueda de ovnis\", 5 Feb 2014",
+     "url": "https://www.elmostrador.cl/agenda-pais/vida-en-linea/2014/02/05/por-que-peru-reabrio-su-oficina-de-busqueda-de-ovnis/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. An air force office in Lima with a wall map of Peru marked along the Andes and the coast, a telephone and a stack of report forms.",
+    "brief": "An air force office in Lima with a wall map of Peru marked along the Andes and the coast, a telephone and a stack of report forms."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-nazca-dolls-2024",
+   "y": 2024,
+   "date": "12 Jan 2024",
+   "title": "The Nazca \"mummies\"",
+   "place": "Lima, Peru",
+   "country": "Peru",
+   "iso": "PE",
+   "region": "americas",
+   "lat": -12.08,
+   "lon": -77.06,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "beings",
+    "official"
+   ],
+   "summary": "In October 2023 Peruvian customs seized a shipment bound for Mexico holding two doll-like figures and a three-fingered hand, of the kind shown the month before to Mexico’s Congress as non-human bodies from Nazca. On 12 January 2024 forensic experts from the prosecutor’s office gave their findings at the archaeology museum in Lima. The supposed aliens were a hoax: the forensic archaeologist Flavio Estrada said they were dolls assembled from the bones of birds, dogs and other animals with paper, metal and modern synthetic glue; the hand was made of human bones. The prosecutor’s office had found figures presented in 2017 to be recently manufactured dolls as well.",
+   "skeptic": "Peru’s own forensic service examined the seized figures and found recently made dolls of bone, glue and paper.",
+   "sources": [
+    {
+     "label": "CBS News, \"'Aliens' found in Peru are actually dolls made of bones, forensic experts declare\", Jan 2024",
+     "url": "https://www.cbsnews.com/news/peru-dolls-are-not-aliens-forensic-experts-say"
+    },
+    {
+     "label": "Voice of America (AP), \"Peru’s verdict on mystery figures: they’re not aliens\", Jan 2024",
+     "url": "https://www.voanews.com/a/peru-s-verdict-on-mystery-figures-they-re-not-aliens-/7438459.html"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A forensic table under a lamp: a small grey three-fingered figure laid out beside an X-ray plate showing mismatched bones.",
+    "brief": "A forensic table under a lamp: a small grey three-fingered figure laid out beside an X-ray plate showing mismatched bones."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-cridovni-1979",
+   "y": 1979,
+   "date": "Since 1979",
+   "title": "The colonels’ commission",
+   "place": "Montevideo, Uruguay",
+   "country": "Uruguay",
+   "iso": "UY",
+   "region": "americas",
+   "lat": -34.9,
+   "lon": -56.19,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "Since 1979 the Uruguayan Air Force has kept a standing commission to receive and investigate reports of unidentified flying objects, CRIDOVNI, among the oldest official bodies of its kind still working. El País reported in 2007 that the air force had received forty reports in the past year. The country’s most famous case, the lights at the La Aurora ranch from February 1976, which were said to have burned trees and animals, the air force described as ball lightning. It still answers the public: on 13 August 2021 it stated that videos of UFOs over a park in Maldonado were not real.",
+   "skeptic": "The commission’s published findings have been ordinary ones, ball lightning in 1976 and an advertising stunt in 2021.",
+   "sources": [
+    {
+     "label": "Montevideo Portal, on the CRIDOVNI statement of 13 Aug 2021",
+     "url": "https://www.montevideo.com.uy/Noticias/Comision-Investigadora-de-Denuncias-de-OVNI-aclara-que-posibles-sucesos-no-son-reales--uc795107"
+    },
+    {
+     "label": "El País (Uruguay), 29 Oct 2007, translated by Inexplicata as \"Uruguay: 50 Years of X-Files\"",
+     "url": "https://inexplicata.blogspot.com/2007/11/uruguay-50-years-of-x-files.html"
+    }
+   ],
+   "vault": "bb-uruguay-1958",
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. An air force officer’s desk with a map of Uruguay stuck with coloured pins and a shelf of numbered case binders.",
+    "brief": "An air force officer’s desk with a map of Uruguay stuck with coloured pins and a shelf of numbered case binders."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-maracaibo-1886",
+   "y": 1886,
+   "date": "24 Oct 1886, night",
+   "title": "The consul’s letter",
+   "place": "Near Maracaibo, Venezuela",
+   "country": "Venezuela",
+   "iso": "VE",
+   "region": "americas",
+   "lat": 10.65,
+   "lon": -71.64,
+   "cat": "Historical testimony",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "orb"
+   ],
+   "summary": "On 18 December 1886 Scientific American printed a letter from Warner Cowgill of the United States consulate in Maracaibo. On the night of 24 October, he wrote, a family of nine asleep in a hut a few leagues from the city were woken by a loud humming and a vivid, dazzling light, and were seized by violent vomiting. Swellings rose on the upper part of their bodies, and the hair fell from the side of the head each had been lying on. On the ninth day the trees around the hut withered. When he wrote they were in hospital. All agreed there had been no detonation, only the humming.",
+   "skeptic": "It rests on one letter; Scientific American’s modern commentary suggests a rare natural event in a region famous for the Catatumbo lightning.",
+   "sources": [
+    {
+     "label": "Scientific American, \"Aliens and Nazis and Electric History, Oh My!\", reproducing the letter printed on 18 Dec 1886",
+     "url": "https://www.scientificamerican.com/blog/observations/aliens-and-nazis-and-electric-history-oh-my/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A thatched hut on a rainy tropical night, lit from above by a hard white glare, figures kneeling in the doorway.",
+    "brief": "A thatched hut on a rainy tropical night, lit from above by a hard white glare, figures kneeling in the doorway."
+   },
+   "batch": 7
+  },
+  {
+   "id": "w-petare-1954",
+   "y": 1954,
+   "date": "29 Nov 1954, about 2 am",
+   "title": "The fight at Petare",
+   "place": "Petare, on the edge of Caracas, Venezuela",
+   "country": "Venezuela",
+   "iso": "VE",
+   "region": "americas",
+   "lat": 10.48,
+   "lon": -66.81,
+   "cat": "Alleged entity encounter",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "beings",
+    "orb",
+    "vehicle"
+   ],
+   "summary": "At about two in the morning two delivery men in Petare, outside Caracas, are said to have found the street blocked by a glowing sphere hovering low. One got out, and by his account a small hairy creature with shining eyes came at him and threw him back with great strength; when he struck it with his knife, the blade glanced off as if from steel. His companion ran to a police post a few blocks away. Officers there at first suspected the men were drunk, but found no sign of alcohol, and bruises and scratches were recorded on the first man’s left side.",
+   "skeptic": "Everything rests on the two men’s word; the injuries show that something happened in the dark, not what it was, and no physical evidence survives.",
+   "sources": [
+    {
+     "label": "Patrick Gross, URECAT case file for Petare, 29 Nov 1954, comparing the published accounts",
+     "url": "https://ufologie.patrickgross.org/ce3/1954-11-29-venezuela-petare.htm"
+    },
+    {
+     "label": "Prensa Mercosur, \"El inquietante caso Petare de 1954\", 27 Apr 2026",
+     "url": "https://prensamercosur.org/2026/04/27/el-inquietante-caso-petare-de-1954-la-madrugada-en-la-que-caracas-registro-uno-de-sus-expedientes-ovni-mas-famosos/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A 1950s delivery van stopped on a dark road, headlights on a glowing sphere hanging over the tarmac, a small dark figure between them.",
+    "brief": "A 1950s delivery van stopped on a dark road, headlights on a glowing sphere hanging over the tarmac, a small dark figure between them."
+   },
+   "batch": 7
+  }
+ ]
+}
