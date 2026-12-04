@@ -211,7 +211,7 @@ Status: TODO
 - Done when: a fresh profile driven with `?now=` across 10 days reaches FIELD AGENT by a sensible path; export, restore and iCloud merge keep the counters; the rule list in the panel matches the code.
 
 #### A7. First ten minutes: specific fixes found in the code
-Status: IN PROGRESS
+Status: DONE (1ee6e22)
 - Goal: support the builder's START NOW walkthrough with the concrete problems visible from the source.
 - Spec:
   1. Launch gate: the first screen offers "TAP TO INITIALIZE", "Best experienced with sound on", "Enter silently", a 000% counter and "ESTABLISHING UPLINK". For a TikTok visitor that is three decisions before any content. First launch: one tap, sound off by default with a visible sound toggle on the hub, counter hidden. Returning launches skip the gate entirely (deep links already do).
@@ -295,7 +295,7 @@ Status: TODO
 Design principle for this batch: people get lost for hours when every record answers one question and raises the next one, when the next step is one tap away and specific, and when they can see the shape of what they have explored. Wikipedia-style depth, not slot-machine tricks. Nothing below uses timers, loss framing, or auto-advance.
 
 #### H1. Rabbit Hole engine: "Connected files" on every record
-Status: TODO
+Status: IN PROGRESS
 - Goal: from any record a reader can always go sideways to something specifically related, with a reason given. This is the main driver of long sessions.
 - Spec:
   - Build a connection graph at build time (extend tools/index/build-index.mjs, which already produces signal-index.js with 152 encounters, 69 files, 92 entries and motif tags). Nodes: Atlas cases, Vault files, Long Watch records, People, First Contact chapters, Decrypt source documents. Edges, each with a typed reason string:

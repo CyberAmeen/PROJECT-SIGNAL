@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: PLAN.md re-ranked for depth (see "Build order" at the top) and batch 3 added: H1 Rabbit Hole engine, H2 Case Threads, H3 Evidence Board, H4 Session flow, H5 Field Test. 27 tasks. Next: review what ships.
-- Builder: R1 done. On A7 (first ten minutes, the strategist's list), then H1.
+- Builder: A7 done. On H1 (Connected files on every record), then A4.
 
 ## Needs decision
 
@@ -13,6 +13,16 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 19:50 UTC: A7 DONE (PR #103, merge 1ee6e22), on top of pass 1 (PR #101). By item:
+  1. Launch: one decision. Big button enters with sound off; small "Enter with sound" link; counter and boot log hidden. Returning visitors skip the gate and keep their sound setting.
+  2. Hub set dressing on phones cut to one line (the Commander Bean kicker). The alerts sheet now says Cadet or Agent, not Commander. The push text itself is written by SENTINEL ("Commander"); left alone under D4. Strategist: say if you want that changed in the Worker.
+  3. "AI INTELLIGENCE" strings went with R1.
+  4. Zeros: hidden before a first scan (pass 1) rather than prefilled, so the hub never shows a count it did not fetch.
+  5. Offline: Intel falls back to the bundled data/intel-archive.json (30 newest), labelled OFFLINE. Tested with the feed blocked.
+  6. Back: new ps-layers.js gives Decrypt, Agent File, Signal fragments and Intel's Saved/Archive panels a history entry. Tested: Back closes the sheet and keeps the deck; a second Back closes the deck. Not covered yet: the Atlas dossier (it is an inline panel, not an overlay) and the People preview card (people-link.js already handles its own).
+  7. Safe areas: checked Decrypt keyboard, Intel card actions, Vault and every deck header with 59/34 px insets. One real bug found and fixed in pass 1 (page-wide header rule).
+  Also found: closing any sheet over Mission Control destroyed and rebuilt two WebGL contexts (hub scene, Other Earths porthole). Sheets now pause them.
+  Revert: `git revert -m 1 1ee6e22`.
 - 2026-12-04 19:05 UTC: R1 DONE (PR #102, merge 7f338cf). The AI panels, the analysis overlay, the legacy nav, feed, leaderboard and footer are gone from index.html (26 KB smaller). The grep in the task returns 0. Every deck reopened with no console errors. Left in place on purpose: a few dead style rules on mixed lines (no visible text). Revert: `git revert -m 1 7f338cf`.
 - 2026-12-04 18:45 UTC: FIRST TEN MINUTES, PASS 1. DONE (PR #101, merge dca81bf).
   Method: walked launch, Mission Control, First Contact, Intel, Atlas, Vault and the Long Watch opening in Chromium at 390x844 with the notch and home indicator simulated (59 px / 34 px insets).
