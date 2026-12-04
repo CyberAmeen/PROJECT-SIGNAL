@@ -50,7 +50,7 @@ Priority bands: P0 = blocks approval or is a first-ten-minutes failure. P1 = hig
 ### P0 — approval blockers and credibility landmines
 
 #### R1. Remove every trace of the unfinished AI / Grok panels from the shipped page
-Status: TODO
+Status: IN PROGRESS
 - Goal: nothing in the bundle looks like an unfinished or placeholder feature (App Review 2.1(a): "placeholder text ... and other temporary content should be scrubbed before submission"), and no third-party AI brand appears (5.2.1).
 - Spec: index.html still carries `section#intelligence` ("SECTOR 002 // GROK INTELLIGENCE", "AI Analysis Command Center", "Live Grok requests disabled", "AI processing is disabled in this preview") and the "COMMANDER BEAN INTELLIGENCE CORE" overlay ("GROK / PENDING", "LOCAL INTERFACE · PREVIEW MODE", "COMING ONLINE LATER", "END-TO-END SECURITY PROTOCOL PENDING", "NO AI REQUESTS SENT · READ-ONLY PREVIEW"). Some are `legacy-hidden`, the overlay is still wired around index.html line 457 (`#ai-brief`, `#ai-case-number`). Delete the markup, its CSS and its JS handlers, plus the legacy `primary-nav`, `mode-intro`, `#feed`, `#leaders` and the legacy footer text ("AI panels are interface previews only", "BUILD 006", "third-party gateways"). If any visible control still opens the overlay (for example a per-story "analysis" button in the Intel stream), remove that control too.
 - Where: index.html (lines ~348 to ~460 and the matching inline styles/scripts).
