@@ -331,11 +331,11 @@
     const meta = [v.channel || 'YouTube', views, dur, date].filter(Boolean);
     const today = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
     return `<article class="stream-slide ix-slide ix-video vx" data-index="${i}" data-cluster="${h(c.id)}" data-vx-slide="${i}" aria-label="Video of the day: ${h(v.title)}. Transmission ${i + 1} of ${total}">
-      <div class="vx-bg" aria-hidden="true"><i></i><b></b></div>
+      <div class="vx-bg" aria-hidden="true"><div class="vx-neb"></div><div class="vx-stars s1" style="box-shadow:${stars(rngFrom(c.seed + 5), 90, ['#ffffff', '#ffd6dc', '#ff9aa6', '#c9d8ff'])}"></div><div class="vx-stars s2" style="box-shadow:${stars(rngFrom(c.seed + 9), 34, ['#ffffff', '#ffc2ca'])}"></div><div class="vx-planet"></div><i></i><b></b></div>
       <div class="vx-wrap">
         <div class="vx-card"><span class="vx-k"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12" rx="2.5"/><path d="M8.2 7.4v5.2l4.4-2.6z"/></svg>VIDEO OF THE DAY</span><span class="vx-d">${h(today)} · TX ${pad(i + 1)}/${pad(total)}</span></div>
         <div class="vx-screen" data-vx-id="${h(v.id)}" data-vx-url="${h(v.url)}">
-          <button type="button" class="vx-poster" aria-label="Play: ${h(v.title)}"><img alt="" decoding="async" referrerpolicy="no-referrer" data-src="https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg"><span class="vx-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></span></button>
+          <button type="button" class="vx-poster" aria-label="Play: ${h(v.title)}"><img alt="" decoding="async" referrerpolicy="no-referrer" data-src="https://i.ytimg.com/vi/${h(v.id)}/maxresdefault.jpg" data-fb="https://i.ytimg.com/vi/${h(v.id)}/sddefault.jpg|https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg"><span class="vx-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></span></button>
         </div>
         <h2 class="vx-title">${h(v.title)}</h2>
         <p class="vx-meta">${meta.map(x => `<span>${h(x)}</span>`).join('<i aria-hidden="true">·</i>')}</p>
@@ -370,12 +370,16 @@
   function vxDrop(screen) {
     const f = screen.querySelector('iframe'); if (!f) return;
     const slide = screen.closest('.vx'); if (slide) vxSet(slide, false);
-    f.src = 'about:blank'; f.remove(); screen.classList.remove('has-frame');
+    f.src = 'about:blank'; f.remove(); screen.classList.remove('has-frame', 'vx-live');
   }
   function vxMount(center) {
     $$('.vx', view).forEach(slide => {
       const k = Number(slide.dataset.vxSlide), d = Math.abs(k - center), screen = $('.vx-screen', slide), img = $('.vx-poster img', slide);
-      if (d <= 1 && img && !img.getAttribute('src')) img.src = img.dataset.src;
+      if (d <= 1 && img && !img.getAttribute('src')) {
+        const next = () => { const fb = (img.dataset.fb || '').split('|').filter(Boolean); if (!fb.length) return; img.src = fb.shift(); img.dataset.fb = fb.join('|'); };
+        img.onerror = next; img.onload = () => { if (img.naturalWidth && img.naturalWidth <= 120) next(); };
+        img.src = img.dataset.src;
+      }
       if (!screen) return;
       if (k !== center) { const f = screen.querySelector('iframe'); if (f) vxCmd(f, 'pauseVideo'); vxSet(slide, false); }
       if (nativeApp()) return;
@@ -436,6 +440,16 @@
     const src = (g.sources || []).filter(x => /^https:\/\//.test(x.url || '')).slice(0, 4);
     return `<article ${rgAttr(i)} class="stream-slide ix-slide ix-gold" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Latest Gold Signal, ${h(ageTxt)}. Transmission ${i + 1} of ${total}">
       <div class="ix-gold-bg" aria-hidden="true"></div>
+      <div class="ix-gold-hero" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+        <defs><radialGradient id="gh-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".45" stop-color="#ffd15c" stop-opacity=".16"/><stop offset="1" stop-color="#ffd15c" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gh-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#ffd15c"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs>
+        <circle cx="200" cy="150" r="140" fill="url(#gh-g)"/>
+        <g class="gh-rays" stroke="#ffd15c" stroke-linecap="round">${Array.from({ length: 24 }, (_, k) => { const a = k * 15 * Math.PI / 180, r1 = k % 2 ? 78 : 70, r2 = k % 2 ? 92 : 112; return `<line x1="${(200 + r1 * Math.cos(a)).toFixed(1)}" y1="${(150 + r1 * Math.sin(a)).toFixed(1)}" x2="${(200 + r2 * Math.cos(a)).toFixed(1)}" y2="${(150 + r2 * Math.sin(a)).toFixed(1)}" stroke-opacity="${k % 2 ? .25 : .5}" stroke-width="${k % 2 ? 1 : 1.6}"/>`; }).join('')}</g>
+        <circle class="gh-ring r1" cx="200" cy="150" r="58" fill="none" stroke="#ffd15c" stroke-opacity=".55" stroke-width="1.4"/>
+        <circle class="gh-ring r2" cx="200" cy="150" r="124" fill="none" stroke="#ffd15c" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 7"/>
+        <path d="M200 104l13 33 33 13-33 13-13 33-13-33-33-13 33-13z" fill="url(#gh-d)"/>
+        <path d="M200 104l13 33 33 13-33 13-13 33-13-33-33-13 33-13z" fill="none" stroke="#fff6d8" stroke-opacity=".7" stroke-width="1"/>
+      </svg></div>
       <div class="ix-panel">
         <div class="ix-kicker"><span class="ix-label ix-gold-k">${nw ? '<b class="ix-gold-new">NEW</b>' : ''}◆ LATEST GOLD SIGNAL · ${h(ageTxt.toUpperCase())}</span><span class="ix-num">TX ${pad(i + 1)}/${pad(total)}</span></div>
         <h2 class="ix-title">${h(g.title)}</h2>
@@ -597,7 +611,10 @@
     if (vp) {
       const screen = vp.closest('.vx-screen');
       if (nativeApp() || !screen) { const a = document.createElement('a'); a.href = screen ? screen.dataset.vxUrl : '#'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click(); return; }
-      const f = screen.querySelector('iframe'); if (f) vxCmd(f, 'playVideo'); else vxFrame(screen, true); return;
+      const f = screen.querySelector('iframe');
+      screen.classList.add('vx-live');
+      if (f) { vxCmd(f, 'playVideo'); } else vxFrame(screen, true);
+      return;
     }
     const ao = t.closest && t.closest('[data-ix-archive-open]');
     if (ao && window.PSNav) { window.PSNav.go(ao.dataset.ixArchiveOpen === 'vault' ? 'vault' : 'watch', ao.dataset.ixArchiveId); return; }
