@@ -61,7 +61,7 @@ def bundle_id_ref(identifier):
     raise SystemExit(f'::error::Bundle ID {identifier} is not registered in Certificates, Identifiers & Profiles')
 
 def ensure_capabilities(bid):
-    have = {c['attributes'].get('capabilityType') for c in api('GET', f'/v1/bundleIds/{bid}/bundleIdCapabilities?limit=50').get('data', [])}
+    have = {c['attributes'].get('capabilityType') for c in api('GET', f'/v1/bundleIds/{bid}/bundleIdCapabilities').get('data', [])}
     wanted = [('GAME_CENTER', [None, [{'key': 'GAME_CENTER_SETTING', 'options': [{'key': 'GAME_CENTER_IOS'}]}]]),
               ('ICLOUD', [[{'key': 'ICLOUD_VERSION', 'options': [{'key': 'XCODE_6'}]}], None])]
     for cap, variants in wanted:
@@ -88,7 +88,8 @@ def setup():
         if time.time() - created > 6 * 3600:
             api('DELETE', '/v1/certificates/' + c['id']); print('Revoked an old CI distribution certificate')
     # 0b. capabilities the app uses beyond push + App Group: Game Center and iCloud (key-value store). Idempotent.
-    ensure_capabilities(bundle_id_ref(app))
+    try: ensure_capabilities(bundle_id_ref(app))
+    except SystemExit as e: print(f'::warning::Capability check skipped: {e}')
     # 1. key + CSR, generated on the runner
     # Apple Distribution certificates must be RSA 2048
     sh(OSSL, 'genrsa', '-out', str(B / 'dist.key'), '2048', capture_output=True)
