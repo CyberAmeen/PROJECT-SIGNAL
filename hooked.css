@@ -207,3 +207,61 @@ html.hk-lock,html.hk-lock body{overflow:hidden}
 /* short or wide screens (iPhone Duo held sideways, small phones): fit all six rows without scrolling */
 .hk-grid{width:min(100%,calc(var(--L) * 58px),max(calc(var(--L) * 30px),calc((100dvh - 430px) / 6 * var(--L))))}
 @media (max-height:700px){.hk-kb button{height:42px}.hk-kb{gap:5px}.hk-scroll{padding-top:10px}}
+
+/* ---------------------------------------------------------------- DEEP FILE (plan A2). Tier colours follow the Art Bible rarity frames; gold stays with Gold Signal. */
+.df-sheet{--df:#7dffc8;background:linear-gradient(180deg,#07130f,#050b09);font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;color:#dff5ea}
+.df-sheet .hk-scroll{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));scroll-padding-top:8px}
+.df-brief{margin:0 0 14px;font-size:14px;line-height:1.5;color:rgba(214,240,228,.8)}
+.df-list{display:grid;gap:12px}
+.df-card{padding:14px;border-radius:14px;border:1px solid rgba(160,255,210,.18);background:rgba(10,28,22,.55);scroll-margin-top:6px}
+.df-card.is-wait{opacity:.5}
+.df-card.is-live{border-color:rgba(160,255,210,.45)}
+.df-n{font:700 10.5px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#7dffc8}
+.df-card h3{margin:8px 0 0;font:600 17px/1.3 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;color:#fff;text-wrap:balance}
+.df-form{display:grid;gap:10px;margin-top:14px}
+.df-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.df-in{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid rgba(160,255,210,.4);background:rgba(2,10,8,.8);color:#fff;font:500 16px/1.2 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+.df-in::placeholder{color:rgba(200,235,220,.5)}
+.df-in:focus-visible,.df-sug button:focus-visible,.df-deep button:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
+.df-sug{display:grid;gap:6px}
+.df-sug:empty{display:none}
+.df-sug button{all:unset;box-sizing:border-box;display:grid;gap:3px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer}
+.df-sug button[hidden]{display:none}
+.df-sug button.on{border-color:#7dffc8;background:rgba(125,255,200,.1)}
+.df-sug b{font-size:14.5px;line-height:1.25;color:#fff;font-weight:600}
+.df-sug span{font-size:12px;color:rgba(210,240,226,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df-sug span:empty{display:none}
+.df-msg{margin:0;min-height:18px;font-size:12.5px;line-height:1.4;color:#a8f5d0}
+.df-msg:empty{display:none}
+.df-lock{justify-self:start;min-height:44px;display:inline-grid;place-items:center}
+.df-lock:disabled{opacity:.4;cursor:default;box-shadow:none}
+.df-res{display:grid;gap:6px;margin-top:12px;justify-items:start}
+.df-res p{margin:2px 0 4px;font-size:13.5px;line-height:1.5;color:#cfeee0}
+.df-res .df-miss{color:#ffb4c8;margin-bottom:0}
+.df-t{font-size:16px;line-height:1.3;color:#fff}
+.df-w{font:600 11px/1.2 'Oxanium',sans-serif;letter-spacing:.12em;color:rgba(210,240,226,.65);text-transform:uppercase}
+.df-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.df-links .hk-btn{min-height:44px;padding:0 16px;display:inline-grid;place-items:center}
+.df-links a{font-size:12.5px;color:#8fffd0;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.df-stamp{--c:#9fb3c8;display:inline-flex;align-items:center;gap:10px;padding:7px 11px;border-radius:6px;border:1.5px solid var(--c);color:var(--c);font:700 12px/1 'Oxanium',sans-serif;letter-spacing:.18em}
+.df-stamp i{font-style:normal;letter-spacing:.04em;font-size:13px;color:#fff}
+.df-stamp.t-1{--c:#7dffc8}.df-stamp.t-2{--c:#78e8ff}.df-stamp.t-3{--c:#c496ff}
+.df-stamp.t-4{--c:#fff;border-color:transparent;background:linear-gradient(#0a1512,#0a1512) padding-box,linear-gradient(110deg,#78e8ff,#c496ff,#ff9ed2) border-box}
+.df-stamp.t-x{--c:#ffb4c8;border-style:dashed}
+.df-stamp.in{animation:df-stamp .18s ease-out both}
+@keyframes df-stamp{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+.df-end{margin-top:16px;display:grid;gap:12px}
+.df-end[hidden]{display:none}
+.df-total{display:flex;align-items:baseline;gap:10px;padding:16px;border-radius:14px;border:1px solid rgba(160,255,210,.3);background:rgba(10,28,22,.7)}
+.df-total span{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#7dffc8;margin-right:auto}
+.df-total b{font:700 40px/1 'Oxanium',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.df-total i{font-style:normal;font-size:13px;color:rgba(210,240,226,.7)}
+.df-honest{margin:0;font-size:12.5px;line-height:1.45;color:rgba(210,240,226,.7)}
+.df-deep{display:grid;gap:6px}
+.df-deep .k{font:700 10.5px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#7dffc8;margin-bottom:2px}
+.df-deep button{all:unset;box-sizing:border-box;display:grid;gap:4px;width:100%;min-height:48px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer}
+.df-deep small{font:700 10px/1 'Oxanium',sans-serif;letter-spacing:.14em;color:rgba(210,240,226,.65)}
+.df-deep b{font-size:14.5px;line-height:1.25;color:#fff;font-weight:600}
+.df-end .hk-row{margin-top:0}
+.df-end .hk-btn{min-height:44px;display:inline-grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.df-stamp.in{animation:none}}

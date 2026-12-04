@@ -53,6 +53,7 @@
     [['Q','W','E','R','T','Y','U','I','O','P'], ['A','S','D','F','G','H','J','K','L'], ['Enter','Z','X','C','V','B','N','M','Backspace']].forEach(r => { const row = document.createElement('div'); row.className = 'r'; r.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; if (k === 'Enter') b.textContent = 'ENTER'; else if (k === 'Backspace') b.innerHTML = PSI('backspace', 'decrypt', 'psi-lg'); else b.textContent = k; if (k.length > 1) b.className = 'w'; b.setAttribute('aria-label', k === 'Backspace' ? 'Delete' : k); row.appendChild(b); }); kb.appendChild(row); });
     kb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) key(b.dataset.k); });
     el.addEventListener('click', e => { if (e.target.closest('[data-x]')) close(); const sh = e.target.closest('[data-share]'); if (sh) share();
+      if (e.target.closest('[data-df]')) { close(); setTimeout(async () => (await H.deepfile()).open(), RM() ? 0 : 280); }
       if (e.target.closest('[data-vault]') && window.__vaultOpen) { const n = st.n; Promise.resolve(window.__vaultLoad && window.__vaultLoad()).then(() => { const doc = window.PSVaultData && window.PSVaultData.docs.find(x => (x.decrypt || []).includes(n)); close(); window.__vaultOpen(doc ? { doc: doc.id } : undefined); }); } });
     document.addEventListener('keydown', onKey);
   }
@@ -148,7 +149,7 @@
     const af = el.querySelector('.hk-after'); af.hidden = false;
     af.innerHTML = `<div class="hk-src"><span class="k">SOURCE DOCUMENT</span><b>${esc(s.title)}</b><span>${esc(s.agency)} · ${esc(s.date)} · PDF page ${s.page}</span><p>${esc(s.note)}</p>
         <span class="hk-srcl"><button type="button" class="hk-btn" data-vault>OPEN IN THE VAULT</button><a href="${esc(s.url)}" target="_blank" rel="noopener">Full document${PSI('ext','decrypt', 'psi-after')}</a></span><small>Public-domain record, reproduced as scanned. A line in an archive is a record of what was written — not proof of what it describes.</small></div>
-      <div class="hk-row"><button type="button" class="hk-btn hk-primary" data-share>SHARE RESULT</button><span class="hk-next"></span></div>${won ? '<p class="hk-filed">◈ Filed to your Agent File · Declassified Files</p>' : ''}<div class="hk-otd"></div>`;
+      <div class="hk-row"><button type="button" class="hk-btn hk-primary" data-share>SHARE RESULT</button>${((A.state.deepfile || {}).days || {})[n] && A.state.deepfile.days[n].done ? '' : '<button type="button" class="hk-btn" data-df>PLAY TODAY\'S DEEP FILE</button>'}<span class="hk-next"></span></div>${won ? '<p class="hk-filed">◈ Filed to your Agent File · Declassified Files</p>' : ''}<div class="hk-otd"></div>`;
     // A4: one more door after the puzzle, tied to today's date
     try { window.PSNext && window.PSNext.today().then(o => { const h = el && el.querySelector('.hk-otd'); if (!o || !h) return; window.PSNext.step(h, { kicker: (o.exact ? 'ON THIS DAY · ' : 'THIS WEEK IN ') + o.year, title: o.title, sub: o.hook, go: () => { close(); setTimeout(() => window.PSNext.open(o.kind === 'lw' ? 'watch' : 'vault', o.id), 280); } }); }); } catch {}
     tickNext();

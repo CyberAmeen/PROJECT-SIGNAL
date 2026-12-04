@@ -74,6 +74,7 @@
       const parts = (u.host + u.pathname).split('/').filter(Boolean); // open/decrypt · open/lw/<id> · open/vault/<id>
       const [, what, id] = parts[0] === 'open' ? parts : ['open', ...parts];
       if (what === 'decrypt') { const H = window.PSHooked; if (H && H.decrypt) (await H.decrypt()).open(); return; }
+      if (what === 'deepfile') { const H = window.PSHooked; if (H && H.deepfile) (await H.deepfile()).open(); return; }
       if (what === 'lw' && id && window.PSNav) return window.PSNav.go('watch', id);
       if (what === 'vault' && id && window.PSNav) return window.PSNav.go('vault', id);
       if (what === 'people' && window.PSPeople) return window.PSPeople.open(id || undefined, { from: id ? 'link' : undefined });
