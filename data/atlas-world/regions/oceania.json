@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "region": "oceania",
+ "label": "Oceania and the Pacific",
+ "count": 1,
+ "records": [
+  {
+   "id": "w-nz1909",
+   "y": 1909,
+   "date": "23 July 1909, noon (wave: July – September)",
+   "title": "The Kelso airship",
+   "place": "Kelso, Otago, New Zealand",
+   "country": "New Zealand",
+   "region": "oceania",
+   "lat": -45.9,
+   "lon": 169.23,
+   "cat": "Historical testimony",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "cylinder",
+    "mass"
+   ],
+   "summary": "At noon on 23 July 1909 the pupils of Kelso school and at least one adult watched what they described as a boat-shaped airship, pointed at both ends, circle high over the school; the children drew it. Reports then came in from much of New Zealand. There were no airships in the country in 1909, no craft or base was found, and the sociologist Robert Bartholomew describes the wave as a collective scare.",
+   "sources": [
+    {
+     "label": "NZ Skeptics: The Great Zeppelin Scare of 1909 (Robert E. Bartholomew)",
+     "url": "https://articles.skeptics.nz/1998/05/01/the-great-zeppelin-scare-of-1909/"
+    },
+    {
+     "label": "Otago Daily Times, 100 years ago: Mysterious flying object observed",
+     "url": "https://www.odt.co.nz/opinion/100-years-ago/mysterious-flying-object-observed"
+    }
+   ],
+   "lw": "nz1909",
+   "image": {
+    "real": false,
+    "thumb": "lw/img/r-nz1909-640.webp",
+    "full": "lw/img/r-nz1909-640.webp",
+    "credit": "Original artwork for Project Signal",
+    "licence": "Original artwork",
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "A boat-shaped airship above a country school, with the pupils outside looking up."
+   },
+   "batch": 1
+  }
+ ]
+}

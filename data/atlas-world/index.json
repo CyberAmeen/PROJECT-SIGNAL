@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "note": "Source of truth for Atlas World build-out counts. Generated with the region files; do not hand-edit counts.",
+ "updated": "2026-12-04",
+ "baseline": {
+  "file": "world-data.js",
+  "count": 79
+ },
+ "added": 32,
+ "totalInternational": 111,
+ "countriesInNewRecords": 22,
+ "regions": {
+  "africa": {
+   "label": "Africa",
+   "file": "data/atlas-world/regions/africa.json",
+   "count": 2
+  },
+  "middle-east": {
+   "label": "Middle East",
+   "file": "data/atlas-world/regions/middle-east.json",
+   "count": 4
+  },
+  "europe": {
+   "label": "Europe",
+   "file": "data/atlas-world/regions/europe.json",
+   "count": 18
+  },
+  "asia": {
+   "label": "Asia",
+   "file": "data/atlas-world/regions/asia.json",
+   "count": 2
+  },
+  "oceania": {
+   "label": "Oceania and the Pacific",
+   "file": "data/atlas-world/regions/oceania.json",
+   "count": 1
+  },
+  "north-america": {
+   "label": "Canada, Mexico, Central America and the Caribbean",
+   "file": "data/atlas-world/regions/north-america.json",
+   "count": 3
+  },
+  "south-america": {
+   "label": "South America",
+   "file": "data/atlas-world/regions/south-america.json",
+   "count": 1
+  },
+  "polar": {
+   "label": "Arctic and Antarctica",
+   "file": "data/atlas-world/regions/polar.json",
+   "count": 1
+  }
+ },
+ "byCountry": {
+  "Algeria": 1,
+  "Antarctica": 1,
+  "Canada": 1,
+  "China": 1,
+  "Egypt": 1,
+  "France": 2,
+  "Germany": 3,
+  "Iraq": 1,
+  "Ireland": 1,
+  "Israel / Palestine": 1,
+  "Italy": 2,
+  "Lebanon": 1,
+  "Mexico": 1,
+  "New Zealand": 1,
+  "Peru": 1,
+  "Poland": 1,
+  "Portugal": 1,
+  "Russia": 2,
+  "Sweden": 1,
+  "The Bahamas": 1,
+  "Türkiye": 1,
+  "United Kingdom": 6
+ },
+ "byStatus": {
+  "Conventional explanation documented": 10,
+  "Widely regarded as hoax or unreliable": 3,
+  "Reported event · explanation disputed": 17,
+  "Allegation · not independently verified": 2
+ },
+ "images": {
+  "real": 6,
+  "rendering": 26,
+  "renderingNeeded": 0
+ },
+ "batches": [
+  {
+   "n": 1,
+   "name": "Long Watch bridge",
+   "date": "2026-12-04",
+   "count": 32,
+   "note": "Sourced Long Watch entries that had no globe record. Text, sources and images come from the Long Watch data already in the repo; each record links back with lw."
+  }
+ ]
+}

@@ -88,3 +88,18 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 - 2026-12-04 18:21 UTC: Amin paused at 18:17 and resumed at 18:19 with a new emphasis on depth ("people can get lost in it for hours"). Build order rewritten; follow the numbered list at the top of PLAN.md, not the P0/P1/P2 headings.
 - 2026-12-04 18:12 UTC: batch 1 written. Order for the builder: R1, R2, R3, R4, R5, C1, C2, C3, then A7, A1, A2, A3, A4, A5, A6, R6, R7, then P2. The game is named DEEP FILE (see Decision D1).
 - 2026-12-04 18:06 UTC: coord/ created. First PLAN.md batch in progress.
+
+## Researcher
+
+Mission: Build the Atlas World (200+ new international records, 60+ countries). Data only, in `data/atlas-world/`. Schema and image rules: `data/atlas-world/README.md`. Counts: `data/atlas-world/index.json` (one source of truth). Records are in `data/atlas-world/regions/<region>.json`, same fields as `world-data.js` plus `country`, `region`, `batch`, `image`.
+
+Builder: to wire a batch, load the region files lazily and append `records` to `PSWorldData.cases`; ids never collide with the 79 baseline records (the generator checks). Rerun `tools/index/build-graph.mjs` and the motif build afterwards.
+
+- 2026-12-04 20:40 UTC: BATCH 1 DONE, "Long Watch bridge". 32 records, 22 countries. Total international now 111 (79 + 32).
+  - What it is: sourced Long Watch entries outside the U.S. that had no globe record. Summaries are condensed from the Long Watch text; sources are the ones already cited there; every record has `lw` so the dossier links to its Long Watch entry.
+  - By country: United Kingdom 6 (Northumbria 793, Byland hoax, 1783 meteor, Greenwich 1882, Egryn 1905, Peterborough 1909); Germany 3 (Nebra, Stralsund 1665, foo fighters); France 2 (Agobard c. 815, Cussac 1967); Italy 2 (Obsequens 100 BCE, Constantine 312); Russia 2 (Robozero 1663, Tunguska 1908); and one each for Algeria (Tassili), Egypt (Tulli Papyrus, hoax), Iraq (Ezekiel), Lebanon (Alexander at Tyre, hoax), Türkiye (Plutarch), Israel / Palestine (Josephus), Peru (Nazca), Mexico (Pakal), The Bahamas (Columbus 1492), Ireland (Clonmacnoise), Portugal (Fátima), Poland (Emilcin), Sweden (ghost fliers), China (Roerich 1927), New Zealand (Kelso 1909), Canada (1913 procession), Antarctica (Deception Island 1965).
+  - Status: 3 hoaxes marked "Widely regarded as hoax or unreliable" (Tulli, Alexander, Byland); 9 "Conventional explanation documented"; 18 "Reported event · explanation disputed"; 2 "Allegation · not independently verified".
+  - Images: all 32 have one, all already in the repo under `lw/`. 6 real (Nebra: Frank Vincentz, public domain; Ezekiel: Merian engraving, public domain; Clonmacnoise: JohnArmagh, public domain; Stralsund 1665 print: public domain; Cussac church: Sancta floris, CC BY-SA 4.0; Emilcin memorial: Lukke, CC BY-SA 2.5). 26 are the existing Long Watch artist's renderings, labelled as such.
+  - This batch is Europe-heavy because it was free. Batches 2 to 5 are new research and go to the emptiest regions first: Latin America, the Caribbean and the Pacific; then Africa and the Middle East; then Asia; then Europe, Canada and the Arctic.
+  - Limit to know about: the research environment cannot open Wikimedia Commons, so from batch 2 on I cannot read image licences. New records will carry a rendering brief plus unverified Commons candidates (`image.candidates`); a candidate must not ship until its licence is read. Details in the README.
+  - No screenshots from me: I do not touch app code, so the globe does not change until a batch is wired in.

@@ -1,0 +1,179 @@
+{
+ "v": 1,
+ "region": "middle-east",
+ "label": "Middle East",
+ "count": 4,
+ "records": [
+  {
+   "id": "w-ezekiel",
+   "y": -593,
+   "date": "c. 593 BCE (as dated in the text)",
+   "title": "Ezekiel's vision by the river Chebar",
+   "place": "By the river Chebar, Babylonia, Iraq",
+   "country": "Iraq",
+   "region": "middle-east",
+   "lat": 32.13,
+   "lon": 45.23,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "disc",
+    "beings"
+   ],
+   "summary": "The Book of Ezekiel opens with the prophet among the exiles in Babylonia, seeing a storm wind, a great cloud and fire, four living creatures, gleaming wheels and a throne. The text itself names it: the appearance of the glory of God. A 1970s engineering reading turned it into a spacecraft; biblical scholars read it as a throne vision in Near Eastern religious imagery, and critics noted that the wording was adjusted to fit.",
+   "sources": [
+    {
+     "label": "Ezekiel, King James Version (Project Gutenberg)",
+     "url": "https://www.gutenberg.org/ebooks/10"
+    },
+    {
+     "label": "The Spaceships of Ezekiel (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/The_Spaceships_of_Ezekiel"
+    },
+    {
+     "label": "Tim Callahan, Skeptic magazine",
+     "url": "https://www.skeptic.com/?p=511"
+    }
+   ],
+   "lw": "ezekiel",
+   "image": {
+    "real": true,
+    "thumb": "lw/img/ezekiel-640.webp",
+    "full": "lw/img/ezekiel-640.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Ezekiel-Vision-Merkaba.jpg",
+    "credit": "Matthaeus (Matthäus) Merian (1593-1650)",
+    "licence": "Public domain",
+    "kind": "Period illustration",
+    "caption": "Ezekiel's vision of the chariot, engraved by Matthäus Merian for his Icones Biblicae (17th century)."
+   },
+   "batch": 1,
+   "hist": true
+  },
+  {
+   "id": "w-alexander",
+   "y": -332,
+   "date": "Set in 332 BCE; first told in 1959",
+   "title": "Alexander and the flying shields",
+   "place": "Tyre, Lebanon",
+   "country": "Lebanon",
+   "region": "middle-east",
+   "lat": 33.27,
+   "lon": 35.2,
+   "cat": "Historical testimony",
+   "status": "Widely regarded as hoax or unreliable",
+   "tags": [
+    "disc",
+    "formation"
+   ],
+   "summary": "The story says gleaming \"flying shields\" appeared over the army of Alexander the Great and struck the wall of Tyre with a beam. It first appears in 1959 in a book by the American broadcaster Frank Edwards, with no source given, and an Italian writer added the formation and the attack on Tyre in 1966. No ancient or medieval account of Alexander contains anything like it.",
+   "sources": [
+    {
+     "label": "Tales of Times Forgotten: No, Alexander the Great didn’t see flying saucers",
+     "url": "https://talesoftimesforgotten.com/2021/09/01/no-alexander-the-great-didnt-see-flying-saucers/"
+    },
+    {
+     "label": "Chronicon Mirabilium: Alexander the Great and UFOs",
+     "url": "https://deliyannis.blogspot.com/2009/11/alexander-great-and-ufos.html"
+    }
+   ],
+   "lw": "alexander",
+   "image": {
+    "real": false,
+    "thumb": "lw/img/r-alexander-640.webp",
+    "full": "lw/img/r-alexander-640.webp",
+    "credit": "Original artwork for Project Signal",
+    "licence": "Original artwork",
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "The \"flying shields\" over Tyre, as the 1959 story tells it. No ancient source describes this."
+   },
+   "batch": 1,
+   "hist": true
+  },
+  {
+   "id": "w-plutarch",
+   "y": -73,
+   "date": "c. 73 BCE",
+   "title": "The silver jar between two armies",
+   "place": "Otryae, Phrygia, Türkiye",
+   "country": "Türkiye",
+   "region": "middle-east",
+   "lat": 40.3,
+   "lon": 30.3,
+   "cat": "Historical testimony",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "military",
+    "cylinder"
+   ],
+   "summary": "Plutarch writes that the armies of the Roman general Lucullus and King Mithridates were drawn up for battle in Phrygia when the sky burst open and a huge flame-like body fell between the lines, shaped like a wine jar and the colour of molten silver. Both sides drew apart. Plutarch was writing about 170 years later; most historians of science read it as a large daylight meteor.",
+   "sources": [
+    {
+     "label": "Plutarch, Life of Lucullus (Loeb translation, LacusCurtius)",
+     "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Lucullus*.html"
+    },
+    {
+     "label": "Wikipedia: Third Mithridatic War",
+     "url": "https://en.wikipedia.org/wiki/Third_Mithridatic_War"
+    }
+   ],
+   "lw": "plutarch",
+   "image": {
+    "real": false,
+    "thumb": "lw/img/r-plutarch-640.webp",
+    "full": "lw/img/r-plutarch-640.webp",
+    "credit": "Original artwork for Project Signal",
+    "licence": "Original artwork",
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "A silver, jar-shaped body falling between two armies drawn up for battle."
+   },
+   "batch": 1,
+   "hist": true
+  },
+  {
+   "id": "w-josephus",
+   "y": 66,
+   "date": "66 CE (21st of the month Artemisius)",
+   "title": "Chariots in the clouds over Judea",
+   "place": "Jerusalem and Judea",
+   "country": "Israel / Palestine",
+   "region": "middle-east",
+   "lat": 31.78,
+   "lon": 35.22,
+   "cat": "Historical testimony",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "formation"
+   ],
+   "summary": "Josephus, who lived through the Jewish revolt against Rome, lists among the signs before the fall of Jerusalem that chariots and armed troops were seen running among the clouds before sunset. He says he would have taken it for a fable had witnesses not told it; Tacitus also mentions armies in the sky. Armies in the clouds are a standard ancient portent, and sunset clouds or an aurora are the usual natural suggestions.",
+   "sources": [
+    {
+     "label": "Josephus, The Wars of the Jews 6.288–300 (Whiston translation, Lexundria)",
+     "url": "https://lexundria.com/j_bj/6.288-6.300/wst"
+    },
+    {
+     "label": "Josephus, The Wars of the Jews (Project Gutenberg)",
+     "url": "https://www.gutenberg.org/ebooks/2850"
+    },
+    {
+     "label": "Wikipedia: Siege of Jerusalem (70 CE)",
+     "url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)"
+    }
+   ],
+   "lw": "josephus",
+   "image": {
+    "real": false,
+    "thumb": "lw/img/r-josephus-640.webp",
+    "full": "lw/img/r-josephus-640.webp",
+    "credit": "Original artwork for Project Signal",
+    "licence": "Original artwork",
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Chariots and armed ranks among the sunset clouds above a walled city."
+   },
+   "batch": 1,
+   "hist": true
+  }
+ ]
+}
