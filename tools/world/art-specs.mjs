@@ -76,4 +76,17 @@ export const SPECS = {
   'w-drury-1953': { sky: 'day', ground: 'sea', gy: 800, far: '#2f7fa6', items: [['clouds', 700, 300, .9], ['dart', 1040, 190, 1], ['city', 0, 806, .9, { seed: 9 }], ['palms', 80, 806, 1, { at: [0, 1300] }]] },
   'w-boianai-1959': { sky: 'dusk', ground: 'field', gy: 820, items: [['disc', 860, 300, 1.1, { fill: '#e6dcc2', glow: '#ffd27a', dome: false }], ['deck', 860, 268, 1.2], ['palms', 60, 822, 1.2, { at: [0, 1380] }], ['crowd', 480, 900, 1.2, { n: 16, front: true }]] },
   'w-john-frum': { sky: 'dawn', ground: 'desert', gy: 780, ink: '#3a3a36', far: '#2c2a2c', items: [['volcano', 1100, 780, 1.3], ['smoke', 1100, 500, 1], ['strawplane', 620, 880, 1.3, { front: true }]] },
+  // ── batch 6: Central America and the Caribbean ──
+  'w-flight-19': { sky: 'haze', ground: 'sea', gy: 720, ink: '#1c2228', far: '#55626a', items: [['flight', 300, 360, 1.3]] },
+  'w-melchor-2012': { sky: 'night', ground: 'hills', gy: 760, items: [['fireball', 980, 330, .6, { color: '#ffffff' }], ['city', 0, 900, 1, { front: true, seed: 33, lamps: true }]] },
+  'w-lake-cote-1971': { sky: 'indoor', ground: 'none', items: [['aerial', 0, 0, 1], ['grain', 0, 0, 1]] },
+  'w-central-america-fireball-2016': { sky: 'night', ground: 'hills', gy: 720, items: [['volcano', 1150, 720, 1.2], ['cluster', 700, 300, 1.4], ['lake', 0, 820, 1, { front: true }], ['city', 0, 830, .5, { front: true, seed: 2, lamps: true }]] },
+  'w-haiti-video-2007': { sky: 'dusk', ground: 'sea', gy: 800, items: [['blur', 520, 330, 1], ['palms', 60, 860, 1.6, { at: [0, 1340], front: true }], ['frame', 0, 0, 1, { front: true }]] },
+  'w-montiel-1975': { sky: 'day', ground: 'hills', gy: 700, ink: '#3f6b4a', far: '#5f8a66', items: [['craterlake', 800, 820, 1, { front: true }], ['prop', 780, 380, 1.5], ['disc', 520, 330, .45, { fill: '#8f989f' }], ['disc', 1060, 330, .45, { fill: '#8f989f' }], ['disc', 800, 520, .45, { fill: '#8f989f' }]] },
+  'w-mexico-eclipse-1991': { sky: 'dusk', ground: 'field', gy: 880, items: [['eclipse', 760, 300, 1], ['orb', 980, 380, .16, { color: '#ffffff' }], ['blocks', 0, 882, 1.2, { seed: 41 }]] },
+  'w-mexico-congress-2023': { sky: 'indoor', ground: 'none', items: [['chamber', 0, 0, 1]] },
+  'w-panama-1958': { sky: 'night', ground: 'sea', gy: 800, items: [['orb', 1000, 150, .14, { color: '#fff6d8' }], ['orb', 1070, 170, .14, { color: '#fff6d8' }], ['island', 700, 810, 2.2], ['searchlights', 620, 760, 1], ['palms', 380, 770, .8, { at: [0, 560] }]] },
+  'w-arecibo-message': { sky: 'day', ground: 'hills', gy: 640, ink: '#2f6a3a', far: '#4a8552', items: [['pixels', 1300, 60, 1], ['dish', 760, 800, 1, { front: true }]] },
+  'w-chupacabra-1995': { sky: 'night', ground: 'hills', gy: 760, items: [['orb', 1250, 200, .5, { color: '#e8eeff' }], ['pen', 240, 880, 1, { front: true }], ['spiny', 1320, 880, 1.2, { front: true }]] },
+  'w-aguadilla-2013': { sky: 'indoor', ground: 'none', items: [['irframe', 0, 0, 1], ['grain', 0, 0, 1]] },
 };
