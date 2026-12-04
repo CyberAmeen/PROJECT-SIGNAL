@@ -46,7 +46,7 @@
       <header class="wx-top"><div class="wx-mark"><span>◈ ATLAS DECK · WORLD</span><b>THE WHOLE WATCH</b></div><button type="button" class="wx-us" data-us>${PSI('map','atlas','psi-gap')}U.S. MAP</button></header>
       <nav class="wx-regions" aria-label="Fly to a region">${REGIONS.map((r, i) => `<button type="button" data-reg="${i}">${r[0]}</button>`).join('')}</nav>
       <div class="wx-tools"><div class="wx-layers" role="group" aria-label="Layers"><button type="button" data-layer="density" aria-pressed="false">DENSITY</button><button type="button" data-layer="lines" aria-pressed="false">CONSTELLATIONS</button><button type="button" data-layer="lights" aria-pressed="true">CITY LIGHTS</button></div>
-        <label class="wx-time"><span>FROM <b class="f"></b> TO <b class="t"></b></span><input type="range" min="0" max="100" value="0" data-yr="0" aria-label="Earliest year"><input type="range" min="0" max="100" value="100" data-yr="1" aria-label="Latest year"></label>
+        <div class="wx-time" role="group" aria-label="Year range"><span>FROM <b class="f"></b> TO <b class="t"></b></span><div class="wx-range"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="0" data-yr="0" aria-label="Earliest year"><input type="range" min="0" max="100" value="100" data-yr="1" aria-label="Latest year"></div></div>
         <div class="wx-legend" aria-label="Marker colours"><span><i style="--c:#9fd3ff"></i>Official record</span><span><i style="--c:#c496ff"></i>Disputed</span><span><i style="--c:#7dffc8"></i>Explained</span><span><i style="--c:#ff9b7a"></i>Unverified claim</span><span><i style="--c:#ffcf9a"></i>Historical</span></div>
         <span class="wx-count" aria-live="polite"></span></div>
       <button type="button" class="wx-listbtn" data-listbtn aria-expanded="false">${PSI('menu','atlas', 'psi-gap')}CASES</button>
@@ -57,16 +57,17 @@
     (document.getElementById('atlas-shell') || document.body).appendChild(el);
     cv = el.querySelector('.wx-cv'); ctx = cv.getContext('2d');
     el.addEventListener('click', onClick); el.addEventListener('input', onInput);
-    cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu); cv.addEventListener('pointerleave', () => { hover = null; tip(); });
+    cv.addEventListener('contextmenu', e => e.preventDefault()); cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu); cv.addEventListener('pointerleave', () => { hover = null; tip(); });
     cv.addEventListener('wheel', e => { e.preventDefault(); stopFly(); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0016), .8, 5); dirty = true; kick(); }, { passive: false });
     addEventListener('resize', size); document.addEventListener('visibilitychange', () => { if (!document.hidden && opened) kick(); });
     list(); paintTime();
   }
-  function size() { if (!el || el.hidden) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = el.clientWidth; Ht = el.clientHeight; cv.width = Wd * dpr; cv.height = Ht * dpr; cv.style.width = Wd + 'px'; cv.style.height = Ht + 'px'; dirty = true; kick(); }
+  function size() { if (!el || el.hidden) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = el.clientWidth; Ht = el.clientHeight; cv.width = Wd * dpr; cv.height = Ht * dpr; cv.style.width = Wd + 'px'; cv.style.height = Ht + 'px'; try { const nav = el.querySelector('.wx-regions'); uiTop = nav ? nav.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 6 : 0; } catch { uiTop = 0; } dirty = true; kick(); }
+  let uiTop = 0, lpT = 0; // bottom edge of the region chips; long-press timer
   const YEARS = [...new Set(CASES.map(c => c.y))].sort((a, b) => a - b);
   const sliderYear = v => { const lo = -8000, hi = 2026; if (v <= 20) return Math.round(lo + (v / 20) * (1500 - lo)); return Math.round(1500 + ((v - 20) / 80) * (hi - 1500)); }; // first fifth covers antiquity
   const visible = c => c.y >= yr[0] && c.y <= yr[1];
-  function paintTime() { const f = el.querySelector('.wx-time .f'), t = el.querySelector('.wx-time .t'), fy = y => y < 0 ? `${-y} BCE` : String(y); f.textContent = fy(yr[0]); t.textContent = fy(yr[1]); const n = CASES.filter(visible).length; el.querySelector('.wx-count').textContent = `${n} INTERNATIONAL RECORD${n === 1 ? '' : 'S'}`; }
+  function paintTime() { { const a = el.querySelectorAll('[data-yr]'), rg = el.querySelector('.wx-range'); if (rg && a.length === 2) { rg.style.setProperty('--lo', +a[0].value / 100); rg.style.setProperty('--hi', +a[1].value / 100); a[0].style.zIndex = +a[0].value > 90 ? 3 : 1; } } const f = el.querySelector('.wx-time .f'), t = el.querySelector('.wx-time .t'), fy = y => y < 0 ? `${-y} BCE` : String(y); f.textContent = fy(yr[0]); t.textContent = fy(yr[1]); const n = CASES.filter(visible).length; el.querySelector('.wx-count').textContent = `${n} INTERNATIONAL RECORD${n === 1 ? '' : 'S'}`; }
   function list() { el.querySelector('.wx-list').innerHTML = CASES.filter(visible).sort((a, b) => a.y - b.y).map(c => `<li><button type="button" data-case="${c.id}" class="${c.hist ? 'hist' : ''}"><i style="--c:${STATUS_C[c.status] || '#7dffc8'}"></i><span>${esc(c.title)}</span><em>${c.y < 0 ? -c.y + ' BCE' : c.y}</em></button></li>`).join(''); }
 
   /* ---------------------------------------------------------------- render */
@@ -124,7 +125,7 @@
     if (L.density) { c.globalCompositeOperation = 'lighter'; for (const [, p] of pos) { const gg = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], 46 * Math.sqrt(cam.z)); gg.addColorStop(0, 'rgba(196,150,255,.32)'); gg.addColorStop(1, 'rgba(196,150,255,0)'); c.fillStyle = gg; c.beginPath(); c.arc(p[0], p[1], 46 * Math.sqrt(cam.z), 0, 6.2832); c.fill(); } c.globalCompositeOperation = 'source-over'; }
     if (L.lines) { c.lineWidth = 1.2; for (const [a, b] of pairs()) if (visible(a) && visible(b)) arc(V, a.u, b.u); }
     // U.S. cluster
-    { const r = V.rot(US.u); if (r[2] > 0) { const x = cx + r[0] * R, y = cy - r[1] * R; c.fillStyle = 'rgba(125,255,200,.16)'; c.beginPath(); c.arc(x, y, 16, 0, 6.2832); c.fill(); c.strokeStyle = '#7dffc8'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 9, 0, 6.2832); c.stroke(); c.fillStyle = '#dfffee'; c.font = "700 10px Oxanium, sans-serif"; c.textAlign = 'center'; c.fillText('U.S. ATLAS', x, y - 16); pos.set('us', [x, y, r[2]]); } }
+    { const r = V.rot(US.u); if (r[2] > 0) { const x = cx + r[0] * R, y = cy - r[1] * R; c.fillStyle = 'rgba(125,255,200,.16)'; c.beginPath(); c.arc(x, y, 16, 0, 6.2832); c.fill(); c.strokeStyle = '#7dffc8'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 9, 0, 6.2832); c.stroke(); c.fillStyle = '#dfffee'; c.font = "700 10px Oxanium, sans-serif"; c.textAlign = 'center'; { const ly = y - 26 > uiTop ? y - 16 : y + 28; if (ly > uiTop + 10) c.fillText('U.S. ATLAS', x, ly); } pos.set('us', [x, y, r[2]]); } }
     // hubs
     const pulse = (Math.sin(now / 420) + 1) / 2;
     for (const k of vis) { const p = pos.get(k.id); if (!p) continue; const col = STATUS_C[k.status] || '#7dffc8', on = sel && sel.id === k.id, hv = hover && hover.id === k.id, rr = (on ? 7 : hv ? 6 : 4.5) * (.8 + .2 * p[2]);
@@ -159,7 +160,9 @@
 
   /* ---------------------------------------------------------------- input */
   let drag = null, inert = null; const ptrs = new Map();
-  function pd(e) { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopFly(); drift = false; inert = null; drag = { x: e.clientX, y: e.clientY, lon: cam.lon, lat: cam.lat, z: cam.z, t: performance.now(), moved: 0, vx: 0, vy: 0, d0: ptrs.size === 2 ? dist() : 0 }; }
+  function near(e, rad) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = rad; for (const [id, p] of hubPos) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = id; } } return best; }
+  function pd(e) { clearTimeout(lpT); if (e.pointerType !== 'mouse') { const at = { clientX: e.clientX, clientY: e.clientY }; lpT = setTimeout(() => { if (!drag || drag.moved >= 8 || ptrs.size !== 1) return; drag.long = true; const id = near(at, 64); const h = id === 'us' ? US : id ? CASES.find(c => c.id === id) : null; if (!h) return; hover = h; dirty = true; kick(); tip(at); try { const N = window.PSNative; N && N.isNative && N.haptic('light'); } catch {} }, 450); }
+    cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopFly(); drift = false; inert = null; drag = { x: e.clientX, y: e.clientY, lon: cam.lon, lat: cam.lat, z: cam.z, t: performance.now(), moved: 0, vx: 0, vy: 0, d0: ptrs.size === 2 ? dist() : 0 }; }
   const dist = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   function pm(e) {
     if (!drag) { hoverAt(e); return; }
@@ -170,7 +173,7 @@
   }
   function pu(e) {
     ptrs.delete(e.pointerId); if (!drag) return; if (ptrs.size) { drag.d0 = 0; return; }
-    if (drag.moved < 8) pick(e); else if (!RM()) { inert = { vx: drag.vx, vy: drag.vy }; const step = () => { if (!inert) return; cam.lon += inert.vx * 16; cam.lat = clamp(cam.lat + inert.vy * 16, -75, 80); inert.vx *= .94; inert.vy *= .94; dirty = true; if (Math.abs(inert.vx) + Math.abs(inert.vy) < .0005) inert = null; else requestAnimationFrame(step); kick(); }; requestAnimationFrame(step); }
+    clearTimeout(lpT); if (drag.long) { setTimeout(() => { hover = null; tip(); dirty = true; kick(); }, 2200); } else if (drag.moved < 8) pick(e); else if (!RM()) { inert = { vx: drag.vx, vy: drag.vy }; const step = () => { if (!inert) return; cam.lon += inert.vx * 16; cam.lat = clamp(cam.lat + inert.vy * 16, -75, 80); inert.vx *= .94; inert.vy *= .94; dirty = true; if (Math.abs(inert.vx) + Math.abs(inert.vy) < .0005) inert = null; else requestAnimationFrame(step); kick(); }; requestAnimationFrame(step); }
     drag = null;
   }
   function hit(e) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 22; for (const [id, p] of hubPos) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = id; } } return best; }
