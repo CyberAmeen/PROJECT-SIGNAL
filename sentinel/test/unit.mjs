@@ -90,7 +90,18 @@ console.log('unit tests passed:', n);
   const vids = T.parseYtFeed(xml, { name: 'NewsNation', handle: 'newsnationtv' });
   ok(vids.length === 4 && vids[0].title.includes('&') && vids[0].url === 'https://www.youtube.com/watch?v=aaaaaaaaaaa', 'parse yt feed');
   const pick = T.pickVideo(vids, now);
-  ok(pick && pick.id === 'ccccccccccc', 'pick: on-topic, within a week, most watched');
+  ok(pick && pick.id === 'aaaaaaaaaaa', 'pick: newest on-topic video');
   ok(T.pickVideo(vids.filter(v => v.id === 'bbbbbbbbbbb'), now) === null, 'no off-topic pick');
+  // daily rotation: same day keeps the pick; next day takes the newest one not shown before
+  const prev = { day: '2026-12-03', video: vids[0], history: ['aaaaaaaaaaa'] };
+  ok(T.pickVideo(vids, now, prev).id === 'aaaaaaaaaaa', 'same day keeps pick');
+  const tomorrow = now + 24 * 3600e3;
+  ok(T.pickVideo(vids, tomorrow, prev).id === 'ccccccccccc', 'next day rotates to an unseen video');
+  ok(T.pickVideo(vids, tomorrow, { day: '2026-12-03', video: vids[0], history: ['aaaaaaaaaaa', 'ccccccccccc', 'ddddddddddd'] }), 'all seen still yields a video');
+  // a UAP-only show skips the headline test; general channels do not
+  const show = T.parseYtFeed('<feed>' + entry('eeeeeeeeeee', 'Scientist describes a giant golden orb', 3, 10) + '</feed>', { name: 'Reality Check' });
+  ok(T.pickVideo(show, now) === null, 'general channel: off-headline title rejected');
+  ok(T.pickVideo(show.map(v => ({ ...v, onTopic: true })), now).id === 'eeeeeeeeeee', 'on-topic show accepted');
+  ok(T.pickVideo(T.parseYtFeed('<feed>' + entry('fffffffffff', 'UFO clip #shorts', 1, 10) + '</feed>', { name: 'x' }), now) === null, 'shorts skipped');
   console.log('video tests passed');
 }
