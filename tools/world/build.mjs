@@ -9,7 +9,9 @@ const preview = process.argv.includes('--preview'), S = ship(), hold = new Set(S
 const B = base(), all = [...B], seen = new Set(B.map(c => c.id)), extra = [], shipped = [];
 for (const b of batches()) {
   if (!preview && !S.ship.includes(b.batch)) continue;
-  let n = 0; for (const r of b.records) { if (hold.has(r.id) || seen.has(r.id)) continue; seen.add(r.id); all.push(r); extra.push(r); n++; }
+  let n = 0; for (const r0 of b.records) { let r = r0; if (hold.has(r.id) || seen.has(r.id)) continue;
+    // A record still waiting for a picture gets the builder's original rendering when one exists (tools/world/art.mjs).
+    const art = `data/world/img/${r.id}-960.webp`; if (r.image && r.image.needed && fs.existsSync(art)) r = { ...r, image: { file: art, real: false, kind: "Artist's rendering", label: "ARTIST'S RENDERING, based on the recorded account", caption: r.image.caption || r.image.brief, author: 'Original artwork for Project Signal', license: 'Original artwork' } }; seen.add(r.id); all.push(r); extra.push(r); n++; }
   shipped.push({ batch: b.batch, name: b.name, count: n });
 }
 const out = 'data/world'; fs.mkdirSync(out, { recursive: true });
