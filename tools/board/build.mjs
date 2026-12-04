@@ -3,7 +3,7 @@
 // Run from the repo root: node tools/board/build.mjs
 import fs from 'fs'; import vm from 'vm';
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
-for (const f of ['world-data.js', 'vault-data.js', 'long-watch-data.js', 'long-watch-more.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
+for (const f of ['world-data.js', 'data/world/_merged.js', 'vault-data.js', 'long-watch-data.js', 'long-watch-more.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
 const W = ctx.window, html = fs.readFileSync('index.html', 'utf8');
 const arr = name => { const a0 = html.indexOf('const ' + name + '=[') + ('const ' + name + '=').length; let depth = 0, i = a0; for (; i < html.length; i++) { const c = html[i]; if (c === '[') depth++; else if (c === ']') { depth--; if (!depth) break; } else if (c === '"') { i++; while (html[i] !== '"') { if (html[i] === '\\') i++; i++; } } } return JSON.parse(html.slice(a0, i + 1)); };
 const cities = Object.fromEntries(arr('cities').map(c => [c.id, c])), archive = arr('archive').filter(c => /^ps-\d+/.test(c.id));

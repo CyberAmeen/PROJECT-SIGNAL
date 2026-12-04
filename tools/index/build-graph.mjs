@@ -4,7 +4,7 @@
 // No two neighbours of a node share a reason. Run: node tools/index/build-graph.mjs  (from the repo root)
 import fs from 'fs'; import vm from 'vm';
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
-for (const f of ['world-data.js', 'vault-data.js', 'long-watch-data.js', 'long-watch-more.js', 'signal-motifs.js', 'people-data.js', 'first-contact-data.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
+for (const f of ['world-data.js', 'data/world/_merged.js', 'vault-data.js', 'long-watch-data.js', 'long-watch-more.js', 'signal-motifs.js', 'people-data.js', 'first-contact-data.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
 const W = ctx.window;
 const html = fs.readFileSync('index.html', 'utf8');
 const a0 = html.indexOf('const archive=[') + 'const archive='.length;

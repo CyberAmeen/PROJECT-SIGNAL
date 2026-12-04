@@ -71,3 +71,20 @@
 .wx-legend i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
 .wx-listbtn{all:unset;display:none;position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(70px + env(safe-area-inset-top,0px));padding:8px 12px;border-radius:16px;border:1px solid rgba(125,255,200,.35);background:rgba(4,20,16,.8);font:700 11px/1 'Oxanium',sans-serif!important;letter-spacing:.14em;cursor:pointer;z-index:2}
 @media (max-width:760px){.wx-listbtn{display:block}.wx-regions{max-width:calc(100% - 120px)}.wx.show-list .wx-list{display:block;top:calc(112px + env(safe-area-inset-top,0px));bottom:auto;max-height:58svh;width:min(300px,calc(100% - 28px));z-index:3}}
+
+/* W2: year ticks, dossier image, skeptic line, loading state */
+.wx-ticks{position:relative;height:14px;margin:-4px 15px 0}
+.wx-ticks span{position:absolute;left:calc(var(--p)*100%);top:0;transform:translateX(-50%);font:600 9.5px/1 'Oxanium',sans-serif;letter-spacing:.06em;color:rgba(190,235,215,.62);padding-top:6px}
+.wx-ticks span::before{content:'';position:absolute;left:50%;top:0;width:1px;height:4px;background:rgba(190,235,215,.45)}
+.wx-fig{margin:0;border-radius:10px;overflow:hidden;border:1px solid rgba(125,255,200,.18);background:#03110e}
+.wx-fig img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#061a16}
+.wx-fig figcaption{padding:8px 10px;font-size:11.5px;line-height:1.45;color:rgba(214,244,230,.8)}
+.wx-fig figcaption b{display:block;font:700 10px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#7dffc8;margin-bottom:4px}
+.wx-fig.art figcaption b{color:#ffcf9a}
+.wx-fig figcaption span{display:block;margin-top:3px;color:rgba(200,240,222,.55)}
+.wx-fig figcaption a{color:inherit;text-decoration:underline}
+.wx-skeptic{padding:10px 12px;border-left:2px solid #7dffc8;background:rgba(125,255,200,.06);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5}
+.wx-skeptic b{display:block;font:700 10px/1 'Oxanium',sans-serif;letter-spacing:.16em;color:#7dffc8;margin-bottom:5px}
+.wx-wait{color:rgba(200,240,222,.6);font-size:13px}
+.wx-hoax{margin-left:6px}
+.wx-range{isolation:isolate}

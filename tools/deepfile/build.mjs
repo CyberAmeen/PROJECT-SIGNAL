@@ -5,7 +5,7 @@
 //   node tools/deepfile/build.mjs
 import fs from 'fs'; import vm from 'vm';
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
-for (const f of ['world-data.js', 'vault-data.js', 'long-watch-data.js', 'long-watch-more.js', 'signal-motifs.js', 'people-data.js', 'ps-graph.js', 'threads-data.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
+for (const f of ['world-data.js', 'data/world/_merged.js', 'vault-data.js', 'long-watch-data.js', 'long-watch-more.js', 'signal-motifs.js', 'people-data.js', 'ps-graph.js', 'threads-data.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
 const W = ctx.window, G = W.PSGraph;
 const html = fs.readFileSync('index.html', 'utf8');
 const a0 = html.indexOf('const archive=[') + 'const archive='.length;
