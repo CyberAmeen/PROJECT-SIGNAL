@@ -758,7 +758,7 @@
     el.title = Number.isFinite(t) ? 'Sources checked every 10 minutes. Last scan ' + new Date(t).toLocaleTimeString() : '';
     // phones hide the LIVE pill for room: the small line over the deck title carries a short version instead
     const sm = $('.stream-brand small', shell);
-    if (sm) sm.textContent = innerWidth <= 520 && Number.isFinite(t) ? 'LIVE · ' + (Date.now() - t < 90e3 ? 'NOW' : ago(t).replace(/ ago$/, '').toUpperCase()) : 'PS // INTEL UPLINK';
+    if (sm) sm.textContent = data && data.offline ? 'OFFLINE' : innerWidth <= 520 && Number.isFinite(t) ? 'LIVE · ' + (Date.now() - t < 90e3 ? 'NOW' : ago(t).replace(/ ago$/, '').toUpperCase()) : 'PS // INTEL UPLINK';
   }
   function startTicker() {
     clearInterval(ticker);

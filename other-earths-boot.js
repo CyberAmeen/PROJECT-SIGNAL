@@ -2,7 +2,7 @@
    porthole while the tile is on screen, and lazy-loads the deck. Deep link: #other-earths (or #other-earths/<world-id>). */
 (() => {
   'use strict';
-  const V = '20261203x1';
+  const V = '20261204u1';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const H5 = document.documentElement;
   const css = () => new Promise(res => { if (document.getElementById('oe-css')) return res(); const l = document.createElement('link'); l.id = 'oe-css'; l.rel = 'stylesheet'; l.href = 'other-earths.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
@@ -41,7 +41,7 @@
     };
     if (still) step(4000); else mini.raf = requestAnimationFrame(step);
   }
-  function miniSync() { if (mini.on && !document.hidden && !coveredByDeck()) miniStart(); else miniStop(coveredByDeck()); }
+  function miniSync() { if (mini.on && !document.hidden && !coveredByDeck()) miniStart(); else miniStop(coveredByDeck() && !(H5.classList.contains('hk-lock') && !document.body.classList.contains('vault-open') && !document.body.classList.contains('lw-open') && !document.body.classList.contains('stream-active'))); } // a sheet only pauses the porthole; a deck releases it
 
   function bind(b) {
     if (b.dataset.oeBound) return; b.dataset.oeBound = '1';

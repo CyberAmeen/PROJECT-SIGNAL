@@ -34,9 +34,6 @@ body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
   .ix .ix-brand{font-size:12px;letter-spacing:.8px}
   .ix .stream-controls{flex:0 0 auto}
   .ix .ix-tools{gap:4px}
-  /* 32 px buttons keep a 44 px touch area */
-  .ix .ix-tool,.ix .stream-close{position:relative}
-  .ix .ix-tool::after,.ix .stream-close::after{content:'';position:absolute;inset:-6px -2px}
 }
 
 /* ── ENCOUNTER ATLAS on a phone: the sky readout sat under the zoom buttons ── */
@@ -61,3 +58,8 @@ body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
 
 /* the hub copy stays readable over the planet */
 @media (max-width:520px){.bridge-description{text-shadow:0 1px 10px #050a1c,0 0 22px #050a1c}}
+
+/* ── pass 2 ── launch: no percent counter or boot log, one line of set dressing on the hub */
+.pg-boot .pg-pct,.pg-boot .pg-lines{display:none}
+.pg-boot{min-height:0}
+@media (max-width:520px){.bridge-orbit-label,.bridge-coordinates,.bridge-hud-top>span:first-child{display:none!important}}
