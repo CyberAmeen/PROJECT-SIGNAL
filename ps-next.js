@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261204h1';
+  const V = '20261204h2';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -126,7 +126,12 @@
   }
 
   // People dossiers: attach when one opens (people.js does not ask for a rail itself)
-  const poi = () => { const d = document.querySelector('.poi-dossier'); if (!d || d.hidden) return; const slug = d.getAttribute('data-pl-self'); const have = d.querySelector(':scope > .pn-rail'); if (slug && (!have || have.dataset.k !== 'people:' + slug)) rail(d, 'people', slug, d.querySelector('.poi-note')); };
+  const poi = () => { const d = document.querySelector('.poi-dossier'); if (!d || d.hidden) return; const slug = d.getAttribute('data-pl-self'); const have = d.querySelector(':scope > .pn-rail');
+    if (!slug || (have && have.dataset.k === 'people:' + slug)) return;
+    const note = d.querySelector('.poi-note');
+    try { const P = window.PSPeopleData, L = P.people, me = L.find(x => x.slug === slug), same = L.filter(x => x.cat === me.cat), nx = same[(same.indexOf(me) + 1) % same.length];
+      if (nx && nx !== me && !d.querySelector(':scope > .pn-step[data-for="' + slug + '"]')) { const b = step(d, { kicker: 'NEXT FILE · ' + String(P.cats[me.cat] || '').toUpperCase(), title: nx.name, sub: nx.line, go: () => window.PSPeopleDeck.open(nx.slug) }, note); if (b) b.dataset.for = slug; } } catch {}
+    rail(d, 'people', slug, note); };
   // People keeps its own Back layer and swallows the event, so watch the profile itself close instead
   let poiWas = null;
   const poiGone = () => { const o = OPEN.people(), was = poiWas; poiWas = o ? document.querySelector('.poi-dossier').getAttribute('data-pl-self') : null;
@@ -140,6 +145,14 @@
 .pn-why{display:block;font-size:12.5px!important;line-height:1.35;opacity:.86!important;font-style:italic}
 .pn-card.pn-people{border-color:rgba(190,170,255,.3)}.pn-card.pn-people .pn-k{color:#cdbfff}
 .pn-card.pn-fc{border-color:rgba(120,200,255,.3)}.pn-card.pn-fc .pn-k{color:#a6dcff}
+.pn-step{margin:22px 0 6px}
+.pn-step-go{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:inherit;cursor:pointer}
+.pn-step-go span{display:grid;gap:5px;flex:1;min-width:0}
+.pn-step-go small{font:700 10px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;opacity:.75}
+.pn-step-go b{font:700 16px/1.25 ui-sans-serif,system-ui}
+.pn-step-go em{font:400 12.5px/1.35 ui-sans-serif,system-ui;font-style:normal;opacity:.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pn-step-go i{font:400 22px/1 ui-sans-serif,system-ui;font-style:normal;opacity:.6}
+.pn-step+.pn-rail{margin-top:14px}
 .pn-more-cards{margin-top:8px}.pn-more-cards[hidden]{display:none}
 .vv-side:has(.pn-next) .vv-sec:has(.vv-links){display:none}
 .vv-body>.pn-trail{grid-column:1/-1;margin:0;padding:0 14px}
@@ -152,6 +165,20 @@
 @media (min-width:760px){.pn-next .pn-more-cards{grid-template-columns:repeat(3,1fr)}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+  /* ---- one clear next step at the end of a record (plan A4): same look everywhere */
+  function step(host, o, before) {
+    if (!host) return; host.querySelectorAll(':scope > .pn-step').forEach(n => n.remove()); if (!o) return;
+    const box = document.createElement('section'); box.className = 'pn-step';
+    box.innerHTML = `<button type="button" class="pn-step-go"><span><small>${esc(o.kicker)}</small><b>${esc(o.title)}</b>${o.sub ? `<em>${esc(o.sub)}</em>` : ''}</span><i aria-hidden="true">›</i></button>`;
+    box.firstChild.addEventListener('click', e => { e.stopPropagation(); try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui('select', {}); } catch {} o.go(); });
+    const ref = before && before.parentNode === host ? before : host.querySelector(':scope > .pn-rail');
+    if (ref) host.insertBefore(box, ref); else host.appendChild(box);
+    return box;
+  }
+  /* ---- On This Day: the record tied to today's date (data/onthisday.json, built ahead of time) */
+  let OTD = null;
+  const today = () => OTD || (OTD = fetch('data/onthisday.json').then(r => r.json()).then(j => { const d = new Date(); return j.days[String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')] || null; }).catch(() => { OTD = null; return null; }));
+
   N.rail = rail;
-  window.PSNext = { rail, open, load, get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };
+  window.PSNext = { rail, open, load, step, today, get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };
 })();
