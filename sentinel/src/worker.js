@@ -6,6 +6,7 @@
  *   story clustering ("covered by N outlets"), credibility tags, and a once-a-day
  *   community slide from Reddit (OAuth, labelled unverified).
  * v5.2 (POCKET SIGNAL): anonymous Web Push alerts for Gold Signal and major breaking stories (see push.js).
+ * v5.4: tighter relevance (names, tickers, video spam), Video of the Day, community lane three times a day.
  * v5.3 (NATIVE): the iPhone app (origin capacitor://localhost) may read and vote; alerts also go out through APNs.
  * Secrets (never in code): SERPER_API_KEY, SENTINEL_ADMIN_TOKEN, REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, VAPID_JWK.
  */
@@ -13,7 +14,7 @@
 import { pushCheck, handlePush } from './push.js';
 import { handlePoll } from './poll.js';
 
-const VERSION = '5.3';
+const VERSION = '5.4';
 const ORIGIN = 'https://cyberameen.github.io';
 let extraOrigins = []; // staging only: local test pages
 const APP_ORIGINS = ['capacitor://localhost']; // the iPhone app (Capacitor serves the bundled site from this origin)
@@ -25,10 +26,11 @@ const SNAPSHOT_FRESH_MS = 60 * 60 * 1000;
 const MAX_STORIES = 220;
 const MAX_DROPPED = 300;
 const MAX_SOURCES_PER_RUN = 5;
-const RULES_VERSION = 'r5.0.5'; // bump when relevance rules change → stored stories get re-checked
+const RULES_VERSION = 'r5.1.0'; // bump when relevance rules change → stored stories get re-checked
 const SERPER_INTERVAL_MS = 4 * 60 * 60 * 1000;
 const MANUAL_INTERVAL_MS = 5 * 60 * 1000;
-const REDDIT_HOUR_UTC = 15; // 7am Pacific
+const REDDIT_HOUR_UTC = 15; // first pick of the day after 7am Pacific
+const COMMUNITY_EVERY_MS = 8 * 3600e3;
 const SERPER_RECENCY = 'qdr:w';
 const SERPER_QUERIES = [
  'UFO OR UAP sighting OR pilot OR radar',
@@ -44,7 +46,9 @@ const keysFor = env => {
   snap: p + 'sentinel:snapshot:v2',
   serper: p + 'sentinel:serper:state:v1',
   lock: p + 'sentinel:scan:lock:v1',
-  reddit: p + 'sentinel:reddit:v1'
+  reddit: p + 'sentinel:reddit:v1',
+  video: p + 'sentinel:video:v1',
+  ytchan: p + 'sentinel:ytchan:v1'
  };
 };
 
@@ -158,6 +162,9 @@ const ET_CONTEXT = /\b(extraterrestrial|alien (?:intelligence|technology|probe|c
 const SUBSTANCE = /\b(sightings?|witness(?:es)?|investigat\w*|report\w*|document\w*|files?|records?|evidence|hearings?|congress\w*|pentagon|military|airspace|pilots?|radar|footage|videos?|sensors?|research\w*|stud(?:y|ies)|disclos\w*|testimon\w*|whistleblowers?|aaro|nasa|government|abduction accounts?|observations?|detections?|scientists?|search(?:es|ing)?|measurements?|analysis|declassif\w*|released?|officials?|lawmakers?|unidentified (?:anomalous|aerial) phenomena|spotted|filmed|seen|lights?|objects?|craft|encounters?|describ\w*|accounts?|missing time|abduct\w*|experienc\w*|mystery|mysteries|counterintelligence|national security|polic(?:y|ies)|maneuvers?|disruptions?|perspectives?|persists?|panel|reveal\w*|claims?|speculation|programs?|bunker|vault|advis\w*|courses?|implants?|anniversar\w*)\b/i;
 const EDITORIAL_EVIDENCE = /\b(investigat\w*|document\w*|report\w*|evidence|radar|pilots?|witness(?:es)?|stud(?:y|ies)|testimon\w*|declassif\w*|files?|records?)\b/i;
 const GOLD_INCIDENT = /\b(sightings?|witness(?:es)?|radar|pilots?|footage|investigat\w*|incidents?|hearings?|report\w*)\b/i;
+const NAMED_UFO = /\b(ufo moviez|ben ufo|ufo ghana|ufo361|ufo club|ufo bakery|ufo pizza|ufo kebab|ufo fighter|ufo tofu|the band ufo|ufo (?:band|frontman|guitarist|reunion tour)|phil mogg|michael schenker|alien metals)\b/i;
+const FINANCE = /\((?:LSE|AIM|NYSE|NASDAQ|TSXV?|ASX|OTC|CSE|NEO)\s*:\s*[A-Z.]+\)|\binsider (?:sale|buy|purchase|trading|selling)\b|\b(?:assays?|drill results|share price|stock price|dividend|earnings call)\b/i;
+const SPAM = /#shorts?\b|#shortsfeed|#shortvideo|\ball our links\b|\bnew episode alert\b|\bEP\.? ?\d{2,4}\b|^\[summary edition|\blink in bio\b|\bsubscribe (?:now|for more)\b/i;
 const CLAIM = /\b(alien bodies|extraterrestrial bodies|retrieved craft|recovered spacecraft|biologics|whistleblower|claims? to|claims?|alleged|purported|says?)\b/i;
 
 function topic(title, description) {
@@ -178,13 +185,20 @@ function topic(title, description) {
 }
 function evaluate(story) {
  const title = story.title || '', description = story.description || '';
+ // v5.4: things that merely carry the letters UFO/AARO — businesses, artists, stock tickers, filings — and social/video spam
+ const named = title.match(NAMED_UFO);
+ if (named) return {accepted:false, reason:'"' + named[0] + '" is a name, not a UFO story'};
+ if (FINANCE.test(title)) return {accepted:false, reason:'Stock or company filing, not UFO news'};
+ if (SPAM.test(title)) return {accepted:false, reason:'Social-video or podcast promo, not a news story'};
+ if (/\b(spielberg|disclosure day)\b/i.test(title) && !/\b(pentagon|aaro|congress\w*|government|official|files?)\b/i.test(title)) return {accepted:false, reason:'Film coverage, not news'};
+ if (/\b(from|in|inside) (?:an? |the |old |obscure )?(?:\w+ )?game\b|\bgame (?:files|code|data)\b/i.test(title)) return {accepted:false, reason:'Video-game content, not UFO news'};
  const badHit = title.match(BAD);
  const officialContext = /\b(pentagon|aaro|congress\w*|government|military|navy|air force|declassif\w*|white house|department of (?:war|defense))\b/i.test(title);
  if (badHit && !(officialContext && /^(movie|film)$/i.test(badHit[0]))) return {accepted:false, reason:'Off-topic keyword in headline: "' + badHit[0] + '"'};
  if (/\b(review|reviewed|hands-on|walkthrough|guide)\b/i.test(title) && !/\b(pentagon|aaro|congress\w*|government|military|official|nasa|intelligence|records?|files?)\b/i.test(title)) return {accepted:false, reason:'Entertainment review / guide, not news'};
  const fic = title.match(FICTION);
  if (fic) return {accepted:false, reason:'Fiction / satire marker in headline: "' + fic[0] + '"'};
- if (/\b(russia\w*|ukrain\w*|kyiv|nato|latvi\w*|eston\w*|lithuan\w*|belarus\w*|baltic|interceptor|shahed|airspace violation|drone attacks?|mq-\d+)\b/i.test(title) && !/\b(uaps?|ufos?|unidentified anomalous|aaro)\b/i.test(title)) return {accepted:false, reason:'Military / conflict drone news, not UAP'};
+ if (/\b(russia\w*|ukrain\w*|kyiv|kharkiv|kherson|zaporizh\w*|odesa|dnipro|donetsk|luhansk|crimea\w*|gaza|nato|latvi\w*|eston\w*|lithuan\w*|belarus\w*|baltic|interceptor|shahed|airspace violation|drone attacks?|mq-\d+)\b/i.test(title) && !/\b(uaps?|ufos?|unidentified anomalous|aaro)\b/i.test(title)) return {accepted:false, reason:'Military / conflict drone news, not UAP'};
  if (!topic(title, description)) return {accepted:false, reason:'Headline is not about UFOs/UAP, disclosure, encounters or the search for alien life'};
  if (!SUBSTANCE.test(title + ' ' + description)) return {accepted:false, reason:'No substantive context (no sighting, report, document, investigation…)'};
  let points = 2;
@@ -378,13 +392,72 @@ function pickRedditPosts(listings, nowMs) {
  for (const p of posts) { if ((per[p.subreddit] || 0) >= 2) continue; per[p.subreddit] = (per[p.subreddit] || 0) + 1; out.push(p); if (out.length === 3) break; }
  return out;
 }
+/* ---------------------------------------------------------------- VIDEO OF THE DAY
+   One on-topic video a day from a short list of credible channels, read from YouTube's public per-channel feed
+   (no API key). Channels are named by their public handle; the channel ID is read from the channel page and cached.
+   A video must pass the same relevance rules as news headlines. Nothing is shown if no channel can be confirmed. */
+const VIDEO_CHANNELS = [{handle: 'newsnationtv', name: 'NewsNation'}, {handle: 'NASA', name: 'NASA'}];
+const VIDEO_EVERY_MS = 3 * 3600e3, VIDEO_MAX_AGE_MS = 4 * DAY_MS, VIDEO_KEEP_MS = 7 * DAY_MS;
+const YT_UA = {'User-Agent': 'Mozilla/5.0 (compatible; ProjectSignalSentinel/' + VERSION + ')', 'Accept-Language': 'en-US,en;q=0.8'};
+async function ytChannelId(kv, keys, handle, nowMs) {
+ const cache = (await kv.get(keys.ytchan, 'json')) || {};
+ const hit = cache[handle];
+ if (hit && hit.id && nowMs - hit.at < 30 * DAY_MS) return hit.id;
+ const r = await fetch('https://www.youtube.com/@' + encodeURIComponent(handle), {headers: YT_UA, redirect: 'follow'});
+ if (!r.ok) throw new Error('@' + handle + ' HTTP ' + r.status);
+ const html = await r.text();
+ const m = html.match(/"externalId":"(UC[\w-]{22})"/) || html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/) || html.match(/"channelId":"(UC[\w-]{22})"/);
+ if (!m) throw new Error('@' + handle + ': channel ID not found on page');
+ cache[handle] = {id: m[1], at: nowMs}; await kv.put(keys.ytchan, JSON.stringify(cache));
+ return m[1];
+}
+function parseYtFeed(xml, channel) {
+ const out = [];
+ for (const e of xml.split('<entry>').slice(1)) {
+  const id = (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1];
+  const title = plain((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
+  const published = (e.match(/<published>([^<]+)<\/published>/) || [])[1];
+  const views = Number((e.match(/<media:statistics views="(\d+)"/) || [])[1] || 0);
+  const desc = plain((e.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1] || '').slice(0, 400);
+  if (id && title && Number.isFinite(Date.parse(published))) out.push({id, title, published, views, desc, channel: channel.name, handle: channel.handle,
+   url: 'https://www.youtube.com/watch?v=' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'});
+ }
+ return out;
+}
+function pickVideo(videos, nowMs) {
+ const fresh = videos.filter(v => nowMs - Date.parse(v.published) <= VIDEO_MAX_AGE_MS && Date.parse(v.published) <= nowMs + 600000)
+  .filter(v => evaluate({title: v.title, description: v.desc, credibility: {tier: 'press'}}).accepted);
+ fresh.sort((a, b) => (b.views - a.views) || (Date.parse(b.published) - Date.parse(a.published)));
+ return fresh[0] || null;
+}
+async function videoOfDay(env, kv, keys, nowMs) {
+ const prev = await kv.get(keys.video, 'json');
+ if (prev && prev.checkedAt && nowMs - Date.parse(prev.checkedAt) < VIDEO_EVERY_MS) return prev;
+ const all = [], errors = [];
+ for (const ch of VIDEO_CHANNELS) {
+  try {
+   const cid = await ytChannelId(kv, keys, ch.handle, nowMs);
+   const r = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + cid, {headers: YT_UA});
+   if (!r.ok) throw new Error(ch.name + ' feed HTTP ' + r.status);
+   all.push(...parseYtFeed(await r.text(), ch));
+  } catch (e) { errors.push(String(e.message || e).slice(0, 120)); }
+ }
+ const pick = pickVideo(all, nowMs);
+ const keep = prev?.video && nowMs - Date.parse(prev.video.published) <= VIDEO_KEEP_MS ? prev.video : null;
+ // keep yesterday's pick unless a better (more watched, newer) one has appeared
+ const video = pick && (!keep || pick.id === keep.id || Date.parse(pick.published) > Date.parse(keep.published)) ? pick : keep;
+ const state = {checkedAt: new Date(nowMs).toISOString(), video, scanned: all.length, errors};
+ await kv.put(keys.video, JSON.stringify(state));
+ return state;
+}
+
 async function community(env, kv, keys, nowMs) {
  const prev = await kv.get(keys.reddit, 'json');
  if (!env.REDDIT_CLIENT_ID || !env.REDDIT_CLIENT_SECRET) return {state: prev, status: {status:'not-configured', ok:false, reason:'Reddit app credentials not set'}};
  const today = day(nowMs), hour = new Date(nowMs).getUTCHours();
- const freshToday = prev && prev.day === today && prev.ok;
+ const freshToday = prev && prev.ok && prev.at && nowMs - Date.parse(prev.at) < COMMUNITY_EVERY_MS; // refreshed about three times a day
  const recentlyTried = prev && prev.lastAttemptAt && nowMs - Date.parse(prev.lastAttemptAt) < 60 * 60000;
- const dueToday = !freshToday && (hour >= REDDIT_HOUR_UTC || !prev?.ok) && !recentlyTried;
+ const dueToday = !freshToday && (hour >= REDDIT_HOUR_UTC || prev?.day === today || !prev?.ok) && !recentlyTried;
  if (!dueToday) return {state: prev, status: {status: prev?.ok ? 'ok' : 'failing', ok: !!prev?.ok, reason: prev?.ok ? 'Daily pick for ' + prev.day : (prev?.error || 'waiting for daily window')}};
  try {
   const token = await redditToken(env);
@@ -546,8 +619,9 @@ async function collect(env, {force = false} = {}) {
   serperStatus = {...serperStatus, status: st.lastError ? 'failing' : 'ok', ok: !st.lastError, paused: false, count: st.lastCount, lastFetchAt: now, error: st.lastError, reason: st.lastError || null};
  }
 
- // Reddit daily
+ // Reddit (about three times a day) and the Video of the Day
  const comm = await community(env, kv, keys, nowMs);
+ let vid = null; try { vid = await videoOfDay(env, kv, keys, nowMs); } catch (e) { vid = {errors: [String(e.message || e)]}; }
 
  // merge with the rolling window, de-duplicate, recompute relevance under current rules
  const prevStories = Array.isArray(previous?.stories) ? previous.stories : [];
@@ -576,7 +650,7 @@ async function collect(env, {force = false} = {}) {
  const dSeen = new Set(), dropped = [];
  for (const d of [...drops, ...prevDropped]) { if (dSeen.has(d.url)) continue; dSeen.add(d.url); dropped.push(d); if (dropped.length >= MAX_DROPPED) break; }
 
- const feedStatus = [...SOURCES.map(s => statusOf(s, srcState[s.id], nowMs)), serperStatus, {id:'reddit-daily', name:'Reddit · r/UFOs + r/aliens (daily)', tier:'community', ...comm.status, count: comm.state?.posts?.length || 0}];
+ const feedStatus = [...SOURCES.map(s => statusOf(s, srcState[s.id], nowMs)), serperStatus, {id:'video-day', name:'YouTube · Video of the Day (NewsNation, NASA)', tier:'press', status: vid?.video ? 'ok' : (vid?.errors?.length ? 'failing' : 'ok'), ok: !!vid?.video || !vid?.errors?.length, reason: vid?.errors?.join('; ') || (vid?.video ? 'Picked: ' + vid.video.title : 'No on-topic video in the last few days'), count: vid?.video ? 1 : 0}, {id:'reddit-daily', name:'Reddit · r/UFOs + r/aliens (about 3× a day)', tier:'community', ...comm.status, count: comm.state?.posts?.length || 0}];
  const scanSucceeded = results.some(r => r.status === 'fulfilled') || !due.length;
  const updatedAt = scanSucceeded ? now : previous?.updatedAt || null;
  const snapshot = {
@@ -586,6 +660,7 @@ async function collect(env, {force = false} = {}) {
   feedStatus, sourceState: srcState,
   stories, clusters,
   community: comm.state?.ok ? {day: comm.state.day, label: comm.state.label, posts: comm.state.posts} : null,
+  video: vid?.video ? {...vid.video, label: 'VIDEO OF THE DAY'} : null,
   dropped,
   gold: null,
   policy: 'Editorial confidence measures relevance, not evidence strength. Credibility tags describe the publisher, not the claim. Community posts are unverified.'
@@ -675,7 +750,7 @@ export default {
    return response({version: VERSION, updatedAt: snapshot.updatedAt, totalStories: stories.length,
     breakingCandidates: stories.filter(s => Date.parse(s.date) > Date.now() - 10800000).length,
     sourcesChecked: active.length, sourcesFailed: active.filter(f => f.status === 'failing').map(f => f.name),
-    stories: stories.slice(0, 160), clusters: (snapshot.clusters || []).slice(0, 80), community: snapshot.community || null,
+    stories: stories.slice(0, 160), clusters: (snapshot.clusters || []).slice(0, 80), community: snapshot.community || null, video: snapshot.video || null,
     gold: validGold(snapshot), stale, window: snapshot.window || null}, 200, request);
   }
   const base = {updatedAt: snapshot.updatedAt, lastAttempt: snapshot.lastAttempt, stale, feeds, policy: snapshot.policy};
@@ -689,4 +764,4 @@ export default {
  }
 };
 
-export const __test = {validGold, community, keysFor, fetchSource, parseFeed, evaluate, credibility, unwrapLink, splitOutlet, clusterStories, pickRedditPosts, statusOf, health, collect, SOURCES, topic, strip};
+export const __test = {parseYtFeed, pickVideo, validGold, community, keysFor, fetchSource, parseFeed, evaluate, credibility, unwrapLink, splitOutlet, clusterStories, pickRedditPosts, statusOf, health, collect, SOURCES, topic, strip};
