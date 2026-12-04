@@ -174,3 +174,10 @@
 /* loader sound toggle */
 .ax-mute{position:absolute;left:clamp(14px,3vw,36px);bottom:calc(clamp(14px,3vh,30px) + env(safe-area-inset-bottom));padding:9px 14px;border-radius:10px;border:1px solid var(--ax-line-strong);background:rgba(2,16,13,.7);color:#dfffe9;font:700 11px var(--ax-mono);letter-spacing:1.4px;cursor:pointer;z-index:3}
 .ax-mute[aria-pressed="false"]{opacity:.6}
+/* THE REPORT leads every dossier (v2): the story first, the file details after */
+.ax-lead{margin:2px 0 16px;padding:16px 18px 6px;border-radius:16px;border:1px solid var(--ax-line);background:linear-gradient(180deg,rgba(18,60,48,.42),rgba(2,14,11,.55));box-shadow:inset 3px 0 0 var(--ax-mint)}
+.ax-lead-k{font:800 11px/1 Oxanium,ui-sans-serif,system-ui;letter-spacing:.22em;color:var(--ax-mint);margin-bottom:10px}
+.ax-lead p{margin:0 0 12px;font:500 16.5px/1.62 'Space Grotesk',system-ui,sans-serif;color:#e8fff6;text-wrap:pretty}
+.ax-lead p:first-of-type::first-line{font-weight:600}
+@media (max-width:420px){.ax-lead{padding:14px 15px 4px}.ax-lead p{font-size:16px}}
+.atlas-case-tease{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

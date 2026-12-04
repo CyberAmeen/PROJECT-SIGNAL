@@ -235,6 +235,7 @@
       <div class="ax-stamp" aria-hidden="true">DECLASSIFIED · ARCHIVE COPY</div>
       <div class="ax-caseid">${esc(caseId)}</div>
       <h3 id="ax-dossier-title">${esc(r.title)}</h3>
+      <section class="ax-lead" aria-label="${a ? 'The report' : 'Witness report'}"><div class="ax-lead-k">${a ? '◈ THE REPORT' : '◈ IN THE WITNESS’S WORDS'}</div>${a ? a.summary.split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('') : `<p>“${esc(n.excerpt)}”</p>`}</section>
       ${a && a.image ? `<figure class="ax-hero"><a href="${esc(a.image.page)}" target="_blank" rel="noopener noreferrer" aria-label="Open image on Wikimedia Commons"><img src="${esc(a.image.full)}" alt="${esc(a.image.caption)}" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><span class="ax-hero-kind">${esc(a.image.kind)}</span>${esc(a.image.caption)}<small>${esc(a.image.credit)} · <a href="${esc(a.image.page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons${PSI('ext','atlas', 'psi-after')}</a></small></figcaption></figure>` : ''}
       <dl class="ax-fields">
         ${field('Date', r.date)}
@@ -245,7 +246,6 @@
         ${n ? field('Witness context', 'Civilian witness submission to the National UFO Reporting Center (NUFORC).') : ''}
         ${field('Evidence status', evidence)}
         ${field('Location uncertainty', precision)}
-        ${field(a ? 'Report summary' : 'Report excerpt', a ? a.summary : `“${n.excerpt}”`)}
         ${a && a.legacyIds?.length ? field('Archive lineage', `Consolidates original index entries ${a.legacyIds.join(', ')}.`) : ''}
       </dl>
       <div class="ax-sources"><h4>Source references</h4>${sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}</div>
