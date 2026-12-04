@@ -285,3 +285,5 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
 - Hub: deck cards renamed to plain names (Today's UFO News, Encounter Atlas, The Long Watch, The Vault) with a one-line description each; Other Earths gets a plain description. First Contact shows START HERE until briefed, then moves below the decks. No animation changes.
 
 - Atlas: all 73 sourced cases now carry a licensed Wikimedia Commons image (16 added: location, aircraft type, map or illustration; no portraits of real people). Every image credited and linked to its Commons page.
+
+- Intel Deck video: SENTINEL now picks a new video every day (newest unseen from the last 30 days; Reality Check episodes count as on-topic without the headline test; general channels still filtered; Shorts skipped). Shown as the 3rd card.

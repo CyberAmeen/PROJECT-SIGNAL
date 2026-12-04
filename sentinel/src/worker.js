@@ -398,11 +398,13 @@ function pickRedditPosts(listings, nowMs) {
    A video must pass the same relevance rules as news headlines. Nothing is shown if no channel can be confirmed. */
 const VIDEO_CHANNELS = [
  // NewsNation's Reality Check (Ross Coulthart's weekly UAP show) playlist; accepted only if YouTube names NewsNation as the author
- {playlist: 'PL6PrA6lo8rJLRExhMvX6wKyNzy0hr_QM3', name: 'NewsNation · Reality Check', author: /^NewsNation\b/i},
+ {playlist: 'PL6PrA6lo8rJLRExhMvX6wKyNzy0hr_QM3', name: 'NewsNation · Reality Check', author: /^NewsNation\b/i, onTopic: true},
  {handle: 'newsnationtv', name: 'NewsNation'},
  {handle: 'NASA', name: 'NASA'}
 ];
-const VIDEO_EVERY_MS = 3 * 3600e3, VIDEO_MAX_AGE_MS = 7 * DAY_MS, VIDEO_KEEP_MS = 7 * DAY_MS;
+// A new pick every day: newest unseen video first, from the last 30 days, so there is always one even in a quiet week.
+// onTopic channels (a UAP-only show) skip the headline relevance test; general channels must pass it.
+const VIDEO_EVERY_MS = 3 * 3600e3, VIDEO_MAX_AGE_MS = 30 * DAY_MS, VIDEO_HISTORY = 40;
 const YT_UA = {'User-Agent': 'Mozilla/5.0 (compatible; ProjectSignalSentinel/' + VERSION + ')', 'Accept-Language': 'en-US,en;q=0.8'};
 async function ytChannelId(kv, keys, handle, nowMs) {
  const cache = (await kv.get(keys.ytchan, 'json')) || {};
@@ -429,15 +431,30 @@ function parseYtFeed(xml, channel) {
  }
  return out;
 }
-function pickVideo(videos, nowMs) {
- const fresh = videos.filter(v => nowMs - Date.parse(v.published) <= VIDEO_MAX_AGE_MS && Date.parse(v.published) <= nowMs + 600000)
-  .filter(v => evaluate({title: v.title, description: v.desc, credibility: {tier: 'press'}}).accepted);
- fresh.sort((a, b) => (b.views - a.views) || (Date.parse(b.published) - Date.parse(a.published)));
- return fresh[0] || null;
+function videoCandidates(videos, nowMs) {
+ const seenIds = new Set();
+ return videos.filter(v => nowMs - Date.parse(v.published) <= VIDEO_MAX_AGE_MS && Date.parse(v.published) <= nowMs + 600000)
+  .filter(v => !/#shorts\b/i.test(v.title))
+  .filter(v => v.onTopic || evaluate({title: v.title, description: v.desc, credibility: {tier: 'press'}}).accepted)
+  .filter(v => !seenIds.has(v.id) && seenIds.add(v.id))
+  .sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+}
+// today's pick: keep it all day unless a brand-new upload (last 24h) arrives; on a new day take the newest not shown before
+function pickVideo(videos, nowMs, prev = null) {
+ const cands = videoCandidates(videos, nowMs); if (!cands.length) return null;
+ const today = day(nowMs), history = (prev && prev.history) || [];
+ const cur = prev && prev.video && prev.day === today ? cands.find(v => v.id === prev.video.id) || prev.video : null;
+ const brandNew = cands.find(v => nowMs - Date.parse(v.published) <= DAY_MS && !history.includes(v.id));
+ if (cur && !(brandNew && Date.parse(brandNew.published) > Date.parse(cur.published))) return cur;
+ if (brandNew) return brandNew;
+ const unseen = cands.find(v => !history.includes(v.id));
+ if (unseen) return unseen;
+ // everything shown already: reuse the one shown longest ago
+ return cands.slice().sort((a, b) => history.indexOf(a.id) - history.indexOf(b.id))[0];
 }
 async function videoOfDay(env, kv, keys, nowMs) {
  const prev = await kv.get(keys.video, 'json');
- if (prev && prev.checkedAt && nowMs - Date.parse(prev.checkedAt) < VIDEO_EVERY_MS) return prev;
+ if (prev && prev.checkedAt && prev.day === day(nowMs) && prev.video && nowMs - Date.parse(prev.checkedAt) < VIDEO_EVERY_MS) return prev;
  const all = [], errors = [];
  for (const ch of VIDEO_CHANNELS) {
   try {
@@ -446,14 +463,15 @@ async function videoOfDay(env, kv, keys, nowMs) {
    if (!r.ok) throw new Error(ch.name + ' feed HTTP ' + r.status);
    const xml = await r.text();
    if (ch.author) { const who = plain((xml.match(/<author>\s*<name>([^<]+)<\/name>/) || [])[1] || ''); if (!ch.author.test(who)) throw new Error(ch.name + ': unexpected author "' + who.slice(0, 40) + '"'); }
-   all.push(...parseYtFeed(xml, ch));
+   all.push(...parseYtFeed(xml, ch).map(v => ch.onTopic ? {...v, onTopic: true} : v));
   } catch (e) { errors.push(String(e.message || e).slice(0, 120)); }
  }
- const pick = pickVideo(all, nowMs);
- const keep = prev?.video && nowMs - Date.parse(prev.video.published) <= VIDEO_KEEP_MS ? prev.video : null;
- // keep yesterday's pick unless a better (more watched, newer) one has appeared
- const video = pick && (!keep || pick.id === keep.id || Date.parse(pick.published) > Date.parse(keep.published)) ? pick : keep;
- const state = {checkedAt: new Date(nowMs).toISOString(), video, scanned: all.length, errors};
+ const video = pickVideo(all, nowMs, prev) || (prev && prev.video) || null;
+ let history = ((prev && prev.history) || []).filter(id => !video || id !== video.id);
+ if (video) history.push(video.id);
+ history = history.slice(-VIDEO_HISTORY);
+ if (video) delete video.onTopic;
+ const state = {checkedAt: new Date(nowMs).toISOString(), day: day(nowMs), video, history, scanned: all.length, candidates: videoCandidates(all, nowMs).length, errors};
  await kv.put(keys.video, JSON.stringify(state));
  return state;
 }
@@ -657,7 +675,7 @@ async function collect(env, {force = false} = {}) {
  const dSeen = new Set(), dropped = [];
  for (const d of [...drops, ...prevDropped]) { if (dSeen.has(d.url)) continue; dSeen.add(d.url); dropped.push(d); if (dropped.length >= MAX_DROPPED) break; }
 
- const feedStatus = [...SOURCES.map(s => statusOf(s, srcState[s.id], nowMs)), serperStatus, {id:'video-day', name:'YouTube · Video of the Day (NewsNation Reality Check, NewsNation, NASA)', tier:'press', status: vid?.video ? 'ok' : (vid?.errors?.length ? 'failing' : 'ok'), ok: !!vid?.video || !vid?.errors?.length, reason: (vid?.errors?.length ? vid.errors.join('; ') + ' · ' : '') + (vid?.video ? 'Picked: ' + vid.video.title : 'No on-topic video in the last week') + (vid?.scanned != null ? ' · scanned ' + vid.scanned : ''), count: vid?.video ? 1 : 0}, {id:'reddit-daily', name:'Reddit · r/UFOs + r/aliens (about 3× a day)', tier:'community', ...comm.status, count: comm.state?.posts?.length || 0}];
+ const feedStatus = [...SOURCES.map(s => statusOf(s, srcState[s.id], nowMs)), serperStatus, {id:'video-day', name:'YouTube · Video of the Day (NewsNation Reality Check, NewsNation, NASA)', tier:'press', status: vid?.video ? 'ok' : (vid?.errors?.length ? 'failing' : 'ok'), ok: !!vid?.video || !vid?.errors?.length, reason: (vid?.errors?.length ? vid.errors.join('; ') + ' · ' : '') + (vid?.video ? 'Picked: ' + vid.video.title : 'No on-topic video in the last 30 days') + (vid?.scanned != null ? ' · scanned ' + vid.scanned : ''), count: vid?.video ? 1 : 0}, {id:'reddit-daily', name:'Reddit · r/UFOs + r/aliens (about 3× a day)', tier:'community', ...comm.status, count: comm.state?.posts?.length || 0}];
  const scanSucceeded = results.some(r => r.status === 'fulfilled') || !due.length;
  const updatedAt = scanSucceeded ? now : previous?.updatedAt || null;
  const snapshot = {
