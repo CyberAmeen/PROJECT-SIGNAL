@@ -56,6 +56,18 @@ jobs:
           printf '%s' "$APNS_KEY_ID" | npx --yes wrangler@3 secret put APNS_KEY_ID > /dev/null
           printf '%s' "$APPLE_TEAM_ID" | npx --yes wrangler@3 secret put APNS_TEAM_ID > /dev/null
           echo "APNs secrets set"
+      - name: Community lane — Reddit app credentials (copied from GitHub secrets when present; never printed)
+        working-directory: sentinel
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: |
+          if [ -z "$REDDIT_CLIENT_ID" ] || [ -z "$REDDIT_CLIENT_SECRET" ]; then echo "::notice::Reddit secrets not set — the community lane stays off"; exit 0; fi
+          printf '%s' "$REDDIT_CLIENT_ID" | npx --yes wrangler@3 secret put REDDIT_CLIENT_ID > /dev/null
+          printf '%s' "$REDDIT_CLIENT_SECRET" | npx --yes wrangler@3 secret put REDDIT_CLIENT_SECRET > /dev/null
+          echo "Reddit secrets set"
       - name: Verify the live Worker
         run: |
           sleep 15
