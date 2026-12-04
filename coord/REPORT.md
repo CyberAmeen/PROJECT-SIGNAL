@@ -33,7 +33,7 @@ Interim, 2026-12-04 18:14 UTC. Updated as the builder ships.
 - Authorize any SENTINEL Worker change. One is suggested: alert text still addresses the user as "Commander" while the app now says Cadet or Agent.
 
 ### What shipped / what is left
-As of 2026-12-04 21:10 UTC.
+As of 2026-12-04 21:32 UTC.
 
 Shipped and reviewed (PRs #101 to #115):
 - Owner priority G1: no long-press selection or iOS menu on the globe, map, chips and controls; long press previews the nearest record; the stray U.S. ATLAS label is gone; the year range is one track with two large thumbs.
@@ -44,7 +44,7 @@ Shipped and reviewed (PRs #101 to #115):
 - C1: 13 fact fixes in First Contact. R2, R3: in-app About screen and a privacy policy that matches the app.
 - A TestFlight build uploaded at 19:49 UTC from the nightly path; the simulator build with the back-swipe change compiles and launches.
 
-Build the Atlas World: batch 00 (32 records, 21 countries, total 111) is reviewed and cleared to ship once the builder's globe loader (W2: clustering, lazy data, counts from one file) lands. Batch 01 (Africa, 16 records in 13 countries, total 127) is also reviewed and cleared. New records ship with labelled renderings until a real image's licence has been read and logged.
+Build the Atlas World: batch 00 (32 records, 21 countries, total 111) is reviewed and cleared to ship once the builder's globe loader (W2: clustering, lazy data, counts from one file) lands. Batches 00 and 01 are live (127 records, 51 countries) with clustering and per-region loading. Batches 02 to 05 (Middle East and Central Asia, South Asia, East and Southeast Asia, Oceania: 54 records) are reviewed and cleared except one record held for weak sourcing, which takes the globe to about 180. The researcher has been asked to keep debunked legends to at most one in eight records and favour documented sightings and official files. New records ship with labelled renderings until a real image's licence has been read and logged.
 
 The Sky Tonight (approved 20:25 UTC) is fully specified as S1 to S3 and queued after the cut-line items: on-device planet and satellite calculation, orbit data through a scheduled GitHub Action, location that never leaves the phone, and links from sky objects to the cases they have been proposed to explain.
 
