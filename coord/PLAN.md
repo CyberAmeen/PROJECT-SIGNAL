@@ -238,3 +238,28 @@ Status: TODO
 Status: TODO
 - Spec: index.html is 572 KB with 36 eager scripts. After R1, measure and record in STATUS.md: bytes of index.html, eager JS bytes, time to first hub paint in the app, and heap after opening and closing each deck twice (must return to within 10 percent). New modules in this plan (about.js, deepfile.js, ps-sharecard.js, ps-next.js) are lazy and add zero bytes to first paint. Move atlas-geo.js (104 KB) and atlas-recon2.js (93 KB) behind the Atlas boot if they are still eager.
 - Done when: numbers before and after are in STATUS.md.
+
+### Batch 2 (added 2026-12-04 19:10 UTC)
+
+#### L3. Atlas case images: bundle them, with full licence lines (P1, build after R-tasks and C-tasks)
+Status: TODO
+- Goal: the 73 Atlas case images are hot-linked from Wikimedia (40 from upload.wikimedia.org, 33 from a `thumb.wikimedia.org` host with tracking query strings such as `?utm_source=commons.wikimedia.org`). In the iPhone app that means blank images offline, a third-party request the privacy policy does not name, and a dependency on URLs we do not control. The credit string ("Alan Stark · CC BY-SA 2.0") has no licence link, which CC BY and BY-SA require.
+- Spec: (a) Download each image once from its Commons file page at 960 px, convert to WebP (and AVIF if the Long Watch pipeline already does), store under `atlas/img/<case-id>-960.webp` and `-480.webp`, and point `image.thumb` / `image.full` at the local files. (b) Split `credit` into `author`, `license`, `licenseUrl`, keep `page`; render "Photo: <author> · <license>" with the licence name linked to `licenseUrl` and the author linked to `page`, the same way long-watch-visuals.js does. (c) Verify every one of the 73 Commons pages still exists and the licence on the page matches what we print; fix or replace mismatches. Pay special attention to the 1950 McMinnville photograph (`ps-012`, Paul Trent): confirm the public-domain rationale stated on its Commons page and copy that rationale into the ledger; if the page shows any doubt, replace the image with an original rendering labelled as such. (d) Do the same for the hot-linked thumbnails in signal-motifs.js (Convergence cards), which today carry a `thumb` URL and no credit at all: reuse the local Atlas files and credits. (e) Add the files to sw.js precache only if the total stays under 6 MB; otherwise cache on first view.
+- Where: index.html (Atlas case data), signal-motifs.js, atlas-ascension.js (credit renderer), tools/atlas/.
+- Done when: `grep -c "wikimedia.org/wikipedia/commons/thumb" index.html signal-motifs.js` is 0; airplane-mode Atlas shows every image; every image shows author and a linked licence; L1's ledger covers them.
+
+#### C4. Vault and Gold Signal: two currency checks (P1)
+Status: TODO
+- Spec: (a) vault-data.js `navy-videos-2020` summary ends with "Independent analysts have argued that camera effects and parallax explain the apparent motion in GIMBAL and GOFAST." Add: "In 2025 the Pentagon's own UAP office published its analysis of GOFAST and reached the same conclusion about its speed; it did not identify the object." Source: https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports . Regenerate through tools/vault/compose.py rather than editing the generated file by hand. (b) `pursue-2026` summary describes only the first two releases (8 May and 22 May 2026) while Gold Signal's backfill lists eight (8 May to 20 Nov). Bring the Vault summary up to date with one sentence giving the number of releases to date and the date of the latest, each release linked to its war.gov page; if a release cannot be confirmed on war.gov, remove it from the Gold backfill rather than keep an unsourced entry. (c) The Vault intro says "Sixty-nine records". Generate that count from the data so it cannot drift.
+- Done when: both summaries carry the new sourced sentences and the intro count is computed.
+
+#### A10. Small delight list (P2, only after everything above)
+Status: TODO
+- Spec, each one tiny and optional:
+  1. Vault: the first time a user finishes all five Start Here files, the shelf header changes to "START HERE · COMPLETE" and offers "Next shelf: Project Blue Book".
+  2. Decrypt: after a solve, the redacted word stays highlighted when the user opens the same page in the Vault viewer.
+  3. On This Day: a 7-day strip in the Agent File showing which days the user opened it, with no streak number and no penalty.
+  4. Codex: capturing the last anomaly of a tier shows "Tier complete" on the card.
+  5. Persons of Interest: "You have read 5 of 21 files" in the deck header.
+  6. Haptics audit: selection tick on deck tile press, light impact on sheet open, success only on a real achievement (solve, promotion, capture). Nothing on scroll.
+- Done when: each shipped item is listed in STATUS.md; skip any that risks the 60fps or motion rules.
