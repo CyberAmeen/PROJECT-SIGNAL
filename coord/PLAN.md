@@ -11,8 +11,230 @@ How to read this file
 
 ## Decisions
 
-(none yet)
+- D1 (2026-12-04). The daily obscure-answer game ships as **DEEP FILE**, not "Deep Cut". Reason: Krillion (krillion.io) is a live 2026 game whose top scoring tiers are literally named "Deep Cut" and "One in a Krillion", with a dive/depth theme, 7 timed prompts and a 700-point cap (MobileSyrup 30 Nov 2026, Beebom 1 Dec 2026). App Review 4.1 forbids copycats. We build an original game in the same genre (rarer correct answers score more) with our own name, theme, format and tiers. Do not use: the names Krillion or Deep Cut, any ocean/dive/depth-in-meters language, fish icons, 7 prompts, 25-second timers, a 700-point scale.
+- D2. No emojis includes share text. The Decrypt share grid currently uses emoji squares (decrypt.js `shareText`). Replace with a rendered image card plus plain text (task A3).
+- D3. The strategist could not run the site in a browser in its sandbox, so this plan comes from reading the code and data. Where a task says "verify on device", the builder's walkthrough is the check. If a described problem does not exist on screen, mark the task `DONE (not reproducible)` with one line in STATUS.md.
+- D4. Do not change the SENTINEL Worker for any task below unless the task says so. Everything in batch 1 works with local data.
+- D5. When a task changes factual copy, the source link named in the task goes into that card's `src`/`sources` list in the same commit.
 
 ## Tasks
 
-(first batch is being written; the builder's START NOW walkthrough of the first 10 minutes is the standing P0 until tasks appear here)
+Priority bands: P0 = blocks approval or is a first-ten-minutes failure. P1 = high impact on retention or credibility. P2 = worthwhile, after P1.
+
+### P0 — approval blockers and credibility landmines
+
+#### R1. Remove every trace of the unfinished AI / Grok panels from the shipped page
+Status: TODO
+- Goal: nothing in the bundle looks like an unfinished or placeholder feature (App Review 2.1(a): "placeholder text ... and other temporary content should be scrubbed before submission"), and no third-party AI brand appears (5.2.1).
+- Spec: index.html still carries `section#intelligence` ("SECTOR 002 // GROK INTELLIGENCE", "AI Analysis Command Center", "Live Grok requests disabled", "AI processing is disabled in this preview") and the "COMMANDER BEAN INTELLIGENCE CORE" overlay ("GROK / PENDING", "LOCAL INTERFACE · PREVIEW MODE", "COMING ONLINE LATER", "END-TO-END SECURITY PROTOCOL PENDING", "NO AI REQUESTS SENT · READ-ONLY PREVIEW"). Some are `legacy-hidden`, the overlay is still wired around index.html line 457 (`#ai-brief`, `#ai-case-number`). Delete the markup, its CSS and its JS handlers, plus the legacy `primary-nav`, `mode-intro`, `#feed`, `#leaders` and the legacy footer text ("AI panels are interface previews only", "BUILD 006", "third-party gateways"). If any visible control still opens the overlay (for example a per-story "analysis" button in the Intel stream), remove that control too.
+- Where: index.html (lines ~348 to ~460 and the matching inline styles/scripts).
+- Done when: `grep -i -c "grok\|preview mode\|coming online\|protocol pending\|AI LINK" index.html *.js` returns 0; every deck still opens; no console errors; index.html is smaller.
+
+#### R2. In-app About screen: privacy, support, sources, credits, fiction and collectible notices
+Status: TODO
+- Goal: App Review 5.1.1(i) wants the privacy policy "within the app in an easily accessible manner". Today the only link is inside the alerts sheet (pocket.js). Reviewers and skeptics also need one place that says what is real, what is fiction and who made the pictures.
+- Spec: add an ABOUT entry to Mission Control (a quiet text row at the bottom of the hub, and a row inside the Agent File). It opens a native-feeling sheet (same sheet component as the Agent File, back gesture closes it) with these sections, static, no animation:
+  1. What this is: two sentences. "Project Signal is an independent guide to the public UFO and UAP record. It is not affiliated with any government agency."
+  2. How to read it: Real records (public-domain government documents, linked to the original). Reporting (news linked to its publisher; labels describe the publisher, not the truth of a claim). Renderings (original artwork, always labelled). Fiction (THE SIGNAL is an original story and is always labelled fiction). Collectibles (Anomalies are a game, not evidence).
+  3. Corrections: "Found an error? Tell us" linking to support.html.
+  4. Privacy Policy and Support links (bundled privacy.html / support.html open inside the app with a working back gesture, not Safari).
+  5. Credits and licences: fonts (Oxanium, Space Grotesk: SIL Open Font License 1.1), word list (ENABLE, public domain), map data (name the source of atlas-geo.js / atlas-outline.js and its licence), FLIR1 video (U.S. Navy, public domain), Wikimedia Commons images (each credited on its own record), all sound is synthesised in the app, all other artwork is original.
+  6. Version and build (from native-build.json when present).
+- Where: new `about.js` (lazy) plus a row in the hub markup and agent-file.js; reuse hooked.css sheet styles.
+- Done when: from a cold launch a user reaches the privacy policy in two taps without enabling alerts; the screen works offline; VoiceOver reads the headings.
+
+#### R3. Privacy policy and store answers must match what the app really does
+Status: TODO
+- Goal: the policy says progress "stays on your device" and "We never receive any of this", but the app ships iCloud key-value sync of the agent profile (PSExtras.swift `PSCloud`), a Game Center leaderboard (`PSGame`), a Live Activity push-to-start token, an embedded YouTube player on the web build, Google Fonts on the web build and YouTube thumbnail requests (i.ytimg.com). A mismatch between policy, privacy label and behaviour is a common 5.1.1 / 5.1.2 rejection and a trust problem.
+- Spec: edit privacy.html (new effective date) to add, in plain words: (a) iCloud: "If you use iCloud, your progress syncs through your own iCloud account so it follows you to your other devices. We cannot see it." (b) Game Center: "If you choose to open the leaderboard, your best Decrypt streak is sent to Apple's Game Center under your Game Center name." (c) Live Activities token is covered under Alerts. (d) Third-party requests: video posters and the player come from YouTube (Google) when you open the Video of the Day; the website loads fonts from Google Fonts (the iPhone app bundles them). (e) "No analytics" stays true: confirm by grep that no analytics or beacon call exists. Update native/APP-STORE.md Part 4 to add: Gameplay Content (Game Center score) is handled by Apple and needs no label entry; note iCloud KV is the user's own storage. Update the App Store description line "Your progress stays on your iPhone" to "Your progress stays on your devices."
+- Where: privacy.html, native/APP-STORE.md.
+- Done when: every network destination found by `grep -o "https://[a-z0-9.-]*" *.js native/ios-src -rh | sort -u` is either the app's own (GitHub Pages, SENTINEL), a source link opened on tap, or named in the policy.
+
+#### R4. Add privacy manifests for the app and the widget
+Status: TODO
+- Goal: Apple requires a `PrivacyInfo.xcprivacy` declaring required-reason API use. The app uses `UserDefaults` (PSExtras.swift, SignalNativePlugin.swift) and the widget uses App Group `UserDefaults` (SignalWidgets.swift). Neither target ships a manifest; uploads without one draw ITMS-91053 warnings and can be rejected.
+- Spec: add `native/ios-src/App/PrivacyInfo.xcprivacy` and `native/ios-src/SignalWidgets/PrivacyInfo.xcprivacy` with `NSPrivacyTracking` false, empty `NSPrivacyTrackingDomains`, `NSPrivacyCollectedDataTypes` matching APP-STORE.md Part 4 (Device ID, not linked, not tracking, app functionality; Other Data likewise), and `NSPrivacyAccessedAPITypes` with `NSPrivacyAccessedAPICategoryUserDefaults` reasons `CA92.1` (app) and `1C8F.1` (App Group, both targets). If the plugin reads file timestamps or disk space for the SAVED list, add `C617.1` / `E174.1` as applicable. Wire both files as resources in native/scripts/setup-ios.sh and patch-ios.rb.
+- Where: native/ios-src, native/scripts.
+- Done when: the iOS workflow build log shows both manifests in the bundle and the upload produces no ITMS-91053 mail. If CI cannot be run from the builder's session, mark DONE with "needs one CI run" in STATUS.md.
+
+#### R5. Production push entitlement and Game Center readiness
+Status: TODO
+- Goal: avoid a build that is rejected or silently broken at review.
+- Spec: (a) App.entitlements hard-codes `aps-environment` = `development`. Confirm the export step re-signs with `production` for App Store builds (asc_sign.py / sign-manual.rb); if not, template it by build type. (b) Game Center: the entitlement is on. Confirm `asc_gamecenter.py` creates leaderboard `ps.decrypt.beststreak` and attaches it to version 1.0; if the leaderboard cannot be guaranteed live for review, hide the leaderboard button behind a successful `GKLocalPlayer` authentication and never show an error state. (c) Add to the review notes in APP-STORE.md: where the leaderboard button is, that iCloud sync is automatic and optional, and the exact tap path to each native feature.
+- Where: native/ios-src/App/App.entitlements, native/scripts, native/APP-STORE.md.
+- Done when: STATUS.md states which of (a) and (b) were already correct and what changed.
+
+#### C1. First Contact: fix the lines a skeptic or a fan could screenshot
+Status: TODO
+- Goal: First Contact is the first thing a new user reads. Every card must survive a hostile fact-check.
+- Spec (first-contact-data.js; keep the voice, change only what is listed):
+  1. Glossary `GOFAST`: "skimming over the ocean" is the misreading that NASA and AARO both corrected. Replace with: "A 2015 Navy cockpit video of a small object that appears to race low over the ocean. NASA's 2023 study team and the Pentagon's UAP office later calculated it was about 13,000 ft up and moving at roughly the speed of the wind. What it was has not been identified." Sources: NASA UAP Independent Study Team report (Vault `nasa-2023`), AARO GoFast case resolution (https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports).
+  2. Chapter 1 card 1 and its `learn` line: after "It still calls what they show unidentified" add "In 2025 its UAP office reported that GOFAST shows no unusual speed; the object itself is still unidentified." Same AARO source.
+  3. Chapter 7 round "Camera artifacts": change "Analysts argue ... GOFAST's speed is a parallax effect" to "NASA's study team and AARO calculated that GOFAST's apparent speed is a parallax effect; analysts argue GIMBAL's rotation is the camera's own gimbal and glare."
+  4. Tic Tac `hard[0]`: "Several independent sources line up" overstates it, because the radar data has never been published and FLIR1 was filmed by a later flight. Replace with: "Several kinds of report exist for the same day: ship radar operators, four aircrew who saw it, and an infrared video filmed by a later flight. The radar data itself has never been released."
+  5. Glossary `Grusch` and Chapter 1 hearing card: he testified to what he says others told him. Use "told Congress in 2023 that officials had informed him the government holds crashed craft. He said he had not seen them himself."
+  6. Chapter 7 "Planets and stars": attribute it. "Skeptic Philip Klass argued that Jupiter and Mars were where the JAL 1628 captain saw two of his lights." And drop the flourish "after its analysts applied every astronomical check they had"; write "Blue Book still listed 701 cases as unidentified when it closed."
+  7. Chapter 7 "Secret human aircraft": attribute it. "A CIA historian wrote in 1997 that many 1950s and 60s reports were U-2 and A-12 flights; UFO researchers dispute how many." Source: Gerald Haines, "CIA's Role in the Study of UFOs, 1947-90" (Vault `cia-haines-1997`).
+  8. Chapter 7 "Hoaxes and bad memory": "Westall's witnesses were only interviewed decades later" becomes "most Westall witness accounts were collected decades later".
+  9. Chapter 3 first stop is tagged `documented` but is Betty Hill's own account. Tag it `claimed`, or reword to what is checkable: "The Moon and Jupiter were close together in the sky that night; Betty said a bright light rose from below them."
+  10. Chapter 3 skeptics: "aired weeks before" becomes "aired twelve days before" (The Outer Limits, "The Bellero Shield", 10 Feb 1964; Barney's session 22 Feb 1964), attributed to Martin Kottmeyer. Verify both dates against the Wikipedia revision already pinned before committing; if they do not match, keep "shortly before".
+  11. Chapter 5, 2007: "the Defense Intelligence Agency starts a programme, contracted as AAWSAP and later known as AATIP".
+  12. Direct sources instead of Wikipedia for direct quotes: Obama (The Late Late Show, 17 May 2021), Rubio (CBS4 Miami, July 2020), Underwood (New York magazine Intelligencer, 19 Dec 2019). Add each as the first `src` entry.
+  13. Verdict `landing`: "This is real, it's documented, and nobody has explained it — yet." contradicts the chapter that says most reports get explained. Replace with: "The reports are real and documented. Most get explained. A few have not been, yet."
+- Where: first-contact-data.js, FIRST-CONTACT-SOURCES.md (append a dated "audit pass 4" list).
+- Done when: all 13 edits are in, every new statement has its source in the card, and FIRST-CONTACT-SOURCES.md lists them.
+
+#### C2. Persons of Interest: fairness pass on living people
+Status: TODO
+- Goal: critical but fair, specific rather than sneering. Taglines are what get screenshotted.
+- Spec (people-data.js):
+  1. Bob Lazar `line`: "His credentials have never checked out." becomes "The degrees and the job he describes have never been confirmed." Add to `verified`: "A 1982 Los Alamos Monitor article described him as a physicist at the Los Alamos Meson Physics Facility; the lab has said he worked there for a contractor." Only add it if the builder can link a source for both halves; otherwise leave `verified` as is.
+  2. Steven Greer `line`: "A disclosure campaigner whose biggest claims have not held up." becomes "A disclosure campaigner whose best-known piece of evidence, the Atacama skeleton, proved to be human."
+  3. Luis Elizondo `line`: becomes "He says he ran the Pentagon's UFO programme. The Pentagon disputes it; Senator Harry Reid backed him." The story already carries both.
+  4. Rename the category label `disputed: 'Disputed figures'` to `'Disputed claims'` so the label judges the claims, not the person.
+  5. Jesse Marcel quote is sourced to Wikipedia. Source it to the 9 July 1947 Fort Worth Star-Telegram report or to the Air Force "Roswell Report" (Vault `caseclosed-1997`) which reprints it; if neither can be linked, remove the quote.
+  6. Avi Loeb quote "curious farm boy" adds nothing. Replace with an on-record line about his actual position, with its source, or remove the quote.
+  7. Every dossier: confirm there is at least one item in each of Claim / Verified / Critics and that each `critics` line names who says it.
+  8. Photos stay off (insignia) for launch. No real-person likeness ships unless CREDITS.json has author, licence and source. Do not use AI-generated portraits of real people.
+- Where: people-data.js, then `node tools/people/build.mjs`.
+- Done when: the six edits are in, the build script has been re-run, and share pages for changed taglines are regenerated.
+
+#### C3. Long Watch and Vault opening: small precision fixes
+Status: TODO
+- Spec:
+  1. long-watch-saga.js bridge `obsequens`: "a Roman scribe is listing the year's omens" implies a contemporary; Obsequens wrote about 450 years later. Use "Twenty-seven years earlier, the Roman record of that year's omens." Act V cliff "the same one a Roman scribe had" becomes "the same one the Roman record asks".
+  2. long-watch-data.js `obsequens` skeptics: "about 400 years later" becomes "more than four centuries later".
+  3. `nebra`: add one clause to skeptics: "A 2020 paper argued for a later, Iron Age date; most specialists keep the Bronze Age dating." Link the paper (Gebhard and Krause, Archäologische Informationen 2020) and the rebuttal (Pernicka et al., Archaeologia Austriaca 2020). If the builder cannot open both, skip this item.
+  4. Atlas note in index.html: "as counted by the betting company BetUS and reported by VICE" is a weak source to hang the red markers on. Keep the honest attribution but move it out of the first screen into the dossier panel footnote, and relabel the legend from "TOP 10 REPORTING HUBS" to "MOST REPORTS SINCE 2015 (NUFORC)".
+  5. The 4 Long Watch records still sourced only to Wikipedia / History.com (winthrop, leadmasks, tully, canary): add one primary or scholarly source each, or add the line "Secondary sources only" to the record's source list so the gap is declared.
+- Where: long-watch-saga.js, long-watch-data.js, index.html.
+- Done when: edits are in and LONG-WATCH-EVENTS.md notes them.
+
+### P1 — hooks, delight, and "what next"
+
+#### A1. The Daily Brief: one place on Mission Control that says what is new today
+Status: TODO
+- Goal: a returning user should see in two seconds what today offers and what they have left to do. Today the pieces exist (Decrypt tile, Transmission tile, Gold strip, On This Day only in Intel and the widget) but are scattered.
+- Spec: replace the DAILY strip under the deck tiles with a "TODAY" block of up to four rows, in this fixed order, each a full-width tappable row with a state on the right:
+  1. DAILY DECRYPT #N: `Unsolved` / `Solved in 3/6`, streak count as a number with the word "day streak".
+  2. DEEP FILE #N (task A2): `Not played` / score.
+  3. ON THIS DAY: the entry from data/onthisday.json for today (year, title). Tapping opens that Long Watch record or Vault file directly. If `exact` is false, label it "THIS WEEK IN <year>".
+  4. THE SIGNAL: `Fragment N waiting` / `Received`.
+  A one-line header above: "TODAY · 3 of 4 done". When all are done the header reads "All caught up. Next drop in 5h 12m" (countdown updates once a minute, not every second, to save battery). No confetti, no animation beyond the existing state change.
+  Returning users (second session or later, First Contact done or dismissed) see TODAY above the deck tiles; first-time users see First Contact first, then decks, then TODAY.
+- Where: hub markup in index.html, agent.js (strip renderer), hub-spectacle.css / polish.css.
+- Done when: all four rows render from local data with the network off; each row deep-links correctly and Back returns to the hub; layout holds at 320 px width and with Dynamic Type large; no layout shift after first paint.
+
+#### A2. DEEP FILE: the daily "rarest right answer wins" game
+Status: TODO
+- Goal: a second daily ritual that rewards knowing the archive, takes about 90 seconds, and sends people into the Vault, Atlas and Long Watch afterwards. See Decision D1 for what it must not copy.
+- Spec:
+  - Format: 3 prompts a day, same for everyone, seeded by PSClock day number. Each prompt asks for any one correct member of a set drawn from the app's own sourced data. Examples: "Name a case in the Encounter Atlas from the 1950s." "Name a document in the Vault written by the CIA." "Name a person with a Persons of Interest file who testified to Congress." "Name a country with a Long Watch record before 1900." "Name a Project Blue Book case file in the Vault."
+  - Input: a text field with type-ahead over the accepted answers plus decoys from the same data type (so the list never reveals the set). No timer. One answer per prompt, locked on submit.
+  - Scoring: every accepted answer carries a clearance tier computed at build time from how prominent it is inside the app, not from player data (so no server and no analytics are needed): count of mentions in the site index (signal-index.js / data/people-mentions.json) plus whether it sits on a Start Here shelf or in First Contact. Tiers and points: OPEN FILE 10, RESTRICTED 25, SECRET 50, TOP SECRET 80, EYES ONLY 100. Wrong answer 0. Max 300 a day. Tie the tier colours to the existing rarity palette (Art Bible section 8); gold stays reserved for Gold Signal.
+  - Honesty line under the result: "Scored by how rarely a file is referenced in this archive, not by what other players chose."
+  - Reveal: after each answer show the tier stamp, one sourced sentence about the answer, and an OPEN FILE button to that record. After the third prompt show the day total, the best possible answer for each prompt ("The deepest file today was ..."), streak, and a share card (task A3).
+  - Content: generate at least 120 prompts by script from the existing data files so there are 40 days of play at launch; every prompt must have at least 6 accepted answers spanning at least 3 tiers. Check the script output into the repo with the generator (tools/deepfile/build.mjs). Answers are matched case-insensitively against aliases already in the data (people-registry.js aliases, case titles, document short titles).
+  - State: stored in the PSAgent record (`deepfile: { days: {N: {a:[ids], pts}}, cur, best }`), included in export / restore and iCloud sync.
+  - Motion: tier stamp is a single 180 ms opacity/scale-in; reduced motion shows it at once. Haptic: light on submit, success on a 80+ answer.
+  - Entry points: TODAY block row, Agent File stats, deep link `projectsignal://open/deepfile`.
+- Where: new deepfile.js + deepfile-data.js (lazy), hooked.css, agent.js, agent-file.js, deck-routes.js, native-bridge.js (deep link), sw.js precache.
+- Done when: playable offline for 40 distinct days using `?now=`; no prompt has fewer than 6 accepted answers; a wrong free-text answer cannot crash it; every reveal sentence shows a source link; critic pass logged.
+
+#### A3. Share cards as images, no emoji
+Status: TODO
+- Goal: results people want to post, that look like Project Signal and carry no emoji (D2).
+- Spec: one canvas renderer (`ps-sharecard.js`, lazy) producing a 1080 x 1350 PNG shared through `navigator.share({files})` with a text fallback. Layouts: (a) Decrypt: "DECRYPT #N · 3/6", the tile grid drawn as coloured squares (emerald, violet, dim; never the letters), streak, URL. (b) Deep File: day total and three tier stamps, never the answers. (c) First Contact verdict: "I finished First Contact. My verdict: <option>" with the live tally bar if loaded. (d) Codex capture: the foil card. Plain-text fallback uses words, for example "DECRYPT #7 3/6 · 12 day streak" plus the link, with no emoji and no Unicode squares. Fonts must be loaded before drawing (document.fonts.ready). The card must not include any real person's image.
+- Where: new ps-sharecard.js; decrypt.js `shareText`/`share`; first-contact.js verdict; anomalies-fx.js capture card; deepfile.js.
+- Done when: sharing from the iPhone app opens the system sheet with an image attached; `grep -P "[\x{1F300}-\x{1FAFF}\x{2B1B}\x{1F7E9}\x{1F7EA}]" *.js` returns nothing.
+
+#### A4. Every ending leads somewhere: "what next" rails
+Status: TODO
+- Goal: no dead ends. Each finish state offers exactly one primary next step and at most two secondary ones.
+- Spec, per surface:
+  - Decrypt finish: primary "OPEN IN THE VAULT" (exists). Add secondary row "Play today's Deep File" (if unplayed) or "On This Day: <title>".
+  - Deep File finish: primary "Open the deepest file"; secondary "Today's Decrypt" if unsolved.
+  - First Contact final chapter: after the verdict, three tiles: "Read the five files that started it" (Vault Start Here), "See the cases on the map" (Atlas, focused on the Nimitz hub), "Today's news" (Intel). Mark First Contact complete in the Agent File and award the Cadet to Agent promotion here if that is how rank works.
+  - Vault file end: "Next in Start Here: <title>" while the user is inside the Start Here five; otherwise "Related: <one Long Watch record or Atlas case>" from the existing `links`.
+  - Long Watch act end: the act's `cliff` line already exists in long-watch-saga.js. Show it as the last card of the act with a single "Continue to Act <n>: <title>" button and a quiet "Save my place" confirmation. See A5.
+  - Intel deck end card: "You are caught up" plus "Next scan at <time>" and one tile: today's Video of the Day if unseen, else On This Day.
+  - Atlas dossier: NEXT CASE exists. Add "Read the file" when the case has a Vault document.
+  - Persons of Interest dossier end: "Next file: <name>" within the same category, then the related case.
+  - Other Earths last planet: "Back to Earth: read what we actually know" to First Contact or the Vault NASA 2023 file.
+- Where: decrypt.js, first-contact.js, vault.js, long-watch.js, intel-signal.js, atlas-ascension.js, people.js, other-earths.js. Put the shared tile markup in one helper (`ps-next.js`) so all rails look the same.
+- Done when: walking each surface to its end never leaves a screen whose only exit is Back or Close; all links restore scroll position on return.
+
+#### A5. Cliffhangers and resume
+Status: TODO
+- Goal: stop people mid-story in a way that makes them want to come back, and bring them back to the exact spot.
+- Spec: (a) Long Watch: persist the last record seen and show on the hub tile "Continue: Act III, 1952 · Saucers over the Capitol". (b) Vault Start Here: show "2 of 5 read" on the shelf header and tick read items. (c) First Contact: hub tile shows "Chapter 4 of 8 · 3 min left". (d) The Signal: when today's fragment is received, end its sheet with the next fragment's hint and "Arrives tomorrow" (no countdown seconds). (e) Deck end cards in Intel use the next-day tease only if it is true (for example a scheduled hearing already in the feed); never invent one.
+- Where: long-watch.js, vault.js, first-contact.js, signal.js, hub tile renderer.
+- Done when: killing and relaunching the app shows the correct resume line on each of the three tiles and tapping it lands on the exact record.
+
+#### A6. Progress and collection moments that feel earned
+Status: TODO
+- Goal: Field Agent progress should be legible and satisfying without guilt mechanics.
+- Spec: the Agent File has a reserved, locked "FIELD AGENT CLEARANCE" panel and ranks CADET, FIELD AGENT (25), COMMANDER (60). Make it real:
+  - One clearance number built from things done once each: First Contact chapters (8), Start Here files read (5), Vault files opened (cap 20), Long Watch acts finished (5), Atlas cases opened (cap 20), People files opened (cap 10), Decrypt solves (cap 30), Deep File days (cap 30), Anomalies captured, Signal fragments. Show the exact rule list in the panel so it is not a mystery meter.
+  - A clear "next clearance" line: "4 more to FIELD AGENT: read a Start Here file, finish First Contact chapter 6 ..." with each item a link.
+  - Promotion moment: one full-screen card, the rank insignia drawn once (ps-insignia.js), a single success haptic, a share button. No looping animation.
+  - Collection views: Vault "files read 12 / 69" and Atlas "cases opened 9 / 73" as plain counters in each deck header; Codex already shows silhouettes.
+  - Streaks: never punish. Keep "New streak, welcome back". Add one free "leave pass" a week that preserves a Decrypt streak across a single missed day, applied automatically and shown honestly ("Leave pass used on Tuesday").
+  - No rank or meter is ever tied to notifications being on.
+- Where: agent.js, agent-file.js, vault.js, atlas-ascension.js, people.js, long-watch.js.
+- Done when: a fresh profile driven with `?now=` across 10 days reaches FIELD AGENT by a sensible path; export, restore and iCloud merge keep the counters; the rule list in the panel matches the code.
+
+#### A7. First ten minutes: specific fixes found in the code
+Status: TODO
+- Goal: support the builder's START NOW walkthrough with the concrete problems visible from the source.
+- Spec:
+  1. Launch gate: the first screen offers "TAP TO INITIALIZE", "Best experienced with sound on", "Enter silently", a 000% counter and "ESTABLISHING UPLINK". For a TikTok visitor that is three decisions before any content. First launch: one tap, sound off by default with a visible sound toggle on the hub, counter hidden. Returning launches skip the gate entirely (deep links already do).
+  2. Hub copy still says "COMMANDER BEAN // OBSERVATION NETWORK", "PS-007 // COSMIC ODYSSEY", "RA 19h 42m 17s", "UPLINK 07 / DEEP SPACE NETWORK", "CHANNEL 01 // READY", "SYSTEM STANDBY". Keep at most one line of set dressing above the fold. A new user should read, in order: what this is (one sentence), START HERE (First Contact), then the decks. "Commander Bean" as a persona is fine, but a first-time user must not be addressed as "Commander" in alerts and "Cadet" in First Contact at once: use Cadet until First Contact is finished, then Agent.
+  3. The hub line "Your live intelligence uplink to unexplained phenomena" and Intel's "SIGNAL STREAM / AI INTELLIGENCE" promise AI that is not there. Replace "AI INTELLIGENCE" with "TODAY'S UFO NEWS" everywhere.
+  4. Empty states: "No scan yet · tap Today's UFO News to begin", "LAST SCAN: NEVER", "00 SIGNALS DETECTED" should never show zeros to a new user. Prefill from the bundled data/intel-archive.json snapshot and label it "Last saved scan, <date>" until the live feed answers.
+  5. Offline first launch (airplane mode): every deck must open with bundled content and Intel must show the archive snapshot with an "Offline" pill. App Review tests this.
+  6. Back gesture: confirm deck-routes.js pushes a history entry for every sheet and overlay (Decrypt, Agent File, Signal fragment, Vault viewer, People preview card, Atlas dossier, video slide) so the iOS edge swipe closes the top layer and never exits to a blank page.
+  7. Safe areas: check the Vault viewer toolbar, the Decrypt keyboard and the Intel end card against the home indicator and the Dynamic Island at 393 x 852 and 430 x 932.
+- Where: power-gate.js, index.html hub markup, intel-signal.js, pocket.js, deck-routes.js.
+- Done when: a first launch reaches readable content in one tap and under 3 seconds on device; airplane-mode launch shows no zeros and no spinner that never ends.
+
+#### R6. Intel deck: third-party content hygiene
+Status: TODO
+- Goal: stay on the right side of 4.2.2 (not just an aggregator), 5.2.1 / 5.2.2 (third-party content and terms) and 5.2.3 (video).
+- Spec: (a) Each story shows the publisher name and opens the publisher's own page; show our own one or two sentence summary or the feed's excerpt, never full article text. Confirm no publisher image is copied into the bundle or re-hosted; scenes are our own art. (b) Video of the Day in the app: keep the current behaviour (poster opens YouTube). The poster is a YouTube thumbnail hot-linked from i.ytimg.com: in the iPhone app replace it with our own crimson title card showing the video title and channel as text, so no third-party artwork is displayed outside the player. On the web build the official embed stays. (c) Remove "views" from the meta row unless it comes from the official API; scraping the watch page for it is brittle. (d) Add a "Report a problem with this story" link on each story sheet to support.html. (e) Credibility labels: confirm the legend "Labels describe the publisher, not whether the claim is true" is one tap away from any label.
+- Where: intel-signal.js, sentinel is not to be changed (D4): if (c) needs a Worker change, log it in STATUS.md under Needs decision and skip.
+- Done when: in the bundled app no request goes to i.ytimg.com until the user taps through to YouTube.
+
+#### R7. Metadata and store listing corrections
+Status: TODO
+- Goal: clean 2.3 metadata.
+- Spec (native/APP-STORE.md): (a) Keywords: drop "area 51" and "roswell" only if they are not covered in the app; both are, so keep, but remove "aliens" and "disclosure" in favour of "blue book,pentagon" which describe real content, and keep the string within 100 characters. (b) Description: counts must match the data at build time (Vault "Sixty-nine" documents, "ten real planets", Persons of Interest now exists and should get a paragraph; Deep File when shipped). Add a script `tools/store/check-counts.mjs` that prints the true counts. (c) Add the sentence "Project Signal is independent and is not affiliated with any government agency." (d) Screenshots: regenerate after R1, A1 and A7 land; no screenshot may show a placeholder, a zero-state, a real person's photo, or a YouTube thumbnail. (e) Age rating: note that the questionnaire also asks about user-generated content and web access; the answer stays No for both as long as source links open in Safari. Confirm in code that all external links open outside the WebView. (f) Review notes: add "The Signal is a clearly labelled original fiction serial. Anomalies are a collectible mini-game. The news feed links to publishers and requires a connection; everything else works offline." (g) Category: keep News primary only if Intel is strong on review day; recommend Reference primary, News secondary, because most of the app's depth is the archive. Record the recommendation; Amin chooses in App Store Connect.
+- Where: native/APP-STORE.md, native/store/.
+- Done when: APP-STORE.md is updated and the count script exists.
+
+### P2 — licensing and polish
+
+#### L1. Asset ledger: prove every asset is original or licensed
+Status: TODO
+- Goal: one file that answers "where did this come from" for every image, video, font and sound, so App Review 2.3.9 / 5.2.1 questions can be answered in a minute.
+- Spec: add `coord/ASSETS.md` generated by `tools/licence/ledger.mjs` with one row per asset group: path glob, count, origin (original artwork made for Project Signal / U.S. government work, public domain / Wikimedia Commons with licence / other), evidence (generator script path, or source URL). Known groups from the strategist's read: `lw/img`, `lw/dio`, `lw/thumb` (renderings from tools/lw-art plus real images: each real image needs its source URL and licence in the record's data); `dc/*.webp` (crops of U.S. government PDFs: list the source PDF per puzzle, already in decrypt-data.js); `vault/*/` page scans (per-document source; flag every non-U.S.-federal document separately: `au-580-1958`, `au-569-1966` are National Archives of Australia records, and any UK, French or Brazilian files need their own licence line); `env/*.webp` and `app/` (original); `fc/flir1.mp4` (U.S. Navy, public domain); Atlas case images (73 Wikimedia Commons images: record author, licence and file page for each; CC BY-SA images need the licence name and link shown next to the credit, not just the author); fonts (OFL 1.1: ship the licence text in the bundle next to fonts/); `dc/words.txt` (ENABLE, public domain); audio (synthesised, no samples: confirm no audio file is fetched). The script must fail if any image referenced by a data file has no credit or licence field and is not in an "original" directory.
+- Also: delete the 5 committed `.pyc` files and add `__pycache__/` to .gitignore.
+- Where: tools/licence/, coord/ASSETS.md (the builder may create this one file in coord/), data files for missing credit fields.
+- Done when: the script passes and ASSETS.md lists zero "unknown" rows. Anything that cannot be proven is replaced with original art or removed, and listed in STATUS.md.
+
+#### L2. Marks and names
+Status: TODO
+- Spec: grep the bundle for third-party product and brand names used as UI labels rather than as citations: "Grok" (R1), "YouTube" (allowed as a plain-text link label "Watch on YouTube", no logo), "Wordle", "Tic Tac" (fine as the historical nickname in prose, never as a feature name or in metadata), "TikTok", "NASA" and agency seals (no seals or logos anywhere, text only), "Apple" marks in screenshots (only the official device frame, or none). Report findings in STATUS.md and fix UI labels.
+- Done when: the grep report is in STATUS.md and no third-party logo or seal is drawn anywhere in the app or the store screenshots.
+
+#### A8. Notifications and widgets: make the opt-in honest and useful
+Status: TODO
+- Goal: push that people keep on. App Review 4.5.4: no promotional push without explicit opt-in, and the app must work without push.
+- Spec: (a) Alerts sheet: list each alert type with an example of the exact text and the cap ("at most 3 a day, never 22:00 to 08:00"). Types: Gold Signal, major story, Daily Decrypt reminder at a time the user picks (local notification scheduled on device through the native plugin, so no Worker change is needed), new Signal fragment (local). Each is its own switch, all off until chosen. (b) Replace "Commander" in push copy with no title at all. (c) Decrypt reminder is skipped on days already solved (reschedule on solve). (d) Widgets: add a small "Today" widget variant showing "2 of 4 done" from the TODAY block; On This Day widget tap opens the record. (e) Never show the system permission prompt before the explainer sheet, and never on first launch.
+- Where: pocket.js, native-bridge.js, SignalNativePlugin.swift (local notifications), SignalWidgets.swift.
+- Done when: with alerts fully off the app is complete; local reminders fire on device at the chosen time in a `?now=` independent test; STATUS.md notes anything that needs a real device.
+
+#### A9. Performance guardrails for the new work
+Status: TODO
+- Spec: index.html is 572 KB with 36 eager scripts. After R1, measure and record in STATUS.md: bytes of index.html, eager JS bytes, time to first hub paint in the app, and heap after opening and closing each deck twice (must return to within 10 percent). New modules in this plan (about.js, deepfile.js, ps-sharecard.js, ps-next.js) are lazy and add zero bytes to first paint. Move atlas-geo.js (104 KB) and atlas-recon2.js (93 KB) behind the Atlas boot if they are still eager.
+- Done when: numbers before and after are in STATUS.md.
