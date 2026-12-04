@@ -63,3 +63,21 @@ body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
 .pg-boot .pg-pct,.pg-boot .pg-lines{display:none}
 .pg-boot{min-height:0}
 @media (max-width:520px){.bridge-orbit-label,.bridge-coordinates,.bridge-hud-top>span:first-child{display:none!important}}
+
+/* TODAY block on Mission Control (plan A1): full-width rows, state on the right, nothing moves */
+.hk-today{display:block;margin:12px 0 2px;grid-column:1/-1}
+.hk-today+.ps-portal{margin-top:12px}
+.hk-thead{margin:0 0 8px;font:700 11px/1.3 'Oxanium',sans-serif;letter-spacing:.16em;color:#9fe7c8;min-height:15px}
+.hk-trow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k s" "t s";align-items:center;column-gap:12px;row-gap:5px;width:100%;min-height:58px;padding:10px 14px;margin-top:8px;border-radius:14px;border:1px solid rgba(140,255,205,.28);background:rgba(8,26,24,.55);cursor:pointer}
+.hk-thead+.hk-trow{margin-top:0}
+.hk-trow:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
+.hk-trow .k{grid-area:k;font:700 10.5px/1 'Oxanium',sans-serif;letter-spacing:.14em;color:#7dffc8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-trow .k em{font-style:normal;margin-left:4px;padding:1px 4px;border-radius:4px;border:1px solid rgba(196,150,255,.6);color:#d9c2ff;letter-spacing:.14em}
+.hk-trow .t{grid-area:t;font:600 15px/1.2 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-trow .s{grid-area:s;justify-self:end;max-width:44vw;text-align:right;font:700 11px/1.3 'Oxanium',sans-serif;letter-spacing:.08em;color:#dfffee;padding:6px 9px;border-radius:999px;border:1px solid rgba(140,255,205,.4)}
+.hk-trow .s:empty{display:none}
+.hk-trow.done{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.hk-trow.done .s{border-color:transparent;color:rgba(220,255,238,.6);padding-right:0}
+.hk-trow.new .s{background:rgba(196,150,255,.16);border-color:rgba(196,150,255,.6);color:#f1e6ff}
+.hk-trow:disabled{cursor:default}
+@media (max-width:340px){.hk-trow{padding:10px 11px}.hk-trow .t{font-size:14px}.hk-trow .s{font-size:10px;max-width:40vw}}

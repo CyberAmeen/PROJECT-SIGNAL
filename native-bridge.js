@@ -29,7 +29,7 @@
     const OWN = '.v3-door, .v3-skip, [data-dc-key], .dc-key, .an-catch';
     document.addEventListener('click', e => {
       const t = e.target && e.target.closest ? e.target : null; if (!t || t.closest(OWN)) return;
-      if (t.closest('.ps-portal, .hk-tile, .vs-arcbtn, .lw-resume, .fc-mis, #random-signal')) return tick('medium'); // going somewhere
+      if (t.closest('.ps-portal, .hk-tile, .hk-trow, .pn-card, .pn-step-go, .vs-arcbtn, .lw-resume, .fc-mis, #random-signal')) return tick('medium'); // going somewhere
       if (t.closest('[role=tab], .vs-chip, .atlas-chip, .ix-tool, .pill, input[type=checkbox], [aria-pressed], summary, .poi-chip')) return tick('selection');
       if (t.closest('button, a[href], [role=button], [data-doc], [data-x]')) return tick('light');
     }, true);

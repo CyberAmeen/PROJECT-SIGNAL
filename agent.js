@@ -91,7 +91,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261204h2', loaded = {};
+  const V = '20261204h3', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -127,34 +127,48 @@
     b.addEventListener('click', async () => { b.classList.add('is-loading'); try { (await PSHooked.file()).open(); } finally { b.classList.remove('is-loading'); } });
     head.insertBefore(b, head.firstChild);
   }
-  let strip = null, cdT = 0;
+  /* TODAY (plan A1): one block that says what today offers and what is left. Three rows, fixed order, static. */
+  let strip = null, cdT = 0, otd = null, otdAsked = false;
+  const otdKind = o => (o.kind === 'lw' ? 'watch' : 'vault');
+  function askOtd() {
+    if (otdAsked) return; otdAsked = true;
+    const get = () => fetch('data/onthisday.json').then(r => r.json()).then(j => { const d = new Date(); otd = j.days[String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')] || null; renderStrip(); }).catch(() => { otdAsked = false; });
+    (window.requestIdleCallback || setTimeout)(get, { timeout: 1500 });
+  }
   function renderStrip() {
     const con = document.querySelector('.bridge-console'); if (!con) return;
     if (!strip) {
-      strip = document.createElement('div'); strip.className = 'hk-daily'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Daily');
-      strip.innerHTML = `<button type="button" class="hk-tile hk-dc"><span class="k">◈ DAILY DECRYPT</span><b class="t"></b><span class="s"></span><span class="c" aria-live="off"></span></button>
-        <button type="button" class="hk-tile hk-tx"><span class="k">◈ THE SIGNAL <em>FICTION</em></span><b class="t"></b><span class="s"></span><i class="pulse" aria-hidden="true"></i></button>`;
-      const anchor = document.getElementById('scan-console'); con.insertBefore(strip, anchor || null);
+      strip = document.createElement('section'); strip.className = 'hk-daily hk-today'; strip.setAttribute('aria-label', 'Today');
+      const row = (c, k) => `<button type="button" class="hk-trow ${c}"><span class="k">${k}</span><b class="t"></b><span class="s"></span></button>`;
+      strip.innerHTML = `<h3 class="hk-thead" aria-live="polite"></h3>${row('hk-dc', 'DAILY DECRYPT')}${row('hk-otd', 'ON THIS DAY')}${row('hk-tx', 'THE SIGNAL <em>FICTION</em>')}`;
+      // someone who has been here before sees TODAY first; a first visit sees First Contact and the decks first
+      const first = document.getElementById('fc-launch'), anchor = document.getElementById('scan-console');
+      if (existed && first && first.parentNode === con) con.insertBefore(strip, first); else con.insertBefore(strip, anchor || null);
       strip.querySelector('.hk-dc').addEventListener('click', async () => (await PSHooked.decrypt()).open());
       strip.querySelector('.hk-tx').addEventListener('click', async () => (await PSHooked.signal()).openLatest());
+      strip.querySelector('.hk-otd').addEventListener('click', () => { if (!otd) return; A.seen['otd' + PSClock.day()] = Date.now(); save(); renderStrip(); if (window.PSNext) window.PSNext.open(otdKind(otd), otd.id); else if (window.PSNav) window.PSNav.go(otdKind(otd), otd.id); });
+      askOtd();
     }
     const n = PSClock.day(), d = A.decrypt.days[n] || {}, cur = A.decrypt.cur;
-    const dc = strip.querySelector('.hk-dc'), tx = strip.querySelector('.hk-tx');
-    dc.querySelector('.t').textContent = n >= 1 ? `DECRYPT #${n}` : 'DECRYPT';
-    dc.querySelector('.s').innerHTML = d.ok ? `SOLVED${cur ? ` · ${PSI('flame', 'agent')} ${cur}` : ''}` : d.done ? 'ATTEMPTED · NEW ONE AT MIDNIGHT' : `UNSOLVED${cur ? ` · ${PSI('flame', 'agent')} ${cur}` : ''}`;
-    dc.classList.toggle('done', !!(d.ok || d.done));
+    const dc = strip.querySelector('.hk-dc'), tx = strip.querySelector('.hk-tx'), od = strip.querySelector('.hk-otd');
+    const set = (el, t, st, done) => { el.querySelector('.t').textContent = t; el.querySelector('.s').textContent = st; el.classList.toggle('done', !!done); };
+    const dcDone = !!(d.ok || d.done);
+    set(dc, n >= 1 ? `Decrypt #${n}` : 'Decrypt', (d.ok ? `Solved in ${(d.g || []).length}/6` : d.done ? 'Missed today' : 'Unsolved') + (cur ? ` · ${cur} day streak` : ''), dcDone);
+    const odDone = !!A.seen['otd' + n];
+    od.querySelector('.k').textContent = otd && !otd.exact ? `THIS WEEK IN ${otd.year}` : otd ? `ON THIS DAY · ${otd.year}` : 'ON THIS DAY';
+    set(od, otd ? otd.title : 'Finding today’s record', otd ? (odDone ? 'Opened' : 'Open') : '', odDone); od.disabled = !otd;
     const avail = signalAvailable(), got = Object.keys(A.log).filter(k => +k <= avail).length, fresh = avail > 0 && !A.log[avail] && !A.seen['tx' + avail];
-    tx.querySelector('.t').textContent = avail ? `FRAGMENT ${avail} OF ${SIGNAL_TOTAL}` : 'NO SIGNAL YET';
-    tx.querySelector('.s').textContent = avail ? (fresh ? 'INCOMING — TAP TO RECEIVE' : `${got} of ${avail} in your log`) : '';
+    set(tx, avail ? `Fragment ${avail} of ${SIGNAL_TOTAL}` : 'No signal yet', avail ? (fresh ? 'Waiting' : 'Received') : 'Starts tomorrow', avail > 0 && !fresh);
     tx.classList.toggle('new', fresh);
+    strip.dataset.done = [dcDone, odDone, avail > 0 && !fresh].filter(Boolean).length;
     tickCountdown();
   }
   function tickCountdown() {
     clearTimeout(cdT); if (!strip) return;
-    const ms = PSClock.nextMidnight() - PSClock.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60;
-    strip.querySelector('.hk-dc .c').textContent = `NEXT IN ${h}H ${String(m).padStart(2, '0')}M`;
-    if (ms < 61000) { cdT = setTimeout(() => { recount(A); save(); renderStrip(); window.dispatchEvent(new CustomEvent('ps:day')); }, ms + 500); }
-    else cdT = setTimeout(tickCountdown, 30000);
+    const ms = PSClock.nextMidnight() - PSClock.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, done = +strip.dataset.done || 0;
+    strip.querySelector('.hk-thead').textContent = done >= 3 ? `All caught up. Next drop in ${h}h ${String(m).padStart(2, '0')}m` : `TODAY · ${done} of 3 done`;
+    if (ms < 61000) { cdT = setTimeout(() => { recount(A); save(); otdAsked = false; otd = null; askOtd(); renderStrip(); window.dispatchEvent(new CustomEvent('ps:day')); }, ms + 500); }
+    else cdT = setTimeout(tickCountdown, 60000);
   }
   // the hub plays a signal-interrupt glitch the first time a new fragment is seen today
   function interrupt() {
