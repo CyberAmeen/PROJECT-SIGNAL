@@ -6,13 +6,15 @@
   "file": "world-data.js",
   "count": 79
  },
- "added": 32,
- "totalInternational": 111,
- "countriesInNewRecords": 21,
+ "added": 48,
+ "totalInternational": 127,
+ "countriesInNewRecords": 33,
  "isoCodes": [
   "AQ",
   "BS",
   "CA",
+  "CD",
+  "CI",
   "CN",
   "DE",
   "DZ",
@@ -22,18 +24,28 @@
   "IE",
   "IQ",
   "IT",
+  "KE",
   "LB",
+  "MA",
+  "MG",
+  "ML",
   "MX",
+  "NA",
   "NZ",
   "PE",
   "PL",
   "PT",
+  "RE",
   "RU",
+  "SD",
   "SE",
-  "TR"
+  "TR",
+  "TZ",
+  "ZA",
+  "ZW"
  ],
  "byRegion": {
-  "africa-me": 6,
+  "africa-me": 22,
   "polar": 1,
   "americas": 4,
   "asia-pacific": 3,
@@ -44,35 +56,48 @@
   "Antarctica": 1,
   "Canada": 1,
   "China": 1,
-  "Egypt": 1,
+  "Côte d’Ivoire": 1,
+  "DR Congo": 1,
+  "Egypt": 2,
   "France": 2,
   "Germany": 3,
   "Iraq": 1,
   "Ireland": 1,
   "Italy": 2,
   "Judea (ancient)": 1,
+  "Kenya": 1,
   "Lebanon": 1,
+  "Madagascar": 1,
+  "Mali": 1,
   "Mexico": 1,
+  "Morocco": 1,
+  "Namibia": 1,
   "New Zealand": 1,
   "Peru": 1,
   "Poland": 1,
   "Portugal": 1,
   "Russia": 2,
+  "Réunion (France)": 1,
+  "South Africa": 4,
+  "Sudan": 1,
   "Sweden": 1,
+  "Tanzania": 1,
   "The Bahamas": 1,
   "Türkiye": 1,
-  "United Kingdom": 6
+  "United Kingdom": 6,
+  "Zimbabwe": 1
  },
  "byStatus": {
-  "Conventional explanation documented": 13,
-  "Reported event · explanation disputed": 17,
-  "Allegation · not independently verified": 2
+  "Conventional explanation documented": 20,
+  "Reported event · explanation disputed": 22,
+  "Allegation · not independently verified": 5,
+  "Official record / proceeding": 1
  },
- "hoaxesMarked": 3,
+ "hoaxesMarked": 4,
  "images": {
   "real": 6,
   "renderingInRepo": 26,
-  "renderingToMake": 0
+  "renderingToMake": 16
  },
  "batches": [
   {
@@ -80,6 +105,13 @@
    "name": "Long Watch bridge",
    "file": "data/atlas-world/batch-00-long-watch-bridge.json",
    "count": 32,
+   "date": "2026-12-04"
+  },
+  {
+   "n": 1,
+   "name": "Africa",
+   "file": "data/atlas-world/batch-01-africa.json",
+   "count": 16,
    "date": "2026-12-04"
   }
  ]
