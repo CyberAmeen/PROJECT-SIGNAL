@@ -54,7 +54,9 @@ $PB -c "Delete :CFBundleURLTypes" "$P" 2>/dev/null || true
 $PB -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLName string ${BUNDLE_ID}" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string projectsignal" "$P"
 $PB -c "Delete :UISupportedInterfaceOrientations" "$P" 2>/dev/null || true
-$PB -c "Add :UISupportedInterfaceOrientations array" -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$P"
+# Portrait, plus landscape for large screens (iPhone Duo open). MainViewController narrows this to portrait at phone size.
+$PB -c "Add :UISupportedInterfaceOrientations array" -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" \
+    -c "Add :UISupportedInterfaceOrientations:1 string UIInterfaceOrientationLandscapeLeft" -c "Add :UISupportedInterfaceOrientations:2 string UIInterfaceOrientationLandscapeRight" "$P"
 
 # ---- the widget extension
 W=ios/App/SignalWidgets; mkdir -p "$W"
