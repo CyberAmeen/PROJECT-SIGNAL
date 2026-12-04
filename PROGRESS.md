@@ -311,3 +311,4 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
 - Gold Signal on the Atlas: the latest Gold Signal is pinned to its hub; federal acts (PURSUE releases, hearings) sit on the Washington, D.C. hub.
 - Revert: git revert the "Video of the Day: cinema screen" merge.
 - 2026-12-04: Gold slide gets its own banner (a calm gold beacon where other slides show a scene). Video slide: crimson deep-space backdrop (stars, nebula, planet limb) and a sharp poster (maxresdefault, falling back to sd/hq) shown over the preloaded player until tapped.
+- 2026-12-04: Gold slide banner moved into the card (always visible) with a gold starfield above; Gold is the 2nd card only while NEW (48 h), otherwise ~8th.

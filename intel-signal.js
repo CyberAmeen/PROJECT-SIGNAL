@@ -439,8 +439,10 @@
     const g = c.gold, G = window.PSGold, nw = G ? G.isNew(g) : false, ageTxt = G ? G.age(g) : '';
     const src = (g.sources || []).filter(x => /^https:\/\//.test(x.url || '')).slice(0, 4);
     return `<article ${rgAttr(i)} class="stream-slide ix-slide ix-gold" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Latest Gold Signal, ${h(ageTxt)}. Transmission ${i + 1} of ${total}">
-      <div class="ix-gold-bg" aria-hidden="true"></div>
-      <div class="ix-gold-hero" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <div class="ix-gold-bg" aria-hidden="true"><div class="ix-gold-neb"></div><div class="ix-stars s1" style="box-shadow:${stars(rngFrom(c.seed + 3), 80, ['#fff4d6', '#ffd15c', '#ffffff', '#e9c77a'])}"></div><div class="ix-stars s2" style="box-shadow:${stars(rngFrom(c.seed + 8), 28, ['#ffe39a', '#ffffff'])}"></div></div>
+
+      <div class="ix-panel">
+<div class="ix-gold-banner" aria-hidden="true"><svg viewBox="60 30 280 240" preserveAspectRatio="xMidYMid meet">
         <defs><radialGradient id="gh-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".45" stop-color="#ffd15c" stop-opacity=".16"/><stop offset="1" stop-color="#ffd15c" stop-opacity="0"/></radialGradient>
         <linearGradient id="gh-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#ffd15c"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs>
         <circle cx="200" cy="150" r="140" fill="url(#gh-g)"/>
@@ -450,7 +452,6 @@
         <path d="M200 104l13 33 33 13-33 13-13 33-13-33-33-13 33-13z" fill="url(#gh-d)"/>
         <path d="M200 104l13 33 33 13-33 13-13 33-13-33-33-13 33-13z" fill="none" stroke="#fff6d8" stroke-opacity=".7" stroke-width="1"/>
       </svg></div>
-      <div class="ix-panel">
         <div class="ix-kicker"><span class="ix-label ix-gold-k">${nw ? '<b class="ix-gold-new">NEW</b>' : ''}◆ LATEST GOLD SIGNAL · ${h(ageTxt.toUpperCase())}</span><span class="ix-num">TX ${pad(i + 1)}/${pad(total)}</span></div>
         <h2 class="ix-title">${h(g.title)}</h2>
         <p class="ix-vid-meta">${h([G ? G.when(g) : '', G ? G.KIND[g.kind] : '', g.outlet].filter(Boolean).join(' · '))}</p>
@@ -667,7 +668,7 @@
     const out = [sotd, ...rest], cc = communityItem(), vd = videoItem();
     if (vd) out.splice(Math.min(2, out.length), 0, vd);
     if (cc) out.splice(Math.min(4, out.length), 0, cc);
-    const gd = goldItem(); if (gd) out.splice(Math.min(1, out.length), 0, gd);
+    const gd = goldItem(); if (gd) out.splice(Math.min(window.PSGold && window.PSGold.isNew(gd.gold) ? 1 : 7, out.length), 0, gd);
     // slow news day (fewer than 6 stories from the last 24 hours): add one dated record from our own archive
     const fresh = cl.filter(c => now - c.newest < 24 * 3600e3).length, ar = fresh < 6 ? archiveItem() : null;
     if (ar) out.splice(Math.min(fresh + (vd ? 1 : 0) + 1, out.length), 0, ar);
