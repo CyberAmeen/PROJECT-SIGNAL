@@ -283,3 +283,5 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
 ## 2026-12-03 — Atlas Next case + hub clarity
 - Atlas: NEXT CASE button at the end of every dossier. Picks a random sourced case at another hub (no repeats until all seen), frames both hubs, draws a glowing arc between the dots, locks on, opens the new dossier. Reduced motion jumps straight there.
 - Hub: deck cards renamed to plain names (Today's UFO News, Encounter Atlas, The Long Watch, The Vault) with a one-line description each; Other Earths gets a plain description. First Contact shows START HERE until briefed, then moves below the decks. No animation changes.
+
+- Atlas: all 73 sourced cases now carry a licensed Wikimedia Commons image (16 added: location, aircraft type, map or illustration; no portraits of real people). Every image credited and linked to its Commons page.
