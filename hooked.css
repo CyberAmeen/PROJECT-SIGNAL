@@ -289,3 +289,29 @@ html.hk-lock,html.hk-lock body{overflow:hidden}
 .ab-doc .meta{font-size:12.5px;color:rgba(210,240,226,.6)}
 .ab-doc .card{margin:12px 0;padding:14px;border-radius:12px;border:1px solid rgba(160,255,210,.22);background:rgba(10,28,22,.6);font-size:14.5px;line-height:1.55}
 .ab-doc table{border-collapse:collapse;width:100%;font-size:13.5px}.ab-doc td,.ab-doc th{border-top:1px solid rgba(160,255,210,.15);padding:8px 6px;text-align:left;vertical-align:top}
+
+/* ---------------------------------------------------------------- CLEARANCE and PROMOTION (plan A6): static, one fade */
+.af-grade{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.af-gi{width:46px;height:46px;flex:none}.af-gi svg{width:100%;height:100%;display:block}
+.af-grade b{display:block;font:700 17px/1.1 'Oxanium',sans-serif;letter-spacing:.1em;color:#fff}
+.af-grade span{font:500 13px/1.3 'Space Grotesk',sans-serif;color:rgba(210,240,226,.75)}
+.af-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 0 12px}
+.af-bar i{display:block;height:100%;border-radius:3px;background:#7dffc8}
+.af-todo{display:grid;gap:6px;margin:6px 0 12px}
+.af-todo button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(160,255,210,.25);background:rgba(255,255,255,.04);font:600 14px/1.25 'Space Grotesk',sans-serif;color:#fff}
+.af-todo small{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.08em;color:rgba(210,240,226,.7);white-space:nowrap}
+.af-todo button:focus-visible,.af-rules summary:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px}
+.af-rules{margin:4px 0 10px}
+.af-rules summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 11.5px/1.2 'Oxanium',sans-serif;letter-spacing:.14em;color:#8fffd0}
+.af-rules ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}
+.af-rules li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(160,255,210,.1);font:500 13.5px/1.3 'Space Grotesk',sans-serif;color:#cfe9dc}
+.af-rules li b{font:700 12px/1.3 'Oxanium',sans-serif;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr-modal{place-items:center}
+.pr-card{position:relative;box-sizing:border-box;width:min(360px,calc(100% - 40px));padding:28px 22px 22px;border-radius:20px;border:1px solid rgba(160,255,210,.35);background:linear-gradient(180deg,#0a1a15,#050b09);text-align:center;font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;color:#dff5ea}
+.pr-k{font:700 11px/1 'Oxanium',sans-serif;letter-spacing:.24em;color:#7dffc8}
+.pr-ins{width:112px;height:112px;margin:18px auto 10px}.pr-ins svg{width:100%;height:100%;display:block}
+.pr-card h2{margin:0 0 8px;font:700 26px/1.1 'Oxanium',sans-serif;letter-spacing:.1em;color:#fff}
+.pr-card p{margin:0;font-size:14.5px;line-height:1.5;color:#cfe9dc}
+.pr-row{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pr-row .hk-btn{min-height:44px;display:inline-grid;place-items:center}
+.pr-msg{min-height:18px;margin-top:10px!important;font-size:12.5px!important;color:#a8f5d0!important;white-space:pre-line}

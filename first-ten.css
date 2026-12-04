@@ -90,3 +90,6 @@ body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
 /* ABOUT row at the foot of Mission Control (plan R2): quiet, text only */
 .hk-about{all:unset;box-sizing:border-box;display:block;margin:14px auto 0;min-height:44px;padding:0 16px;cursor:pointer;text-align:center;font:600 12px/44px 'Oxanium',sans-serif;letter-spacing:.14em;color:rgba(214,236,244,.72);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(214,236,244,.3)}
 .hk-about:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px;border-radius:8px}
+
+/* the Safari install hint never sits on top of an open sheet or deck (plan D8 c) */
+html.hk-lock .ps-hint,html.fc-open .ps-hint,html.oe-open .ps-hint,html.poi-open .ps-hint,body.vault-open .ps-hint,body.lw-open .ps-hint,body.stream-active .ps-hint{display:none!important}

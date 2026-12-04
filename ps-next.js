@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261204h7';
+  const V = '20261204h8';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -23,7 +23,10 @@
   const jget = (st, k, d) => { try { return JSON.parse(st.getItem(k)) || d; } catch { return d; } };
   const jset = (st, k, v) => { try { st.setItem(k, JSON.stringify(v)); } catch {} };
   let seen = new Set(jget(localStorage, 'ps-seen', []));
-  const markSeen = k => { if (seen.has(k)) return; seen.add(k); const a = [...seen]; jset(localStorage, 'ps-seen', a.length > 700 ? a.slice(-700) : a); };
+  // opened records also go into the agent record (as r:<deck>:<id>), so clearance survives export, restore and iCloud
+  const toAgent = ks => { try { const A = window.PSAgent; if (!A) return; const add = ks.filter(k => !A.state.seen['r:' + k]); if (add.length) A.update(s => { for (const k of add) s.seen['r:' + k] = 1; }); } catch {} };
+  setTimeout(() => toAgent([...seen]), 1200);
+  const markSeen = k => { toAgent([k]); if (seen.has(k)) return; seen.add(k); const a = [...seen]; jset(localStorage, 'ps-seen', a.length > 700 ? a.slice(-700) : a); };
   let trail = jget(sessionStorage, 'ps-trail', []);   // [{ k: 'deck:id', t: title, s: scrollTop }]
   const saveTrail = () => { if (trail.length > 60) trail = trail.slice(-60); jset(sessionStorage, 'ps-trail', trail); };
   let pending = null;   // { k, s, mode: 'hop' | 'return' } while a jump is in flight
@@ -85,7 +88,7 @@
     const old = host.querySelector(':scope > .pn-rail'); if (old) { if (old.dataset.k === k) return; old.remove(); }
     const top = host.closest('.vv-body') || host;   // the Vault's notes sit under the scan on a phone: the trail goes above both
     top.querySelectorAll(':scope > .pn-trail').forEach(n => n.remove());
-    markSeen(k);
+    markSeen(k); if (deck === 'atlas' || deck === 'world') atlasCount();
     // trail: arrived by a card (push), by Back or the trail chip (cut back to it), or opened fresh (start over)
     const p = pending && pending.k === k ? pending : null; pending = null;
     const at = trail.map(t => t.k).lastIndexOf(k);
@@ -204,6 +207,15 @@
   const threads = () => { if (threadsAsked || window.PSThreads || !document.querySelector('.bridge-console')) return; threadsAsked = true; (window.requestIdleCallback || setTimeout)(() => lazy('threads-data.js').then(() => lazy('threads.js')).catch(() => { threadsAsked = false; }), { timeout: 2500 }); };
   if (document.getElementById('power-gate')) addEventListener('pg:done', () => setTimeout(threads, 700), { once: true }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(threads, 700)); else setTimeout(threads, 700);
   setTimeout(threads, 4500);   // returning visitors skip the gate before this file runs
+
+  // A6: a plain "cases opened" counter in the Atlas header
+  function atlasCount() {
+    const sm = document.querySelector('#atlas-shell .atlas-brand small'); if (!sm || !G) return;
+    const all = G.n.filter(n => n[0] === 'atlas' || n[0] === 'world'), got = all.filter(n => seen.has(n[0] + ':' + n[1])).length;
+    let c = sm.querySelector('.pn-count'); if (!c) { c = document.createElement('span'); c.className = 'pn-count'; sm.appendChild(c); }
+    c.textContent = got ? ` // ${got} OF ${all.length} OPENED` : '';
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#atlas-launch')) setTimeout(() => load().then(atlasCount).catch(() => {}), 900); });
 
   N.rail = rail;
   window.PSNext = { rail, open, load, step, today, tiles, seen: k => seen.has(k), get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };

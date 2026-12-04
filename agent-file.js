@@ -9,6 +9,27 @@
   const WHERE = { hub: 'the hub', intel: 'Intel', atlas: 'the Atlas', lw: 'the Long Watch', decrypt: 'the Decrypt', vault: 'the Vault', world: 'the globe', fc: 'First Contact', oe: 'Other Earths', any: 'anywhere' };
   const COND = c => !c ? '' : c === 'night' ? ' · after dark' : c === 'fullmoon' ? ' · full moon' : c === 'live' ? ' · during a Gold Signal' : c.startsWith('date:') ? ' · on certain dates' : c.startsWith('story:') ? ' · after a transmission' : '';
   let el = null, lastFocus = null;
+  const INS = { cadet: 'cadet', agent: 'agent', field: 'investigator', commander: 'director' };
+  // where each clearance line sends you (plan A6: every item in "next clearance" is a link)
+  const GO = { fc: 'Finish a First Contact chapter', start: 'Read a Start Here file', vault: 'Open a Vault file', atlas: 'Open an Atlas case', watch: 'Open a Long Watch entry', people: 'Open a People file', threads: 'Finish a Case Thread', decrypt: 'Solve today\'s Decrypt', deepfile: 'Play today\'s Deep File' };
+  const LAUNCH = { fc: 'fc-launch', start: 'vault-launch', vault: 'vault-launch', atlas: 'atlas-launch', watch: 'lw-launch' };
+  async function go(id) {
+    if (id === 'decrypt') return (await H.decrypt()).open(); if (id === 'deepfile') return (await H.deepfile()).open();
+    close(); setTimeout(() => { if (LAUNCH[id]) { const b = document.getElementById(LAUNCH[id]); b && b.click(); } else if (id === 'people' && window.PSPeople) window.PSPeople.open(); else if (id === 'threads') { const sh = document.querySelector('.pt-shelf'); sh && sh.scrollIntoView({ block: 'center', behavior: RM() ? 'auto' : 'smooth' }); } }, RM() ? 0 : 320);
+  }
+  /* PROMOTION: one card, the insignia drawn once, one success haptic. Nothing loops. */
+  let pr = null;
+  function promote(c) {
+    if (pr) pr.remove();
+    pr = document.createElement('div'); pr.className = 'hk-modal pr-modal'; pr.setAttribute('role', 'dialog'); pr.setAttribute('aria-modal', 'true'); pr.setAttribute('aria-labelledby', 'pr-h');
+    pr.innerHTML = `<div class="hk-scrim" data-x></div><section class="pr-card"><span class="pr-k">PROMOTION</span><div class="pr-ins" aria-hidden="true">${window.PSInsignia ? PSInsignia.rank(INS[c.grade]) : ''}</div><h2 id="pr-h">${c.name}</h2><p>Clearance ${c.total}. Earned by reading the record, one file at a time.</p><div class="pr-row"><button type="button" class="hk-btn hk-primary" data-x>CONTINUE</button><button type="button" class="hk-btn" data-prshare>SHARE</button></div><p class="pr-msg" role="status" aria-live="polite"></p></section>`;
+    document.body.appendChild(pr);
+    const shut = () => { pr.classList.remove('in'); const m = pr; setTimeout(() => { m.hidden = true; m.remove(); if (pr === m) pr = null; if (!document.querySelector('.hk-modal.in')) document.documentElement.classList.remove('hk-lock'); }, RM() ? 0 : 260); };
+    pr.addEventListener('click', async e => { if (e.target.closest('[data-x]')) return shut(); if (e.target.closest('[data-prshare]')) { const t = `I made ${c.name} on Project Signal. Clearance ${c.total}.\nhttps://cyberameen.github.io/PROJECT-SIGNAL/`; try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text: t }); return; } } catch (er) { if (er && er.name === 'AbortError') return; } try { await navigator.clipboard.writeText(t); pr.querySelector('.pr-msg').textContent = 'Copied.'; } catch { pr.querySelector('.pr-msg').textContent = t; } } });
+    document.documentElement.classList.add('hk-lock'); requestAnimationFrame(() => pr.classList.add('in'));
+    try { const N = window.PSNative; N && N.isNative && N.haptic('success'); } catch {}
+    setTimeout(() => { const b = pr && pr.querySelector('[data-x].hk-btn'); b && b.focus({ preventScroll: true }); }, 60);
+  }
 
   function build() {
     el = document.createElement('div'); el.className = 'hk-modal af-modal'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'af-h');
@@ -27,7 +48,7 @@
     const docs = Object.values(s.docs).sort((a, b) => b.n - a.n), p = s.prefs || {};
     el.querySelector('#af-h').textContent = A.id;
     el.querySelector('.af-body').innerHTML = `
-      <div class="af-id">${fx ? fx.foil() : ''}<div class="af-emb${window.PSInsignia ? ' is-ins' : ''}" aria-hidden="true">${window.PSInsignia ? PSInsignia.rank(A.rank === 'cadet' ? 'cadet' : 'agent') : '<img src="app/emblem.svg" alt="">'}</div><div><span class="k">CALLSIGN</span><b>${esc(A.id)}</b><span>Enlisted ${new Date(s.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · Rank: ${A.rank === 'cadet' ? 'CADET' : 'AGENT'}${s.fc && s.fc.briefed ? ` · <em class="af-briefed">${PSI('seal', 'fc', 'psi-gap')}BRIEFED</em>` : ''}</span>${A.rank === 'cadet' ? '<button type="button" class="hk-btn af-fc" data-fc>START CADET TRAINING</button>' : ''}</div></div>
+      <div class="af-id">${fx ? fx.foil() : ''}<div class="af-emb${window.PSInsignia ? ' is-ins' : ''}" aria-hidden="true">${window.PSInsignia ? PSInsignia.rank(A.rank === 'cadet' ? 'cadet' : 'agent') : '<img src="app/emblem.svg" alt="">'}</div><div><span class="k">CALLSIGN</span><b>${esc(A.id)}</b><span>Enlisted ${new Date(s.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · Rank: ${A.clearance().name}${s.fc && s.fc.briefed ? ` · <em class="af-briefed">${PSI('seal', 'fc', 'psi-gap')}BRIEFED</em>` : ''}</span>${A.rank === 'cadet' ? '<button type="button" class="hk-btn af-fc" data-fc>START CADET TRAINING</button>' : ''}</div></div>
       <section class="af-sec"><h3>DAILY DECRYPT</h3><div class="af-nums"><span><b>${s.decrypt.cur}</b>CURRENT STREAK</span><span><b>${s.decrypt.best}</b>BEST</span><span><b>${st.won}</b>SOLVED</span><span><b>${st.played ? Math.round(st.won / st.played * 100) : 0}%</b>WIN RATE</span></div>
         <div class="af-dist" aria-label="Guess distribution">${st.dist.map((v, i) => `<div><span>${i + 1}</span><i style="--w:${Math.max(6, v / max * 100)}%">${v}</i></div>`).join('')}</div>
         <button type="button" class="hk-btn hk-primary" data-dc>${s.decrypt.days[day] && s.decrypt.days[day].done ? 'REVIEW TODAY\'S DECRYPT' : `PLAY DECRYPT #${Math.max(1, day)}`}</button></section>
@@ -40,7 +61,14 @@
       ${(() => { const TD = window.PSThreadsData; if (!TD) return ''; const got = TD.threads.filter(t => s.seen && s.seen['thread:' + t.id]); return `<section class="af-sec"><h3>CASE THREADS <em>${got.length} / ${TD.threads.length}</em></h3>${got.length ? `<ul class="af-docs">${got.map(t => `<li><span>${PSI('check','agent')}</span><div><b>${esc(t.t)}</b><small>Finished ${new Date(s.seen['thread:' + t.id]).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</small></div></li>`).join('')}</ul>` : '<p class="af-fine">Finish a Case Thread on Mission Control and it is stamped here.</p>'}</section>`; })()}
       <section class="af-sec af-sig"><h3>TRANSMISSION LOG <em>${logN} / ${avail}</em></h3><p class="af-fine">THE SIGNAL — an original story (fiction). One fragment a day for 30 days; missed ones wait for you.</p><button type="button" class="hk-btn" data-log>OPEN THE TRANSMISSION LOG</button></section>
       <section class="af-sec"><h3>DECLASSIFIED DOCUMENTS <em>${docs.length}</em></h3>${docs.length ? `<ul class="af-docs">${docs.slice(0, 12).map(d => `<li><span>#${d.n}</span><div><b>${esc(String(d.w || '').toUpperCase())}</b><button type="button" class="af-vlink" data-vault="${d.n}">${esc(d.title)} — open in the Vault ›</button><small>${esc(d.agency)} · ${esc(d.date)}</small></div></li>`).join('')}</ul>` : '<p class="af-fine">Every Decrypt you solve files its source document here, ready for the Declassified Files archive.</p>'}</section>
-      <section class="af-sec af-lock"><h3>FIELD AGENT CLEARANCE</h3><div class="af-locked"><span aria-hidden="true">${PSI('lock','agent')}</span><p>RESERVED. A higher clearance is being prepared for agents who keep watch.</p></div></section>
+      ${(() => { const c = A.clearance(), nx = c.next, todo = c.parts.filter(p => p.n < p.cap && GO[p.id]).sort((x, y) => (x.n / x.cap) - (y.n / y.cap)).slice(0, 3);
+        const pass = (s.decrypt.pass || [])[0], passDay = pass ? new Date(Date.UTC(...C.launch) + (pass - 1) * 864e5).toLocaleDateString(undefined, { weekday: 'long', timeZone: 'UTC' }) : '';
+        return `<section class="af-sec af-clr"><h3>CLEARANCE <em>${c.total}</em></h3>
+        <div class="af-grade"><span class="af-gi" aria-hidden="true">${window.PSInsignia ? PSInsignia.rank(INS[c.grade]) : ''}</span><div><b>${c.name}</b><span>${nx ? `${nx.need} more to ${nx.name}` : 'Highest clearance reached'}</span></div></div>
+        ${nx ? `<div class="af-bar" role="img" aria-label="Clearance ${c.total} of ${nx.at}"><i style="width:${Math.min(100, Math.round(c.total / nx.at * 100))}%"></i></div>` : ''}
+        ${nx && todo.length ? `<p class="af-fine">Quickest ways there:</p><div class="af-todo">${todo.map(p => `<button type="button" data-go="${p.id}">${GO[p.id]}<small>${p.n} of ${p.cap}</small></button>`).join('')}</div>` : ''}
+        <details class="af-rules"><summary>How clearance is counted</summary><p class="af-fine">One point for each thing done once. FIELD AGENT at 25, COMMANDER at 60. Nothing here depends on notifications, and it never goes down.</p><ul>${c.parts.map(p => `<li><span>${p.label}</span><b>${p.n} / ${p.cap}</b></li>`).join('')}</ul></details>
+        ${pass ? `<p class="af-fine">Leave pass used on ${passDay}: one missed Decrypt day a week does not break a streak.</p>` : '<p class="af-fine">Leave pass: one missed Decrypt day a week does not break a streak. It is applied automatically.</p>'}</section>`; })()}
       <section class="af-sec"><h3>ALERTS</h3>
         <label class="af-tg"><input type="checkbox" data-pref="notifDecrypt" ${p.notifDecrypt ? 'checked' : ''}><span><b>Daily Decrypt is live</b><small>A nudge when the new puzzle opens, at your time.</small></span></label>
         <label class="af-time">Time <select data-pref="notifTime">${[8, 9, 10, 12, 15, 18, 20, 21].map(h => `<option value="${h}" ${(p.notifTime || 9) === h ? 'selected' : ''}>${new Date(2000, 0, 1, h).toLocaleTimeString(undefined, { hour: 'numeric' })}</option>`).join('')}</select></label>
@@ -59,6 +87,7 @@
     const t = e.target;
     if (t.closest('[data-x]')) return close();
     if (t.closest('[data-dc]')) { (await H.decrypt()).open(); return; }
+    const g = t.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
     if (t.closest('[data-about]')) { (await H.about()).open(); return; }
     if (t.closest('[data-df]')) { (await H.deepfile()).open(); return; }
     if (t.closest('[data-fc]')) { close(); setTimeout(() => window.__fcOpen && window.__fcOpen(), 260); return; }
@@ -86,5 +115,5 @@
     setTimeout(() => { el.hidden = true; if (!document.querySelector('.hk-modal.in')) document.documentElement.classList.remove('hk-lock'); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }, RM() ? 0 : 260);
   }
   A.on(() => { const f = document.activeElement; if (el && !el.hidden && !(f && el.contains(f) && f.matches('input,textarea,select'))) render(); });
-  window.PSAgentFile = { open, close };
+  window.PSAgentFile = { open, close, promote };
 })();
