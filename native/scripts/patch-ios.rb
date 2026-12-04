@@ -18,6 +18,10 @@ app_group = proj.main_group.children.find { |g| g.respond_to?(:path) && g.path =
   app.add_file_references([app_group.new_reference(f)])
 end
 app_group.new_reference('App.entitlements') unless app_group.files.any? { |r| r.path == 'App.entitlements' }
+# privacy manifest: must be a bundle resource of the app target
+if File.exist?('ios/App/App/PrivacyInfo.xcprivacy') && app_group.files.none? { |r| r.path == 'PrivacyInfo.xcprivacy' }
+  app.add_resources([app_group.new_reference('PrivacyInfo.xcprivacy')])
+end
 
 def common(s, team, version, build, deploy)
   s['MARKETING_VERSION'] = version
@@ -42,7 +46,7 @@ widget = proj.new_target(:app_extension, 'SignalWidgets', :ios, deploy, nil, :sw
 wg = proj.main_group.new_group('SignalWidgets', 'SignalWidgets')
 widget.add_file_references([wg.new_reference('SignalWidgets.swift'), wg.new_reference('GoldActivity.swift')])
 wg.new_reference('Info.plist'); wg.new_reference('SignalWidgets.entitlements')
-widget.add_resources(%w[decrypt-widget.json onthisday.json].map { |f| wg.new_reference(f) })
+widget.add_resources(%w[decrypt-widget.json onthisday.json PrivacyInfo.xcprivacy].map { |f| wg.new_reference(f) })
 widget.add_system_frameworks(%w[WidgetKit SwiftUI])
 widget.build_configurations.each do |c|
   s = c.build_settings

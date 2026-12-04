@@ -57,11 +57,11 @@
       { id: 'V', title: 'Disclosure', span: '2000 → today', eras: ['sensor'],
         open: ['The sensors get better than the eyewitnesses.', 'Then, slowly, the secrecy starts to give.'],
         turn: 'December 2017. A front page reveals a secret Pentagon programme, with Navy video attached.',
-        cliff: 'The files are opening. The question is the same one a Roman scribe had.' }
+        cliff: 'The files are opening. The question is the same one the Roman record asks.' }
     ],
     /* shown before the entry it names */
     bridges: {
-      obsequens: 'Twenty-seven years earlier, a Roman scribe is listing the year’s omens.',
+      obsequens: 'Twenty-seven years earlier, the Roman record of that year’s omens.',
       livy: 'Back in Rome, a hundred and eighteen years before that scribe, the city is at war with Hannibal, and the priests are counting signs.',
       ezekiel: 'Further down, in Babylon, an exiled priest writes down what he saw beside a river.',
       tulli: 'Further down, the record gets thinner, and the forgeries bolder.',

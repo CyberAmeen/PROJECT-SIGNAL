@@ -12,7 +12,7 @@ cats: {
  science: 'Scientists & reporters',
  politics: 'Politicians',
  witness: 'Famous witnesses',
- disputed: 'Disputed figures'
+ disputed: 'Disputed claims'
 },
 badges: {
  record: ['Official record', 'Their public role is documented in official records.'],
@@ -149,7 +149,6 @@ people: [
   claims: ['The weather-balloon story was a cover.', 'The debris was unlike any earthly material.'],
   verified: ['He was the 509th’s intelligence officer and handled the debris in 1947.', 'Contemporary records and photos show him with the material at Fort Worth.'],
   critics: ['In 1947 he himself described the wreckage as parts of a weather device.', 'The Air Force identified the debris as Project Mogul balloon equipment.'],
-  quote: { q: 'parts of the weather device', when: 'Fort Worth, July 1947', src: 'https://en.wikipedia.org/wiki/Roswell_incident' },
   sources: [
    { p: 1, label: 'U.S. Air Force Roswell report (via NSA declassified files)', url: 'https://www.nsa.gov/news-features/declassified-documents/ufo/assets/files/report_af_roswell.pdf' },
    { p: 1, label: 'Fort Worth Star-Telegram photograph, 8 July 1947 (UT Arlington Libraries)', url: 'https://mavmatrix.uta.edu/specialcollections_startelegram1940s/35499' },
@@ -162,7 +161,7 @@ people: [
 { slug: 'luis-elizondo', name: 'Luis Elizondo', cat: 'insider', badge: 'contested',
   aliases: ['Luis Elizondo', 'Lue Elizondo', 'Luis D. Elizondo'],
   role: 'Former Pentagon counterintelligence official', era: '2017 · AATIP',
-  line: 'He says he ran the Pentagon’s secret UFO program. The Pentagon has said he didn’t.',
+  line: 'He says he ran the Pentagon’s UFO programme. The Pentagon disputes it; Senator Harry Reid backed him.',
   story: [
    'Luis Elizondo, a career counterintelligence officer who worked in the Office of the Under Secretary of Defense for Intelligence, resigned in October 2017 and became the public face of the government’s UFO question two months later, when The New York Times revealed the Advanced Aerospace Threat Identification Program. Before leaving, he says, he arranged for three Navy videos to be released and wrote to Defense Secretary Jim Mattis that a potential threat was being ignored.',
    'His role is the sharpest dispute in the modern story. Pentagon spokespeople said in 2019 that he had “no assigned responsibilities” for AATIP, while FOIA releases show emails and a memo he drafted about the program, and former Senator Harry Reid stated on record that Elizondo led it. His 2024 book, Imminent, describes crash retrievals; the Pentagon’s 2024 historical report found no evidence of such programs, and he called that report dishonest.'
@@ -362,7 +361,6 @@ people: [
   claims: ['ʻOumuamua may have been alien technology.', 'Spherules from the Pacific may come from an interstellar meteor.'],
   verified: ['ʻOumuamua’s unusual acceleration and shape were measured.', 'His team did recover spherules from the seafloor.'],
   critics: ['Planetary scientists Steve Desch and Alan Jackson published a critique of his spherule paper.', 'Monica Grady wrote that none of the evidence ties the spherules to IM1 or to alien technology.'],
-  quote: { q: 'curious farm boy', when: 'CBS News Boston, 2025', src: 'https://www.cbsnews.com/amp/boston/news/interstellar-objects-alien-technology-avi-loeb' },
   sources: [
    { p: 1, label: 'Desch & Jackson: critique of the IM1 spherule paper (arXiv)', url: 'https://pdf.arxiv.org/pdf/2311.07699' },
    { label: 'Lamont–Doherty Earth Observatory: alien spacecraft or delivery truck?', url: 'https://lamont.columbia.edu/news/was-it-alien-spacecraft-or-delivery-truck' },
@@ -528,7 +526,7 @@ people: [
 { slug: 'bob-lazar', name: 'Bob Lazar', cat: 'disputed', badge: 'disputed',
   aliases: ['Bob Lazar', 'Robert Lazar', 'Robert Scott Lazar'],
   role: 'Claims he worked on alien craft near Area 51', era: '1989 · S-4',
-  line: 'His story of flying saucers at “S-4” made Area 51 famous. His credentials have never checked out.',
+  line: 'His story of flying saucers at “S-4” made Area 51 famous. The degrees and the job he describes have never been confirmed.',
   story: [
    'In 1989, in interviews with Las Vegas reporter George Knapp, Bob Lazar said he had worked briefly from late 1988 at “S-4,” a site near Area 51, helping to reverse-engineer flying saucers powered by an antigravity fuel he called element 115. The story made Area 51 a household name.',
    'Element 115 was first made in 2003 and later named moscovium — but it decays in a fraction of a second, unlike the stable fuel he described. Lazar says he holds master’s degrees from MIT and Caltech; neither has any record of him, and researcher Stanton Friedman found he attended Pierce Junior College instead. His name does appear in a Los Alamos laboratory phone directory, suggesting a minor role there. No documentation of work at S-4 has ever surfaced.'
@@ -551,7 +549,7 @@ people: [
 { slug: 'steven-greer', name: 'Steven Greer', cat: 'disputed', badge: 'disputed',
   aliases: ['Steven Greer', 'Steven M. Greer', 'Dr. Steven Greer'],
   role: 'Retired physician; founder of CSETI and the Disclosure Project', era: '1990s · today',
-  line: 'A disclosure campaigner whose biggest claims have not held up.',
+  line: 'A disclosure campaigner whose best-known piece of evidence, the Atacama skeleton, proved to be human.',
   story: [
    'Steven Greer, a retired emergency physician, founded the Center for the Study of Extraterrestrial Intelligence (CSETI), which teaches groups to attempt contact with extraterrestrials through meditation — what he calls close encounters of the fifth kind. In 1993 he launched the Disclosure Project to press governments to release what he says they know.',
    'On 9 May 2001 he held a National Press Club event with about twenty retired military, aviation and intelligence witnesses calling for congressional hearings. His 2013 film Sirius presented the six-inch Atacama skeleton as possible evidence of non-human life; genetic analysis showed it was human. His sweeping claims of hidden alien technology have never been backed by documents, and fellow researchers as well as skeptics have challenged them.'

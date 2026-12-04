@@ -9,7 +9,7 @@
 (() => {
   'use strict';
   const REG = window.PSPeopleReg; if (!REG) return;
-  const V = '20261204p1';
+  const V = '20261204p2';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const BY = Object.fromEntries(REG.people.map(p => [p.s, p]));
