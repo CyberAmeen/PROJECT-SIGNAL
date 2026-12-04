@@ -105,3 +105,30 @@ console.log('unit tests passed:', n);
   ok(T.pickVideo(T.parseYtFeed('<feed>' + entry('fffffffffff', 'UFO clip #shorts', 1, 10) + '</feed>', { name: 'x' }), now) === null, 'shorts skipped');
   console.log('video tests passed');
 }
+
+// v5.5 Gold Signal v2: most recent, kept until replaced
+{
+  const now = Date.parse('2026-12-04T18:00:00Z'), iso = h => new Date(now - h * 3600e3).toISOString();
+  const mk = (id, title, outlet, tier, url, h = 3) => ({ id, title, outlet, source: outlet, url, date: iso(h), credibility: { tier }, clusterId: 'c1' });
+  const members = [
+    mk('a', 'Pentagon releases ninth batch of declassified UAP files', 'Reuters', 'press', 'https://r.test/a'),
+    mk('b', 'Pentagon releases ninth batch of UFO files with new videos', 'AP News', 'press', 'https://ap.test/b'),
+    mk('c', 'Ninth tranche of UAP records published by Department of War', 'The Debrief', 'specialist', 'https://d.test/c')
+  ];
+  const cl = { id: 'c1', title: members[0].title, url: members[0].url, leadOutlet: 'Reuters', description: 'New files.', count: 3, newest: iso(3),
+    outlets: members.map(m => ({ name: m.outlet, url: m.url, tier: m.credibility.tier })) };
+  const log = T.GOLD_SEED.slice();
+  const g = T.pickGold(members, [cl], log, now);
+  ok(g && g.kind === 'official' && g.sources.length === 3, 'gold: official release covered by 3 outlets qualifies');
+  ok(T.pickGold(members.slice(0, 2), [{ ...cl, count: 2, outlets: cl.outlets.slice(0, 2) }], log, now) === null, 'gold: 2 outlets is not enough for an official route');
+  ok(T.pickGold(members, [cl], [g, ...log], now + 3600e3) === null, 'gold: cooldown and no re-issue of the same event');
+  const weak = [mk('w', 'Man says he saw a UFO over his farm', 'Daily Star', 'tabloid', 'https://ds.test/w')];
+  ok(T.pickGold(weak, [{ ...cl, title: weak[0].title, url: weak[0].url, count: 1, outlets: [{ name: 'Daily Star', url: weak[0].url, tier: 'tabloid' }] }], log, now) === null, 'gold: a single tabloid sighting never qualifies');
+  const v = T.goldView(log, now);
+  ok(v.gold.id === 'g-2026-11-20-pursue8' && v.gold.ageDays === 13 && v.gold.isNew === false && v.goldArchive.length === 8, 'gold: seeded latest shows its honest age, never NEW');
+  ok(T.freshGold({ gold: v.gold }, now) === null, 'gold: seeded entries never push');
+  const v2 = T.goldView([g, ...log], now + 3600e3);
+  ok(v2.gold.isNew && T.freshGold({ gold: v2.gold }, now + 3600e3).day === g.id, 'gold: a new one is NEW for 48h and pushes once');
+  ok(T.goldView([g], now + 49 * 3600e3).gold.isNew === false, 'gold: NEW tag ends after 48 hours');
+  console.log('gold tests passed');
+}

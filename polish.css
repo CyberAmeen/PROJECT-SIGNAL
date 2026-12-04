@@ -75,3 +75,6 @@
 .bridge-console .ps-portal--poi{--k:#ff9db0}
 @media (min-width:900px){.bridge-console .ps-portal.ps-portal--poi{grid-column:1/-1}}
 .ps-portal--poi.is-loading{opacity:.75}
+/* Atlas: latest Gold Signal line */
+.atlas-gold-status .ag-gold-age{color:#ffd15c;font-weight:700}
+.ag-gold-open{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:32px;margin-left:6px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,209,92,.5);color:#fff0c4;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.05em}
