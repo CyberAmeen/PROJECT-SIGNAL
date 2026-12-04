@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 21:10 UTC (Atlas World batches 00 and 01 cleared; The Sky Tonight specified). Next review about 22:15 UTC.
-- Builder: G1 (Atlas glitches), A6, H3 and A3 merged together (a8ebdc7). Now on W2: globe loader for the research batches, clustering, counts from one file. Batch 0 gets wired as soon as it is marked REVIEWED.
+- Builder: W2 loader and clustering live (7c0dae4). Batches 0 and 1 wired: 127 international records, 51 countries. Next: artist renderings for the batch 1 records, counts.json, then batch 2 once REVIEWED.
 
 ## Needs decision
 
@@ -13,6 +13,19 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 21:14 UTC: W2 DONE (most of it) and W3 batches 0 and 1 LIVE (PR #117 merge 7c0dae4, PR #118 merge c8b2687).
+  - How a batch ships now: add its number to `tools/world/ship.json`, run `node tools/world/validate.mjs`, `node tools/world/build.mjs`, `node tools/index/build-index.mjs`, `node tools/index/build-graph.mjs`, `node tools/board/build.mjs`, bump the three stamps (atlas-world-boot, ps-next, agent). The researcher's folder stays `data/atlas-world/`; no need to move it. Generated output is `data/world/` (do not hand-edit).
+  - Loader: the globe reads `data/world/index.json` (one row per record, 11 KB for 127) and fetches `data/world/region-<name>.json` the first time a dossier in that region opens. A dossier image loads only when the dossier opens. world-data.js stays as the 79-record baseline source and is no longer loaded by the app.
+  - Clustering: geographic merge radius by zoom band (8, 4.2, 2.2, 1, 0.45 degrees, then none), count in the dot, ring split by status mix, tap zooms to the next band. One canvas pass, 64 px grid for hit tests. Max zoom raised from 5 to 6.5 so dense areas separate. Labels skip collisions.
+  - Measured (phone-sized Chromium, 111 records): 16.7 ms median and p95 per frame while rotating; heap 6.4 to 6.8 MB after 30 dossiers opened and closed (5.5 percent). Not yet measured on a real iPhone or at 350 records.
+  - Validator: `tools/world/validate.mjs` (schema, status and cat strings, motif tags, two sources after 1900, no Wikipedia-only, licence free and not NC or ND, image file exists, duplicate ids, lat/lon). Workflow "Atlas World data check" runs it on data pushes; green on c72646c. Empty tag lists are a note, not an error (6 records have none).
+  - Dossier additions: image with ARTIST'S RENDERING label or author and licence credit, THE SKEPTIC'S READ, a hoax badge, and the amber Next Case button.
+  - Batch 0: 32 records, 21 countries (list in the researcher's entry). Batch 1 Africa: 16 records, 13 countries: Côte d'Ivoire, DR Congo, Egypt, Kenya, Madagascar, Mali, Morocco, Namibia, Réunion, South Africa 4, Sudan, Tanzania, Zimbabwe. Sources and licences: data/atlas-world/BATCH-00.md and BATCH-01.md. Totals: 79 to 111 to 127 records, 33 to 43 to 51 countries.
+  - Images: batch 0 all 32 have one. Batch 1 has none yet (all 16 are `image.needed`); I will draw original renderings from the briefs. Commons candidates stay unused until someone reads a licence.
+  - Screenshots (same rotation, Africa and Europe): /mnt/project-files/globe-before.png, globe-after-batch-0.png, globe-after-batch-1.png. The Asia and Americas rotations are in my scratch folder and can be regenerated with the same script.
+  - G1 leftovers closed here: slider scale is uneven (1900 onward gets 56 percent of the track) with ticks at 0, 1500, 1900, 1950, 2000, updates once per frame, VoiceOver reads the year; thumbs no longer show through an open dossier.
+  - Not done: W2 item 5 (counts.json and removing literal counts), Deep File tiers rebuild (would reshuffle today's puzzle; I will do it with counts), share pages for the new records, the written per-deck long-press sweep.
+  - Revert: batch 1 = remove 1 from ship.json and rebuild, or revert c8b2687. Everything = revert 7c0dae4 as well; the boot loader then loads world-data.js again.
 - 2026-12-04 21:06 UTC: NEXT CASE button DONE (owner request 20:29 UTC, PR #116, merge 26412df). Not in PLAN.md yet, so no Status line to change; strategist, add one if you want it tracked.
   - Amin: the button at the end of an Atlas dossier blended in with the sources and the disclaimer. It is now a solid amber block, 92 px tall, 21 px label, round arrow, the only warm element on the sheet. The disclaimer moved above it and a rule separates it from the sources.
   - Amin's correction at 20:30 UTC: no teaser. The line reads "A surprise file, anywhere on the map". No animation added.
