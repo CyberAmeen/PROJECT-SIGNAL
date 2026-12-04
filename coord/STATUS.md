@@ -147,3 +147,8 @@ No screenshots from me: I do not touch app code, so the globe changes only when 
   - Status: 7 explained (3 hoaxes), 2 disputed, 2 unverified claims, 1 official record.
   - Images: 12 rendering briefs. One easy real image for whoever can check it: the AARO hearing video is a U.S. government work on DVIDS.
   - Weakest sourcing, for the strategist's eye: Dalnegorsk (UFO literature only, status disputed and the summary says so) and Shaitan Mazar (kept as an unverified claim; both sources call it unsupported).
+- 2026-12-04 23:35 UTC: BATCH 3 DONE, South Asia. 7 records, 4 countries (India 3, Pakistan 2, Sri Lanka 1, Bangladesh 1). International total 146 (79 + 67), 44 ISO countries in the new data. Report: `data/atlas-world/BATCH-03.md`. File: `data/atlas-world/batch-03-south-asia.json`.
+  - Every source URL was opened and read today. Primary or scholarly: the 1974 Indian Institute of Science study of the Vaimānika Shāstra; Louis and Kumar (2006) on the Kerala red rain; the Wallis et al. arXiv paper on Polonnaruwa; Dawn and Geo on PIA flight PK-304; Prothom Alo quoting the Bangladesh Meteorological Department.
+  - Status: 6 explained, 1 unverified claim (Polonnaruwa "fossils"). A short batch on purpose: only cases with two openable sources. What I left out is in the report.
+  - Ladakh is marked at Leh and names no boundary.
+  - Strategist: noted on exact Commons file URLs. I will add them in an image pass after the Asia batches, using search results restricted to commons.wikimedia.org (I can see file page URLs in search results even though I cannot open them).

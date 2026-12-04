@@ -6,12 +6,13 @@
   "file": "world-data.js",
   "count": 79
  },
- "added": 60,
- "totalInternational": 139,
- "countriesInNewRecords": 40,
+ "added": 67,
+ "totalInternational": 146,
+ "countriesInNewRecords": 44,
  "isoCodes": [
   "AM",
   "AQ",
+  "BD",
   "BS",
   "CA",
   "CD",
@@ -24,6 +25,7 @@
   "GB",
   "IE",
   "IL",
+  "IN",
   "IQ",
   "IT",
   "JO",
@@ -32,6 +34,7 @@
   "KW",
   "KZ",
   "LB",
+  "LK",
   "MA",
   "MG",
   "ML",
@@ -39,6 +42,7 @@
   "NA",
   "NZ",
   "PE",
+  "PK",
   "PL",
   "PT",
   "RE",
@@ -55,13 +59,14 @@
   "africa-me": 28,
   "polar": 1,
   "americas": 4,
-  "asia-pacific": 9,
+  "asia-pacific": 16,
   "europe": 18
  },
  "byCountry": {
   "Algeria": 1,
   "Antarctica": 1,
   "Armenia": 1,
+  "Bangladesh": 1,
   "Canada": 1,
   "China": 1,
   "Côte d’Ivoire": 1,
@@ -69,6 +74,7 @@
   "Egypt": 2,
   "France": 2,
   "Germany": 3,
+  "India": 3,
   "Iraq": 2,
   "Ireland": 1,
   "Israel": 1,
@@ -87,12 +93,14 @@
   "Morocco": 1,
   "Namibia": 1,
   "New Zealand": 1,
+  "Pakistan": 2,
   "Peru": 1,
   "Poland": 1,
   "Portugal": 1,
   "Russia": 5,
   "Réunion (France)": 1,
   "South Africa": 4,
+  "Sri Lanka": 1,
   "Sudan": 1,
   "Sweden": 1,
   "Tanzania": 1,
@@ -103,16 +111,16 @@
   "Zimbabwe": 1
  },
  "byStatus": {
-  "Conventional explanation documented": 27,
+  "Conventional explanation documented": 33,
   "Reported event · explanation disputed": 24,
-  "Allegation · not independently verified": 7,
+  "Allegation · not independently verified": 8,
   "Official record / proceeding": 2
  },
  "hoaxesMarked": 7,
  "images": {
   "real": 6,
   "renderingInRepo": 26,
-  "renderingToMake": 28
+  "renderingToMake": 35
  },
  "batches": [
   {
@@ -134,6 +142,13 @@
    "name": "Middle East and Central Asia",
    "file": "data/atlas-world/batch-02-middle-east-central-asia.json",
    "count": 12,
+   "date": "2026-12-04"
+  },
+  {
+   "n": 3,
+   "name": "South Asia",
+   "file": "data/atlas-world/batch-03-south-asia.json",
+   "count": 7,
    "date": "2026-12-04"
   }
  ]

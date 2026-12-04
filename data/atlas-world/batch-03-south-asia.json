@@ -1,0 +1,296 @@
+{
+ "v": 1,
+ "batch": 3,
+ "name": "South Asia",
+ "note": "New research. Every source URL was opened and read on 2026-12-04. Images are rendering briefs.",
+ "date": "2026-12-04",
+ "count": 7,
+ "records": [
+  {
+   "id": "w-coxs-bazar-2026",
+   "y": 2026,
+   "date": "8 May 2026, about 6:30 pm",
+   "title": "The streak over Cox’s Bazar",
+   "place": "Cox’s Bazar, Bangladesh",
+   "country": "Bangladesh",
+   "iso": "BD",
+   "region": "asia-pacific",
+   "lat": 21.43,
+   "lon": 91.97,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "cylinder",
+    "official"
+   ],
+   "summary": "At about 6:30 p.m. on 8 May 2026, tourists on the beach at Cox’s Bazar filmed a missile-shaped flash of light racing over the Bay of Bengal toward Teknaf; it was gone within minutes, and the videos spread alarm online. A meteorologist at the local office of the Bangladesh Meteorological Department said colleagues in Dhaka had reviewed the footage and ruled out weather. A senior police officer said it looked like a missile, though he did not know whose. That evening India had carried out the first test of an intercontinental-class ballistic missile from the Odisha coast, across the bay.",
+   "skeptic": "It coincided with an Indian long-range missile test over the Bay of Bengal the same evening.",
+   "sources": [
+    {
+     "label": "Prothom Alo English, report from Cox’s Bazar quoting the Bangladesh Meteorological Department and police, 8 May 2026",
+     "url": "https://en.prothomalo.com/amp/story/bangladesh/local-news/zhl20lq825"
+    },
+    {
+     "label": "bdnews24.com, on India’s missile test off the Odisha coast, 9 May 2026",
+     "url": "https://bdnews24.com/neighbours/05cd100a1a30"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A bright streak with a fan-shaped plume crossing the twilight sky above a long beach, people holding up phones.",
+    "brief": "A bright streak with a fan-shaped plume crossing the twilight sky above a long beach, people holding up phones.",
+    "candidates": [
+     "Commons search: Cox’s Bazar beach sunset"
+    ]
+   },
+   "batch": 3
+  },
+  {
+   "id": "w-vaimanika-shastra",
+   "y": 1952,
+   "date": "Dictated 1918–1923; announced 1952; studied 1974",
+   "title": "The ancient aircraft manual",
+   "place": "Mysore and Bangalore, Karnataka, India",
+   "country": "India",
+   "iso": "IN",
+   "region": "asia-pacific",
+   "lat": 12.97,
+   "lon": 77.59,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [],
+   "summary": "The Vaimānika Shāstra is a Sanskrit text announced in 1952 that describes the flying machines of the epics, the vimānas, as engineered aircraft with names such as Shakuna and Rukma. Its promoter said Pandit Subbaraya Shastry had dictated it between 1918 and 1923, receiving it psychically from an ancient sage. In 1974 five aeronautical researchers at the Indian Institute of Science examined it. They concluded that the text could not be dated earlier than 1904 and that the craft break basic laws of flight: \"None of the planes has properties or capabilities of being flown.\"",
+   "skeptic": "The text is a twentieth-century composition, and its aircraft could not fly.",
+   "sources": [
+    {
+     "label": "Mukunda, Deshpande, Nagendra, Prabhu and Govindaraju, \"A Critical Study of the Work Vymanika Shastra\", Scientific Opinion, 1974 (Indian Institute of Science)",
+     "url": "https://www.hsmukunda.in/files/journal_other_papers/1974_hsm_etc_A%20Critical%20Study%20of%20the%20Work%20Vaimanika%20Shastra.pdf"
+    },
+    {
+     "label": "Wikipedia: Vaimānika Shāstra",
+     "url": "https://en.wikipedia.org/wiki/Vaim%C4%81nika_Sh%C4%81stra"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. An early-1900s technical drawing of a bird-shaped flying machine with hinged wings, on yellowed paper.",
+    "brief": "An early-1900s technical drawing of a bird-shaped flying machine with hinged wings, on yellowed paper.",
+    "candidates": [
+     "Commons search: Shakuna Vimana drawing (the 1923 drawings by T. K. Ellappa may be public domain)"
+    ]
+   },
+   "batch": 3
+  },
+  {
+   "id": "w-kerala-red-rain",
+   "y": 2001,
+   "date": "25 Jul – 23 Sep 2001",
+   "title": "The red rain of Kerala",
+   "place": "Kottayam and Idukki districts, Kerala, India",
+   "country": "India",
+   "iso": "IN",
+   "region": "asia-pacific",
+   "lat": 9.6,
+   "lon": 76.6,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass"
+   ],
+   "summary": "From 25 July 2001 rain the colour of blood fell in bursts over Kerala for two months, staining clothes pink. Two physicists at Mahatma Gandhi University, Godfrey Louis and Santhosh Kumar, found the water full of red particles that looked like cells, and argued in the journal Astrophysics and Space Science that they might have come from a comet that broke up overhead. A government-commissioned study had already reached a plainer answer in November 2001: the colour came from the airborne spores of a lichen-forming alga of the genus Trentepohlia that grows locally. The comet claim has not been verified.",
+   "skeptic": "The particles were spores of a local alga, according to the official study.",
+   "sources": [
+    {
+     "label": "Louis and Kumar, \"The red rain phenomenon of Kerala and its possible extraterrestrial origin\", Astrophysics and Space Science 302 (2006)",
+     "url": "https://link.springer.com/article/10.1007/s10509-005-9025-4"
+    },
+    {
+     "label": "Wikipedia: Red rain in Kerala (citing the 2001 report of the Centre for Earth Science Studies and TBGRI)",
+     "url": "https://en.wikipedia.org/wiki/Red_rain_in_Kerala"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Red-tinted rain falling on a tiled roof and banana leaves, a white cloth on a line stained pink.",
+    "brief": "Red-tinted rain falling on a tiled roof and banana leaves, a white cloth on a line stained pink.",
+    "candidates": [
+     "Commons search: Red rain Kerala (a microscope image of the particles exists on Commons)"
+    ]
+   },
+   "batch": 3
+  },
+  {
+   "id": "w-ladakh-2013",
+   "y": 2013,
+   "date": "Aug 2012 – Feb 2013; again 4 Aug 2013",
+   "title": "The planets that crossed the border",
+   "place": "Ladakh, India",
+   "country": "India",
+   "iso": "IN",
+   "region": "asia-pacific",
+   "lat": 34.15,
+   "lon": 77.58,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "military",
+    "orb",
+    "mass",
+    "official"
+   ],
+   "summary": "Between August 2012 and February 2013, Indian troops stationed high in Ladakh logged 329 sightings of bright unidentified objects and judged that they had crossed the frontier 155 times. The army feared Chinese drones. It asked two astronomers from the Indian Institute of Astrophysics to settle whether the lights were \"celestial or terrestrial\", in the words of senior astronomer Tushar Prabhu. Measuring their positions with a theodolite, the astronomers found that the troops had been watching Venus and Jupiter, unusually brilliant in the thin air. Soldiers reported another object that August; officials said the earlier ones were neither drones nor satellites.",
+   "skeptic": "They were Venus and Jupiter, identified by position measurements made on site.",
+   "sources": [
+    {
+     "label": "The Register, on the Indian Institute of Astrophysics finding, 26 Jul 2013",
+     "url": "https://www.theregister.com/2013/07/26/india_china_war_jupiter_mars_drones/"
+    },
+    {
+     "label": "Business Standard (PTI), \"Army troops sight UFO in Ladakh again\", 18 Aug 2013",
+     "url": "https://www.business-standard.com/article/pti-stories/army-troops-sight-ufo-in-ladakh-again-113081800289_1.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Two brilliant points of light low over a ridge line above a high-altitude lake, a soldier with a theodolite in the foreground.",
+    "brief": "Two brilliant points of light low over a ridge line above a high-altitude lake, a soldier with a theodolite in the foreground.",
+    "candidates": [
+     "Commons search: Indian Astronomical Observatory Hanle; Pangong Tso night sky"
+    ]
+   },
+   "batch": 3
+  },
+  {
+   "id": "w-mohenjo-daro-atomic",
+   "y": 1965,
+   "date": "Claim first printed 1965; city abandoned c. 1900 BCE",
+   "title": "The atomic war that never was",
+   "place": "Mohenjo-daro, Sindh, Pakistan",
+   "country": "Pakistan",
+   "iso": "PK",
+   "region": "asia-pacific",
+   "lat": 27.33,
+   "lon": 68.14,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [],
+   "summary": "A much-repeated story says the streets of the Bronze Age city of Mohenjo-daro were found strewn with radioactive skeletons, some holding hands, struck down by an ancient atomic blast. Researchers have traced it step by step. It began in a 1965 Soviet book whose author relied on a misread report about a bone from Egypt; a 1972 book by Charles Berlitz attached it to Mohenjo-daro; and an anonymous article that spread online from 2000 added invented experts and quotations. No archaeological publication describes such skeletons, radioactivity or fused ruins, and blast radiation would in any case have decayed quickly, not lasted for millennia.",
+   "skeptic": "No excavation report records radioactive skeletons or vitrified ruins; the story grew from a misreading.",
+   "sources": [
+    {
+     "label": "Jason Colavito, \"The Radioactive Skeleton of Mohenjo Daro\", 16 May 2018",
+     "url": "https://www.jasoncolavito.com/blog/the-radioactive-skeleton-of-mohenjo-daro-how-soviet-propaganda-spiraled-into-a-extreme-fringe-history-claim"
+    },
+    {
+     "label": "Skeptoid 541, Brian Dunning, \"Defusing India’s Ancient Atomic Blasts\", 18 Oct 2016",
+     "url": "https://skeptoid.com/episodes/541"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. The brick streets and great bath of Mohenjo-daro in plain daylight, empty and ordinary.",
+    "brief": "The brick streets and great bath of Mohenjo-daro in plain daylight, empty and ordinary.",
+    "candidates": [
+     "Commons search: Mohenjo-daro (many CC-licensed photographs of the ruins)"
+    ]
+   },
+   "batch": 3
+  },
+  {
+   "id": "w-pia-2021",
+   "y": 2021,
+   "date": "23 Jan 2021, about 4:30 pm",
+   "title": "Flight PK-304",
+   "place": "Between Multan and Sahiwal, Punjab, Pakistan",
+   "country": "Pakistan",
+   "iso": "PK",
+   "region": "asia-pacific",
+   "lat": 30.4,
+   "lon": 72.3,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "military",
+    "orb"
+   ],
+   "summary": "At about 4:30 p.m. on 23 January 2021 the captain of Pakistan International Airlines flight PK-304, cruising toward Lahore at 35,000 feet, filmed what the airline called \"an extraordinary object\" hanging in the sky above his aircraft, extremely bright despite the daylight. A PIA spokesman said it \"cannot necessarily be a flying saucer\", that the captain had reported it at once, and that it was being examined under standard procedure. A week later Javed Sami, a space scientist at Punjab University, said the video showed a lenticular cloud: a stationary, lens-shaped cloud that pilots often meet and that can pass for a saucer.",
+   "skeptic": "A lenticular cloud, according to a Punjab University space scientist who reviewed the video.",
+   "sources": [
+    {
+     "label": "Dawn, \"‘Extraordinary’ object spotted in sky: PIA\", 28 Jan 2021",
+     "url": "https://www.dawn.com/news/1604030/extraordinary-object-spotted-in-sky-pia"
+    },
+    {
+     "label": "Geo News, \"False alarm: PIA pilot mistook saucer-like cloud for a UFO\", 30 Jan 2021",
+     "url": "https://www.geo.tv/latest/332468-false-alarm-pia-pilot-mistook-saucer-like-cloud-for-a-ufo"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. View from an airliner cockpit in afternoon light: a bright, lens-shaped glow hanging above a haze layer.",
+    "brief": "View from an airliner cockpit in afternoon light: a bright, lens-shaped glow hanging above a haze layer.",
+    "candidates": [
+     "Commons search: lenticular cloud"
+    ]
+   },
+   "batch": 3
+  },
+  {
+   "id": "w-polonnaruwa-2012",
+   "y": 2012,
+   "date": "29 Dec 2012",
+   "title": "The Polonnaruwa stones",
+   "place": "Near Polonnaruwa, North Central Province, Sri Lanka",
+   "country": "Sri Lanka",
+   "iso": "LK",
+   "region": "asia-pacific",
+   "lat": 7.94,
+   "lon": 81,
+   "cat": "Reported event",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "crash"
+   ],
+   "summary": "On 29 December 2012 a fireball with a yellow and green flame crossed the sky of Sri Lanka’s North Central Province, and stones were collected near Polonnaruwa. A team led by Jamie Wallis and Chandra Wickramasinghe of Cardiff University announced that the stones were a meteorite containing fossilised microscopic life, including the shells of diatoms, and that this could not be recent contamination. Other scientists were unconvinced. A diatom specialist judged the samples contaminated, critics pointed to the rice paddies where the stones lay, the papers appeared in the Journal of Cosmology, and the stones were never registered as a meteorite with the Meteoritical Society.",
+   "skeptic": "A diatom specialist judged the samples contaminated, with rice-paddy water the likely source, and the stones are not a registered meteorite.",
+   "sources": [
+    {
+     "label": "NPR, \"Claims of a meteorite’s ancient aquatic fossils spark debate\", 11 Mar 2013",
+     "url": "https://www.npr.org/sections/thetwo-way/2013/03/11/174041948/claims-of-a-meteorites-ancient-aquatic-fossils-spark-debate"
+    },
+    {
+     "label": "Wallis et al., \"The Polonnaruwa meteorite: oxygen isotope, crystalline and biological composition\", arXiv:1303.1845 (2013)",
+     "url": "https://www.arxiv.org/abs/1303.1845"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A green-yellow fireball over rice paddies at dusk, and in an inset a dark porous stone on a laboratory dish.",
+    "brief": "A green-yellow fireball over rice paddies at dusk, and in an inset a dark porous stone on a laboratory dish."
+   },
+   "batch": 3
+  }
+ ]
+}
