@@ -61,6 +61,9 @@ jobs:
           xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/xcodebuild.log | grep -E "error:|warning: .*(SignalNative|SignalWidgets|MainViewController)|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build/xcodebuild.log
+          # R4: both privacy manifests must be in the built bundle
+          APP=$(find build/dd/Build/Products -name "App.app" -maxdepth 3 | head -1)
+          ls -la "$APP/PrivacyInfo.xcprivacy" "$APP/PlugIns/SignalWidgets.appex/PrivacyInfo.xcprivacy"
       - name: Launch in a Simulator and take screenshots
         run: |
           APP=$(find build/dd/Build/Products -name "App.app" -maxdepth 3 | head -1); echo "app: $APP"

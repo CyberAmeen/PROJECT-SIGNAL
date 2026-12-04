@@ -55,6 +55,8 @@ cp -R ios-src/Assets/AppIcon.appiconset ios-src/Assets/LaunchEmblem.imageset "$A
 
 # ---- entitlements (push + App Group shared with the widget)
 sed "s/__APP_GROUP__/${APP_GROUP}/" ios-src/App/App.entitlements > "$APP/App.entitlements"
+# ---- privacy manifest (required-reason APIs: UserDefaults, App Group UserDefaults)
+cp ios-src/App/PrivacyInfo.xcprivacy "$APP/PrivacyInfo.xcprivacy"
 
 # ---- Info.plist
 P="$APP/Info.plist"
@@ -81,6 +83,7 @@ cp ios-src/SignalWidgets/SignalWidgets.swift ios-src/Shared/GoldActivity.swift "
 sed "s/__APP_GROUP__/${APP_GROUP}/" ios-src/SignalWidgets/Info.plist > "$W/Info.plist"
 sed "s/__APP_GROUP__/${APP_GROUP}/" ios-src/SignalWidgets/SignalWidgets.entitlements > "$W/SignalWidgets.entitlements"
 cp build/widget/decrypt-widget.json build/widget/onthisday.json "$W/"
+cp ios-src/SignalWidgets/PrivacyInfo.xcprivacy "$W/PrivacyInfo.xcprivacy"
 
 # ---- project wiring: new files, widget target, signing, versions
 gem list -i xcodeproj >/dev/null 2>&1 || gem install xcodeproj --no-document
