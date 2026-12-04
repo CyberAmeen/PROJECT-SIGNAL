@@ -613,6 +613,17 @@ const GOLD_SEED = [
   url:'https://war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t', outlet:'U.S. Department of War', cityId:'dc',
   sources:[{name:'Department of War news release', url:'https://war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t', tier:'official'},{name:'The Debrief', url:'https://thedebrief.org/the-intelligence-brief/pentagon-launches-uap-transparency-effort-with-first-pursue-file-release', tier:'specialist'},{name:'The Next Web', url:'https://thenextweb.com/news/pentagon-ufo-files-war-gov-pursue', tier:'press'}]}
 ].map(g => ({...g, seeded: true}));
+// 4 Dec 2026: the first Gold Signal issued under the new rules took its headline from a sensational tabloid write-up of an
+// over-merged story cluster. Re-headlined to the CBS News report it was built on, re-pinned to the D.C. hub (federal files), and the
+// rules now require a fresh event (began within 72 h) and pick the most credible headline.
+const GOLD_FIXES = {
+ 'g-2026-12-04-1gyvv5d': Object.assign(g => {
+  const cbs = (g.sources || []).find(x => /cbs/i.test(x.name || ''));
+  return {title: 'New UFO files show Pentagon contractor planned an underground vault for “exotic material”', outlet: 'CBS News', url: cbs ? cbs.url : g.url, cityId: 'dc',
+   summary: 'Newly released Pentagon UAP files include a contractor’s plan for an underground vault to store “exotic material.” Coverage also followed Rep. Eric Burlison’s 13 congressional records-preservation requests. Plans in the files are not evidence that such material exists.',
+   corrected: '2026-12-04', note: 'Headline corrected to the CBS News report; the original took a tabloid headline.'};
+ }, {corrected: '2026-12-04'})
+};
 function goldIncident(story) {
  const domain = topic(story.title, story.description || '');
  if (story.publicationEarliestAt && day(story.publicationEarliestAt) !== day(story.date)) return false;
@@ -640,9 +651,15 @@ function pickGold(stories, clusters, log, nowMs) {
  const last = log[0]; if (last && !last.seeded && nowMs - Date.parse(last.issuedAt) < GOLD_COOLDOWN_MS) return null;
  const byCluster = new Map(); for (const s of stories) { if (!s.clusterId) continue; if (!byCluster.has(s.clusterId)) byCluster.set(s.clusterId, []); byCluster.get(s.clusterId).push(s); }
  const c = [];
- for (const cl of clusters || []) {
+ for (let cl of clusters || []) {
   if (nowMs - Date.parse(cl.newest) > 36 * 3600e3) continue;
-  const r = goldRoute(cl, byCluster.get(cl.id) || []); if (!r) continue;
+  if (nowMs - Date.parse(cl.earliest || cl.newest) > 72 * 3600e3) continue; // a story that began days ago (or an over-merged cluster) is not a new Gold Signal
+  const mem = byCluster.get(cl.id) || [];
+  const r = goldRoute(cl, mem); if (!r) continue;
+  // headline from the most credible, least sensational report in the cluster
+  const rk = m => (m.credibility?.tier === 'official' ? 4 : m.credibility?.tier === 'press' ? 3 : m.credibility?.tier === 'specialist' ? 2 : 1) - (CLAIM.test(m.title) ? 1.5 : 0) - (/\b(secret|shocking|bombshell|reveal\w*)\b/i.test(m.title) ? 0.5 : 0);
+  const best = mem.slice().sort((x, y) => rk(y) - rk(x))[0];
+  if (best) cl = {...cl, title: best.title, url: best.url, leadOutlet: best.outlet || best.source, description: best.description || cl.description};
   const item = {id: 'g-' + day(nowMs) + '-' + hash(cl.url), issuedAt: new Date(nowMs).toISOString(), kind: r.kind, why: r.why, title: cl.title,
    summary: String(cl.description || '').slice(0, 420), url: cl.url, outlet: cl.leadOutlet || '', cityId: r.cityId || cl.cityId || (r.kind === 'official' ? 'dc' : null), // federal acts sit on the Washington, D.C. hub
    sources: (cl.outlets || []).slice().sort((a, b) => (strongTier(b.tier) ? 1 : 0) - (strongTier(a.tier) ? 1 : 0)).slice(0, 6).map(o => ({name: o.name, url: o.url, tier: o.tier})), score: r.score};
@@ -655,6 +672,8 @@ function pickGold(stories, clusters, log, nowMs) {
 async function goldLog(kv, keys) {
  let log = (await kv.get(keys.goldlog, 'json')) || [];
  const have = new Set(log.map(g => g.id)); let changed = false;
+ // corrections are visible (corrected + note), never silent deletions
+ log = log.map(g => { const fix = GOLD_FIXES[g.id]; if (!fix || g.corrected === fix.corrected) return g; changed = true; const f = fix(g); return {...g, ...f}; });
  // seeded entries are owned by this file: keep them in step with GOLD_SEED
  const seedById = new Map(GOLD_SEED.map(g => [g.id, g]));
  log = log.map(g => { const sd = g.seeded && seedById.get(g.id); if (sd && JSON.stringify(sd) !== JSON.stringify(g)) { changed = true; return sd; } return g; });
