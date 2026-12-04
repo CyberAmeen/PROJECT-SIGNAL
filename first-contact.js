@@ -66,9 +66,54 @@
   }
   const heroHTML = c => c.hero ? `<figure class="fc-hero"><img src="${esc(c.hero.img)}" alt="${esc(c.hero.cap)}" decoding="async" style="object-position:${esc(c.hero.pos || '50% 40%')}"><span class="fc-hero-tag ${c.hero.real ? 'real' : 'art'}">${c.hero.real ? 'REAL RECORD' : 'ARTWORK'}</span><figcaption>${esc(c.hero.cap)} <small>${esc(c.hero.credit)}</small></figcaption></figure>` : '';
 
+  /* ------------------------------------------------------------ GLOSSARY: tap a dotted word for a plain definition.
+     Applied to every chapter's text as it renders (first use of each term per paragraph). */
+  const GL = (D.glossary || []).map(([t, d]) => ({ t, d, re: new RegExp('(^|[^A-Za-z])(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])') }));
+  const related = g => GL.filter(o => o.t.includes(g.t) || g.t.includes(o.t)).map(o => o.t);
+  function glossify(root) {
+    if (!GL.length || !root || !root.querySelectorAll) return;
+    const blocks = root.matches && root.matches('p, li, h3') ? [root] : [...root.querySelectorAll('p, li, h3')];
+    for (const el of blocks) {
+      if (el.dataset.gl || el.closest('button, a, .fc-def, .fc-src, .fc-title')) continue;
+      el.dataset.gl = '1';
+      const seen = new Set();
+      for (const g of GL) {
+        if (seen.has(g.t)) continue;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let n, done = false;
+        while (!done && (n = walker.nextNode())) {
+          if (n.parentElement.closest('.fc-term, button, a')) continue;
+          const m = n.nodeValue.match(g.re); if (!m) continue;
+          const start = m.index + m[1].length, after = n.splitText(start); after.splitText(m[2].length);
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'fc-term'; b.textContent = m[2];
+          b.dataset.def = g.d; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', m[2] + ': what is this?');
+          after.replaceWith(b); related(g).forEach(t => seen.add(t)); done = true;
+        }
+      }
+    }
+  }
+  let defEl = null, defFor = null;
+  function closeDef() { if (defEl) { defEl.remove(); defEl = null; } if (defFor) { defFor.setAttribute('aria-expanded', 'false'); defFor = null; } }
+  function openDef(b) {
+    if (defFor === b) return closeDef(); closeDef();
+    defEl = document.createElement('div'); defEl.className = 'fc-def'; defEl.setAttribute('role', 'note');
+    defEl.innerHTML = `<b>${esc(b.textContent)}</b><span>${esc(b.dataset.def)}</span>`;
+    (el || document.body).appendChild(defEl); defFor = b; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), w = Math.min(320, innerWidth - 24);
+    defEl.style.width = w + 'px';
+    defEl.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
+    const h = defEl.offsetHeight, below = r.bottom + 8 + h < innerHeight - 8;
+    defEl.style.top = (below ? r.bottom + 8 : Math.max(8, r.top - h - 8)) + 'px';
+    requestAnimationFrame(() => defEl && defEl.classList.add('on'));
+  }
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.fc-term'); if (t) { e.preventDefault(); e.stopPropagation(); openDef(t); return; } if (defEl && !e.target.closest('.fc-def')) closeDef(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && defEl) { closeDef(); e.stopPropagation(); } }, true);
+  addEventListener('scroll', () => closeDef(), true);
+
   /* ------------------------------------------------------------ shell */
   function build() {
     el = document.createElement('div'); el.className = 'fc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'fc-h');
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) glossify(n); }).observe(el, { childList: true, subtree: true });
     el.innerHTML = `<div class="fc-bg" aria-hidden="true"><canvas class="fc-stars"></canvas></div>
       <header class="fc-top"><button type="button" class="fc-x" data-fc-close aria-label="Leave First Contact">${I('close')}</button>
         <div class="fc-title"><small>CADET TRAINING</small><b id="fc-h">Briefing</b></div>
@@ -232,32 +277,43 @@
     setTimeout(() => box.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }), 120);
   }
 
-  /* ------------------------------------------------------------ 1 · MYTH OR FACT (swipe game) */
+  /* ------------------------------------------------------------ 1 · GUT CHECK (swipe or tap: true / false / no idea)
+     Not a test: newcomers can't be expected to know these records. Every answer is a reveal, nothing is "wrong",
+     and "No idea" is a first-class choice. A right instinct earns a small bonus; every card earns points. */
   function chSkeptic(body, c) {
-    let k = 0, right = 0, streak = 0, bestRun = 0;
+    let k = 0, right = 0, streak = 0, bestRun = 0, surprised = 0;
     const deck = document.createElement('div'); deck.className = 'fc-swipe'; body.appendChild(deck);
     const show = () => {
-      if (k >= c.cards.length) { save(f => { f.streak = Math.max(f.streak | 0, bestRun); }); deck.innerHTML = `<div class="fc-score"><b>${right} / ${c.cards.length}</b><em>Best streak ${bestRun}</em><span>${right >= 7 ? 'Sharp instincts, Cadet.' : right >= 4 ? 'Not bad — the record surprises everyone.' : 'The record surprises almost everyone. That’s the point.'}</span></div>`; complete(c, body); return; }
+      if (k >= c.cards.length) {
+        save(f => { f.streak = Math.max(f.streak | 0, bestRun); });
+        deck.innerHTML = `<div class="fc-score"><b>${c.cards.length} things</b><em>you now know about the real record</em><span>${surprised >= 3 ? `${surprised} of them went against your gut. That happens to almost everyone — it’s why this topic is so misunderstood.` : `Your instincts lined up with the record ${right} times out of ${c.cards.length}. Sharp, Cadet.`}</span></div>`;
+        complete(c, body); return;
+      }
       const q = c.cards[k];
-      deck.innerHTML = `<div class="fc-count">${k + 1} / ${c.cards.length}</div><div class="fc-card" tabindex="0"><span class="fc-hint l">MYTH</span><span class="fc-hint r">FACT</span><p>${esc(q.q)}</p></div><div class="fc-btns"><button type="button" class="fc-ans m" data-a="myth">MYTH</button><button type="button" class="fc-ans f" data-a="fact">FACT</button></div><div class="fc-reveal" aria-live="polite"></div>`;
+      deck.innerHTML = `<div class="fc-count">${k + 1} / ${c.cards.length}</div><div class="fc-card" tabindex="0" aria-label="${esc(q.q)} Swipe right for true, left for false."><span class="fc-hint l">FALSE</span><span class="fc-hint r">TRUE</span><p>${esc(q.q)}</p></div><div class="fc-btns fc-btns3"><button type="button" class="fc-ans m" data-a="myth">Sounds false</button><button type="button" class="fc-ans u" data-a="unsure">No idea</button><button type="button" class="fc-ans f" data-a="fact">Sounds true</button></div><div class="fc-reveal" aria-live="polite"></div>`;
       const card = deck.querySelector('.fc-card'); let x0 = 0, dx = 0, drag = false;
       const answer = a => {
-        if (deck.dataset.lock) return; deck.dataset.lock = 1; const ok = a === q.a; if (ok) { right++; streak++; bestRun = Math.max(bestRun, streak); award(100 + Math.min(4, streak - 1) * 25, streak > 1 ? '×' + streak + ' streak' : ''); } else streak = 0;
-        card.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s'; card.style.transform = `translateX(${a === 'fact' ? 140 : -140}%) rotate(${a === 'fact' ? 12 : -12}deg)`; card.style.opacity = '0'; setTimeout(() => { card.style.display = 'none'; }, 360); /* collapse the answered card so it leaves no gap */
-        tone(ok ? 880 : 220, .12, .02, ok ? 'sine' : 'square');
+        if (deck.dataset.lock) return; deck.dataset.lock = 1;
+        const unsure = a === 'unsure', ok = a === q.a;
+        if (ok) { right++; streak++; bestRun = Math.max(bestRun, streak); } else { streak = 0; if (!unsure) surprised++; }
+        award(100 + (ok ? 50 + Math.min(3, streak - 1) * 25 : 0), ok && streak > 1 ? '×' + streak + ' in a row' : '');
+        const dir = unsure ? 0 : a === 'fact' ? 1 : -1;
+        card.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s'; card.style.transform = dir ? `translateX(${dir * 140}%) rotate(${dir * 12}deg)` : 'translateY(-30%) scale(.9)'; card.style.opacity = '0'; setTimeout(() => { card.style.display = 'none'; }, 360);
+        tone(ok ? 880 : 520, .12, .016, 'sine');
         if (ok) { const cr = (deck.querySelector('.fc-card') || deck).getBoundingClientRect(); sky.shimmer(cr.left + cr.width / 2, cr.top + cr.height / 2); }
-        const r = deck.querySelector('.fc-reveal'); r.className = 'fc-reveal on ' + (ok ? 'ok' : 'no');
-        const fv = firstVault(q.src);
-        r.innerHTML = `<b>${q.a === 'fact' ? 'FACT' : 'MYTH'}${ok ? ' — you got it' : ' — not quite'}${ok && streak > 1 ? ` <i class="fc-streak">${streak} in a row</i>` : ''}</b><p>${esc(q.why)}</p>${fv ? proofSlot(fv.vault, fv.hl) : ''}${srcHTML(q.src)}<button type="button" class="fc-cta" data-fc-nextcard>${k + 1 < c.cards.length ? 'Next card' : 'See your score'}</button>`;
+        const r = deck.querySelector('.fc-reveal'); r.className = 'fc-reveal on ' + (ok ? 'ok' : 'learn');
+        const fv = firstVault(q.src), verdict = q.a === 'fact' ? 'TRUE' : 'FALSE';
+        const note = ok ? 'your instinct was right' : unsure ? 'now you know' : 'most people guess the other way';
+        r.innerHTML = `<b>${verdict} — ${note}${ok && streak > 1 ? ` <i class="fc-streak">${streak} in a row</i>` : ''}</b><p>${esc(q.why)}</p>${fv ? proofSlot(fv.vault, fv.hl) : ''}${srcHTML(q.src)}<button type="button" class="fc-cta" data-fc-nextcard>${k + 1 < c.cards.length ? 'Next card' : 'See what you learned'}</button>`;
         deck.querySelector('.fc-btns').remove(); hydrate(r);
         r.querySelector('[data-fc-nextcard]').addEventListener('click', () => { k++; delete deck.dataset.lock; show(); });
       };
       deck.querySelectorAll('.fc-ans').forEach(b => b.addEventListener('click', () => answer(b.dataset.a)));
-      card.addEventListener('pointerdown', e => { sky.calm(900); drag = true; x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
+      card.addEventListener('pointerdown', e => { if (e.target.closest('.fc-term')) return; sky.calm(900); drag = true; x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
       card.addEventListener('pointermove', e => { if (!drag) return; sky.calm(600); dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; card.classList.toggle('to-r', dx > 40); card.classList.toggle('to-l', dx < -40); });
       const up = () => { if (!drag) return; drag = false; if (Math.abs(dx) > 90) answer(dx > 0 ? 'fact' : 'myth'); else { card.style.transition = 'transform .3s'; card.style.transform = ''; card.classList.remove('to-r', 'to-l'); } };
       card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
-      card.addEventListener('keydown', e => { if (e.key === 'ArrowRight') answer('fact'); if (e.key === 'ArrowLeft') answer('myth'); });
+      card.addEventListener('keydown', e => { if (e.key === 'ArrowRight') answer('fact'); if (e.key === 'ArrowLeft') answer('myth'); if (e.key === 'ArrowDown' || e.key === '?') answer('unsure'); });
     };
     show();
   }
