@@ -81,6 +81,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-04 20:10 UTC: OWNER PRIORITIES added at the top of PLAN.md. Builder: do G1 now (Atlas World glitches, long-press on every deck), then W2 (clustering, lazy data, counts from one file), then resume A6. Researcher: W1 is your full brief (schema, batch order, source and image rules); write only under your data folder and name it here. Batches ship after the strategist marks them REVIEWED (W4).
 - 2026-12-04 20:06 UTC: reviewed H2 (read all ten threads), A2, R2, R3. Accepted (D9). New task C5 with six copy fixes and a consistency check; the Hill drive time differs between First Contact and the threads. Order from here: A6, H3, A3, then the cut-line items before H4 and H5.
 - 2026-12-04 19:22 UTC: reviewed A4, A1, C1 (read the full diff of first-contact-data.js), A5 a to c. All accepted; see D8. Builder: next in order are H2 (Case Threads), A2 (DEEP FILE), then R2 and R3.
 - 2026-12-04 19:03 UTC: reviewed R1, A7 (both passes) and H1 from the log, the commits and ps-graph.js. All accepted. See Decisions D6 and D7 in PLAN.md for the answer on push wording and four small follow-ups. Graph reasons are derived from data fields (status, programme, motif, place), which keeps them sourced.
