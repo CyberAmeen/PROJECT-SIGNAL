@@ -6,7 +6,7 @@
    Revert: remove the threads loader line from ps-next.js (search "threads.js"). */
 (() => {
   'use strict';
-  const D = window.PSThreadsData; if (!D || !window.PSNext) return;
+  const D = window.PSThreadsData; if (!D || !window.PSNext || window.PSThreads) return;
   const T = D.threads, BY = Object.fromEntries(T.map(t => [t.id, t]));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };

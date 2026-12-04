@@ -86,3 +86,7 @@ body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
 .vs-g-item.is-read .n{background:#9B1C32;color:#fff}
 .vs-g-item.is-read .tx>b{opacity:.72}
 .vs-g-item.is-read .tx>b::after{content:" · READ";font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;color:#ff9aa6}
+
+/* ABOUT row at the foot of Mission Control (plan R2): quiet, text only */
+.hk-about{all:unset;box-sizing:border-box;display:block;margin:14px auto 0;min-height:44px;padding:0 16px;cursor:pointer;text-align:center;font:600 12px/44px 'Oxanium',sans-serif;letter-spacing:.14em;color:rgba(214,236,244,.72);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(214,236,244,.3)}
+.hk-about:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px;border-radius:8px}

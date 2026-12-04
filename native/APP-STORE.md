@@ -118,7 +118,7 @@ ALERTS, ON YOUR TERMS
 Optional alerts for Gold Signal stories and major breaking news. At most three a day, and never during your quiet hours.
 
 PRIVATE BY DESIGN
-No account, no ads, no tracking. Your progress stays on your iPhone.
+No account, no ads, no tracking. Your progress stays on your devices.
 
 **Keywords (99/100 characters):**
 `uap,ufos,aliens,roswell,area 51,disclosure,declassified,archive,sightings,news,puzzle,decrypt,space`
@@ -161,6 +161,12 @@ Expected result: **9+** (or 4+ if you answer None for Horror/Fear, which is also
 Everything else (contact info, location, contacts, health, financial, browsing history, search history, usage data, diagnostics, purchases, user content): **Not collected.**
 
 The label will read: **Data Not Linked to You: Identifiers, Other Data.** No "Data Used to Track You".
+
+**Game Center:** the best Decrypt streak is submitted to Apple's Game Center only when the person opens the leaderboard. Apple handles that data under its own Game Center terms, so Gameplay Content needs no label entry from us.
+
+**iCloud:** progress syncs through iCloud key-value storage in the person's own iCloud account. It is the user's own storage, the developer cannot read it, and it is not "collected" for the label.
+
+**Third-party image hosts:** record images load from Wikimedia Commons and video preview images from YouTube; nothing is sent beyond the request itself. These are named in the privacy policy (4 December 2026 edition).
 
 **Encryption:** already answered in the build (`ITSAppUsesNonExemptEncryption = NO`, the app only uses standard HTTPS), so TestFlight won't ask.
 

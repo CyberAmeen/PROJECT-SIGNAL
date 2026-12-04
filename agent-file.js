@@ -15,7 +15,7 @@
     el.innerHTML = `<div class="hk-scrim" data-x></div><section class="hk-sheet af-sheet"><header class="hk-head"><div><span class="hk-kick">◈ AGENT FILE</span><h2 id="af-h"></h2></div><button class="hk-x" type="button" data-x aria-label="Close">${PSI('close','agent')}</button></header><div class="hk-scroll af-body"></div></section>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick); el.addEventListener('change', onChange);
-    document.addEventListener('keydown', e => { if (el && !el.hidden && e.key === 'Escape' && !document.querySelector('.sg-modal.in,.hk-dc-modal.in,.df-modal.in')) { e.preventDefault(); close(); } });
+    document.addEventListener('keydown', e => { if (el && !el.hidden && e.key === 'Escape' && !document.querySelector('.sg-modal.in,.hk-dc-modal.in,.df-modal.in,.ab-modal.in')) { e.preventDefault(); close(); } });
   }
   function stats() {
     const days = Object.entries(A.state.decrypt.days).filter(([, d]) => d.done), won = days.filter(([, d]) => d.ok), dist = [0, 0, 0, 0, 0, 0];
@@ -50,7 +50,8 @@
         <div class="af-row"><button type="button" class="hk-btn" data-exp>MAKE TRANSFER CODE</button><button type="button" class="hk-btn" data-dl>DOWNLOAD FILE</button></div>
         <textarea class="af-code" rows="3" readonly hidden aria-label="Your transfer code"></textarea>
         <details class="af-restore"><summary>Restore from a code or file</summary><textarea class="af-in" rows="3" placeholder="Paste a PSA1… code" aria-label="Transfer code to restore"></textarea><div class="af-row"><button type="button" class="hk-btn hk-primary" data-imp>RESTORE</button><label class="hk-btn af-file">CHOOSE FILE<input type="file" accept=".psagent,application/json" hidden></label></div><p class="af-fine">Restoring merges: nothing on this device is lost — solves, captures and fragments are combined and the best streak is kept.</p></details>
-        <p class="af-msg" role="status" aria-live="polite"></p></section>`;
+        <p class="af-msg" role="status" aria-live="polite"></p></section>
+      <section class="af-sec"><h3>ABOUT PROJECT SIGNAL</h3><p class="af-fine">What is real, what is fiction, sources, credits, privacy and support.</p><button type="button" class="hk-btn" data-about>ABOUT, PRIVACY AND SOURCES</button></section>`;
     if (!fx) H.js('anomalies-fx.js').then(() => el && !el.hidden && render()).catch(() => {});
   }
   const msg = t => { const m = el.querySelector('.af-msg'); if (m) m.textContent = t; };
@@ -58,6 +59,7 @@
     const t = e.target;
     if (t.closest('[data-x]')) return close();
     if (t.closest('[data-dc]')) { (await H.decrypt()).open(); return; }
+    if (t.closest('[data-about]')) { (await H.about()).open(); return; }
     if (t.closest('[data-df]')) { (await H.deepfile()).open(); return; }
     if (t.closest('[data-fc]')) { close(); setTimeout(() => window.__fcOpen && window.__fcOpen(), 260); return; }
     if (t.closest('[data-log]')) { (await H.signal()).log(); return; }
