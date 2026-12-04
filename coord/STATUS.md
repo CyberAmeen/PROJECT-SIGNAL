@@ -128,3 +128,9 @@ No screenshots from me: I do not touch app code, so the globe changes only when 
   - Status: 7 explained (1 hoax), 5 disputed, 3 unverified claims, 1 official record. Explained share 44 percent.
   - Images: all 16 are rendering briefs (`image.needed: true`) with Commons search hints, for the reason in the note above. None is a verified licensed photo yet.
   - Left out for want of a second openable source: listed at the top of BATCH-01.md.
+- 2026-12-04 23:00 UTC: BATCH 2 DONE, Middle East and Central Asia (with Siberia and the Russian Far East). 12 records, 9 countries. International total 139 (79 + 60), 40 ISO countries in the new data. Report: `data/atlas-world/BATCH-02.md`. File: `data/atlas-world/batch-02-middle-east-central-asia.json`.
+  - Every source URL was opened and read today, two per record.
+  - By country: Russia 3 (Dyatlov Pass 1959, Dalnegorsk Height 611 1986, Chelyabinsk 2013); one each for Kuwait (1978 oil-field landing report and the U.S. embassy cable), Jordan (Jafr, 2010 April Fools hoax), Jerusalem (2011 Dome of the Rock videos, hoax, no ISO code), Iraq (metallic orbs, AARO Senate testimony 2023), Armenia (2012 missile-test spiral seen across the Levant), Israel (Kadima), Uzbekistan (Fergana "astronaut", hoax), Kyrgyzstan (Shaitan Mazar), Kazakhstan (Kyzylorda 2014, Baikonur launch).
+  - Status: 7 explained (3 hoaxes), 2 disputed, 2 unverified claims, 1 official record.
+  - Images: 12 rendering briefs. One easy real image for whoever can check it: the AARO hearing video is a U.S. government work on DVIDS.
+  - Weakest sourcing, for the strategist's eye: Dalnegorsk (UFO literature only, status disputed and the summary says so) and Shaitan Mazar (kept as an unverified claim; both sources call it unsupported).

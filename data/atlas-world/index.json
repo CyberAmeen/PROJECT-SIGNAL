@@ -6,10 +6,11 @@
   "file": "world-data.js",
   "count": 79
  },
- "added": 48,
- "totalInternational": 127,
- "countriesInNewRecords": 33,
+ "added": 60,
+ "totalInternational": 139,
+ "countriesInNewRecords": 40,
  "isoCodes": [
+  "AM",
   "AQ",
   "BS",
   "CA",
@@ -22,9 +23,14 @@
   "FR",
   "GB",
   "IE",
+  "IL",
   "IQ",
   "IT",
+  "JO",
   "KE",
+  "KG",
+  "KW",
+  "KZ",
   "LB",
   "MA",
   "MG",
@@ -41,19 +47,21 @@
   "SE",
   "TR",
   "TZ",
+  "UZ",
   "ZA",
   "ZW"
  ],
  "byRegion": {
-  "africa-me": 22,
+  "africa-me": 28,
   "polar": 1,
   "americas": 4,
-  "asia-pacific": 3,
+  "asia-pacific": 9,
   "europe": 18
  },
  "byCountry": {
   "Algeria": 1,
   "Antarctica": 1,
+  "Armenia": 1,
   "Canada": 1,
   "China": 1,
   "Côte d’Ivoire": 1,
@@ -61,11 +69,17 @@
   "Egypt": 2,
   "France": 2,
   "Germany": 3,
-  "Iraq": 1,
+  "Iraq": 2,
   "Ireland": 1,
+  "Israel": 1,
   "Italy": 2,
+  "Jerusalem": 1,
+  "Jordan": 1,
   "Judea (ancient)": 1,
+  "Kazakhstan": 1,
   "Kenya": 1,
+  "Kuwait": 1,
+  "Kyrgyzstan": 1,
   "Lebanon": 1,
   "Madagascar": 1,
   "Mali": 1,
@@ -76,7 +90,7 @@
   "Peru": 1,
   "Poland": 1,
   "Portugal": 1,
-  "Russia": 2,
+  "Russia": 5,
   "Réunion (France)": 1,
   "South Africa": 4,
   "Sudan": 1,
@@ -85,19 +99,20 @@
   "The Bahamas": 1,
   "Türkiye": 1,
   "United Kingdom": 6,
+  "Uzbekistan": 1,
   "Zimbabwe": 1
  },
  "byStatus": {
-  "Conventional explanation documented": 20,
-  "Reported event · explanation disputed": 22,
-  "Allegation · not independently verified": 5,
-  "Official record / proceeding": 1
+  "Conventional explanation documented": 27,
+  "Reported event · explanation disputed": 24,
+  "Allegation · not independently verified": 7,
+  "Official record / proceeding": 2
  },
- "hoaxesMarked": 4,
+ "hoaxesMarked": 7,
  "images": {
   "real": 6,
   "renderingInRepo": 26,
-  "renderingToMake": 16
+  "renderingToMake": 28
  },
  "batches": [
   {
@@ -112,6 +127,13 @@
    "name": "Africa",
    "file": "data/atlas-world/batch-01-africa.json",
    "count": 16,
+   "date": "2026-12-04"
+  },
+  {
+   "n": 2,
+   "name": "Middle East and Central Asia",
+   "file": "data/atlas-world/batch-02-middle-east-central-asia.json",
+   "count": 12,
    "date": "2026-12-04"
   }
  ]

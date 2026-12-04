@@ -1,0 +1,508 @@
+{
+ "v": 1,
+ "batch": 2,
+ "name": "Middle East and Central Asia",
+ "note": "New research, with Siberia and the Russian Far East. Every source URL was opened and read on 2026-12-04. Images are rendering briefs.",
+ "date": "2026-12-04",
+ "count": 12,
+ "records": [
+  {
+   "id": "w-topol-spiral-2012",
+   "y": 2012,
+   "date": "7 Jun 2012, evening",
+   "title": "The spiral over the Levant",
+   "place": "Seen from Armenia, eastern Türkiye, Syria, Lebanon, Jordan, Israel and Cyprus",
+   "country": "Armenia",
+   "iso": "AM",
+   "region": "africa-me",
+   "lat": 40.18,
+   "lon": 44.51,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "orb"
+   ],
+   "summary": "On the evening of 7 June 2012 people from Armenia and eastern Türkiye to Lebanon, Jordan, Israel and Cyprus watched a glowing point of light swell into a huge, slowly turning spiral. Hundreds of Israelis rang police hotlines to report a UFO, and some took it for an omen for the war in Syria. Russian news reports gave the cause the same night: a Topol intercontinental missile had been test-fired from the Astrakhan region toward a range in Kazakhstan. Yigal Pat-El of the Israel Astronomical Association said the missile had most likely spun out of control, and that what people saw was its remnants and fuel.",
+   "skeptic": "It was a Russian Topol missile test: the spiral was fuel and debris from the spinning missile.",
+   "sources": [
+    {
+     "label": "Live Science, \"Spiraling UFO was probably a Russian missile\", 8 Jun 2012",
+     "url": "https://www.livescience.com/20862-spiral-ufo-russian-missile.html"
+    },
+    {
+     "label": "Hürriyet Daily News, \"UFO or Russian missile? Middle Easterners panic over spiral light\", 8 Jun 2012",
+     "url": "https://hurriyetdailynews.com/ufo-or-russian-missile-middle-easterners-panic-over-spiral-light-22697"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A pale blue-white spiral unwinding in a dusk sky above mountain silhouettes and the lights of a town.",
+    "brief": "A pale blue-white spiral unwinding in a dusk sky above mountain silhouettes and the lights of a town."
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-mosul-orb",
+   "y": 2016,
+   "date": "2016 (Mosul image); 2022 (drone video shown to the U.S. Senate on 19 Apr 2023)",
+   "title": "The metallic orbs",
+   "place": "Mosul, Iraq, and an undisclosed location in the Middle East",
+   "country": "Iraq",
+   "iso": "IQ",
+   "region": "africa-me",
+   "lat": 36.34,
+   "lon": 43.13,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "orb",
+    "military",
+    "official"
+   ],
+   "summary": "On 19 April 2023 Sean Kirkpatrick, director of the Pentagon’s All-domain Anomaly Resolution Office, showed a Senate subcommittee video from a 2022 MQ-9 Reaper mission somewhere in the Middle East: a shimmering silver sphere crossing the frame. He called it a \"spherical UAP\" and an unresolved case, and his slide said it was consistent with other \"metallic orb\" observations in the region. A still image of a similar orb, taken by a U.S. reconnaissance aircraft over Mosul in 2016, had been made public earlier that year by the journalists Jeremy Corbell and George Knapp. Kirkpatrick said that one was still being studied.",
+   "skeptic": "The office has not said what either object was; Kirkpatrick said he had indicators that some such sightings are related to foreign capabilities.",
+   "sources": [
+    {
+     "label": "Vice, \"Pentagon says Reaper drone spotted metallic orb UFO in Middle East\", 19 Apr 2023 (on the Senate hearing)",
+     "url": "https://www.vice.com/en/article/pentagon-says-reaper-drone-spotted-metallic-orb-ufo-in-middle-east"
+    },
+    {
+     "label": "Fox News, on the Mosul orb image and Kirkpatrick’s comment, 20 Apr 2023",
+     "url": "https://www.foxnews.com/us/footage-of-ufos-over-conflict-zones-seen-for-first-time-this-is-a-devastating"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A drone camera view, grey-toned with a targeting reticle: a small bright sphere crossing above a blurred city grid.",
+    "brief": "A drone camera view, grey-toned with a targeting reticle: a small bright sphere crossing above a blurred city grid.",
+    "candidates": [
+     "The AARO hearing video and stills are U.S. government works (DVIDS); check the DVIDS page for the public-domain notice"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-kadima-1993",
+   "y": 1993,
+   "date": "March 1992 onward; peak 1993–1998",
+   "title": "The circles of Kadima",
+   "place": "Kadima, Sharon plain, Israel",
+   "country": "Israel",
+   "iso": "IL",
+   "region": "africa-me",
+   "lat": 32.28,
+   "lon": 34.91,
+   "cat": "Close encounter",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "beings",
+    "orb"
+   ],
+   "summary": "In the early 1990s the town of Kadima became Israel’s best-known UFO site. A resident said she saw a glowing orange object and a figure about three metres tall in what looked like a beekeeper’s hat; nearby, local enthusiasts found a flattened circle about 18 metres across with silvery shards in it. Tests reported the shards to be almost pure silicon, and grass at other sites was said to be coated with a red oily material. The investigators were local enthusiasts rather than scientific bodies, the laboratory work came from crop-circle researchers, and the test that could show whether the silicon is terrestrial has not been done.",
+   "skeptic": "No scientific body examined the sites, and the analysts themselves said their tests did not establish where the material came from.",
+   "sources": [
+    {
+     "label": "Ynetnews, \"Israel’s UFO hotspot: town draws believers chasing alien encounters\", 7 Nov 2025",
+     "url": "https://www.ynetnews.com/magazine/article/byerlvo1wl"
+    },
+    {
+     "label": "Patrick Gross, notes on the Kadima landing traces and the Levengood and Burke analysis",
+     "url": "https://ufology.patrickgross.org/htm/cropka.htm"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A flattened circle in a field at the edge of an orchard at dawn, silvery flecks in the grass, a glowing orange shape low in the sky.",
+    "brief": "A flattened circle in a field at the edge of an orchard at dawn, silvery flecks in the grass, a glowing orange shape low in the sky.",
+    "candidates": [
+     "Commons search: Kadima-Zoran"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-jerusalem-2011",
+   "y": 2011,
+   "date": "28 Jan 2011 (videos posted afterwards)",
+   "title": "The Dome of the Rock videos",
+   "place": "Old City, Jerusalem",
+   "country": "Jerusalem",
+   "iso": null,
+   "region": "africa-me",
+   "lat": 31.78,
+   "lon": 35.235,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "orb"
+   ],
+   "summary": "Several videos posted online in early 2011 appeared to show a ball of light hovering just above the Dome of the Rock after midnight on 28 January. They spread worldwide. They are a hoax. The skeptical investigator Robert Sheaffer found edge mirroring left by a software effect used to add fake camera shake, proof that the footage was edited before upload. Other signs: the uploaders were anonymous, nobody else in the city reported the light, and the glowing object cast no reflection on the gold dome directly beneath it.",
+   "skeptic": "The camera shake was added in editing software, and no independent witness reported anything.",
+   "sources": [
+    {
+     "label": "Live Science, Benjamin Radford, \"Hoax in the Holy Land: Jerusalem UFO a Proven Fake\", 11 Feb 2011",
+     "url": "https://www.livescience.com/12826-jerusalem-ufo-hoax.html"
+    },
+    {
+     "label": "NBC News: \"Hoax in the Holy Land: Jerusalem UFO a Proven Fake\"",
+     "url": "https://www.nbcnews.com/news/amp/wbna41493172"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A night skyline with a golden dome and a small ball of light above it, framed as a video still with a HOAX stamp.",
+    "brief": "A night skyline with a golden dome and a small ball of light above it, framed as a video still with a HOAX stamp."
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-jafr-2010",
+   "y": 2010,
+   "date": "1 Apr 2010",
+   "title": "The invasion of Jafr",
+   "place": "Jafr, Ma’an Governorate, Jordan",
+   "country": "Jordan",
+   "iso": "JO",
+   "region": "africa-me",
+   "lat": 30.3,
+   "lon": 36.2,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "beings",
+    "disc"
+   ],
+   "summary": "On 1 April 2010 the Jordanian daily Al-Ghad ran a front-page story saying flying saucers had landed in the desert near the town of Jafr, piloted by three-metre creatures, lighting up the town and knocking out communications. It was an April Fools’ hoax, and it worked too well. Parents kept children home from school, and the mayor, Mohammed Mleihan, sent security forces to look for the aliens and came close to evacuating the town’s 13,000 residents. He considered suing the paper over its \"big lie\". Al-Ghad apologised; its managing editor said, \"We meant to entertain, not scare people.\"",
+   "skeptic": "The newspaper invented the story as an April Fools’ joke and said so.",
+   "sources": [
+    {
+     "label": "CBS News (AP), \"Newspaper’s UFO prank causes mayhem in Jordan\", 5 Apr 2010",
+     "url": "https://www.cbsnews.com/news/newspapers-ufo-prank-causes-mayhem-in-jordan"
+    },
+    {
+     "label": "Wikipedia: Jafr alien invasion (citing BBC News, 5 Apr 2010)",
+     "url": "https://en.wikipedia.org/wiki/Jafr_alien_invasion"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A newspaper front page with a cartoonish saucer over a desert town, the date 1 April circled.",
+    "brief": "A newspaper front page with a cartoonish saucer over a desert town, the date 1 April circled."
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-kyzylorda-2014",
+   "y": 2014,
+   "date": "8 Jul 2014, about 10 pm",
+   "title": "The glow over Kyzylorda",
+   "place": "Kyzylorda, Kazakhstan",
+   "country": "Kazakhstan",
+   "iso": "KZ",
+   "region": "asia-pacific",
+   "lat": 44.85,
+   "lon": 65.5,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "orb"
+   ],
+   "summary": "At about 10 p.m. on 8 July 2014, people in Kyzylorda watched a bright white light cross the sky from east to west for fifteen to twenty minutes; many thought a rocket was coming down on the city, and a video of it spread online. The Kazakh news service Tengrinews matched it to the Soyuz-2.1b that had lifted off from the Baikonur Cosmodrome at 9:58 p.m. carrying seven satellites. Living beside the launch site makes this a local habit: in November 2025 a spent stage from a Soyuz launch turned up in the steppe near Zhezkazgan, and a ministry had to confirm it fell inside the planned zone.",
+   "skeptic": "It was a detached stage of a Soyuz rocket launched from Baikonur minutes earlier.",
+   "sources": [
+    {
+     "label": "Tengrinews, \"Bizarre glow over Kyzylorda explained\", 16 Jul 2014",
+     "url": "https://en.tengrinews.kz/story/bizarre-glow-over-kyzylorda-explained-254671"
+    },
+    {
+     "label": "Orda.kz, \"Rocket part found near Zhezkazgan: video goes viral, ministry responds\", 28 Nov 2025",
+     "url": "https://en.orda.kz/rocket-part-found-near-zhezkazgan-video-goes-viral-ministry-responds-9467/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A bright white plume crossing the night sky above low apartment blocks and the Syr Darya river.",
+    "brief": "A bright white plume crossing the night sky above low apartment blocks and the Syr Darya river.",
+    "candidates": [
+     "Commons search: Soyuz-2.1b launch Baikonur night; space jellyfish"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-kuwait-1978",
+   "y": 1978,
+   "date": "Night of 9–10 Nov 1978",
+   "title": "The landing by the oil field",
+   "place": "Oil company site outside Kuwait City, Kuwait",
+   "country": "Kuwait",
+   "iso": "KW",
+   "region": "africa-me",
+   "lat": 29.55,
+   "lon": 47.7,
+   "cat": "Government investigation",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "disc",
+    "vehicle",
+    "official"
+   ],
+   "summary": "Kuwaiti newspapers reported in November 1978 that a disc-shaped craft the size of a jetliner, with a dome, a red light and powerful lamps, had set down for about seven minutes near an oil company site and a satellite station outside Kuwait City. Four company employees, one of them American, said they watched from about 250 metres, and that telephone and radio links in the area cut out while it was there. More sightings followed. A U.S. embassy cable of January 1979 reported that the Kuwaiti government had investigated, set aside ordinary explanations such as spy planes, and stopped short of calling the objects extraterrestrial.",
+   "skeptic": "No instrument record is described; the account rests on four witnesses and on equipment faults that cleared by themselves.",
+   "sources": [
+    {
+     "label": "Le Méridional, 13 Nov 1978, citing the Kuwaiti dailies Al-Qabas and Al-Watan (transcription)",
+     "url": "https://www.ufologie.patrickgross.org/press/lemeridional13nov1978.htm"
+    },
+    {
+     "label": "Patrick Gross, FOIA documents: U.S. Embassy Kuwait cable to the Secretary of State, January 1979",
+     "url": "https://ufologie.patrickgross.org/htm/foia59.htm"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A domed disc with a red light and bright lamps resting on desert sand beside oil pipework at night, four small figures watching from a distance.",
+    "brief": "A domed disc with a red light and bright lamps resting on desert sand beside oil pipework at night, four small figures watching from a distance.",
+    "candidates": [
+     "Commons search: Kuwait oil field gathering centre; Burgan field"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-shaitan-mazar",
+   "y": 1991,
+   "date": "Story set on 28 Aug 1991; told from 1992",
+   "title": "The Shaitan Mazar story",
+   "place": "Sary-Jaz valley, east of Lake Issyk-Kul, Kyrgyzstan",
+   "country": "Kyrgyzstan",
+   "iso": "KG",
+   "region": "asia-pacific",
+   "lat": 42.2,
+   "lon": 79.3,
+   "cat": "Reported event",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "crash",
+    "radar",
+    "military"
+   ],
+   "summary": "The story goes that on 28 August 1991 Soviet radar picked up an object 600 metres long over the Caspian, that the controls of two MiG-29s sent to meet it stopped responding, and that it flew on until it vanished near Lake Issyk-Kul. A year later the ufologist Emil Bachurin said his expedition had found it broken in two in the Shaitan Mazar gorge, marked with green symbols. He could offer no evidence: every photograph, he said, came out overexposed, and by a later trip the wreck was gone. A travel writer who retold the tale calls it \"perhaps apocryphal\". No official record supports any part of it.",
+   "skeptic": "Nothing supports the story except its tellers: no radar log, no pilot report and no usable photograph.",
+   "sources": [
+    {
+     "label": "Bradt Guides, Laurence Mitchell, \"The strange tale of the Shaitan Mazar UFO\"",
+     "url": "https://www.bradtguides.com/the-strange-tale-of-the-shaitan-mazar-ufo/"
+    },
+    {
+     "label": "Kaktus.media, \"9 свидетельств появления НЛО в Кыргызстане\" (Nine accounts of UFOs in Kyrgyzstan), 17 Oct 2017",
+     "url": "https://kaktus.media/doc/364278_9_svidetelstv_poiavleniia_nlo_v_kyrgyzstane.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A long dark shape broken in two on the scree of a high Tien Shan gorge, half seen through blowing snow.",
+    "brief": "A long dark shape broken in two on the scree of a high Tien Shan gorge, half seen through blowing snow.",
+    "candidates": [
+     "Commons search: Sary-Jaz river valley; Tian Shan Kyrgyzstan gorge"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-dyatlov-1959",
+   "y": 1959,
+   "date": "Night of 1–2 Feb 1959",
+   "title": "The Dyatlov Pass",
+   "place": "Kholat Syakhl, northern Urals, Russia",
+   "country": "Russia",
+   "iso": "RU",
+   "region": "asia-pacific",
+   "lat": 61.75,
+   "lon": 59.45,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "orb",
+    "official"
+   ],
+   "summary": "Nine experienced ski hikers led by Igor Dyatlov cut their way out of their tent on a slope in the northern Urals on the night of 1–2 February 1959 and died in the cold, three of them with severe injuries. Another hiking group about 50 kilometres away reported strange orange spheres in the sky that night, and similar reports came from the Ivdel area for weeks, which fed sixty years of theories about weapons tests and UFOs. In 2020 Russian prosecutors named an avalanche as the cause. A 2021 study in Communications Earth & Environment showed how a small, delayed slab avalanche fits the tent damage and the injuries.",
+   "skeptic": "A small slab avalanche drove the group from the tent; the orange spheres were seen about 50 kilometres away, and one theory ties them to military aircraft or parachute flares.",
+   "sources": [
+    {
+     "label": "EPFL, on Gaume and Puzrin’s study in Communications Earth & Environment (2021) and the expeditions that followed, 24 Mar 2022",
+     "url": "https://actu.epfl.ch/news/intense-press-coverage-prompts-new-expeditions-to-"
+    },
+    {
+     "label": "Wikipedia: Dyatlov Pass incident",
+     "url": "https://en.wikipedia.org/wiki/Dyatlov_Pass_incident"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A small tent half buried on a windswept snow slope at night, slashed open from inside, with faint orange lights far off over the ridge.",
+    "brief": "A small tent half buried on a windswept snow slope at night, slashed open from inside, with faint orange lights far off over the ridge.",
+    "candidates": [
+     "Commons search: Dyatlov Pass incident (1959 expedition photographs; check each licence)"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-dalnegorsk-1986",
+   "y": 1986,
+   "date": "29 Jan 1986, about 7:55 pm",
+   "title": "Height 611",
+   "place": "Mount Izvestkovaya (Height 611), Dalnegorsk, Primorsky Krai, Russia",
+   "country": "Russia",
+   "iso": "RU",
+   "region": "asia-pacific",
+   "lat": 44.56,
+   "lon": 135.6,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "orb",
+    "crash",
+    "mass"
+   ],
+   "summary": "On the evening of 29 January 1986, residents of the mining town of Dalnegorsk in the Soviet Far East reported a reddish ball gliding low and silently over the town before it came down on a hill known as Height 611, where a light burned for about an hour. The ufologist Valeri Dvuzhilni reached the spot two days later and reported scorched rock and metal fragments: droplets of lead, glassy beads and scraps of a fine mesh. He concluded it was an alien probe. No formal scientific report on the site has been published in the sources that tell the story, which are UFO literature and television.",
+   "skeptic": "The only site studies were made by ufologists, and the sources offer no independent scientific report on the debris.",
+   "sources": [
+    {
+     "label": "NOUFORS, \"The Dalnegorsk UFO crash\", drawing on Valeri Dvuzhilni’s account",
+     "url": "https://noufors.com/Dalnegorsk_ufo_crash.html"
+    },
+    {
+     "label": "Wikipedia (IPFS mirror): Height 611 UFO incident",
+     "url": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Height_611_UFO_incident"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A dull red sphere dropping onto a bare, snow-dusted hill above a mining town at night.",
+    "brief": "A dull red sphere dropping onto a bare, snow-dusted hill above a mining town at night.",
+    "candidates": [
+     "Commons search: Dalnegorsk; Высота 611"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-chelyabinsk-2013",
+   "y": 2013,
+   "date": "15 Feb 2013, 9:20 am local time",
+   "title": "The Chelyabinsk fireball",
+   "place": "Chelyabinsk Oblast, southern Urals, Russia",
+   "country": "Russia",
+   "iso": "RU",
+   "region": "asia-pacific",
+   "lat": 54.9,
+   "lon": 61.2,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "crash",
+    "mass"
+   ],
+   "summary": "At 9:20 on the morning of 15 February 2013 a fireball crossed the sky of the southern Urals and exploded. NASA put the object at about 18 metres across and 11,000 tons, moving at 18.6 kilometres a second, with an energy near 440 kilotons of TNT. The blast wave broke windows across Chelyabinsk; about 1,500 people sought treatment, mostly for cuts from glass, and nobody died. Nobody saw it coming, because it approached from the direction of the Sun. Dashboard and security cameras recorded it, and that October a 654-kilogram piece was raised from Lake Chebarkul.",
+   "skeptic": "A small asteroid, fully documented; it is here to show what a real incoming object looks like.",
+   "sources": [
+    {
+     "label": "NASA/JPL Center for Near Earth Object Studies, \"Additional details on the large fireball event over Russia on Feb. 15, 2013\"",
+     "url": "https://cneos.jpl.nasa.gov/news/fireball_130301.html"
+    },
+    {
+     "label": "Wikipedia: Chelyabinsk meteor",
+     "url": "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A dashboard-camera view of a winter road at sunrise with a blinding fireball and its twin smoke trail overhead.",
+    "brief": "A dashboard-camera view of a winter road at sunrise with a blinding fireball and its twin smoke trail overhead.",
+    "candidates": [
+     "Commons search: Chelyabinsk meteor trace (several CC-licensed photographs of the smoke trail exist)"
+    ]
+   },
+   "batch": 2
+  },
+  {
+   "id": "w-fergana-astronaut",
+   "y": 1967,
+   "date": "Published 1967",
+   "title": "The Fergana \"astronaut\"",
+   "place": "Fergana region, Uzbekistan (claimed)",
+   "country": "Uzbekistan",
+   "iso": "UZ",
+   "region": "asia-pacific",
+   "lat": 40.39,
+   "lon": 71.78,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "beings",
+    "disc"
+   ],
+   "summary": "A drawing of a helmeted figure holding a disc beneath a saucer is often shown as a 10,000-year-old cave painting from Fergana in Uzbekistan. It is a modern illustration, and presenting it as ancient is a hoax. It was made by an artist, whose signature is on it, for a 1967 article on ancient astronauts by Vyacheslav Zaitsev in the Soviet magazine Sputnik. Erich von Däniken later printed a cropped, flipped copy as a genuine cave painting. No photograph of any original exists, the magazine printed a correction, and the real rock art of the Fergana valley looks nothing like it.",
+   "skeptic": "The image carries its artist’s signature and first appeared as a magazine illustration in 1967.",
+   "sources": [
+    {
+     "label": "Jason Colavito, \"Faking Ancient Art in Uzbekistan\"",
+     "url": "https://www.jasoncolavito.com/faking-ancient-art-in-uzbekistan.html"
+    },
+    {
+     "label": "Patrick Gross, \"Fergana\": tracing the picture to Sputnik magazine, 1967",
+     "url": "https://ufologie.patrickgross.org/htm/fergana.htm"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A 1960s magazine page lying open, showing a stylised helmeted figure under a saucer, with the artist’s signature circled.",
+    "brief": "A 1960s magazine page lying open, showing a stylised helmeted figure under a saucer, with the artist’s signature circled."
+   },
+   "batch": 2
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+# Batch 02: Middle East and Central Asia
+
+12 records. Data: `data/atlas-world/batch-02-middle-east-central-asia.json`.
+
+New research; every source URL listed was opened and read. Jerusalem (2011) carries no ISO code, as in batch 0. Left out for want of a second openable source: the Soviet state UFO study of 1978 to 1990 and the 1967 "crescent" sightings (held for the Eastern Europe batch), the Kumburgaz videos (Türkiye, 2008), the 2024 Kuwait coast video shown to the U.S. House.
+
+## Records by country
+
+| Country | Date | Record (id) | Status | Sources |
+|---|---|---|---|---|
+| Armenia | 7 Jun 2012, evening | The spiral over the Levant (`w-topol-spiral-2012`) | Conventional explanation documented | [Live Science, "Spiraling UFO was probably a Russian missile", 8 Jun 2012](https://www.livescience.com/20862-spiral-ufo-russian-missile.html)<br>[Hürriyet Daily News, "UFO or Russian missile? Middle Easterners panic over spiral light", 8 Jun 2012](https://hurriyetdailynews.com/ufo-or-russian-missile-middle-easterners-panic-over-spiral-light-22697) |
+| Iraq | 2016 (Mosul image); 2022 (drone video shown to the U.S. Senate on 19 Apr 2023) | The metallic orbs (`w-mosul-orb`) | Official record / proceeding | [Vice, "Pentagon says Reaper drone spotted metallic orb UFO in Middle East", 19 Apr 2023 (on the Senate hearing)](https://www.vice.com/en/article/pentagon-says-reaper-drone-spotted-metallic-orb-ufo-in-middle-east)<br>[Fox News, on the Mosul orb image and Kirkpatrick’s comment, 20 Apr 2023](https://www.foxnews.com/us/footage-of-ufos-over-conflict-zones-seen-for-first-time-this-is-a-devastating) |
+| Israel | March 1992 onward; peak 1993–1998 | The circles of Kadima (`w-kadima-1993`) | Allegation · not independently verified | [Ynetnews, "Israel’s UFO hotspot: town draws believers chasing alien encounters", 7 Nov 2025](https://www.ynetnews.com/magazine/article/byerlvo1wl)<br>[Patrick Gross, notes on the Kadima landing traces and the Levengood and Burke analysis](https://ufology.patrickgross.org/htm/cropka.htm) |
+| Jerusalem | 28 Jan 2011 (videos posted afterwards) | The Dome of the Rock videos (`w-jerusalem-2011`) | Conventional explanation documented (hoax) | [Live Science, Benjamin Radford, "Hoax in the Holy Land: Jerusalem UFO a Proven Fake", 11 Feb 2011](https://www.livescience.com/12826-jerusalem-ufo-hoax.html)<br>[NBC News: "Hoax in the Holy Land: Jerusalem UFO a Proven Fake"](https://www.nbcnews.com/news/amp/wbna41493172) |
+| Jordan | 1 Apr 2010 | The invasion of Jafr (`w-jafr-2010`) | Conventional explanation documented (hoax) | [CBS News (AP), "Newspaper’s UFO prank causes mayhem in Jordan", 5 Apr 2010](https://www.cbsnews.com/news/newspapers-ufo-prank-causes-mayhem-in-jordan)<br>[Wikipedia: Jafr alien invasion (citing BBC News, 5 Apr 2010)](https://en.wikipedia.org/wiki/Jafr_alien_invasion) |
+| Kazakhstan | 8 Jul 2014, about 10 pm | The glow over Kyzylorda (`w-kyzylorda-2014`) | Conventional explanation documented | [Tengrinews, "Bizarre glow over Kyzylorda explained", 16 Jul 2014](https://en.tengrinews.kz/story/bizarre-glow-over-kyzylorda-explained-254671)<br>[Orda.kz, "Rocket part found near Zhezkazgan: video goes viral, ministry responds", 28 Nov 2025](https://en.orda.kz/rocket-part-found-near-zhezkazgan-video-goes-viral-ministry-responds-9467/) |
+| Kuwait | Night of 9–10 Nov 1978 | The landing by the oil field (`w-kuwait-1978`) | Reported event · explanation disputed | [Le Méridional, 13 Nov 1978, citing the Kuwaiti dailies Al-Qabas and Al-Watan (transcription)](https://www.ufologie.patrickgross.org/press/lemeridional13nov1978.htm)<br>[Patrick Gross, FOIA documents: U.S. Embassy Kuwait cable to the Secretary of State, January 1979](https://ufologie.patrickgross.org/htm/foia59.htm) |
+| Kyrgyzstan | Story set on 28 Aug 1991; told from 1992 | The Shaitan Mazar story (`w-shaitan-mazar`) | Allegation · not independently verified | [Bradt Guides, Laurence Mitchell, "The strange tale of the Shaitan Mazar UFO"](https://www.bradtguides.com/the-strange-tale-of-the-shaitan-mazar-ufo/)<br>[Kaktus.media, "9 свидетельств появления НЛО в Кыргызстане" (Nine accounts of UFOs in Kyrgyzstan), 17 Oct 2017](https://kaktus.media/doc/364278_9_svidetelstv_poiavleniia_nlo_v_kyrgyzstane.html) |
+| Russia | Night of 1–2 Feb 1959 | The Dyatlov Pass (`w-dyatlov-1959`) | Conventional explanation documented | [EPFL, on Gaume and Puzrin’s study in Communications Earth & Environment (2021) and the expeditions that followed, 24 Mar 2022](https://actu.epfl.ch/news/intense-press-coverage-prompts-new-expeditions-to-)<br>[Wikipedia: Dyatlov Pass incident](https://en.wikipedia.org/wiki/Dyatlov_Pass_incident) |
+| Russia | 29 Jan 1986, about 7:55 pm | Height 611 (`w-dalnegorsk-1986`) | Reported event · explanation disputed | [NOUFORS, "The Dalnegorsk UFO crash", drawing on Valeri Dvuzhilni’s account](https://noufors.com/Dalnegorsk_ufo_crash.html)<br>[Wikipedia (IPFS mirror): Height 611 UFO incident](https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Height_611_UFO_incident) |
+| Russia | 15 Feb 2013, 9:20 am local time | The Chelyabinsk fireball (`w-chelyabinsk-2013`) | Conventional explanation documented | [NASA/JPL Center for Near Earth Object Studies, "Additional details on the large fireball event over Russia on Feb. 15, 2013"](https://cneos.jpl.nasa.gov/news/fireball_130301.html)<br>[Wikipedia: Chelyabinsk meteor](https://en.wikipedia.org/wiki/Chelyabinsk_meteor) |
+| Uzbekistan | Published 1967 | The Fergana "astronaut" (`w-fergana-astronaut`) | Conventional explanation documented (hoax) | [Jason Colavito, "Faking Ancient Art in Uzbekistan"](https://www.jasoncolavito.com/faking-ancient-art-in-uzbekistan.html)<br>[Patrick Gross, "Fergana": tracing the picture to Sputnik magazine, 1967](https://ufologie.patrickgross.org/htm/fergana.htm) |
+
+## Images
+
+| Record | Image | Author | Licence |
+|---|---|---|---|
+| `w-topol-spiral-2012` | Artist's rendering TO MAKE: A pale blue-white spiral unwinding in a dusk sky above mountain silhouettes and the lights of a town. | to be made | Original artwork (to be made) |
+| `w-mosul-orb` | Artist's rendering TO MAKE: A drone camera view, grey-toned with a targeting reticle: a small bright sphere crossing above a blurred city grid. Unverified Commons candidates: The AARO hearing video and stills are U.S. government works (DVIDS); check the DVIDS page for the public-domain notice | to be made | Original artwork (to be made) |
+| `w-kadima-1993` | Artist's rendering TO MAKE: A flattened circle in a field at the edge of an orchard at dawn, silvery flecks in the grass, a glowing orange shape low in the sky. Unverified Commons candidates: Commons search: Kadima-Zoran | to be made | Original artwork (to be made) |
+| `w-jerusalem-2011` | Artist's rendering TO MAKE: A night skyline with a golden dome and a small ball of light above it, framed as a video still with a HOAX stamp. | to be made | Original artwork (to be made) |
+| `w-jafr-2010` | Artist's rendering TO MAKE: A newspaper front page with a cartoonish saucer over a desert town, the date 1 April circled. | to be made | Original artwork (to be made) |
+| `w-kyzylorda-2014` | Artist's rendering TO MAKE: A bright white plume crossing the night sky above low apartment blocks and the Syr Darya river. Unverified Commons candidates: Commons search: Soyuz-2.1b launch Baikonur night; space jellyfish | to be made | Original artwork (to be made) |
+| `w-kuwait-1978` | Artist's rendering TO MAKE: A domed disc with a red light and bright lamps resting on desert sand beside oil pipework at night, four small figures watching from a distance. Unverified Commons candidates: Commons search: Kuwait oil field gathering centre; Burgan field | to be made | Original artwork (to be made) |
+| `w-shaitan-mazar` | Artist's rendering TO MAKE: A long dark shape broken in two on the scree of a high Tien Shan gorge, half seen through blowing snow. Unverified Commons candidates: Commons search: Sary-Jaz river valley; Tian Shan Kyrgyzstan gorge | to be made | Original artwork (to be made) |
+| `w-dyatlov-1959` | Artist's rendering TO MAKE: A small tent half buried on a windswept snow slope at night, slashed open from inside, with faint orange lights far off over the ridge. Unverified Commons candidates: Commons search: Dyatlov Pass incident (1959 expedition photographs; check each licence) | to be made | Original artwork (to be made) |
+| `w-dalnegorsk-1986` | Artist's rendering TO MAKE: A dull red sphere dropping onto a bare, snow-dusted hill above a mining town at night. Unverified Commons candidates: Commons search: Dalnegorsk; Высота 611 | to be made | Original artwork (to be made) |
+| `w-chelyabinsk-2013` | Artist's rendering TO MAKE: A dashboard-camera view of a winter road at sunrise with a blinding fireball and its twin smoke trail overhead. Unverified Commons candidates: Commons search: Chelyabinsk meteor trace (several CC-licensed photographs of the smoke trail exist) | to be made | Original artwork (to be made) |
+| `w-fergana-astronaut` | Artist's rendering TO MAKE: A 1960s magazine page lying open, showing a stylised helmeted figure under a saucer, with the artist’s signature circled. | to be made | Original artwork (to be made) |
+
+## Counts by status
+
+- Conventional explanation documented: 7
+- Official record / proceeding: 1
+- Allegation · not independently verified: 2
+- Reported event · explanation disputed: 2
+- Explained share: 58 percent
