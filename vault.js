@@ -84,9 +84,10 @@
   const isBB = d => d.drawer === 'cases' || /Blue Book/i.test(d.agency) || /Blue Book/i.test(d.t) || BB_PROGRAM.includes(d.id);
   const pick = id => DOCS.find(d => d.id === id);
   function guideHTML() {
-    const li = (d, line, n) => d ? `<li><button type="button" class="vs-g-item" data-doc="${d.id}">${n ? `<span class="n">${n}</span>` : ''}<span class="tx"><b>${esc(d.t)}</b><span>${esc(line)}</span><span class="row">${readTag(d)}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''} SCANNED` : 'SUMMARY · LINK'}</span></span></span></button></li>` : '';
+    const li = (d, line, n) => d ? `<li><button type="button" class="vs-g-item${n && window.PSNext && window.PSNext.seen('vault:' + d.id) ? ' is-read' : ''}" data-doc="${d.id}">${n ? `<span class="n">${n}</span>` : ''}<span class="tx"><b>${esc(d.t)}</b><span>${esc(line)}</span><span class="row">${readTag(d)}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''} SCANNED` : 'SUMMARY · LINK'}</span></span></span></button></li>` : '';
     const bb = DOCS.filter(isBB), bbPages = bb.reduce((s, d) => s + (d.pages ? d.pages.length : 0), 0);
-    return [`<section class="vs-guide" aria-label="Start here"><header><b>START HERE</b><span>New to the files? Read these five, in this order.</span></header><ol>${START.map(([id, line], k) => li(pick(id), line, k + 1)).join('')}</ol></section>`, `<section class="vs-guide vs-guide--bb" aria-label="Project Blue Book guide"><header><b>PROJECT BLUE BOOK</b><span>The U.S. Air Force’s public UFO investigation, 1952 to 1969. The full archive is enormous, so it is split up here: ${bb.length} files, ${bbPages} scanned pages in the Vault.</span></header>
+    const rd = id => !!(window.PSNext && window.PSNext.seen('vault:' + id)), nRead = START.filter(x => rd(x[0])).length;
+    return [`<section class="vs-guide" aria-label="Start here"><header><b>START HERE${nRead ? ` · ${nRead} OF ${START.length} READ` : ''}</b><span>${nRead === START.length ? 'All five read. The drawers below hold the rest.' : 'New to the files? Read these five, in this order.'}</span></header><ol>${START.map(([id, line], k) => li(pick(id), line, k + 1)).join('')}</ol></section>`, `<section class="vs-guide vs-guide--bb" aria-label="Project Blue Book guide"><header><b>PROJECT BLUE BOOK</b><span>The U.S. Air Force’s public UFO investigation, 1952 to 1969. The full archive is enormous, so it is split up here: ${bb.length} files, ${bbPages} scanned pages in the Vault.</span></header>
       <h5>What the project was</h5><ol>${BB_PROGRAM.map(id => { const d = pick(id); return li(d, d ? d.short : ''); }).join('')}</ol>
       <h5>The most notable case files</h5><ol>${BB_CASES.map(id => { const d = pick(id); return li(d, d ? d.short : ''); }).join('')}</ol></section>`];
   }
@@ -231,7 +232,8 @@
     vv.onclick = onViewer; bindStage(); if (d.pages && d.pages.length) showPage(0);
     vv.querySelector('[data-close]').focus({ preventScroll: true });
   }
-  function closeDoc(silent) { if (!vv || vv.hidden) return; vv.hidden = true; unbindStage(); vv.innerHTML = ''; doc = null; if (!silent) sfx.drawer(); }
+  function closeDoc(silent) { if (!vv || vv.hidden) return; vv.hidden = true; unbindStage(); vv.innerHTML = ''; doc = null; if (!silent) sfx.drawer();
+    try { const slot = shell.querySelector('.vs-startslot'); if (slot && slot.firstChild) slot.innerHTML = guideHTML()[0]; } catch {} } // refresh the read ticks
   function onViewer(e) {
     const t = e.target;
     if (t.closest('[data-close]')) { closeDoc(); return; }
