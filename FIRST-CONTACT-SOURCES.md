@@ -33,3 +33,16 @@ Public-opinion figures (Gallup 2021: 41%; Pew: 51%) are quoted from the Wikipedi
 - "The files open": Department of War release announcement (8 May 2026) and the PURSUE portal.
 - Rubio quote corrected to the CBS4 Miami wording (July 2020): "we don't know what it is and it isn't ours"; his role is given as it was then.
 - Hill case: "Missing time" is tagged claimed (it is the couple's own account), and "kept consistent accounts" was removed from the verdict.
+
+## Added 2026-12-04 (audit pass 4, plan C1)
+- GOFAST (glossary, chapter 1 card 1, chapter 7 "Camera artifacts"): NASA UAP Independent Study Team report (Vault `nasa-2023`) and AARO's GoFast case resolution, https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports (about 13,000 ft; apparent speed is motion parallax; object not identified). AARO first said this publicly at the Senate Armed Services hearing of 19 November 2024 (DefenseScoop, https://defensescoop.com/2024/11/19/uap-aaro-findings-go-fast-puerto-rico/); the written resolution is dated February 2025. The card says "November 2024", not "2025" as first drafted.
+- Tic Tac "hard" line 1 reworded: the radar data has never been released and FLIR1 was filmed by a later flight.
+- Grusch (glossary and chapter 1): he testified to what he says officials told him, not to what he saw (Wikipedia, David Grusch UFO whistleblower claims).
+- "Planets and stars": the Jupiter and Mars point is attributed to Philip Klass (Wikipedia, Japan Air Lines Cargo Flight 1628); the Blue Book line now says only that 701 cases were listed as unidentified at closure.
+- "Secret human aircraft": attributed to Gerald Haines, "CIA's Role in the Study of UFOs, 1947-90" (Vault `cia-haines-1997`).
+- Westall: "most witness accounts were collected decades later".
+- Hill chapter: the first stop is tagged claimed (it is Betty Hill's account). "Twelve days": The Outer Limits, "The Bellero Shield", first aired 10 February 1964; the hypnosis session is dated 22 February 1964; argument by Martin Kottmeyer, "Entirely Unpredisposed" (1990). Checked against Wikipedia, The Bellero Shield, on 2026-12-04.
+- 2007 programme: "first called AAWSAP and best known as AATIP" (Wikipedia, Advanced Aerospace Threat Identification Program, which says it was initiated as AAWSAP; the plan's word "contracted" was not used because the article ties the contract to the AATIP name).
+- Direct sources added first in the list: Obama, NBC News report of The Late Late Show interview, https://www.nbcnews.com/news/amp/rcna963 ; Rubio, The Debrief report of his CBS4 Miami interview with Jim DeFede (21 July 2020), https://thedebrief.org/senator-marco-rubio-weighs-in-on-military-studies-of-unidentified-aerial-phenomena/ (the original CBS4 page could not be located); Underwood, New York magazine Intelligencer, December 2019, https://nymag.com/intelligencer/2019/12/tic-tac-ufo-video-q-and-a-with-navy-pilot-chad-underwood.html
+- Verdict landing line: "The reports are real and documented. Most get explained. A few have not been, yet."
+
