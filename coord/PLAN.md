@@ -9,6 +9,32 @@ How to read this file
 - Standing rules for every task: motion restraint, every fact sourced, no emojis, 60fps on iPhone, flat memory, honor `prefers-reduced-motion`.
 - Questions for the strategist go in coord/STATUS.md under "Needs decision". Answers land here under "Decisions".
 
+## Build order (re-ranked 2026-12-04 18:21 UTC after Amin's new emphasis)
+
+Amin's instruction at 18:19 UTC: "emphasize making this app addicting, people can get lost in it for hours". Engagement depth now leads. Approval blockers are interleaved so submission is never at risk. Healthy hooks only: no guilt copy, no fake urgency, no infinite autoplay, every fact sourced. This list overrides the P0/P1/P2 headings below; the task specs are unchanged.
+
+1. R1 (strip AI / Grok placeholder panels; small, and it unclutters the hub for everything after)
+2. A7 (first ten minutes)
+3. H1 (Rabbit Hole engine: connected files on every record)
+4. A4 (what-next rails on every ending; build on H1's helper)
+5. A1 (TODAY block with On This Day)
+6. C1 (First Contact fact fixes; it is the front door)
+7. A5 (cliffhangers and resume)
+8. H2 (Case Threads: curated multi-stop trails)
+9. A2 (DEEP FILE daily game)
+10. R2, R3 (About screen, privacy policy truth)
+11. A6 (Field Agent clearance and collections)
+12. H3 (Evidence Board: the collection view of everything opened)
+13. A3 (share cards)
+14. C2, C3, C4 (credibility)
+15. R4, R5 (privacy manifests, entitlements)
+16. H4 (Session flow: Continue, Surprise me, and a calm stopping point)
+17. L3, R6, R7 (Atlas images, Intel hygiene, store listing)
+18. H5 (Field Test: endless untimed quiz from the archive)
+19. A8, L1, L2, A9, A10
+
+If time or usage runs short, the cut line for a safe submission is: items 1, 2, 6, 10, 14, 15, 17 must all be done before App Store submission regardless of what else ships.
+
 ## Decisions
 
 - D1 (2026-12-04). The daily obscure-answer game ships as **DEEP FILE**, not "Deep Cut". Reason: Krillion (krillion.io) is a live 2026 game whose top scoring tiers are literally named "Deep Cut" and "One in a Krillion", with a dive/depth theme, 7 timed prompts and a 700-point cap (MobileSyrup 30 Nov 2026, Beebom 1 Dec 2026). App Review 4.1 forbids copycats. We build an original game in the same genre (rarer correct answers score more) with our own name, theme, format and tiers. Do not use: the names Krillion or Deep Cut, any ocean/dive/depth-in-meters language, fish icons, 7 prompts, 25-second timers, a 700-point scale.
@@ -263,3 +289,65 @@ Status: TODO
   5. Persons of Interest: "You have read 5 of 21 files" in the deck header.
   6. Haptics audit: selection tick on deck tile press, light impact on sheet open, success only on a real achievement (solve, promotion, capture). Nothing on scroll.
 - Done when: each shipped item is listed in STATUS.md; skip any that risks the 60fps or motion rules.
+
+### Batch 3: depth (added 2026-12-04 18:21 UTC)
+
+Design principle for this batch: people get lost for hours when every record answers one question and raises the next one, when the next step is one tap away and specific, and when they can see the shape of what they have explored. Wikipedia-style depth, not slot-machine tricks. Nothing below uses timers, loss framing, or auto-advance.
+
+#### H1. Rabbit Hole engine: "Connected files" on every record
+Status: TODO
+- Goal: from any record a reader can always go sideways to something specifically related, with a reason given. This is the main driver of long sessions.
+- Spec:
+  - Build a connection graph at build time (extend tools/index/build-index.mjs, which already produces signal-index.js with 152 encounters, 69 files, 92 entries and motif tags). Nodes: Atlas cases, Vault files, Long Watch records, People, First Contact chapters, Decrypt source documents. Edges, each with a typed reason string:
+    - explicit links already in the data (`links` in people-data.js, `vault:` / `atlas:` / `go:` in first-contact-data.js, Long Watch to Vault references, data/people-mentions.json): reason "The original file", "The person who reported it", "The case on the map";
+    - same investigation or programme (Sign, Grudge, Blue Book, Condon, AATIP, AARO): reason "Also investigated by Project Blue Book";
+    - same motif tag (disc, triangle, formation, military, radar, beings, missing, crash, hoax): reason "Another radar and visual case";
+    - same place within about 150 km, or same year within 2: reason "Also in New Mexico", "The same summer";
+    - contrast edges, at least one per unresolved case where the data allows: reason "A similar case that was explained". This keeps the hole honest.
+  - Output `ps-graph.js` (lazy, target under 40 KB gzip): for each node the top 6 neighbours ranked explicit > programme > contrast > motif > place/time, never two with the same reason, never the node the reader just came from.
+  - UI: one shared component (`ps-next.js`, also used by A4) rendered at the end of every record sheet in Atlas, Vault, Long Watch and People: heading "CONNECTED FILES", three cards (title, deck colour chip, one-line reason, a small "seen" tick if already opened), and a "More connections" row that reveals three more. Static, no animation, 44 px targets.
+  - Navigation: tapping a card opens the target record directly on top (push), with the iOS back gesture returning to the exact scroll position. Keep a visible trail chip at the top of the sheet: "Roswell > Twining memo > Project Sign" (last 3 hops, tappable). The trail is the "how did I get here" moment and makes deep sessions feel like progress.
+  - Memory: at most 3 record sheets kept in the DOM; older ones are torn down and rebuilt from state on Back.
+- Where: tools/index/build-index.mjs, new ps-graph.js, ps-next.js, deck-routes.js, vault.js, long-watch.js, atlas-ascension.js, people.js.
+- Done when: every one of the 334 nodes has at least 3 neighbours with reasons; a scripted walk of 40 hops never dead-ends, never loops within 6 hops, and heap stays flat (within 10 percent of hop 5 at hop 40); Back unwinds the whole trail.
+
+#### H2. Case Threads: curated trails through the archive
+Status: TODO
+- Goal: give people a reason to keep going past one record: a named, finite path with a payoff at the end. Finite on purpose, so finishing one feels good and the next one is offered.
+- Spec: 10 threads at launch, each 5 to 8 stops across decks, each stop an existing record plus one new sourced linking sentence written for the thread (the only new copy; every sentence must be supported by the record it points to). Suggested threads, all buildable from existing content:
+  1. "The summer of 1947": Arnold, Roswell teletype, Twining memo, FBI 1947 file, Project Sign.
+  2. "How the Air Force tried to close the book": Sign, Grudge, Robertson Panel, Blue Book status reports, Condon, the 1969 closure.
+  3. "Radar and eyes": Washington 1952, Tehran 1976, JAL 1628, Nimitz 2004 (include the skeptical reading at each stop).
+  4. "Solved": cases that got an answer (Roswell and Mogul, the Belgian photo hoax, GOFAST's speed, Aurora 1897, the Tulli papyrus). This one is essential for credibility and is often the most satisfying.
+  5. "The nuclear connection": Malmstrom 1967 and the records around it, with the official technical explanation given equal weight.
+  6. "Taken": Hill, Walton, Pascagoula if present, with what hypnosis research says.
+  7. "The Pentagon comes back": AATIP, the 2017 story, Navy videos, ODNI 2021, AARO, the 2024 historical report, PURSUE 2026.
+  8. "Before aircraft": Obsequens, Nuremberg 1561, Basel 1566, the 1896 airship wave.
+  9. "The witnesses who testified": Fravor, Graves, Grusch, and AARO's response.
+  10. "The scientists": Hynek, Vallee, McDonald, Condon, the NASA 2023 panel.
+  - UI: a THREADS shelf on Mission Control under TODAY (horizontal scroller of cards: title, stop count, minutes, progress dots). Inside a thread: a slim header "Stop 3 of 6" over the normal record sheet, the linking sentence above the record, and a "Next stop" button fixed above the safe area. Finishing shows one summary card ("What this thread showed", three sourced bullet points), a thread stamp in the Agent File, and "Start the next thread: <title>".
+  - Leaving a thread mid-way saves the stop; the hub card shows "Continue: stop 3 of 6".
+- Where: new threads-data.js + threads.js (lazy), hub markup, agent.js, agent-file.js.
+- Done when: all 10 threads play end to end offline; every linking sentence has a source in the stop it links; the builder's critic pass confirms no thread presents an unresolved case without its skeptical reading.
+
+#### H3. Evidence Board: see everything you have explored
+Status: TODO
+- Goal: collection that is about knowledge, not loot. People stay when they can see a map filling in and the gaps that remain.
+- Spec: a new section in the Agent File (and a hub entry "YOUR BOARD") with four simple, static views of what the user has opened: (a) Timeline: a horizontal strip from 8000 BCE to today with a dot per record opened, and faint dots for unopened ones in the era being viewed; tapping a faint dot opens it. (b) Map: the Atlas globe outline with opened cases lit. (c) Files: Vault drawers with "12 of 69 read" and a per-drawer bar. (d) People: 21 insignia, opened ones filled. One line at the top: "You have opened 47 of 334 files." Plus "Unopened and connected to what you have read" listing 5 records chosen through the H1 graph. No percent-complete nagging on the hub, no badges on the app icon.
+- Saved items: add a quiet "Pin to board" action on any record; pinned items appear first. This is the user's own reading list.
+- Where: agent-file.js, new board.js (lazy), agent.js (record `seen` sets, already partly tracked for Vault and Long Watch progress), ps-next.js.
+- Done when: the board renders 334 nodes at 60fps on scroll (use one canvas or CSS transforms, no per-dot DOM listeners), survives export / restore, and each view deep-links.
+
+#### H4. Session flow: Continue, Surprise me, and an honest stopping point
+Status: TODO
+- Goal: make starting and continuing effortless, and make stopping feel complete so people come back tomorrow.
+- Spec: (a) Hub top row for returning users: a single "CONTINUE" card showing the last thing in progress (thread stop, Long Watch record, First Contact chapter, Vault file) with one tap to resume. (b) "SURPRISE ME" button on the hub and at the bottom of every CONNECTED FILES block: opens a random unopened record, weighted toward records connected to what the user has read; the index already has a Random Signal concept, so reuse it. (c) After 8 records in one session, the next CONNECTED FILES block carries one extra plain line: "You have read 8 files this session. Your trail is saved on your board." No prompt to stop, no prompt to continue, just the fact and the save. (d) Reading position and trail survive app kill.
+- Where: hub markup, agent.js, ps-next.js, deck-routes.js.
+- Done when: cold launch to resumed reading is two taps; Surprise me never repeats within 30 picks.
+
+#### H5. Field Test: an endless, untimed quiz built from the archive
+Status: TODO
+- Goal: a play mode for people who finish the dailies and want more, that teaches the record and feeds the rabbit hole. Unlimited, but every question ends on a door into a file.
+- Spec: generated at build time from sourced fields only: "Which came first?" (two dated records), "Which agency wrote this?" (a Vault short line with the agency removed), "Explained or unresolved?" (using the Vault status badge and Long Watch badge, with the badge explainer shown after), "Where was this?" (pick the hub on a mini map), "Who said it?" (on-record quotes from people-data.js). At least 400 questions. No timer, no lives. After each answer: correct or not, one sourced sentence, and "Open the file". Running score per session and an all-time count in the Agent File; no leaderboard. Questions whose answer the user got wrong come back once, later, as review. Name in the UI: "ARCHIVE DIVE" is too close to the Krillion dive theme (D1); call it "FIELD TEST".
+- Where: tools/fieldtest/build.mjs, fieldtest-data.js + fieldtest.js (lazy), entry points: hub PLAY row beside Decrypt and Deep File, and the end of Deep File.
+- Done when: 400+ generated questions pass a script check that every answer is derivable from a sourced field; 100 questions in a row play without a repeat, offline, with flat memory.
