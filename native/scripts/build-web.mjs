@@ -88,4 +88,6 @@ for (let t = 0; t < 366; t++) {
   days[key(mo, d)] = { id: pick.id, kind: pick.kind, title: pick.title, date: pretty(pick.p), year: pick.p.y, place: pick.place, hook: pick.hook, exact: isExact, near };
 }
 writeFileSync(join(WIDGET, 'onthisday.json'), JSON.stringify({ days }));
+// the web Intel Deck uses the same picks for its "From the archive" slide on slow news days
+writeFileSync(join(ROOT, 'data', 'onthisday.json'), JSON.stringify({ days }));
 console.log(`widget data: ${puzzles.length} decrypt puzzles (launch ${launch.join('-')}), ${pool.length} dated records, ${exact}/366 days with an exact anniversary`);

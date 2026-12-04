@@ -61,3 +61,5 @@ jobs:
           sleep 15
           curl -s https://project-signal-sentinel.aminhersi10.workers.dev/health; echo
           curl -s -o /dev/null -w "push key HTTP %{http_code}\n" https://project-signal-sentinel.aminhersi10.workers.dev/v1/push/key
+          # lane status (public, no secrets): Reddit community lane and Video of the Day
+          curl -s https://project-signal-sentinel.aminhersi10.workers.dev/v1/status | python3 -c "import json,sys; d=json.load(sys.stdin); fs=d.get('feeds') or []; [print('lane', s.get('id'), '|', s.get('status'), '|', (s.get('reason') or '')[:140]) for s in fs if s.get('id') in ('reddit-daily','video-day')]" || true

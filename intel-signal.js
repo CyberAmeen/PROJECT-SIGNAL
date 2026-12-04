@@ -254,6 +254,8 @@
     const meter = Array.from({ length: 5 }, (_, k) => `<i class="${k < Math.min(5, c.count) ? 'on' : ''}"></i>`).join('');
     const brief = c.desc ? `<p class="ix-brief">${h(c.desc)}</p>` : `<p class="ix-brief ix-brief-thin">Headline only — the feed didn't include article details. Open a report below for the full story.</p>`;
     if (c.kind === 'community') return communityHTML(c, i, total);
+    if (c.kind === 'video') return videoHTML(c, i, total);
+    if (c.kind === 'archive') return archiveHTML(c, i, total);
     const SHOW = 3;
     const chip = (o, k) => `<a class="ix-chip c-${h(o.tier || 'web')}${k >= SHOW ? ' ix-extra' : ''}" href="${h(o.url)}" target="_blank" rel="noopener noreferrer" title="${h(tierText(o.tier))}"><i class="ix-dot" aria-hidden="true"></i>${h(o.name)}${PSI('ext','intel', 'psi-after')}</a>`;
     const chips = c.outlets.map(chip).join('') + (c.outlets.length > SHOW ? `<button type="button" class="ix-chip ix-more" data-ix-more aria-expanded="false">+${c.outlets.length - SHOW} more</button>` : '');
@@ -309,6 +311,61 @@
         ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
       </div></article>`;
   }
+  /* VIDEO OF THE DAY — one on-topic video a day from a short list of credible channels (picked by SENTINEL).
+     On the web it plays in place (privacy-enhanced embed, only after a tap); in the iPhone app it opens YouTube. */
+  const nativeApp = () => !!(window.PSNative && window.PSNative.isNative);
+  function videoItem() {
+    const v = data && data.video;
+    if (!v || !/^[\w-]{11}$/.test(v.id || '') || !v.title) return null;
+    const id = 'video-' + v.id;
+    return { kind: 'video', id, memberIds: [id], title: v.title, url: v.url, outlet: v.channel || 'YouTube', video: v,
+      label: { text: 'Video of the day', tone: 'calm' }, scene: 'sensor', seed: C.hash(id), outlets: [], count: 1,
+      newest: Date.parse(v.published) || Date.now(), cityId: null, desc: '', text: v.title };
+  }
+  function videoHTML(c, i, total) {
+    const v = c.video, views = v.views ? (v.views >= 1e6 ? (v.views / 1e6).toFixed(1) + 'M' : v.views >= 1e3 ? Math.round(v.views / 1e3) + 'K' : v.views) + ' views · ' : '';
+    return `<article ${rgAttr(i)} class="stream-slide ix-slide ix-video" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Video of the day. Transmission ${i + 1} of ${total}">
+      <div class="ix-scene-slot" data-slot="${i}"></div>
+      <div class="ix-panel">
+        <div class="ix-kicker"><span class="ix-label t-calm">◆ VIDEO OF THE DAY</span><span class="ix-num">TX ${pad(i + 1)}/${pad(total)}</span></div>
+        <button type="button" class="ix-vid" data-ix-video="${h(v.id)}" data-ix-url="${h(v.url)}" aria-label="Play: ${h(v.title)}">
+          <img src="${h(v.thumb || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ix-vid-play" aria-hidden="true"></span></button>
+        <h2 class="ix-title ix-vid-title">${h(v.title)}</h2>
+        <p class="ix-vid-meta">${h(v.channel || 'YouTube')} · ${h(views)}${h(ago(Date.parse(v.published)))}</p>
+        <p class="ix-brief ix-cc-note">Picked automatically from credible channels' public uploads. Claims in videos are the speakers' own and are not verified here.</p>
+        ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
+      </div></article>`;
+  }
+  /* FROM THE ARCHIVE — on slow news days, one real historical record from the Vault or the Long Watch tied to today's date.
+     Clearly labelled as history, never as news. */
+  let otd = null;
+  async function loadOnThisDay() {
+    if (otd !== null) return otd;
+    try { const r = await fetch('data/onthisday.json', { cache: 'force-cache' }); otd = (await r.json()).days || {}; } catch { otd = {}; }
+    return otd;
+  }
+  function archiveItem() {
+    if (!otd) return null;
+    const d = new Date(), key = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), r = otd[key];
+    if (!r || !r.id || !r.title) return null;
+    const id = 'archive-' + key + '-' + r.id;
+    return { kind: 'archive', id, memberIds: [id], title: r.title, url: '', outlet: r.kind === 'vault' ? 'The Vault' : 'The Long Watch', rec: r,
+      label: { text: 'From the archive', tone: 'official' }, scene: 'files', seed: C.hash(id), outlets: [], count: 1, newest: 0, cityId: null, desc: r.hook || '', text: r.title };
+  }
+  function archiveHTML(c, i, total) {
+    const r = c.rec, when = r.exact ? 'ON THIS DAY · ' + r.year : r.near === 'week' ? 'THIS WEEK IN ' + r.year : 'FROM ' + r.year;
+    return `<article ${rgAttr(i)} class="stream-slide ix-slide ix-archive" data-index="${i}" data-cluster="${h(c.id)}" aria-label="From the archive. Transmission ${i + 1} of ${total}">
+      <div class="ix-scene-slot" data-slot="${i}"></div>
+      <div class="ix-panel">
+        <div class="ix-kicker"><span class="ix-label t-official">◆ FROM THE ARCHIVE · ${h(when)}</span><span class="ix-num">TX ${pad(i + 1)}/${pad(total)}</span></div>
+        <h2 class="ix-title">${h(r.title)}</h2>
+        <p class="ix-vid-meta">${h([r.date, r.place].filter(Boolean).join(' · '))}</p>
+        ${r.hook ? `<p class="ix-brief">${h(r.hook)}</p>` : ''}
+        <p class="ix-brief ix-cc-note">A quiet news day. This is history from our own archive, not a new report.</p>
+        <div class="ix-end-actions"><button class="ix-btn ix-primary" type="button" data-ix-archive-open="${h(r.kind)}" data-ix-archive-id="${h(r.id)}">${r.kind === 'vault' ? 'Open the file' : 'Read the chapter'}</button></div>
+        ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
+      </div></article>`;
+  }
   function endHTML(total) {
     const r = rankOf(rank.n), next = RANKS[r + 1];
     const todayRead = list.filter(c => rank.today.includes(c.id)).length;
@@ -340,7 +397,8 @@
     if (chrome) return; chrome = true;
     shell.classList.add('ix');
     const top = $('.stream-top', shell), controls = $('.stream-controls', shell), brand = $('.stream-brand', shell);
-    if (brand) brand.innerHTML = '<small>PS // INTEL UPLINK</small><span class="ix-brand">INTEL DECK</span><span class="ix-live"><i></i>LIVE</span>';
+    if (brand) brand.innerHTML = '<small>PS // INTEL UPLINK</small><span class="ix-brand">INTEL DECK</span><span class="ix-live"><i></i>LIVE<b class="ix-upd"></b></span>';
+    updLive(); setInterval(() => { if (!shell.hidden) updLive(); }, 30000);
     const btns = document.createElement('div'); btns.className = 'ix-tools';
     btns.innerHTML = `
       <button type="button" class="ix-tool ix-badge" data-ix-rank aria-label="Observer rank"><span class="ix-chev"></span><span class="ix-badge-name"></span><span class="ix-badge-txt"></span></button>
@@ -391,7 +449,7 @@
   }
   async function loadArchive() {
     if (arcData) return arcData;
-    let items = []; try { const r = await fetch('data/intel-archive.json', { cache: 'no-cache' }); const j = await r.json(); items = (j.items || []).map(x => ({ t: noEmoji(x.t), u: x.u, o: x.o, d: x.d, l: '' })); } catch {}
+    let items = []; try { const r = await fetch('data/intel-archive.json', { cache: 'no-cache' }); const j = await r.json(); items = (j.items || []).filter(x => !x.x).map(x => ({ t: noEmoji(x.t), u: x.u, o: x.o, d: x.d, l: '' })); } catch {}
     const mine = store.get('ps-intel-hist-v1', []), by = new Map();
     for (const x of [...items, ...mine]) if (x.u && x.d && !by.has(x.u)) by.set(x.u, x);
     const weeks = new Map(); for (const x of by.values()) { const k = wkStart(x.d); if (k == null) continue; if (!weeks.has(k)) weeks.set(k, []); weeks.get(k).push(x); }
@@ -455,6 +513,18 @@
     const t = e.target.closest('button,a'); if (!t || !shell.contains(t)) return;
     if (t.matches('[data-ix-go]')) return go(Number(t.dataset.ixGo));
     if (t.matches('[data-ix-top]')) return go(0);
+    const vb = t.closest && t.closest('[data-ix-video]');
+    if (vb) {
+      const vid = vb.dataset.ixVideo;
+      if (nativeApp() || !/^[\w-]{11}$/.test(vid)) { const a = document.createElement('a'); a.href = vb.dataset.ixUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click(); return; }
+      const f = document.createElement('iframe');
+      f.className = 'ix-vid-frame'; f.title = 'Video of the day'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+      vb.replaceWith(f); return;
+    }
+    const ao = t.closest && t.closest('[data-ix-archive-open]');
+    if (ao && window.PSNav) { window.PSNav.go(ao.dataset.ixArchiveOpen === 'vault' ? 'vault' : 'watch', ao.dataset.ixArchiveId); return; }
     if (t.matches('[data-ix-sound]')) { const on = Sound.toggle(); refreshTools(); toast(on ? PSI('sound-on', 'intel', 'psi-gap') + 'Audio on' : PSI('sound-off', 'intel', 'psi-gap') + 'Audio off'); return; }
     if (t.matches('[data-ix-order]')) { order = { top: 'latest', latest: 'shuffle', shuffle: 'top' }[order]; store.set('ps-intel-order2', order); renderStream(); go(0, true); refreshTools(); toast(ORDER_UI[order].icon + ' ' + ORDER_UI[order].label); return; }
     if (t.matches('[data-ix-rank]')) { const r = rankOf(rank.n), next = RANKS[r + 1]; toast(`<b>${RANKS[r][0]}</b> · ${rank.n} transmissions reviewed${next ? `<br>${next[1] - rank.n} more to ${next[0]}` : ''}`); return; }
@@ -501,8 +571,12 @@
     if (order === 'shuffle') { for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; } }
     else if (order === 'top') rest.sort((a, b) => sc.get(b) - sc.get(a) || b.newest - a.newest);
     else rest.sort((a, b) => b.newest - a.newest);
-    const out = [sotd, ...rest], cc = communityItem();
-    if (cc) out.splice(Math.min(3, out.length), 0, cc);
+    const out = [sotd, ...rest], cc = communityItem(), vd = videoItem();
+    if (vd) out.splice(Math.min(2, out.length), 0, vd);
+    if (cc) out.splice(Math.min(4, out.length), 0, cc);
+    // slow news day (fewer than 6 stories from the last 24 hours): add one dated record from our own archive
+    const fresh = cl.filter(c => now - c.newest < 24 * 3600e3).length, ar = fresh < 6 ? archiveItem() : null;
+    if (ar) out.splice(Math.min(fresh + (vd ? 1 : 0) + 1, out.length), 0, ar);
     return out;
   }
   // headlines arrive with emoji from publishers; the site renders none (iOS colour glyphs clash with the deck icons)
@@ -581,6 +655,16 @@
   }
 
   /* telemetry digits in the visible scene */
+  // "LIVE · updated 6m ago": when SENTINEL last finished a scan (it checks its sources every 10 minutes)
+  function updLive() {
+    const el = $('.ix-upd', shell); if (!el) return;
+    const t = Date.parse(data && data.last || '');
+    el.textContent = Number.isFinite(t) ? ' · ' + (Date.now() - t < 90e3 ? 'just now' : ago(t)) : '';
+    el.title = Number.isFinite(t) ? 'Sources checked every 10 minutes. Last scan ' + new Date(t).toLocaleTimeString() : '';
+    // phones hide the LIVE pill for room: the small line over the deck title carries a short version instead
+    const sm = $('.stream-brand small', shell);
+    if (sm) sm.textContent = innerWidth <= 520 && Number.isFinite(t) ? 'LIVE · ' + (Date.now() - t < 90e3 ? 'NOW' : ago(t).replace(/ ago$/, '').toUpperCase()) : 'PS // INTEL UPLINK';
+  }
   function startTicker() {
     clearInterval(ticker);
     ticker = setInterval(() => {
@@ -627,7 +711,7 @@
   const foil = { x: 0, y: 0, tx: 0, ty: 0, last: 0, raf: 0, el: null, parts: null, t0: performance.now(), wide: false };
   function foilBind() {
     const el = slides()[idx], panel = el && $('.ix-panel', el); if (!panel || foil.el === panel) return;
-    if (foil.el) { foil.el.style.transform = ''; foil.parts && foil.parts.forEach(p => p.style.transform = ''); }
+    if (foil.el) { foil.el.style.transform = ''; foil.parts && foil.parts.forEach(p => { if (p) p.style.transform = ''; }); }
     foil.el = panel; foil.parts = [panel.querySelector('.ix-foil .fs'), panel.querySelector('.ix-foil .fp'), panel.querySelector('.ix-foil .fe b')]; foil.wide = innerWidth >= 860;
   }
   function foilAim(x, y) { foil.tx = Math.max(-1, Math.min(1, x)); foil.ty = Math.max(-1, Math.min(1, y)); foil.last = performance.now(); foilKick(); }
@@ -638,6 +722,7 @@
     if (now - foil.last > 2600) { const t = (now - foil.t0) / 1000; foil.tx = Math.sin(t * .31) * .7; foil.ty = Math.cos(t * .23) * .45; } // idle shimmer
     foil.x += (foil.tx - foil.x) * .12; foil.y += (foil.ty - foil.y) * .12;
     const x = foil.x, y = foil.y, [sheen, spec, edge] = foil.parts;
+    if (!sheen || !spec) return; // cards without the foil layers (community, video, archive)
     sheen.style.transform = `translate3d(${(-x * 22).toFixed(2)}%,${(-y * 14).toFixed(2)}%,0) rotate(${(x * 8).toFixed(2)}deg)`;
     spec.style.transform = `translate3d(${(x * 62).toFixed(2)}%,0,0) scaleX(${(1 + Math.abs(y) * .5).toFixed(2)})`;
     if (edge) edge.style.transform = `rotate(${(Math.atan2(y, x || .001) * 57.3).toFixed(1)}deg)`;
@@ -672,6 +757,8 @@
 
   /* ---------------------------------------------------------------- OPEN / CLOSE */
   function openIntel() {
+    if (otd === null) loadOnThisDay();
+    setTimeout(updLive, 0);
     loadScenesX();
     setupChrome();
     const st = document.getElementById('snapshot-state'); if (st) st.textContent = streamMessage;
@@ -875,7 +962,7 @@
     const ready = (async () => {
       let failed = false;
       loadScenesX();
-      try { await refresh(); } catch { failed = true; }
+      try { await Promise.all([refresh(), loadOnThisDay()]); } catch { failed = true; }
       await Promise.race([loadScenesX(), new Promise(r => setTimeout(r, 2500))]);
       if (/failed/i.test(streamMessage || '')) failed = true;
       const m = C.build(Array.isArray(data.stories) ? data.stories : []);
@@ -902,7 +989,7 @@
   function readResume() { try { const r = JSON.parse(sessionStorage.getItem(RESUME) || 'null'); return r && r.open && Date.now() - r.t < 15 * 60e3 ? r : null; } catch { return null; } }
   ['open-stream', 'nav-stream', 'atlas-launch'].forEach(id => document.getElementById(id)?.addEventListener('click', clearResume));
   async function resume(r) {
-    try { await refresh(); } catch {}
+    try { await Promise.all([refresh(), loadOnThisDay()]); } catch {}
     openIntel();
     let k = list.findIndex(c => c.id === r.id); if (k < 0) k = Math.min(r.idx || 0, list.length);
     if (k > 0) { go(k, true); }

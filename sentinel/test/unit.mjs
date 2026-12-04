@@ -10,6 +10,17 @@ ok(!ev('NASA UFO videos unlocked from obscure 1996 PS1 game').accepted, 'drop PS
 ok(!ev('Where to find GTA 6\'s UFO and alien').accepted, 'drop GTA');
 ok(!ev('Arturia MicroBrute UFO: the raw-sounding analog mono synth').accepted, 'drop synth');
 ok(!ev('Imagine 2026 Review: OUT THERE Is A Mild-Mannered UFO Mystery').accepted, 'drop review');
+// v5.4: names, tickers, conflict, film, game, social spam
+for (const t of ['UFO Moviez Expects 90 Million Footfalls in December as KING and Avengers: Doomsday Lead India\'s Biggest Release Month',
+  'Skyline Festival Reveals 2027 Lineup: Chloé Caillet, Joy Orbison b2b Ben UFO & More', 'UFO Ghana calls on government to take full responsibility for death of nurse',
+  'Alien Metals (LSE:UFO) Reports Silver Assays at Elizabeth Hill This Month', 'PTC (PTC) Insider Sale: EVP, Chief Legal Officer VON STAATS AARO',
+  'Explosion of unidentified object injures elderly man in Kharkiv region', "'Disclosure Day' brings Spielberg back to alien life, with mixed results",
+  'Reddit User Extracts 90 Hidden UFO Videos From Game', 'The Search for Alien Life: Are We Missing Something? #shortvideo #short',
+  'UAP EP 245 UFO Files #8', '[Summary Edition #2_044] Reading DoD-Released UFO-Related Files with AI', 'New Episode Alert: Pentagon 1650 MPH UFO Radar All our links: x'])
+  ok(!ev(t).accepted, 'drop: ' + t.slice(0, 40));
+for (const t of ['Pentagon releases eighth batch of UFO files with new videos: What to know', 'Did We Just See A UFO On Live TV During Browns-Raiders SNF Game? [VIDEO]',
+  'Congress demands Pentagon release six withheld UFO files', 'Mystery as eerie lights over Ipswich spark UFO theories from baffled locals'])
+  ok(ev(t).accepted, 'keep: ' + t.slice(0, 40));
 ok(ev('Pentagon releases declassified UFO files from various federal agencies').accepted, 'keep files');
 ok(ev('Former Air Force member describes missing time and a UFO encounter').accepted, 'keep encounter');
 ok(ev('Inside the Wright-Patterson Drone Mystery: Radio Disruptions, Synchronized Maneuvers').accepted, 'keep drone mystery');
@@ -69,3 +80,17 @@ const r0 = await T.community({}, kv, keys, now); ok(r0.status.status === 'not-co
   let err = ''; try { await T.fetchSource(src, now0, [], mk('2026-11-27T12:00:00Z')); } catch (e) { err = e.message; } ok(/stale/.test(err), 'stale relay is an error');
   err = ''; try { await T.fetchSource(src, now0, [], { get: async () => null }); } catch (e) { err = e.message; } ok(/not delivered/.test(err), 'missing relay is an error'); }
 console.log('unit tests passed:', n);
+
+// v5.4 Video of the Day
+{
+  const now = Date.parse('2026-12-03T20:00:00Z');
+  const entry = (id, title, ago, views) => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${new Date(now - ago * 3600e3).toISOString()}</published><media:group><media:description>d</media:description><media:community><media:statistics views="${views}"/></media:community></media:group></entry>`;
+  const xml = '<feed>' + entry('aaaaaaaaaaa', 'Pentagon releases new UFO files &amp; radar video', 5, 9000) + entry('bbbbbbbbbbb', 'Weather update: storm hits Chicago', 2, 50000)
+    + entry('ccccccccccc', 'Former Air Force member describes UFO encounter | Reality Check', 30, 120000) + entry('ddddddddddd', 'UFO sighting footage from 2019 revisited', 24 * 6, 999999) + '</feed>';
+  const vids = T.parseYtFeed(xml, { name: 'NewsNation', handle: 'newsnationtv' });
+  ok(vids.length === 4 && vids[0].title.includes('&') && vids[0].url === 'https://www.youtube.com/watch?v=aaaaaaaaaaa', 'parse yt feed');
+  const pick = T.pickVideo(vids, now);
+  ok(pick && pick.id === 'ccccccccccc', 'pick: on-topic, recent (<4 days), most watched');
+  ok(T.pickVideo(vids.filter(v => v.id === 'bbbbbbbbbbb'), now) === null, 'no off-topic pick');
+  console.log('video tests passed');
+}
