@@ -422,9 +422,10 @@
       body.querySelectorAll('.fc-opt').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
       save(f => { f.vote = b.dataset.v; });
       const res = body.querySelector('.fc-results'); res.hidden = false;
-      res.innerHTML = `<h4>Project Signal cadets</h4><div class="fc-live" aria-live="polite"><p class="fc-note">Counting the votes…</p></div><h4>How the public answered</h4><div class="fc-stats">${c.public.map(p => `<div><b>${esc(p.k)}</b><span>${esc(p.t)}</span><small>${esc(p.w)}</small></div>`).join('')}</div>${srcHTML(c.publicSrc)}<button type="button" class="fc-cta fc-promote">${A() && A().rank === 'agent' && fc().briefed ? 'Renew your briefing' : 'Complete your training'}</button>`;
+      res.innerHTML = `<h4>Project Signal cadets</h4><div class="fc-live" aria-live="polite"><p class="fc-note">Counting the votes…</p></div><h4>How the public answered</h4><div class="fc-stats">${c.public.map(p => `<div><b>${esc(p.k)}</b><span>${esc(p.t)}</span><small>${esc(p.w)}</small></div>`).join('')}</div>${srcHTML(c.publicSrc)}<button type="button" class="fc-cta fc-vshare" style="background:none;border:1px solid currentColor">Share my verdict</button><button type="button" class="fc-cta fc-promote">${A() && A().rank === 'agent' && fc().briefed ? 'Renew your briefing' : 'Complete your training'}</button>`;
       tone(700, .1, .016); live(res.querySelector('.fc-live'), b.dataset.v, c);
       res.querySelector('.fc-promote').addEventListener('click', () => { save(f => { f.ch[c.n] = f.ch[c.n] || Date.now(); }); ceremony(); });
+      res.querySelector('.fc-vshare').addEventListener('click', async ev => { const bt = ev.currentTarget, o = c.options.find(x => x.id === b.dataset.v); try { const r = await (await window.PSHooked.card()).share('verdict', { option: o.t }); if (r === 'copied') { bt.textContent = 'Copied'; setTimeout(() => { bt.textContent = 'Share my verdict'; }, 2000); } } catch {} });
       res.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' });
     }));
   }

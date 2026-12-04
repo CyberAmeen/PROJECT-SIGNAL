@@ -157,16 +157,13 @@
     try { window.PSHooked.at && window.PSHooked.at('decrypt'); } catch {}
   }
   function tickNext() { clearTimeout(cdT); if (!el || el.hidden) return; const ms = C.nextMidnight() - C.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60; const nx = el.querySelector('.hk-next'); if (nx) nx.textContent = `NEXT DECRYPT IN ${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; if (ms <= 1000) { setTimeout(() => { st = today(); render(); }, 1200); return; } cdT = setTimeout(tickNext, 1000); }
-  function shareText() {
-    const { n, rec, ans } = st, E = { c: '🟩', p: '🟪', a: '⬛' };
-    const grid = rec.g.map(g => score(g, ans).map(r => E[r]).join('')).join('\n');
-    return `PROJECT SIGNAL DECRYPT #${n} ${rec.ok ? rec.g.length : 'X'}/${MAXG}\n\n${grid}\n\n${URL_}`;
-  }
+  // A3 / D2: the result is shared as an image card (tile colours only, never the letters) plus plain words. No emoji.
+  const cardData = () => ({ n: st.n, rows: st.rec.g.map(g => score(g, st.ans).join('')), won: !!st.rec.ok, streak: A.state.decrypt.cur });
+  const shareText = () => `PROJECT SIGNAL DECRYPT #${st.n} ${st.rec.ok ? st.rec.g.length : 'X'}/${MAXG}${A.state.decrypt.cur ? ` · ${A.state.decrypt.cur} day streak` : ''}\n${URL_}`;
   async function share() {
-    const t = shareText();
-    try { const s = window.SignalAudio; s && s.ui && s.ui('share'); } catch {}
-    try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(t); msg('RESULT COPIED — PASTE IT ANYWHERE', 'ok'); } catch { msg('COPY FAILED — SELECT THE TEXT BELOW', 'warn'); const pre = document.createElement('pre'); pre.className = 'hk-sharetxt'; pre.textContent = t; el.querySelector('.hk-after').appendChild(pre); }
+    let r = 'text'; try { r = await (await H.card()).share('decrypt', cardData()); } catch {}
+    if (r === 'copied') msg('RESULT COPIED. PASTE IT ANYWHERE', 'ok');
+    else if (r === 'text') { try { await navigator.clipboard.writeText(shareText()); msg('RESULT COPIED. PASTE IT ANYWHERE', 'ok'); } catch { msg('COPY FAILED. SELECT THE TEXT BELOW', 'warn'); const pre = document.createElement('pre'); pre.className = 'hk-sharetxt'; pre.textContent = shareText(); el.querySelector('.hk-after').appendChild(pre); } }
   }
 
   let lastFocus = null;

@@ -187,6 +187,11 @@ public class SignalNativePlugin: CAPPlugin, CAPBridgedPlugin, QLPreviewControlle
     // MARK: share sheet
     @objc func share(_ call: CAPPluginCall) {
         var items: [Any] = []
+        // a share card: base64 PNG from the page, written to a temporary file so the sheet shows and attaches the image
+        if let b64 = call.getString("image"), !b64.isEmpty, let data = Data(base64Encoded: b64) {
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent("project-signal-card.png")
+            if (try? data.write(to: file, options: .atomic)) != nil { items.append(file) }
+        }
         if let t = call.getString("text"), !t.isEmpty { items.append(t) }
         if let u = call.getString("url"), let url = URL(string: u) { items.append(url) }
         if items.isEmpty, let t = call.getString("title") { items.append(t) }

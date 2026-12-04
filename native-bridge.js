@@ -17,7 +17,9 @@
 
   /* ---------- haptics + share */
   N.haptic = (type = 'light') => call('haptic', { type }).catch(() => null);
-  N.share = (d = {}) => call('share', { title: d.title || '', text: d.text || d.title || '', url: d.url && !String(d.text || '').includes(d.url) ? d.url : '' });
+  // an attached image (share cards) is sent as base64 and written to a temporary PNG by the plugin
+  const b64 = f => new Promise(res => { try { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => res(''); r.readAsDataURL(f); } catch { res(''); } });
+  N.share = async (d = {}) => { const f = d.files && d.files[0]; return call('share', { title: d.title || '', text: d.text || d.title || '', url: d.url && !String(d.text || '').includes(d.url) ? d.url : '', image: f ? await b64(f) : '' }); };
   try { Object.defineProperty(navigator, 'share', { configurable: true, value: d => N.share(d || {}).then(() => undefined) }); } catch {}
   try { Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true }); } catch {}
 

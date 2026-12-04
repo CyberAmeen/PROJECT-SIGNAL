@@ -138,9 +138,10 @@
     return `PROJECT SIGNAL DEEP FILE #${st.n} ${sum}/300\n${tiers.join(' / ')}\n${URL_}`;
   }
   async function share() {
-    const t = shareText(), m = el.querySelector('.df-smsg');
-    try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(t); m.textContent = 'Result copied. It lists tiers only, never your answers.'; } catch { m.textContent = t; }
+    const m = el.querySelector('.df-smsg'), tiers = st.rec.a.map((key, i) => tierOf(st.prompts[i], KEY.get(key)));
+    let r = 'text'; try { r = await (await window.PSHooked.card()).share('deepfile', { n: st.n, sum: st.rec.pts.reduce((x, y) => x + (y || 0), 0), tiers }); } catch {}
+    if (r === 'copied') m.textContent = 'Result copied. It lists tiers only, never your answers.';
+    else if (r === 'text') { const t = shareText(); try { await navigator.clipboard.writeText(t); m.textContent = 'Result copied. It lists tiers only, never your answers.'; } catch { m.textContent = t; } }
   }
 
   function open() {
