@@ -116,6 +116,7 @@
      "url": "https://en.wikipedia.org/wiki/Helicopter_hieroglyphs"
     }
    ],
+   "kind": "myth",
    "hist": true,
    "image": {
     "real": false,
@@ -239,6 +240,7 @@
      "url": "https://en.wikipedia.org/wiki/The_Sirius_Mystery"
     }
    ],
+   "kind": "myth",
    "image": {
     "real": false,
     "needed": true,

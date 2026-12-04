@@ -382,7 +382,7 @@
   {
    "id": "w-dalnegorsk-1986",
    "y": 1986,
-   "date": "29 Jan 1986, about 7:55 pm",
+   "date": "29 Jan 1986, evening",
    "title": "Height 611",
    "place": "Mount Izvestkovaya (Height 611), Dalnegorsk, Primorsky Krai, Russia",
    "country": "Russia",
@@ -391,22 +391,22 @@
    "lat": 44.56,
    "lon": 135.6,
    "cat": "Reported event",
-   "status": "Reported event · explanation disputed",
+   "status": "Allegation · not independently verified",
    "tags": [
     "orb",
     "crash",
     "mass"
    ],
-   "summary": "On the evening of 29 January 1986, residents of the mining town of Dalnegorsk in the Soviet Far East reported a reddish ball gliding low and silently over the town before it came down on a hill known as Height 611, where a light burned for about an hour. The ufologist Valeri Dvuzhilni reached the spot two days later and reported scorched rock and metal fragments: droplets of lead, glassy beads and scraps of a fine mesh. He concluded it was an alien probe. No formal scientific report on the site has been published in the sources that tell the story, which are UFO literature and television.",
-   "skeptic": "The only site studies were made by ufologists, and the sources offer no independent scientific report on the debris.",
+   "summary": "On the evening of 29 January 1986, residents of the mining town of Dalnegorsk in the Soviet Far East reported a reddish ball, about half the size of the full moon, gliding low and silently over the town until it struck a hill known as Height 611, where a glow burned for about an hour. The local researcher Valeri Dvuzhilni collected droplets of lead, tiny black beads and scraps of a fine mesh, and concluded it was an alien probe. No independent scientific report on the debris has been published. A Russian Geographical Society researcher argues it was a foreign reconnaissance balloon that destroyed itself.",
+   "skeptic": "The leading sceptical reading is a drifting spy balloon with a self-destruct charge: its speed matched the wind, and the odd metals fit optics and ballast.",
    "sources": [
+    {
+     "label": "Life.ru, retrospective on the Height 611 incident with the balloon hypothesis of Mikhail Gershtein (Russian Geographical Society), 25 Jan 2020",
+     "url": "https://life.ru/p/1303489"
+    },
     {
      "label": "NOUFORS, \"The Dalnegorsk UFO crash\", drawing on Valeri Dvuzhilni’s account",
      "url": "https://noufors.com/Dalnegorsk_ufo_crash.html"
-    },
-    {
-     "label": "Wikipedia (IPFS mirror): Height 611 UFO incident",
-     "url": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Height_611_UFO_incident"
     }
    ],
    "image": {
@@ -415,10 +415,7 @@
     "kind": "Artist's rendering",
     "label": "ARTIST'S RENDERING, based on the recorded account",
     "caption": "Artist's rendering. A dull red sphere dropping onto a bare, snow-dusted hill above a mining town at night.",
-    "brief": "A dull red sphere dropping onto a bare, snow-dusted hill above a mining town at night.",
-    "candidates": [
-     "Commons search: Dalnegorsk; Высота 611"
-    ]
+    "brief": "A dull red sphere dropping onto a bare, snow-dusted hill above a mining town at night."
    },
    "batch": 2
   },

@@ -66,4 +66,6 @@ export function report(n, slug, title, recs, extra = '') {
 // helpers for new-research batches
 export const src = (label, url) => ({ label, url });
 export const art = (brief, candidates) => ({ real: false, needed: true, kind: "Artist's rendering", label: "ARTIST'S RENDERING, based on the recorded account", caption: "Artist's rendering. " + brief, brief, ...(candidates ? { candidates } : {}) });
-export function rec(id, y, date, title, place, country, iso, region, lat, lon, cat, status, tags, summary, skeptic, sources, image, extra = {}) { return { id, y, date, title, place, country, iso, region, lat, lon, cat, status, tags, summary, skeptic, sources, ...extra, image }; }
+// Records about a legend or a misread artefact rather than a sighting (strategist note, 2026-12-04): the builder gives these their own dot and filter.
+export const MYTH = new Set(['w-dropa-stones','w-baigong-pipes','w-yonaguni-1986','w-rapa-nui-moai','w-nan-madol','w-vaimanika-shastra','w-mohenjo-daro-atomic','w-dogon-sirius','w-abydos-helicopter','w-kerala-red-rain','w-john-frum','w-khao-kala','w-chupacabra-1995']);
+export function rec(id, y, date, title, place, country, iso, region, lat, lon, cat, status, tags, summary, skeptic, sources, image, extra = {}) { return { id, y, date, title, place, country, iso, region, lat, lon, cat, status, tags, summary, skeptic, sources, ...(MYTH.has(id) ? { kind: 'myth' } : {}), ...extra, image }; }

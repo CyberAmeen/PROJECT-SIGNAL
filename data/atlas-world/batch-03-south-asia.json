@@ -75,6 +75,7 @@
      "url": "https://en.wikipedia.org/wiki/Vaim%C4%81nika_Sh%C4%81stra"
     }
    ],
+   "kind": "myth",
    "image": {
     "real": false,
     "needed": true,
@@ -116,6 +117,7 @@
      "url": "https://en.wikipedia.org/wiki/Red_rain_in_Kerala"
     }
    ],
+   "kind": "myth",
    "image": {
     "real": false,
     "needed": true,
@@ -199,6 +201,7 @@
      "url": "https://skeptoid.com/episodes/541"
     }
    ],
+   "kind": "myth",
    "image": {
     "real": false,
     "needed": true,

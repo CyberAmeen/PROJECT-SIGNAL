@@ -26,3 +26,7 @@ Batch 0 images point at files already in the repo under `lw/img/`. No portrait p
 - Every fact in a summary comes from a cited source that was opened, except batch 0, which inherits the Long Watch's sources.
 - Status follows the evidence: an official statement or file makes an official record; a single uncorroborated account is an allegation.
 - No country borders or disputed territories are asserted; `country` and `iso` are labels for counting only.
+
+## Legend records
+
+A record about a legend or a misread artefact rather than a sighting carries `kind: "myth"` at the top level (strategist note of 2026-12-04, so the builder can give these their own dot and filter). The list lives in `_tools/lib.mjs` (`MYTH`). From batch 06 on they are held to at most one record in eight.

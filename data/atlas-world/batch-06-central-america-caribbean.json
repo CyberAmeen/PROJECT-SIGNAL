@@ -1,0 +1,503 @@
+{
+ "v": 1,
+ "batch": 6,
+ "name": "Central America and the Caribbean",
+ "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs.",
+ "date": "2026-12-04",
+ "count": 12,
+ "records": [
+  {
+   "id": "w-flight-19",
+   "y": 1945,
+   "date": "5 Dec 1945",
+   "title": "Flight 19",
+   "place": "Atlantic north of the Bahamas",
+   "country": "Bahamas",
+   "iso": "BS",
+   "region": "americas",
+   "lat": 27.3,
+   "lon": -77.6,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "missing",
+    "military",
+    "official"
+   ],
+   "summary": "At 2:10 p.m. on 5 December 1945 five U.S. Navy Avenger torpedo bombers left Fort Lauderdale on a navigation exercise with fourteen men aboard. The instructor, new to the area, reported that both his compasses had failed and decided he was over the Florida Keys; he was in fact north of the Bahamas. The flight zigzagged for hours until the fuel ran down. A flying boat sent to search, with thirteen aboard, vanished too, and a passing tanker reported a fireball. No wreckage or survivors were found. The loss became a centrepiece of the Bermuda Triangle legend. NOAA says the area is no more dangerous than any other busy sea.",
+   "skeptic": "The Navy’s history points to a disoriented leader, a night ditching in heavy seas and an in-flight fire aboard the search plane.",
+   "sources": [
+    {
+     "label": "U.S. Naval History and Heritage Command, \"The Loss of Flight 19\"",
+     "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/l/lost-patrol.html"
+    },
+    {
+     "label": "NOAA National Ocean Service, \"What is the Bermuda Triangle?\"",
+     "url": "https://oceanservice.noaa.gov/facts/bermudatri.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Five single-engine torpedo bombers in loose formation low over a rough grey sea at dusk, the horizon lost in haze.",
+    "brief": "Five single-engine torpedo bombers in loose formation low over a rough grey sea at dusk, the horizon lost in haze.",
+    "candidates": [
+     "U.S. Navy photographs of TBM Avengers are U.S. government works (public domain); exact file to be chosen and logged"
+    ]
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-melchor-2012",
+   "y": 2012,
+   "date": "30 Apr 2012, about 10:30 pm",
+   "title": "The light that fell on the border",
+   "place": "Benque Viejo del Carmen, Belize, and Melchor de Mencos, Guatemala",
+   "country": "Belize",
+   "iso": "BZ",
+   "region": "americas",
+   "lat": 17.07,
+   "lon": -89.14,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "crash",
+    "official",
+    "mass"
+   ],
+   "summary": "At about 10:30 on the night of 30 April 2012 people on both sides of the border between Belize and Guatemala saw a great white light streak across the sky. Then came a boom, and in Belize the ground shook. Rumour in the Guatemalan town of Melchor de Mencos blamed a cartel missile or an aircraft shot down by the army. Police and firefighters searched toward an archaeological site and found nothing; no damage was reported. The head of Guatemala’s seismology and meteorology institute said it could be a meteorite or space junk, and U.S. Space Command was reported to have confirmed an object entering the atmosphere.",
+   "skeptic": "A bright meteor that exploded in the air, according to Guatemalan authorities; nothing was recovered on the ground.",
+   "sources": [
+    {
+     "label": "Ambergris Today (Belize), \"Space object falls down to Guatemala/Belize border\", 4 May 2012",
+     "url": "https://ambergristoday.com/news/2012/05/04/space-object-falls-down-to-guatemala-belize-border/"
+    },
+    {
+     "label": "The Bajan Reporter, \"Belize and Guatemala terrified as meteorite makes landfall in Melchor\", 3 May 2012",
+     "url": "https://www.bajanreporter.com/2012/05/belize-guatemala-terrified-as-meteorite-makes-landfall-in-melchor"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A white fireball with a long trail falling behind jungle hills at night, seen from a small border town street.",
+    "brief": "A white fireball with a long trail falling behind jungle hills at night, seen from a small border town street."
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-lake-cote-1971",
+   "y": 1971,
+   "date": "4 Sep 1971, morning",
+   "title": "Frame 300",
+   "place": "Lake Cote, northern Costa Rica",
+   "country": "Costa Rica",
+   "iso": "CR",
+   "region": "americas",
+   "lat": 10.581,
+   "lon": -84.912,
+   "cat": "Government investigation",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "disc",
+    "official"
+   ],
+   "summary": "On the morning of 4 September 1971 a government aircraft was mapping the country near the Arenal volcano for a hydroelectric project, a survey camera fixed beneath it. Nobody of the four aboard saw anything. When the film was developed, frame 300 showed a disc-shaped object over Lake Cote; frames 299 and 301 showed only water. The negative has stayed in the national archive ever since, its custody unbroken. Jacques Vallée and the former NASA scientist Richard Haines published two analyses in the Journal of Scientific Exploration without identifying it. The photographer, in his eighties, told the story again for a 2026 documentary.",
+   "skeptic": "Nobody aboard saw it, it appears on one frame only, and some believe it shows the wake of a boat.",
+   "sources": [
+    {
+     "label": "La Nación (Costa Rica), on the photograph and the documentary \"The Cote Photo\"",
+     "url": "https://www.nacion.com/viva/documental-que-se-estrena-en-apple-tv-revive-uno/CSFFKHNFNZCPBKKEIH4VBIDIHM/story/"
+    },
+    {
+     "label": "Wikipedia: Lake Cote",
+     "url": "https://en.wikipedia.org/wiki/Lake_Cote"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A vertical black-and-white aerial survey frame: forested hills, a dark lake, and over the water a small bright disc with a shaded edge.",
+    "brief": "A vertical black-and-white aerial survey frame: forested hills, a dark lake, and over the water a small bright disc with a shaded edge.",
+    "candidates": [
+     "The original is held by Costa Rica’s National Archive; reproduction terms to be checked before any real image is used"
+    ]
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-central-america-fireball-2016",
+   "y": 2016,
+   "date": "27 Dec 2016, night",
+   "title": "Seven fires over Central America",
+   "place": "Guatemala, El Salvador, Nicaragua and Costa Rica",
+   "country": "Guatemala",
+   "iso": "GT",
+   "region": "americas",
+   "lat": 14.63,
+   "lon": -90.51,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "formation",
+    "official"
+   ],
+   "summary": "On the night of 27 December 2016 a brilliant object broke into pieces as it crossed the sky of Central America. People came out into the streets from Guatemala’s Pacific coast and Lake Atitlán to El Salvador, Managua and the Costa Rican provinces of Puntarenas and Guanacaste, and some counted seven burning fragments. Photographs and videos spread across social media that night. The director of Guatemala’s seismology and meteorology institute said it was a bolide that broke up from friction, with no fragments reported on land. An astronomer at the University of Costa Rica’s planetarium put the break-up at 50 to 60 kilometres high.",
+   "skeptic": "A large meteoroid breaking up at 50 to 60 km, according to Guatemala’s meteorology institute and the University of Costa Rica planetarium.",
+   "sources": [
+    {
+     "label": "Prensa Libre (Guatemala), \"Objeto en el cielo causa asombro en Guatemala\", 27 Dec 2016",
+     "url": "https://www.prensalibre.com/guatemala/comunitario/objeto-en-el-cielo-causa-asombro-en-guatemala"
+    },
+    {
+     "label": "CR Hoy (Costa Rica), \"Esta es la explicación de las luces que se vieron anoche en el cielo\", 28 Dec 2016",
+     "url": "https://crhoy.com/ciencia/esta-es-la-explicacion-de-las-luces-que-se-vieron-anoche-en-el-cielo/"
+    },
+    {
+     "label": "Euronews, \"Central American sky lit up by spectacular meteor burst\", 28 Dec 2016",
+     "url": "https://www.euronews.com/2016/12/28/central-american-sky-lit-up-by-spectacular-meteor-burst"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A cluster of seven glowing fragments with short tails crossing a night sky above a volcanic lake and the lights of lakeside villages.",
+    "brief": "A cluster of seven glowing fragments with short tails crossing a night sky above a volcanic lake and the lights of lakeside villages."
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-haiti-video-2007",
+   "y": 2007,
+   "date": "August 2007",
+   "title": "UFO Haiti",
+   "place": "Haiti (as claimed in the video)",
+   "country": "Haiti",
+   "iso": "HT",
+   "region": "americas",
+   "lat": 18.54,
+   "lon": -72.34,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "disc"
+   ],
+   "summary": "In August 2007 a video appeared on YouTube that seemed to show flying saucers passing low over a Caribbean island. \"UFO Haiti\" spread around the world within a week, convincing enough that its graphics were argued over frame by frame, and it now stands at about twenty million views. It was a hoax. The Los Angeles Times traced it to a French computer animator known as Barzolff, who had worked on the feature film Eternal Sunshine of the Spotless Mind. He said he had made it in a single day as a test for a film he was working on, and had not expected it to spread.",
+   "skeptic": "Its maker confirmed it was computer animation made in a day.",
+   "sources": [
+    {
+     "label": "Gizmodo, \"Fake UFO in Haiti video creator uncovered\" (on the Los Angeles Times report), 22 Aug 2007",
+     "url": "https://gizmodo.com/fake-ufo-in-haiti-video-creator-uncovered-292380"
+    },
+    {
+     "label": "Wikipedia: Barzolff (citing the Los Angeles Times, 22 Aug 2007, and The Baltimore Sun, 23 Aug 2007)",
+     "url": "https://en.wikipedia.org/wiki/Barzolff"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A handheld-video look: a tropical shoreline at dusk and large dark saucers passing low overhead, slightly motion-blurred.",
+    "brief": "A handheld-video look: a tropical shoreline at dusk and large dark saucers passing low overhead, slightly motion-blurred."
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-montiel-1975",
+   "y": 1975,
+   "date": "3 May 1975",
+   "title": "Mayday over Tequesquitengo",
+   "place": "Over Lake Tequesquitengo, Morelos, toward Mexico City, Mexico",
+   "country": "Mexico",
+   "iso": "MX",
+   "region": "americas",
+   "lat": 18.62,
+   "lon": -99.26,
+   "cat": "Close encounter",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "disc",
+    "radar",
+    "vehicle"
+   ],
+   "summary": "On 3 May 1975 a young Mexican pilot flying a Piper Comanche back to Mexico City radioed the airport in tears. Three domed discs about three metres wide had closed on him near Lake Tequesquitengo, he said: one off each wing and one that passed beneath and struck the aircraft. His landing gear lever would not move; he felt the plane held. After some eighteen minutes they left toward the volcanoes and his controls came back. Controllers are said to have seen extra returns on radar. The tower recording, released under transparency law, still circulates. He later said men in black cars warned him to stay quiet.",
+   "skeptic": "The radar confirmation and the medical clearance are reported at second hand; no radar log or official report has been published.",
+   "sources": [
+    {
+     "label": "SDP Noticias, on the pilot, the tower audio and its release under transparency requests",
+     "url": "https://www.sdpnoticias.com/mexico/quien-es-carlos-de-los-santos-el-piloto-mexicano-que-tuvo-un-encuentro-con-3-ovnis-en-1975-en-un-vuelo-a-cdmx/"
+    },
+    {
+     "label": "Patrick Gross, case file citing Skylook (Aug 1975) and Richard Hall, \"The UFO Evidence\" vol. II",
+     "url": "https://ufologie.patrickgross.org/htm/montiel75.htm"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A small single-engine Piper above a round crater lake, three grey domed discs in close formation at its wingtips and belly.",
+    "brief": "A small single-engine Piper above a round crater lake, three grey domed discs in close formation at its wingtips and belly."
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-mexico-eclipse-1991",
+   "y": 1991,
+   "date": "11 Jul 1991, about 1:24 pm",
+   "title": "The eclipse wave",
+   "place": "Mexico City, Mexico",
+   "country": "Mexico",
+   "iso": "MX",
+   "region": "americas",
+   "lat": 19.43,
+   "lon": -99.13,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "mass",
+    "disc"
+   ],
+   "summary": "At 1:24 p.m. on 11 July 1991 the longest total solar eclipse of the century darkened Mexico City for nearly seven minutes. Streetlights came on and birds went to roost. Millions were looking up, many through video cameras, and afterwards the television journalist Jaime Maussan collected tapes that he said showed a craft hovering in the darkened sky. He said thousands of calls overloaded his telephone line. Reports came from other Mexican cities too. Time has called it one of the largest mass sightings on record, while noting that nothing confirms a craft.",
+   "skeptic": "Time suggested eye strain and afterimages from staring toward the sun; none of the tapes has been independently authenticated in the sources read.",
+   "sources": [
+    {
+     "label": "Chilango, \"11 de julio de 1991: El gran eclipse de México\"",
+     "url": "https://www.chilango.com/ciudad/11-de-julio-de-1991-el-gran-eclipse-de-mexico/"
+    },
+    {
+     "label": "Time, \"Mexico City, 1991\" in its list of famous sightings",
+     "url": "https://content.time.com/time/specials/packages/article/0,28804,2072479_2072478_2072471,00.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Mexico City’s skyline in the false twilight of a total eclipse, the black sun with its corona overhead and one small bright point beside it.",
+    "brief": "Mexico City’s skyline in the false twilight of a total eclipse, the black sun with its corona overhead and one small bright point beside it."
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-mexico-congress-2023",
+   "y": 2023,
+   "date": "12 Sep 2023",
+   "title": "The bodies in Congress",
+   "place": "Chamber of Deputies, Mexico City, Mexico",
+   "country": "Mexico",
+   "iso": "MX",
+   "region": "americas",
+   "lat": 19.43,
+   "lon": -99.118,
+   "cat": "Government investigation",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "beings",
+    "official"
+   ],
+   "summary": "On 12 September 2023, at the first hearing on unidentified phenomena ever held in Mexico’s Congress, the television journalist Jaime Maussan had two small caskets carried in. Inside lay two pale, shrunken figures with long heads and three fingers on each hand. He testified under oath that they were about 1,000 years old, had been found in Peru in 2017 and were not related to any life on Earth. The national university answered that its laboratory had only dated samples and drew no conclusion about their origin. Peruvian prosecutors had earlier called similar figures recently made dolls. An American pilot who testified called the display a huge step backwards.",
+   "skeptic": "Scientists say such figures are ancient mummies or manipulated ones, and Peru’s prosecutors called earlier examples recently manufactured dolls.",
+   "sources": [
+    {
+     "label": "NPR (AP), \"A ufologist claims to show 2 alien corpses to Mexico’s Congress\", 13 Sep 2023",
+     "url": "https://www.npr.org/2023/09/13/1199251336/mexico-alien-corpses-congress"
+    },
+    {
+     "label": "Al Jazeera, \"Mexico legislators hold hearing on existence of UFOs, shown ‘alien’ bodies\", 14 Sep 2023",
+     "url": "https://aljazeera.com/news/2023/9/14/mexico-legislators-hold-hearing-on-existence-of-ufos-shown-alien-bodies"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A legislative chamber with rows of desks, and at the front two small glass-topped cases under bright lights, their contents only pale shapes.",
+    "brief": "A legislative chamber with rows of desks, and at the front two small glass-topped cases under bright lights, their contents only pale shapes."
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-panama-1958",
+   "y": 1958,
+   "date": "9–10 Mar 1958",
+   "title": "The Canal Zone radar chase",
+   "place": "Flamenco Island and Fort Clayton, Panama Canal Zone",
+   "country": "Panama",
+   "iso": "PA",
+   "region": "americas",
+   "lat": 8.91,
+   "lon": -79.52,
+   "cat": "Government investigation",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "radar",
+    "military",
+    "official",
+    "orb"
+   ],
+   "summary": "At 8:03 p.m. on 9 March 1958 anti-aircraft radar guarding the Panama Canal picked up two unidentified targets about a hundred yards apart, and the tracking radar on Flamenco Island locked on. For six hours they circled slowly near Fort Kobbe between 2,000 and 10,000 feet in clear, windless weather. When searchlights were turned on them, the Army report says, they climbed 8,000 feet in five to ten seconds, breaking the radar lock. A jet sent up from Howard Field found nothing. The confidential report, sent to Air Force intelligence on 18 March, offers no explanation.",
+   "skeptic": "The report records radar returns and coloured lights, but the aircraft sent to look found nothing and no cause was ever established.",
+   "sources": [
+    {
+     "label": "U.S. Army G-2 Panama, supplement to Air Force Form 112, 18 Mar 1958, transcribed by Patrick Gross from the FOIA release",
+     "url": "https://ufologie.patrickgross.org/htm/foia157.htm"
+    },
+    {
+     "label": "Air Intelligence Information Report IR-4-58, \"Unidentified Flying Object Report, Panama, 9–10 March 1958\" (declassified scan)",
+     "url": "https://www.ufoscans.com/panama-canal-zone-radar-sighting-march-9-10-1958-text/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A 1950s anti-aircraft radar van and two searchlight beams on a small island at the Pacific entrance of the canal, the beams converging on two faint points of light.",
+    "brief": "A 1950s anti-aircraft radar van and two searchlight beams on a small island at the Pacific entrance of the canal, the beams converging on two faint points of light.",
+    "candidates": [
+     "The declassified report is a U.S. government work (public domain); a page scan could serve as the image"
+    ]
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-arecibo-message",
+   "y": 1974,
+   "date": "16 Nov 1974, about 1 pm",
+   "title": "The Arecibo message",
+   "place": "Arecibo Observatory, Puerto Rico",
+   "country": "Puerto Rico",
+   "iso": "PR",
+   "region": "americas",
+   "lat": 18.344,
+   "lon": -66.753,
+   "cat": "Historical testimony",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official"
+   ],
+   "summary": "At about one in the afternoon on 16 November 1974, to mark the rebuilding of the great radio dish at Arecibo, engineers sent the first deliberate message from Earth to the stars. Frank Drake had drawn it as a grid of 1,679 squares: the numbers one to ten, the elements of life, the double helix, a human figure, the Solar System and the telescope itself. Carl Sagan tested whether it could be decoded. It took under three minutes at ten bits a second, aimed at the star cluster M13, some 25,000 light-years off. When the last bit went, Drake said, everybody was crying.",
+   "skeptic": "It was a demonstration of what the new transmitter could do, not a serious attempt to start a conversation; any reply is at least 50,000 years away.",
+   "sources": [
+    {
+     "label": "National Geographic, Nadia Drake, \"40 Years Ago, Earth Beamed Its First Postcard to the Stars\", Nov 2014",
+     "url": "https://www.nationalgeographic.com/science/article/40-years-ago-earth-beamed-its-first-postcard-to-the-stars"
+    },
+    {
+     "label": "Wikipedia: Arecibo message (citing Cornell News and the SETI Institute)",
+     "url": "https://en.wikipedia.org/wiki/Arecibo_message"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. The Arecibo dish set in green karst hills, its platform hanging overhead, with the 23-by-73 pixel message drawn faintly in the sky.",
+    "brief": "The Arecibo dish set in green karst hills, its platform hanging overhead, with the 23-by-73 pixel message drawn faintly in the sky.",
+    "candidates": [
+     "Wikimedia Commons: the colour diagram \"Arecibo message.svg\" and NAIC/NSF photographs of the dish; exact file pages and licences to be supplied in the image pass"
+    ]
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-chupacabra-1995",
+   "y": 1995,
+   "date": "March – August 1995",
+   "title": "The goat-sucker",
+   "place": "Canóvanas, Puerto Rico",
+   "country": "Puerto Rico",
+   "iso": "PR",
+   "region": "americas",
+   "lat": 18.38,
+   "lon": -65.9,
+   "cat": "Alleged entity encounter",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "beings"
+   ],
+   "summary": "In March 1995 farmers in Puerto Rico began finding goats dead and, they said, drained of blood. In August a woman in Canóvanas described what she had seen outside her house: a creature four or five feet tall on two legs, with spikes down its back and a long alien head with dark eyes. It became the chupacabra, the goat-sucker, and UFO enthusiasts called it an alien or an alien’s pet. The investigator Benjamin Radford, after five years, found that she had just seen the film Species, whose monster matches her sketch. Later \"chupacabras\" shot in Texas were coyotes with mange.",
+   "skeptic": "The key description matches a film monster the witness had just seen, and every carcass tested has been a dog, fox or coyote with mange.",
+   "sources": [
+    {
+     "label": "The Christian Science Monitor, \"El Chupacabra mystery origins traced to 1995 sci-fi film\", 22 Mar 2011",
+     "url": "https://m.csmonitor.com/Science/2011/0322/El-Chupacabra-mystery-origins-traced-to-1995-sci-fi-film"
+    },
+    {
+     "label": "McGill University Office for Science and Society, on the origin of the chupacabra",
+     "url": "https://www.mcgill.ca/oss/node/9559"
+    }
+   ],
+   "kind": "myth",
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A goat pen at night on a hillside farm, and at the fence a thin upright silhouette with a row of spines along its back.",
+    "brief": "A goat pen at night on a hillside farm, and at the fence a thin upright silhouette with a row of spines along its back."
+   },
+   "batch": 6
+  },
+  {
+   "id": "w-aguadilla-2013",
+   "y": 2013,
+   "date": "26 Apr 2013",
+   "title": "The Aguadilla object",
+   "place": "Off Aguadilla, Puerto Rico",
+   "country": "Puerto Rico",
+   "iso": "PR",
+   "region": "americas",
+   "lat": 18.495,
+   "lon": -67.13,
+   "cat": "Government investigation",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "orb",
+    "official",
+    "military"
+   ],
+   "summary": "On 26 April 2013 a U.S. Customs and Border Protection aircraft off Aguadilla filmed an object with its infrared camera. On the video it seems to move at high speed, split in two and plunge into the ocean before vanishing. A volunteer group of scientists studied it frame by frame and concluded it flew at over 100 miles an hour and passed through water. In March 2025 the Pentagon’s All-domain Anomaly Resolution Office published its own reconstruction: two objects drifting together at about eight miles an hour, the speed of the wind, never touching the water. Most likely, it said, sky lanterns.",
+   "skeptic": "The official reconstruction found two wind-borne objects, probably sky lanterns, with the plunge an artefact of thermal contrast; the earlier independent study disagrees.",
+   "sources": [
+    {
+     "label": "All-domain Anomaly Resolution Office, UAP Case Resolution Reports (Puerto Rico case)",
+     "url": "https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports"
+    },
+    {
+     "label": "The Black Vault, \"DoD Report Says Aguadilla UFO Was Just Sky Lanterns; Previous Scientific Studies Claim Otherwise\", Mar 2025",
+     "url": "https://www.theblackvault.com/documentarchive/dod-report-says-aguadilla-ufo-was-just-sky-lanterns-previous-scientific-studies-claim-otherwise/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A black-and-white infrared camera frame with cross-hairs: a small dark blob over a runway and coastline, a second blob just beside it.",
+    "brief": "A black-and-white infrared camera frame with cross-hairs: a small dark blob over a runway and coastline, a second blob just beside it.",
+    "candidates": [
+     "The CBP infrared video is hosted on DVIDS as \"Puerto Rico Objects\" (U.S. government work, public domain); a frame could serve as the real image once logged"
+    ]
+   },
+   "batch": 6
+  }
+ ]
+}

@@ -35,6 +35,7 @@
      "url": "https://en.wikipedia.org/wiki/Dropa_stones"
     }
    ],
+   "kind": "myth",
    "hoax": true,
    "image": {
     "real": false,
@@ -115,6 +116,7 @@
      "url": "https://en.wikipedia.org/wiki/Baigong_pipes"
     }
    ],
+   "kind": "myth",
    "image": {
     "real": false,
     "needed": true,
@@ -310,6 +312,7 @@
      "url": "https://en.wikipedia.org/wiki/Yonaguni_Monument"
     }
    ],
+   "kind": "myth",
    "image": {
     "real": false,
     "needed": true,
@@ -705,6 +708,7 @@
      "url": "https://en.wikipedia.org/wiki/Khao_Kala"
     }
    ],
+   "kind": "myth",
    "image": {
     "real": false,
     "needed": true,
