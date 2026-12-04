@@ -31,7 +31,7 @@ jobs:
   verify:
     if: github.event_name != 'schedule'
     runs-on: xcode-27  # Xcode 27.1+ (iOS 27.1 SDK): required for the app to fill iPhone Duo's screens natively
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,7 +49,13 @@ jobs:
       - name: Generate the iOS project
         env: { BUILD_NUMBER: '${{ github.run_number }}' }
         run: bash native/scripts/setup-ios.sh
+      - name: Make sure the iOS Simulator runtime is installed (new Xcode images fetch it on demand)
+        timeout-minutes: 25
+        run: |
+          xcrun simctl list runtimes | grep -q "iOS 27" && { echo "iOS simulator runtime present"; exit 0; }
+          xcodebuild -downloadPlatform iOS
       - name: Compile for the Simulator (no signing)
+        timeout-minutes: 15
         run: |
           set -o pipefail; mkdir -p build
           xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
