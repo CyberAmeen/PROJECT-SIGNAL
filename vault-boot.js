@@ -1,7 +1,7 @@
 /* PROJECT SIGNAL — THE VAULT boot (eager, ~1 KB). The archive (styles, data, engine, page scans) loads on the first press. */
 (() => {
   'use strict';
-  const V = '20261204t1', btn = document.getElementById('vault-launch'); if (!btn) return;
+  const V = '20261204h1', btn = document.getElementById('vault-launch'); if (!btn) return;
   let loading = null;
   const css = () => new Promise(res => { if (document.getElementById('vault-css')) return res(); const l = document.createElement('link'); l.id = 'vault-css'; l.rel = 'stylesheet'; l.href = 'vault.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
   const js = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src + '?v=' + V; s.onload = res; s.onerror = rej; document.head.appendChild(s); });

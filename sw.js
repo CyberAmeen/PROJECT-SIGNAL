@@ -36,6 +36,8 @@ self.addEventListener('install', event => {
     if (wx) for (const f of ['atlas-world.css', 'atlas-world.js', 'world-data.js']) urls.add(f + '?v=' + wx);
     const hk = (html.match(/agent\.js\?v=([^"&]+)/) || [])[1]; // HOOKED modules load lazily with the agent stamp
     if (hk) for (const f of ['hooked.css', 'decrypt.js', 'decrypt-data.js', 'dc/words.txt', 'signal.js', 'signal-data.js', 'agent-file.js', 'anomalies.css', 'anomalies-fx.js']) urls.add(f + '?v=' + hk);
+    const nx = (html.match(/ps-next\.js\?v=([^"&]+)/) || [])[1]; // CONNECTED FILES graph and the cross-deck index load lazily
+    if (nx) { urls.add('ps-graph.js?v=' + nx); urls.add('signal-index.js?v=' + nx); }
     const pv = (html.match(/people-link\.js\?v=([^"&]+)/) || [])[1]; // PERSONS OF INTEREST loads lazily with its link-layer stamp
     if (pv) { for (const f of ['people.css', 'people.js', 'people-data.js']) urls.add(f + '?v=' + pv); urls.add('data/people-mentions.json'); urls.add('assets/people/CREDITS.json'); }
     await Promise.all([...urls].map(async u => {

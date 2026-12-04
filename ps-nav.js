@@ -6,7 +6,7 @@
    Totals for Mission Control's status line come from the same generated index (signal-index.js, lazy). */
 (() => {
   'use strict';
-  const V = '20261128n4';
+  const V = '20261204h1';
   let idx = null, idxP = null;
   const load = () => idx ? Promise.resolve(idx) : idxP || (idxP = new Promise((res, rej) => {
     const s = document.createElement('script'); s.src = 'signal-index.js?v=' + V; s.onload = () => { idx = window.PSIndex; res(idx); }; s.onerror = () => { idxP = null; rej(); }; document.head.appendChild(s);
@@ -108,8 +108,8 @@
   }
   // Atlas (U.S.) and Global Atlas dossiers rebuild on selection: watch and attach
   const hook = () => {
-    const a = document.querySelector('.ax-dossier'); if (a && !a.hidden && !a.querySelector('.pn-rail')) { const id = (a.querySelector('.ax-caseid')?.textContent || '').trim().toLowerCase(); if (/^ps-\d+/.test(id)) rail(a, 'atlas', id); }
-    const w = document.querySelector('.wx-dossier'); if (w && !w.hidden && !w.querySelector('.pn-rail')) { const m = (w.querySelector('.wx-dh span')?.textContent || '').match(/INTL-([A-Z0-9-]+)/); if (m) rail(w, 'world', 'w-' + m[1].toLowerCase()); }
+    const a = document.querySelector('.ax-dossier'); if (a && !a.hidden && !a.querySelector('.pn-rail')) { const id = (a.querySelector('.ax-caseid')?.textContent || '').trim().toLowerCase(); if (/^ps-\d+/.test(id)) window.PSNav.rail(a, 'atlas', id); }
+    const w = document.querySelector('.wx-dossier'); if (w && !w.hidden && !w.querySelector('.pn-rail')) { const m = (w.querySelector('.wx-dh span')?.textContent || '').match(/INTL-([A-Z0-9-]+)/); if (m) window.PSNav.rail(w, 'world', 'w-' + m[1].toLowerCase()); }
   };
   new MutationObserver(() => { if (document.querySelector('.ax-dossier,.wx-dossier')) hook(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
