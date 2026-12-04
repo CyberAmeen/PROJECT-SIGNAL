@@ -156,8 +156,11 @@ public class SignalNativePlugin: CAPPlugin, CAPBridgedPlugin, QLPreviewControlle
         let best = call.getInt("best") ?? 0
         DispatchQueue.main.async {
             PSGame.shared.authenticate(from: self.bridge?.viewController) { ok in
-                if ok { PSGame.shared.submit(best: best); PSGame.shared.show(from: self.bridge?.viewController) }
-                call.resolve(["authenticated": ok])
+                guard ok else { call.resolve(["authenticated": false, "ready": false]); return }
+                PSGame.shared.ready { live in
+                    if live { PSGame.shared.submit(best: best); PSGame.shared.show(from: self.bridge?.viewController) }
+                    call.resolve(["authenticated": true, "ready": live])
+                }
             }
         }
     }

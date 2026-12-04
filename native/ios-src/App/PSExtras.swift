@@ -108,6 +108,13 @@ final class PSGame: NSObject, GKGameCenterControllerDelegate {
         guard authenticated, best > 0 else { return }
         GKLeaderboard.submitScore(best, context: 0, player: GKLocalPlayer.local, leaderboardIDs: [PSGame.leaderboard]) { _ in }
     }
+    /// True only when Game Center already serves this leaderboard, so the sheet never opens on an empty or error screen.
+    func ready(_ done: @escaping (Bool) -> Void) {
+        guard authenticated else { done(false); return }
+        GKLeaderboard.loadLeaderboards(IDs: [PSGame.leaderboard]) { boards, error in
+            DispatchQueue.main.async { done(error == nil && !(boards ?? []).isEmpty) }
+        }
+    }
     func show(from presenter: UIViewController?) {
         guard let p = presenter else { return }
         let vc = GKGameCenterViewController(leaderboardID: PSGame.leaderboard, playerScope: .global, timeScope: .allTime)

@@ -77,7 +77,8 @@ Tip from an iPhone: open the `.p8` in the Files app → share → Copy, or open 
 ### 11. Submit for review (when you're happy)
 1. App Store Connect → your app → the **1.0 Prepare for Submission** page.
 2. Paste the listing below, upload the 5 screenshots from `native/store/` into the **6.9-inch** slot, fill in Age Rating and App Privacy using the answers below.
-3. Select the build, then **Add for Review** → **Submit**.
+3. On the same page, scroll to **Game Center**, tick the box, and add the leaderboard **Best Decrypt Streak** (`ps.decrypt.beststreak`). The build creates the leaderboard for you, but Apple only makes it live when it is attached to the version you submit. If it is missing from the list, the trophy button in the app shows a short note instead of an empty screen, so review is safe either way.
+4. Select the build, then **Add for Review** → **Submit**.
 
 ---
 
@@ -142,6 +143,7 @@ No account, no ads, no tracking. Your progress stays on your devices.
 
 **App Review notes (paste into "Notes"):**
 No sign-in is required. Native features to try: the Daily Decrypt and On This Day Home Screen widgets; haptics when solving the Daily Decrypt, capturing an anomaly and opening the Vault door; SAVE on any Vault file or SAVE CHAPTER in The Long Watch creates an offline PDF, listed under SAVED in the Vault and in the Files app; the Share buttons use the iOS share sheet; ALERTS (radio-wave button) registers for push notifications. All archive content is bundled and works offline.
+Tap paths: Game Center leaderboard: home screen → Daily Decrypt → the trophy button at the top of the puzzle (signs in to Game Center only when tapped). iCloud: progress syncs automatically through the iCloud key-value store when the person is signed in to iCloud; it is optional and needs no setup. Widgets: long-press the Home Screen → + → Project Signal. Alerts: the radio-wave ALERTS button on the home screen. Offline PDFs: The Vault → any file → SAVE, then SAVED.
 The Signal is a clearly labelled original fiction serial. Anomalies are a collectible mini-game. The news feed links to publishers and requires a connection; everything else works offline. Project Signal is independent and is not affiliated with any government agency.
 
 ---

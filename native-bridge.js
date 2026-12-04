@@ -152,7 +152,7 @@
     A.on(() => { const b = best(); if (b > lastBest) { lastBest = b; call('gcSubmit', { best: b }).catch(() => {}); } });
   }
   addEventListener('load', () => setTimeout(gcWatch, 1500));
-  N.leaderboard = () => call('gcShow', { best: best() }).then(r => { if (r && !r.authenticated) toast('Game Center is off. Sign in under Settings › Game Center to see the leaderboard.'); }).catch(() => {});
+  N.leaderboard = () => call('gcShow', { best: best() }).then(r => { if (r && !r.authenticated) toast('Game Center is off. Sign in under Settings › Game Center to see the leaderboard.'); else if (r && r.ready === false) toast('Your best streak is saved. The leaderboard opens with the App Store release.'); }).catch(() => {});
   const TROPHY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/></svg>';
 
   /* ---------- Gold Signal Live Activity: the push-to-start token rides along with the alert subscription */
