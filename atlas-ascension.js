@@ -249,8 +249,8 @@
         ${a && a.legacyIds?.length ? field('Archive lineage', `Consolidates original index entries ${a.legacyIds.join(', ')}.`) : ''}
       </dl>
       <div class="ax-sources"><h4>Source references</h4>${sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}</div>
-      <div class="ax-next"><button type="button" class="ax-next-btn" data-next="${esc(r.id)}"><span class="ax-next-k">NEXT CASE ›</span><span class="ax-next-s">Jump to a random file somewhere on the map</span></button></div>
-      <p class="ax-dossier-note">Archive dossiers describe reports, allegations and investigations. Inclusion does not establish extraterrestrial activity.</p>`;
+      <p class="ax-dossier-note">Archive dossiers describe reports, allegations and investigations. Inclusion does not establish extraterrestrial activity.</p>
+      <div class="ax-next"><button type="button" class="ax-next-btn" data-next="${esc(r.id)}"><span class="ax-next-t"><span class="ax-next-k">NEXT CASE</span><span class="ax-next-s">A surprise file, anywhere on the map</span></span><span class="ax-next-go" aria-hidden="true">›</span></button></div>`;
     $$('.ax-field', dossier).forEach((f, i) => f.style.setProperty('--d', `${120 + i * 70}ms`));
     lastFocus = document.activeElement;
     dossier.hidden = false; scrim.hidden = false;
