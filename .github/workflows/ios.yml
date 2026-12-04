@@ -134,25 +134,19 @@ jobs:
           # Rebuild a clean PEM whatever the paste did (Windows line endings, lost line breaks, stray spaces). Never prints the key.
           printf '%s' "$KEY" | python3 -c "import sys,re,textwrap; t=sys.stdin.read(); b=re.sub(r'-----[^-]*-----','',t); b=re.sub(r'[^A-Za-z0-9+/=]','',b); print('-----BEGIN PRIVATE KEY-----'); print('\\n'.join(textwrap.wrap(b,64))); print('-----END PRIVATE KEY-----')" > build/AuthKey.p8
           if openssl pkey -in build/AuthKey.p8 -noout 2>/dev/null; then echo "App Store Connect key: readable"; else echo "::error::ASC_KEY_P8 is not a readable .p8 key ($(wc -c < build/AuthKey.p8) bytes after cleanup). Re-paste the whole AuthKey file text into the ASC_KEY_P8 secret."; exit 1; fi
-          cat > build/ExportOptions.plist <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0"><dict>
-            <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
-            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
-            <key>signingStyle</key><string>automatic</string>
-            <key>uploadSymbols</key><true/>
-            <key>manageAppVersionAndBuildNumber</key><false/>
-          </dict></plist>
-          EOF
-      - name: Archive (automatic signing)
+      - name: App Store signing (certificate + profiles for this run; no device needed)
         env:
-          AUTH: -allowProvisioningUpdates -authenticationKeyPath ${{ github.workspace }}/build/AuthKey.p8 -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          python3 native/scripts/asc_sign.py setup
+          ruby native/scripts/sign-manual.rb
+      - name: Archive
         run: |
           set -o pipefail
           xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
-            -archivePath build/App.xcarchive $AUTH DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} archive 2>&1 | tee build/archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
+            -archivePath build/App.xcarchive archive 2>&1 | tee build/archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
           grep -q "ARCHIVE SUCCEEDED" build/archive.log
       - name: Upload to TestFlight
         env:
@@ -163,9 +157,14 @@ jobs:
           grep -qE "EXPORT SUCCEEDED|Upload succeeded|Uploaded" build/export.log
       - name: Mark this commit as uploaded
         run: git tag -f testflight-latest && git push -f origin refs/tags/testflight-latest
-      - name: Remove the key
+      - name: Clean up signing (delete this run's profiles, revoke its certificate, remove the key)
         if: always()
-        run: rm -f build/AuthKey.p8
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          [ -f build/AuthKey.p8 ] && python3 native/scripts/asc_sign.py cleanup || true
+          rm -f build/AuthKey.p8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
