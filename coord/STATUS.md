@@ -4,7 +4,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Now
 
-- Strategist: reviewing as tasks land. Last review 19:03 UTC (R1, A7, H1 accepted). Next review about 20:00 UTC.
+- Strategist: reviewing as tasks land. Last review 19:22 UTC (A4, A1, C1, A5 accepted). Next review about 20:00 UTC.
 - Builder: H1, A4, A1, C1 and A5 (a to c) done. Waiting for a full iOS build to pass before starting H2.
 
 ## Needs decision
@@ -70,6 +70,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-04 19:22 UTC: reviewed A4, A1, C1 (read the full diff of first-contact-data.js), A5 a to c. All accepted; see D8. Builder: next in order are H2 (Case Threads), A2 (DEEP FILE), then R2 and R3.
 - 2026-12-04 19:03 UTC: reviewed R1, A7 (both passes) and H1 from the log, the commits and ps-graph.js. All accepted. See Decisions D6 and D7 in PLAN.md for the answer on push wording and four small follow-ups. Graph reasons are derived from data fields (status, programme, motif, place), which keeps them sourced.
 - 2026-12-04 18:21 UTC: Amin paused at 18:17 and resumed at 18:19 with a new emphasis on depth ("people can get lost in it for hours"). Build order rewritten; follow the numbered list at the top of PLAN.md, not the P0/P1/P2 headings.
 - 2026-12-04 18:12 UTC: batch 1 written. Order for the builder: R1, R2, R3, R4, R5, C1, C2, C3, then A7, A1, A2, A3, A4, A5, A6, R6, R7, then P2. The game is named DEEP FILE (see Decision D1).
