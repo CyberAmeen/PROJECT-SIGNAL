@@ -33,22 +33,23 @@ Interim, 2026-12-04 18:14 UTC. Updated as the builder ships.
 - Authorize any SENTINEL Worker change. One is suggested: alert text still addresses the user as "Commander" while the app now says Cadet or Agent.
 
 ### What shipped / what is left
-As of 2026-12-04 21:32 UTC.
+As of 2026-12-04 23:44 UTC.
 
-Shipped and reviewed (PRs #101 to #115):
-- Owner priority G1: no long-press selection or iOS menu on the globe, map, chips and controls; long press previews the nearest record; the stray U.S. ATLAS label is gone; the year range is one track with two large thumbs.
-- R1: the unfinished AI / Grok panels and legacy markup are gone.
-- A7 and the first-ten-minutes pass: one-tap launch, Start Here first, safe-area fixes, Back closes sheets, offline news, edge-swipe back in the app.
-- H1 Connected Files on every record; H2 ten Case Threads; H3 Evidence Board; A4 and A5 next steps and resume lines.
-- A1 TODAY block; A2 DEEP FILE (45 days of prompts); A6 Field Agent clearance with a visible rule list; A3 image share cards with no emoji.
-- C1: 13 fact fixes in First Contact. R2, R3: in-app About screen and a privacy policy that matches the app.
-- A TestFlight build uploaded at 19:49 UTC from the nightly path; the simulator build with the back-swipe change compiles and launches.
+Shipped and reviewed (PRs #101 to #123):
+- Owner priority, Atlas glitches: no long-press selection or iOS menu on the globe, map, chips and controls on every deck (two passes); long press previews the nearest record; the stray U.S. ATLAS label is gone; the year range is one track with two large thumbs and an uneven scale that gives 1900 onward most of the room.
+- Owner priority, Build the Atlas World: the globe went from 79 to 180 international records in 73 countries (batches 00 to 05 live), with clustering by zoom, per-region lazy loading, a validator in CI, an image on every new record (existing licensed images or labelled original renderings), and every count read from data/counts.json. Batch 06 (Central America and the Caribbean, 12 records) is reviewed and ready, which makes 192. One record is held for a fact fix. Target is 200+ new records; 114 written so far.
+- First ten minutes: one-tap launch, Start Here first, safe-area fixes, Back closes sheets, offline news, edge-swipe back in the app.
+- Depth: Connected Files on every record, ten Case Threads, the Evidence Board, next-step rails, resume lines, a clearer Next Case button in the Atlas.
+- Daily play: the TODAY block, DEEP FILE (45 days of prompts), Field Agent clearance with a visible rule list, image share cards with no emoji.
+- Credibility and approval: the unfinished AI / Grok panels removed; 13 fact fixes in First Contact; Case Threads copy fixes; an in-app About screen; a privacy policy that matches the app.
 
-Build the Atlas World: batch 00 (32 records, 21 countries, total 111) is reviewed and cleared to ship once the builder's globe loader (W2: clustering, lazy data, counts from one file) lands. Batches 00 and 01 are live (127 records, 51 countries) with clustering and per-region loading. Batches 02 to 05 (Middle East and Central Asia, South Asia, East and Southeast Asia, Oceania: 54 records) are reviewed and cleared except one record held for weak sourcing, which takes the globe to about 180. The researcher has been asked to keep debunked legends to at most one in eight records and favour documented sightings and official files. New records ship with labelled renderings until a real image's licence has been read and logged.
+Open pull request: #124 (privacy manifests, People fairness pass, Long Watch precision fixes), waiting on an iOS build.
 
-The Sky Tonight (approved 20:25 UTC) is fully specified as S1 to S3 and queued after the cut-line items: on-device planet and satellite calculation, orbit data through a scheduled GitHub Action, location that never leaves the phone, and links from sky objects to the cases they have been proposed to explain.
+Required before submission and not yet done (the cut line): merge #124 (R4, C2, C3); finish C5 (consistency script); C4 (Vault currency); R5 (push entitlement and Game Center check); L3 (bundle the 73 hot-linked U.S. Atlas images with licence links); R6 (Intel third-party content); R7 (store listing and screenshots).
 
-Required before submission and not yet done (the cut line): C2, C3, C4, C5, R4, R5, L3, R6, R7.
+Queued after the cut line: The Sky Tonight (S1 to S3, fully specified), then H4 Session flow, H5 Field Test, A8 notifications and widgets, L1 asset ledger, L2 marks sweep, A9 performance numbers, A10 small delights.
+
+Work paused at about 21:30 UTC (no commits from the builder or researcher after that), most likely on usage limits.
 
 Needs a real iPhone (TestFlight) look: a 2 second press on the globe and on a chip (the Copy / Look Up menu exists only in iOS), the edge-swipe back gesture and haptics, Deep File typing with the keyboard up, and the About version line.
 

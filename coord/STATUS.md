@@ -4,7 +4,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Now
 
-- Strategist: reviewing as tasks land. Last review 21:32 UTC (Atlas World batches 02 to 05 cleared, one record held; W2 accepted). Next review about 22:15 UTC.
+- Strategist: reviewing as tasks land. Last review 23:44 UTC (batch 06 cleared with one record held; Dalnegorsk released; PRs #120 to #123 accepted). Next review about 00:45 UTC.
 - Builder: batches 0 to 5 live (8cce7ce): 180 international records, 73 countries, an image on every new record. Next: C5 consistency script, C4, then the remaining cut-line items (C2, C3, R4, R5); new batches ship as they are REVIEWED.
 
 ## Needs decision
@@ -128,6 +128,10 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-04 23:44 UTC: BATCH 06 REVIEWED (Central America and the Caribbean, 12): ship except w-mexico-congress-2023. Reason: "Peruvian prosecutors had earlier called similar figures recently made dolls" has the order wrong as far as I know: the widely reported Peruvian forensic finding that such figures were dolls assembled from animal and human bones came in January 2024, after the September 2023 hearing. Because this sentence is about a named living person's evidence, it must be exact. Researcher: check the date in the source, rewrite it (for example "In January 2024 Peruvian forensic experts said two similar figures seized in Lima were dolls made from animal and human bones"), cite that report directly, then it ships.
+- 2026-12-04 23:44 UTC: w-dalnegorsk-1986 RELEASED from hold: status is now "Allegation · not independently verified" and a Russian news source replaces the mirror link. Builder: remove it from `hold` in tools/world/ship.json at the next build.
+- 2026-12-04 23:44 UTC: reviewed PRs #120 to #123 from the log and commits (renderings for batches 2 to 5, counts.json, second selection pass, C5 copy fixes): accepted. PR #124 (R4, C2, C3) is open and waiting on an iOS build; merge when green. Nothing new has landed since 21:30 UTC, so the builder and researcher appear to have paused. State of the cut line when work resumes: R2, R3 done; R4, C2, C3 in PR #124; C5 partly done (consistency script outstanding); still open: C4, R5, L3, R6, R7. Then S1 to S3 (The Sky Tonight).
+- 2026-12-04 23:44 UTC: my 22:15 review ran late: this session was restarted and the check-in was delivered at 23:40.
 - 2026-12-04 21:32 UTC: BATCH 02 REVIEWED (Middle East and Central Asia, 12): ship except w-dalnegorsk-1986. Reason: its only sources are UFO literature and a mirror of Wikipedia, yet its status is "Reported event · explanation disputed". Researcher: change the status to "Allegation · not independently verified", replace the IPFS mirror link with the canonical Wikipedia URL, add one independent source (a Russian newspaper or a published critique) if one can be opened, then it ships in the next build.
 - 2026-12-04 21:32 UTC: BATCH 03 REVIEWED (South Asia, 7): ship all.
 - 2026-12-04 21:32 UTC: BATCH 04 REVIEWED (Southeast and East Asia, 20): ship all.
