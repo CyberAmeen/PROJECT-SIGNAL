@@ -294,3 +294,11 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
 - Site-wide links: one registry (aliases, full names only), first mention per story/entry/file/dossier, preview card then dossier, Back returns to the exact spot (verified in Atlas, Vault, Long Watch).
 - Mission Control tile (rose colourway, full width on desktop), Spotlight entries + projectsignal://open/people/<slug> in the app, offline cache.
 - Revert: see HANDOFF-PERSONS.md.
+
+## 2026-12-04 — GOLD SIGNAL v2: the most recent one
+- Gold Signal now shows the latest one ever issued, with its honest age ("issued 13 days ago"), NEW for 48 h, and an archive ("Past Gold Signals"). SENTINEL 5.5 keeps a Gold log in KV (sentinel:gold:log:v1).
+- Why it never fired: the old rule only accepted a same-day sighting headline naming one of the Atlas hub cities, so official releases and hearings could never qualify. Feeds were healthy.
+- New criteria (rare but achievable): official act (release/report/hearing/testimony/declassification by Pentagon/DoW, AARO, Congress, ODNI, NASA, FBI, CIA, White House) with 3+ outlets incl. 1+ press/official; or major story with 5+ outlets incl. 2+ press/official and score >= 6; or the old regional rule with 2+ outlets. Max one per 20 h, no repeats of the same event.
+- Backfilled with the eight 2026 PURSUE releases (8 May … 20 Nov), each with sources; seeded entries never notify.
+- Shown on Mission Control (strip above the daily tiles), the Intel Deck (pinned 2nd card) and the Atlas panel. Push only for a genuinely new Gold Signal.
+- Revert: git revert the "Gold Signal v2" merge; SENTINEL redeploys from main automatically.

@@ -608,3 +608,12 @@ body:has(.lw-sheet.on) .ps-return,body:has(.lw-lb) .ps-return{opacity:0;pointer-
 .ix-upd{font-weight:600;opacity:.8;letter-spacing:.04em}
 @media (max-height:700px){.ix-vid{max-height:34dvh}.ix-vid-frame{max-height:34dvh}}
 @media (prefers-reduced-motion:reduce){.ix-vid:active{transform:none}}
+
+/* GOLD SIGNAL slide — gold is reserved for Gold Signal */
+.ix-gold{background:radial-gradient(80% 60% at 70% 20%,rgba(255,209,92,.14),transparent 60%),radial-gradient(70% 60% at 10% 100%,rgba(255,180,60,.08),transparent 60%),#0a0b10}
+.ix-gold-bg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,226,150,.5) 1px,transparent 1.4px);background-size:42px 42px;opacity:.08}
+.ix-gold .ix-gold-k{color:#ffd15c!important;border-color:rgba(255,209,92,.45)!important}
+.ix-gold-new{display:inline-block;margin-right:8px;padding:2px 6px;border-radius:5px;background:#ffd15c;color:#1a1405;font-weight:800}
+.ix-gold .ix-title{color:#fff7e0}
+.ix-gold-src{font-size:13px;color:#cfc6aa;line-height:1.5}.ix-gold-src a{color:#f3e3ae}
+.ix-gold .ix-gold-btn{border-color:#ffd15c!important;background:rgba(255,209,92,.14)!important;color:#fff3cf!important}

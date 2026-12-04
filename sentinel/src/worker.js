@@ -14,7 +14,7 @@
 import { pushCheck, handlePush } from './push.js';
 import { handlePoll } from './poll.js';
 
-const VERSION = '5.4';
+const VERSION = '5.5';
 const ORIGIN = 'https://cyberameen.github.io';
 let extraOrigins = []; // staging only: local test pages
 const APP_ORIGINS = ['capacitor://localhost']; // the iPhone app (Capacitor serves the bundled site from this origin)
@@ -44,6 +44,7 @@ const keysFor = env => {
  const p = env.KEY_PREFIX || '';
  return {
   snap: p + 'sentinel:snapshot:v2',
+  goldlog: p + 'sentinel:gold:log:v1',
   serper: p + 'sentinel:serper:state:v1',
   lock: p + 'sentinel:scan:lock:v1',
   reddit: p + 'sentinel:reddit:v1',
@@ -557,29 +558,113 @@ function clusterStories(stories) {
  return clusters;
 }
 
-/* ---------------------------------------------------------------- gold (unchanged rules) */
+/* ---------------------------------------------------------------- GOLD SIGNAL v2: the most recent one, kept until replaced
+   Gold is rare by design. A story cluster from the last 36 hours qualifies on ONE of three routes:
+     official  an official act named in the headline (a release, report, hearing, testimony, directive or declassification
+               by the Pentagon / Department of War, AARO, Congress, ODNI, NASA, the FBI, CIA or White House), passing the
+               relevance rules with editorial score >= 5, reported by >= 3 outlets including >= 1 press or official source;
+     major     >= 5 distinct outlets, >= 2 of them press or official, editorial score >= 6;
+     local     the original city rule (a sighting / radar / pilot report naming an Atlas hub city in the headline), now with >= 2 outlets.
+   At most one new Gold Signal per 20 hours; the same event (shared link or similar headline within 10 days) is never issued twice.
+   Every Gold Signal ever issued is kept in a log (KV), newest first. The log starts with real 2026 events (seeded: true),
+   each with its sources; seeded entries never trigger a notification. */
+const GOLD_BODY = /\b(pentagon|department of (?:war|defense)|dod|dow|aaro|all-domain anomaly resolution office|congress\w*|senate|house (?:oversight|panel|committee|subcommittee|hearing)|lawmakers|odni|director of national intelligence|nasa|fbi|cia|white house|president|trump|navy|air force)\b/i;
+const GOLD_ACT = /\b(releas\w*|publish\w*|report|hearings?|testif\w*|testimony|declassif\w*|unseal\w*|directive|executive order|files?|records?|tranche|batch|documents?|briefing)\b/i;
+const GOLD_CRITERIA = 'A Gold Signal is rare: an official act (a release, report, hearing or declassification by the Pentagon, AARO, Congress, ODNI, NASA, the FBI, CIA or White House) covered by 3+ outlets including a major or official source; or a major story covered by 5+ outlets with 2+ major or official sources; or a regional sighting report naming an Atlas city, covered by 2+ outlets. At most one every 20 hours; each stays until the next.';
+const GOLD_COOLDOWN_MS = 20 * 3600e3, GOLD_NEW_MS = 48 * 3600e3, GOLD_LOG_MAX = 80;
+const GOLD_SEED = [
+ {id:'g-2026-11-20-pursue8', issuedAt:'2026-11-20T21:00:00Z', kind:'official', title:'Pentagon publishes the eighth PURSUE release of UAP files',
+  summary:'43 new records — 40 documents and three military videos from the Middle East — including a 1952 CIA evaluation of flying-saucer reports and Project Blue Book material. The archive now holds about 521 files across eight releases since May. No release so far has confirmed extraterrestrial craft.',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  sources:[{name:'WAR.GOV/UFO (official release collection)', url:'https://www.war.gov/UFO/', tier:'official'},{name:'EarthSky', url:'https://earthsky.org/human-world/pentagon-uap-files-part-8-radar-track-analysis/', tier:'press'},{name:'FOX 5 Atlanta', url:'https://www.fox5atlanta.com/news/pentagon-releases-eighth-batch-declassified-ufo-files.amp', tier:'press'},{name:'Interesting Engineering', url:'https://interestingengineering.com/culture/pentagon-1953-dark-elliptical-ufo-lockheed-engineer', tier:'press'}]},
+ {id:'g-2026-10-23-pursue7', issuedAt:'2026-10-23T21:00:00Z', kind:'official', title:'Seventh PURSUE release: federal agents’ report of a silent black triangle',
+  summary:'The Department of War added a seventh tranche of declassified UAP records, including an account by federal agents of a silent, matte-black triangular shape.',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  sources:[{name:'WAR.GOV/UFO', url:'https://www.war.gov/UFO/', tier:'official'},{name:'The National Desk', url:'https://thenationaldesk.com/news/americas-news-now/federal-agents-reported-seeing-silent-black-triangle-in-latest-ufo-file-release-defense-department-presidential-unsealing-reporting-system-uap-encounters-fbi-extraterrestrial-activity', tier:'press'},{name:'IFLScience', url:'https://www.iflscience.com/new-batch-of-declassified-ufo-files-detail-a-matte-black-triangular-shape-over-us-airspace-in-2026-85032', tier:'press'}]},
+ {id:'g-2026-09-18-pursue6', issuedAt:'2026-09-18T21:00:00Z', kind:'official', title:'Sixth PURSUE release of declassified UAP files',
+  summary:'A sixth batch of records, including a 1952 video of a swarm of objects over Utah and a 2010 report discussing injuries to human observers.',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  sources:[{name:'WAR.GOV/UFO', url:'https://www.war.gov/UFO/', tier:'official'},{name:'IBTimes UK', url:'https://www.ibtimes.co.uk/new-pentagon-uap-files-2010-human-injury-report-1820757', tier:'press'}]},
+ {id:'g-2026-08-07-pursue5', issuedAt:'2026-08-07T21:00:00Z', kind:'official', title:'Fifth PURSUE release: 41 files, including 2026 sightings',
+  summary:'The Pentagon posted 41 declassified files — documents, images and videos — including FBI records and renderings of a reported 2026 incident in the western U.S.',
+  url:'https://war.gov/UFO/release/03/', outlet:'U.S. Department of War',
+  sources:[{name:'WAR.GOV/UFO', url:'https://war.gov/UFO/release/03/', tier:'official'},{name:'Newsweek', url:'https://www.newsweek.com/new-ufo-files-details-fbi-records-of-2026-sightings-12296595', tier:'press'},{name:'Ground News', url:'https://ground.news/daily-briefing/1b0f8a6d-235f-48b1-93f5-23bc0527fde0', tier:'web'}]},
+ {id:'g-2026-07-10-pursue4', issuedAt:'2026-07-10T21:00:00Z', kind:'official', title:'Fourth PURSUE release: 40 files, 19 of them videos',
+  summary:'Records from the Pentagon, NASA, CIA, FBI and Energy Department dating from 1948 to 2020, including an aviator’s account of an object “unlike anything I had seen.”',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  sources:[{name:'NewsNation', url:'https://www.newsnationnow.com/space/ufo/pentagon-ufo-files-fourth-release/amp', tier:'press'},{name:'The Debrief', url:'https://thedebrief.org/defense/pentagon-releases-new-batch-of-uap-videos-and-historical-files-but-clarity-remains-elusive', tier:'specialist'},{name:'MeriTalk', url:'https://www.meritalk.com/?p=208339', tier:'press'}]},
+ {id:'g-2026-06-12-pursue3', issuedAt:'2026-06-12T21:00:00Z', kind:'official', title:'Third PURSUE release: 72 files, including recent orb videos',
+  summary:'Six videos, 53 documents, 10 images and three audio files, including an FBI report of a February 2026 backyard sighting. The government called all the cases unresolved.',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  sources:[{name:'EarthSky', url:'https://earthsky.org/human-world/pentagon-uap-files-ufos-pursue/', tier:'press'},{name:'Quartz', url:'https://qz.com/pentagon-third-ufo-uap-files-release-no-evidence-071126', tier:'press'},{name:'KTVU', url:'https://www.ktvu.com/news/third-batch-ufo-files-released-pentagon', tier:'press'}]},
+ {id:'g-2026-05-22-pursue2', issuedAt:'2026-05-22T21:00:00Z', kind:'official', title:'Second PURSUE release: 51 military videos',
+  summary:'The second batch added 51 videos and 13 documents and images, including infrared footage from military platforms and first-hand testimony.',
+  url:'https://www.war.gov/UFO/', outlet:'U.S. Department of War',
+  sources:[{name:'WAR.GOV/UFO', url:'https://www.war.gov/UFO/', tier:'official'},{name:'NewsNation (timeline of releases)', url:'https://www.newsnationnow.com/space/ufo/pentagon-ufo-files-fourth-release/amp', tier:'press'}]},
+ {id:'g-2026-05-08-pursue1', issuedAt:'2026-05-08T21:00:00Z', kind:'official', title:'The Pentagon opens WAR.GOV/UFO with its first release of UAP files',
+  summary:'About 160 never-before-public files from the State Department, FBI, NASA and the military, published under a new presidential transparency system (PURSUE). Two-thirds were partly redacted.',
+  url:'https://war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t', outlet:'U.S. Department of War',
+  sources:[{name:'Department of War news release', url:'https://war.gov/News/Releases/Release/Article/4480582/department-of-war-releases-unidentified-anomalous-phenomena-files-in-historic-t', tier:'official'},{name:'The Debrief', url:'https://thedebrief.org/the-intelligence-brief/pentagon-launches-uap-transparency-effort-with-first-pursue-file-release', tier:'specialist'},{name:'The Next Web', url:'https://thenextweb.com/news/pentagon-ufo-files-war-gov-pursue', tier:'press'}]}
+].map(g => ({...g, seeded: true}));
 function goldIncident(story) {
  const domain = topic(story.title, story.description || '');
  if (story.publicationEarliestAt && day(story.publicationEarliestAt) !== day(story.date)) return false;
  return domain !== 'science' && domain !== 'space-anomaly' && AERIAL.test(story.title) && GOLD_INCIDENT.test(story.title) && region(story.title) === story.cityId;
 }
-function selectGold(stories, now) {
- const today = day(now);
- const c = stories.filter(s => s.cityId && day(Date.parse(s.date)) === today && goldIncident(s) && evaluate(s).accepted && evaluate(s).score >= 6);
- c.sort((a, b) => evaluate(b).score - evaluate(a).score || Date.parse(b.date) - Date.parse(a.date));
- if (!c.length) return null;
- const v = evaluate(c[0]);
- return {day: today, cityId: c[0].cityId, story: {...c[0], score: v.score, confidence: v.confidence}, confidence: v.confidence,
-  method: 'Editorial selection from source-reported UAP coverage. City is identified in the headline; claims are not independently verified.'};
+const strongTier = t => t === 'press' || t === 'official';
+function goldRoute(cluster, members) {
+ const lead = members.find(m => m.url === cluster.url) || members[0]; if (!lead) return null;
+ const v = evaluate(lead); if (!v.accepted) return null;
+ const strong = (cluster.outlets || []).filter(o => strongTier(o.tier)).length, n = cluster.count || 0;
+ const t = members.map(m => m.title).join(' \n ');
+ if (GOLD_BODY.test(t) && GOLD_ACT.test(t) && v.score >= 5 && n >= 3 && strong >= 1) return {kind:'official', score: v.score, why:'Official action, covered by ' + n + ' outlets'};
+ if (n >= 5 && strong >= 2 && v.score >= 6) return {kind:'major', score: v.score, why:'Major story, covered by ' + n + ' outlets'};
+ const local = members.find(m => m.cityId && goldIncident(m) && evaluate(m).accepted && evaluate(m).score >= 6);
+ if (local && n >= 2) return {kind:'local', score: evaluate(local).score, why:'Regional report from ' + local.cityId + ', covered by ' + n + ' outlets', cityId: local.cityId};
+ return null;
+}
+const goldSame = (a, b) => {
+ const ua = new Set([a.url, ...(a.sources || []).map(x => x.url)]);
+ if ((b.sources || []).some(x => ua.has(x.url)) || ua.has(b.url)) return true;
+ const ta = new Set(tokens(a.title)), tb = tokens(b.title); const inter = tb.filter(w => ta.has(w)).length;
+ return inter / Math.max(1, Math.min(ta.size, tb.length)) >= 0.6 && Math.abs(Date.parse(a.issuedAt) - Date.parse(b.issuedAt)) < 10 * DAY_MS;
+};
+function pickGold(stories, clusters, log, nowMs) {
+ const last = log[0]; if (last && !last.seeded && nowMs - Date.parse(last.issuedAt) < GOLD_COOLDOWN_MS) return null;
+ const byCluster = new Map(); for (const s of stories) { if (!s.clusterId) continue; if (!byCluster.has(s.clusterId)) byCluster.set(s.clusterId, []); byCluster.get(s.clusterId).push(s); }
+ const c = [];
+ for (const cl of clusters || []) {
+  if (nowMs - Date.parse(cl.newest) > 36 * 3600e3) continue;
+  const r = goldRoute(cl, byCluster.get(cl.id) || []); if (!r) continue;
+  const item = {id: 'g-' + day(nowMs) + '-' + hash(cl.url), issuedAt: new Date(nowMs).toISOString(), kind: r.kind, why: r.why, title: cl.title,
+   summary: String(cl.description || '').slice(0, 420), url: cl.url, outlet: cl.leadOutlet || '', cityId: r.cityId || cl.cityId || null,
+   sources: (cl.outlets || []).slice().sort((a, b) => (strongTier(b.tier) ? 1 : 0) - (strongTier(a.tier) ? 1 : 0)).slice(0, 6).map(o => ({name: o.name, url: o.url, tier: o.tier})), score: r.score};
+  if (log.some(g => goldSame(g, item))) continue;
+  c.push(item);
+ }
+ c.sort((a, b) => ({official: 3, major: 2, local: 1}[b.kind] - {official: 3, major: 2, local: 1}[a.kind]) || b.score - a.score || (b.sources.length - a.sources.length));
+ return c[0] || null;
+}
+async function goldLog(kv, keys) {
+ let log = (await kv.get(keys.goldlog, 'json')) || [];
+ const have = new Set(log.map(g => g.id)); let changed = false;
+ for (const sd of GOLD_SEED) if (!have.has(sd.id)) { log.push(sd); changed = true; }
+ if (changed) log.sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt));
+ return {log, changed};
+}
+// what the site shows: the latest Gold Signal with its honest age, and the archive
+function goldView(log, nowMs = Date.now()) {
+ if (!log || !log.length) return {gold: null, goldArchive: []};
+ const age = g => Math.max(0, nowMs - Date.parse(g.issuedAt));
+ const shape = g => ({...g, ageMs: age(g), ageDays: Math.floor(age(g) / DAY_MS), isNew: !g.seeded && age(g) < GOLD_NEW_MS});
+ return {gold: shape(log[0]), goldArchive: log.slice(0, GOLD_LOG_MAX).map(shape)};
+}
+// only a genuinely new (not seeded) Gold Signal in its first 48 hours is ever pushed
+function freshGold(snapshot, nowMs = Date.now()) {
+ const g = snapshot?.gold; if (!g || g.seeded || !g.url || nowMs - Date.parse(g.issuedAt) >= GOLD_NEW_MS) return null;
+ return {day: g.id, story: {id: g.id, title: g.title, url: g.url, outlet: g.outlet || '', source: g.outlet || ''}};
 }
 const isSnapshotStale = (s, now = Date.now()) => { const u = Date.parse(s?.updatedAt); return !Number.isFinite(u) || u > now || now - u >= SNAPSHOT_FRESH_MS; };
-function validGold(snapshot) {
- const now = Date.now(); if (!snapshot?.gold || isSnapshotStale(snapshot, now)) return null;
- const g = snapshot.gold, s = g.story, today = day(now);
- if (g.day !== today || !s?.cityId || g.cityId !== s.cityId || day(Date.parse(s.date)) !== today) return null;
- const v = evaluate(s); if (!v.accepted || v.score < 6 || !goldIncident(s)) return null;
- return {...g, story: {...s, score: v.score, confidence: v.confidence}};
-}
 
 /* ---------------------------------------------------------------- source health */
 function health(prev, nowMs, result) {
@@ -687,10 +772,17 @@ async function collect(env, {force = false} = {}) {
   community: comm.state?.ok ? {day: comm.state.day, label: comm.state.label, posts: comm.state.posts} : null,
   video: vid?.video ? {...vid.video, label: 'VIDEO OF THE DAY'} : null,
   dropped,
-  gold: null,
+  gold: null, goldArchive: [],
   policy: 'Editorial confidence measures relevance, not evidence strength. Credibility tags describe the publisher, not the claim. Community posts are unverified.'
  };
- snapshot.gold = snapshot.stale ? null : selectGold(stories, now);
+ // Gold Signal v2: keep the latest one ever issued; add a new one only when the rules above are met
+ try {
+  const gl = await goldLog(kv, keys); let log = gl.log, changed = gl.changed;
+  const g = snapshot.stale ? null : pickGold(stories, clusters, log, nowMs);
+  if (g) { log = [g, ...log].slice(0, GOLD_LOG_MAX); changed = true; console.log('gold issued', g.id, g.kind, g.title); }
+  if (changed) await kv.put(keys.goldlog, JSON.stringify(log));
+  Object.assign(snapshot, goldView(log, nowMs));
+ } catch (e) { console.error('gold failed', e?.message || e); }
  await kv.put(keys.snap, JSON.stringify(snapshot));
  return snapshot;
 }
@@ -717,7 +809,7 @@ async function manualPushCheck(request, env) {
  const snapshot = await env.SENTINEL_KV.get(keysFor(env).snap, 'json');
  // simulated events are a staging-only test aid: production can only alert on real Gold Signals / major stories
  const simulate = env.KEY_PREFIX && body.simulate ? body.simulate : null;
- const report = await pushCheck(env, snapshot || {}, {gold: snapshot ? validGold(snapshot) : null, simulate});
+ const report = await pushCheck(env, snapshot || {}, {gold: snapshot ? freshGold(snapshot) : null, simulate});
  return response({ok:true, report}, 200, request);
 }
 function response(body, status = 200, request) {
@@ -732,7 +824,7 @@ const strip = s => { const {sourceState, ...rest} = s; return rest; };
 export default {
  async scheduled(event, env, ctx) {
   ctx.waitUntil(collect(env)
-   .then(s => pushCheck(env, s, {gold: validGold(s)}).then(r => { if (r.sent || r.removed || r.fresh) console.log('push', JSON.stringify(r)); }).catch(e => console.error('Push check failed:', e?.message || e)))
+   .then(s => pushCheck(env, s, {gold: freshGold(s)}).then(r => { if (r.sent || r.removed || r.fresh) console.log('push', JSON.stringify(r)); }).catch(e => console.error('Push check failed:', e?.message || e)))
    .catch(e => console.error('Sentinel collection failed:', e?.message || e)));
  },
  async fetch(request, env) {
@@ -766,7 +858,7 @@ export default {
    return response({service:'SENTINEL NETWORK', version: VERSION, updatedAt: snapshot.updatedAt, lastAttempt: snapshot.lastAttempt, stale,
     lastSuccessfulCollectionAt: snapshot.updatedAt, lastDiscoveryAt: snapshot.lastDiscoveryAt || null, newestArticleAgeMs: age, newsRecent: age !== null && age <= DAY_MS,
     stories: stories.length, clusters: (snapshot.clusters || []).length, storiesBySource: bySource, newStories: snapshot.newStories ?? null,
-    window: snapshot.window || null, goldAvailable: !!validGold(snapshot), droppedLogged: (snapshot.dropped || []).length,
+    window: snapshot.window || null, goldAvailable: !!snapshot.gold, goldLatest: snapshot.gold ? {id: snapshot.gold.id, issuedAt: snapshot.gold.issuedAt, title: snapshot.gold.title} : null, goldIssued: (snapshot.goldArchive || []).filter(g => !g.seeded).length, droppedLogged: (snapshot.dropped || []).length,
     feeds, note: 'A source counts as FAILING when it yields no relevant items for 24 hours or keeps erroring.'}, 200, request);
   }
   if (url.pathname === '/v1/dropped') return response({updatedAt: snapshot.updatedAt, note:'Items removed by the relevance filter (newest first) — for auditing.', dropped: snapshot.dropped || []}, 200, request);
@@ -776,17 +868,17 @@ export default {
     breakingCandidates: stories.filter(s => Date.parse(s.date) > Date.now() - 10800000).length,
     sourcesChecked: active.length, sourcesFailed: active.filter(f => f.status === 'failing').map(f => f.name),
     stories: stories.slice(0, 160), clusters: (snapshot.clusters || []).slice(0, 80), community: snapshot.community || null, video: snapshot.video || null,
-    gold: validGold(snapshot), stale, window: snapshot.window || null}, 200, request);
+    ...goldView((snapshot.goldArchive || []).map(({ageMs, ageDays, isNew, ...g}) => g)), stale, window: snapshot.window || null}, 200, request);
   }
   const base = {updatedAt: snapshot.updatedAt, lastAttempt: snapshot.lastAttempt, stale, feeds, policy: snapshot.policy};
-  if (url.pathname === '/v1/gold') return response({...base, gold: validGold(snapshot)}, 200, request);
+  if (url.pathname === '/v1/gold') return response({...base, ...goldView((snapshot.goldArchive || []).map(({ageMs, ageDays, isNew, ...g}) => g)), criteria: GOLD_CRITERIA}, 200, request);
   if (url.pathname === '/v1/regions') {
    const id = url.searchParams.get('city');
    if (!id || !Object.hasOwn(HUBS, id)) return response({error:'Unknown region'}, 400, request);
    return response({...base, cityId: id, stories: stories.filter(s => s.cityId === id).slice(0, 25)}, 200, request);
   }
-  return response({...base, stories: stories.slice(0, 100), gold: validGold(snapshot)}, 200, request);
+  return response({...base, stories: stories.slice(0, 100), ...goldView((snapshot.goldArchive || []).map(({ageMs, ageDays, isNew, ...g}) => g))}, 200, request);
  }
 };
 
-export const __test = {parseYtFeed, pickVideo, validGold, community, keysFor, fetchSource, parseFeed, evaluate, credibility, unwrapLink, splitOutlet, clusterStories, pickRedditPosts, statusOf, health, collect, SOURCES, topic, strip};
+export const __test = {parseYtFeed, pickVideo, pickGold, goldRoute, goldView, freshGold, GOLD_SEED, community, keysFor, fetchSource, parseFeed, evaluate, credibility, unwrapLink, splitOutlet, clusterStories, pickRedditPosts, statusOf, health, collect, SOURCES, topic, strip};

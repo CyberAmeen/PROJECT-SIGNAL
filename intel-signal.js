@@ -256,6 +256,7 @@
     if (c.kind === 'community') return communityHTML(c, i, total);
     if (c.kind === 'video') return videoHTML(c, i, total);
     if (c.kind === 'archive') return archiveHTML(c, i, total);
+    if (c.kind === 'gold') return goldHTML(c, i, total);
     const SHOW = 3;
     const chip = (o, k) => `<a class="ix-chip c-${h(o.tier || 'web')}${k >= SHOW ? ' ix-extra' : ''}" href="${h(o.url)}" target="_blank" rel="noopener noreferrer" title="${h(tierText(o.tier))}"><i class="ix-dot" aria-hidden="true"></i>${h(o.name)}${PSI('ext','intel', 'psi-after')}</a>`;
     const chips = c.outlets.map(chip).join('') + (c.outlets.length > SHOW ? `<button type="button" class="ix-chip ix-more" data-ix-more aria-expanded="false">+${c.outlets.length - SHOW} more</button>` : '');
@@ -363,6 +364,28 @@
         ${r.hook ? `<p class="ix-brief">${h(r.hook)}</p>` : ''}
         <p class="ix-brief ix-cc-note">A quiet news day. This is history from our own archive, not a new report.</p>
         <div class="ix-end-actions"><button class="ix-btn ix-primary" type="button" data-ix-archive-open="${h(r.kind)}" data-ix-archive-id="${h(r.id)}">${r.kind === 'vault' ? 'Open the file' : 'Read the chapter'}</button></div>
+        ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
+      </div></article>`;
+  }
+  /* GOLD SIGNAL — the most recent one, pinned as the second card, always labelled with its honest age */
+  function goldItem() {
+    const g = data && data.gold; if (!g || !g.title || !g.issuedAt) return null;
+    const id = 'gold-' + g.id;
+    return { kind: 'gold', id, memberIds: [id], title: g.title, url: g.url || '', outlet: g.outlet || 'Gold Signal', gold: g,
+      label: { text: 'Gold Signal', tone: 'official' }, scene: 'files', seed: C.hash(id), outlets: [], count: 1, newest: Date.parse(g.issuedAt) || 0, cityId: null, desc: g.summary || '', text: g.title };
+  }
+  function goldHTML(c, i, total) {
+    const g = c.gold, G = window.PSGold, nw = G ? G.isNew(g) : false, ageTxt = G ? G.age(g) : '';
+    const src = (g.sources || []).filter(x => /^https:\/\//.test(x.url || '')).slice(0, 4);
+    return `<article ${rgAttr(i)} class="stream-slide ix-slide ix-gold" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Latest Gold Signal, ${h(ageTxt)}. Transmission ${i + 1} of ${total}">
+      <div class="ix-gold-bg" aria-hidden="true"></div>
+      <div class="ix-panel">
+        <div class="ix-kicker"><span class="ix-label ix-gold-k">${nw ? '<b class="ix-gold-new">NEW</b>' : ''}◆ LATEST GOLD SIGNAL · ${h(ageTxt.toUpperCase())}</span><span class="ix-num">TX ${pad(i + 1)}/${pad(total)}</span></div>
+        <h2 class="ix-title">${h(g.title)}</h2>
+        <p class="ix-vid-meta">${h([G ? G.when(g) : '', G ? G.KIND[g.kind] : '', g.outlet].filter(Boolean).join(' · '))}</p>
+        ${g.summary ? `<p class="ix-brief">${h(g.summary)}</p>` : ''}
+        ${src.length ? `<p class="ix-gold-src">Sources: ${src.map(x => `<a href="${h(x.url)}" target="_blank" rel="noopener noreferrer">${h(x.name)}</a>`).join(' · ')}</p>` : ''}
+        <div class="ix-end-actions">${/^https:\/\//.test(g.url || '') ? `<a class="ix-btn ix-primary ix-gold-btn" href="${h(g.url)}" target="_blank" rel="noopener noreferrer">Read the primary source</a>` : ''}<button class="ix-btn" type="button" data-gs-open="${h(g.id)}">Past Gold Signals</button></div>
         ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
       </div></article>`;
   }
@@ -477,7 +500,7 @@
   /* ---------------------------------------------------------------- ECHOES (precomputed once per scan; similar descriptions, never a proven link) */
   function computeEchoes(items) {
     const M = window.PSMotifs;
-    for (const c of items) { c.echoes = []; if (!M || c.kind === 'community') continue;
+    for (const c of items) { c.echoes = []; if (!M || c.kind === 'community' || c.kind === 'gold') continue;
       try { c.motifs = M.tag(c.title + ' . ' + (c.desc || '')); c.echoes = M.echoes(c.motifs, c.id); } catch { c.echoes = []; } }
   }
   function echoHTML(c) {
@@ -574,6 +597,7 @@
     const out = [sotd, ...rest], cc = communityItem(), vd = videoItem();
     if (vd) out.splice(Math.min(2, out.length), 0, vd);
     if (cc) out.splice(Math.min(4, out.length), 0, cc);
+    const gd = goldItem(); if (gd) out.splice(Math.min(1, out.length), 0, gd);
     // slow news day (fewer than 6 stories from the last 24 hours): add one dated record from our own archive
     const fresh = cl.filter(c => now - c.newest < 24 * 3600e3).length, ar = fresh < 6 ? archiveItem() : null;
     if (ar) out.splice(Math.min(fresh + (vd ? 1 : 0) + 1, out.length), 0, ar);
