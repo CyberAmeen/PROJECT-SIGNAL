@@ -1,43 +1,28 @@
-# Atlas World build-out data
+# Atlas World research data
 
-Research data for the "Build the Atlas World" mission. Data only: nothing here is loaded by the app until the builder wires it in.
+Research data for task W1 in coord/PLAN.md ("Build the Atlas World"). Data only: nothing here is loaded by the app until the builder wires it in.
 
 ## Files
-- `index.json`: the one source of truth for counts (records added, totals with the 79 baseline records in `world-data.js`, per region, per country, per status, image coverage, batch log).
-- `regions/<region>.json`: one lazy-loadable file per region: `africa`, `middle-east`, `europe`, `asia`, `oceania`, `north-america` (Canada, Mexico, Central America, Caribbean), `south-america`, `polar`. Shape: `{ v, region, label, count, records: [...] }`, sorted by year.
+- `batch-NN-<slug>.json`: one file per batch. Shape: `{ v, batch, name, note, date, count, records: [...] }`.
+- `BATCH-NN.md`: the batch report (records by country with sources, images with author and licence, counts by status).
+- `index.json`: counts generated from the batch files (added, total with the baseline in `world-data.js`, by region, country, status, images, batch list).
+- `_tools/`: the generator. `lib.mjs` validates every record against the W1 schema and rebuilds `index.json`; `batchNN.mjs` holds each batch as written. Run `node data/atlas-world/_tools/batchNN.mjs`.
 
-## Record schema
-The first block is exactly the `world-data.js` schema, so a record can be pushed into `PSWorldData.cases` unchanged.
+## Record schema (W1)
+`id`, `y`, `date`, `title`, `place`, `country`, `iso`, `region` (americas, europe, africa-me, asia-pacific, polar), `lat`, `lon`, `cat`, `status` (the four Atlas strings), `tags` (shared motif ids only), `summary` (60 to 110 words), `skeptic` (one sentence), `sources` (`[{ label, url }]`, primary or scholarly first, at least two after 1900, never Wikipedia alone), optional `lw`, `vault`, `people`, `hist` (true before 1850, as in `world-data.js`), `batch`, and `image`.
 
-| Field | Notes |
-|---|---|
-| `id` | `w-<slug>`, unique against `world-data.js` and across all region files |
-| `y`, `date` | numeric year for the time slider (negative = BCE); `date` is the display string |
-| `title`, `place`, `lat`, `lon` | markers are regional, not exact sites |
-| `cat` | Reported event, Close encounter, Government investigation, UFO/UAP archive, Alleged entity encounter, Historical testimony |
-| `status` | one of the five Atlas labels: Official record / proceeding; Reported event · explanation disputed; Conventional explanation documented; Allegation · not independently verified; Widely regarded as hoax or unreliable |
-| `tags` | shared motif ids from `tools/convergence/tags.py` (disc, triangle, orb, cylinder, formation, military, radar, nuclear, beings, missing, mass, official, crash, vehicle) |
-| `summary` | written only from the cited sources |
-| `sources` | `[{ label, url }]`, primary and scholarly first |
-| `lw`, `vault` | optional cross-links: a Long Watch event id, a Vault doc id |
-| `hist` | `true` for pre-1850 historical entries, as in `world-data.js` |
-
-New fields:
-
-| Field | Notes |
-|---|---|
-| `country`, `region` | for counts, clustering and per-region loading |
-| `batch` | batch number, see `index.json` |
-| `image` | always present, one of three shapes below |
+Additions to the W1 schema:
+- `hoax: true` on hoax records. They carry the status "Conventional explanation documented" and the word hoax in the summary, as W1 asks; the flag lets the globe show a hoax badge without parsing text.
+- `iso: null` where naming a modern state would assert a border (one record so far: Jerusalem, 66 CE).
 
 ### `image`
-1. Real, licensed: `{ real: true, thumb, full, page, credit, licence, kind, caption }`. `kind` says what it shows (Location context, The artefact, Period illustration, Official document, Aircraft type). Captions never claim to show the event unless it does.
-2. Existing original artwork: `{ real: false, thumb, full, credit, licence: "Original artwork", kind: "Artist's rendering", label, caption }`.
-3. Artwork still to be made: `{ real: false, needed: true, kind: "Artist's rendering", label, brief, candidates? }`. `brief` describes the rendering from the recorded account. `candidates` lists Wikimedia Commons file titles that looked suitable but whose licence the researcher could not read (Commons was not reachable from the research environment). Do not ship a candidate until its licence has been read on its Commons page and is Public domain, CC0, CC BY or CC BY-SA, as `tools/coverage/add_images.py` asserts.
+1. Real and free-licensed: `{ file, real: true, kind, caption, author, license, licenseUrl, page }`.
+2. Existing original artwork: `{ file, real: false, kind: "Artist's rendering", label, caption, author, license: "Original artwork" }`.
+3. Artwork still to be made: `{ real: false, needed: true, kind: "Artist's rendering", label, caption, brief, candidates? }`. `brief` describes the rendering from the recorded account, for tools/lw-art. `candidates` lists Wikimedia Commons file titles that looked suitable but whose licence the researcher could not read: Commons is not reachable from the research environment, and images cannot be downloaded there either. A candidate must not ship until its licence has been read on its Commons page and is Public domain, CC0, CC BY or CC BY-SA.
 
-No portrait photographs of real people are used or proposed.
+Batch 0 images point at files already in the repo under `lw/img/`. No portrait photographs of real people are used or proposed.
 
 ## Rules followed
-- Every fact in a summary comes from a cited source. Hoaxes carry the hoax status and say who made them.
-- Status follows the evidence: an official statement or file makes it an official record; a single uncorroborated account is an allegation.
-- No country borders or disputed territories are asserted; `country` is a label for counting only.
+- Every fact in a summary comes from a cited source that was opened, except batch 0, which inherits the Long Watch's sources.
+- Status follows the evidence: an official statement or file makes an official record; a single uncorroborated account is an allegation.
+- No country borders or disputed territories are asserted; `country` and `iso` are labels for counting only.
