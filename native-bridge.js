@@ -21,6 +21,22 @@
   try { Object.defineProperty(navigator, 'share', { configurable: true, value: d => N.share(d || {}).then(() => undefined) }); } catch {}
   try { Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true }); } catch {}
 
+  /* ---------- touch feedback: one quiet tick per deliberate action (never on scroll, never repeated within 80 ms).
+     Decks that already play their own haptics (Vault door, Decrypt result, Anomaly capture) are left alone. */
+  {
+    let last = 0;
+    const tick = type => { const now = performance.now(); if (now - last < 80) return; last = now; N.haptic(type); };
+    const OWN = '.v3-door, .v3-skip, [data-dc-key], .dc-key, .an-catch';
+    document.addEventListener('click', e => {
+      const t = e.target && e.target.closest ? e.target : null; if (!t || t.closest(OWN)) return;
+      if (t.closest('.ps-portal, .hk-tile, .vs-arcbtn, .lw-resume, .fc-mis, #random-signal')) return tick('medium'); // going somewhere
+      if (t.closest('[role=tab], .vs-chip, .atlas-chip, .ix-tool, .pill, input[type=checkbox], [aria-pressed], summary, .poi-chip')) return tick('selection');
+      if (t.closest('button, a[href], [role=button], [data-doc], [data-x]')) return tick('light');
+    }, true);
+    addEventListener('intel:slide', () => tick('selection'));
+    addEventListener('lw:era', () => tick('soft'));
+  }
+
   /* ---------- push (pocket.js uses these instead of Web Push inside the app) */
   N.push = {
     status: () => call('pushStatus').then(r => r.permission).catch(() => 'default'),

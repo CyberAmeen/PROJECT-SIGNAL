@@ -34,8 +34,9 @@
     shell = document.createElement('div'); shell.id = 'vault-shell'; shell.hidden = true; shell.setAttribute('role', 'dialog'); shell.setAttribute('aria-modal', 'true'); shell.setAttribute('aria-label', 'The Vault — declassified archive');
     shell.innerHTML = `<div class="vs-room"><header class="vs-top"><div class="vs-mark"><span>◈ VAULT DECK<i> · DECLASSIFIED ARCHIVE</i></span><b>THE VAULT</b></div><span class="vs-count"></span><button class="vs-x" type="button" data-x aria-label="Close the Vault">${PSI('close','vault')}</button></header>
       <div class="vs-scroll"><div class="vs-wrap">
-        <section class="vs-hero"><h1>The government’s <em>UFO files.</em></h1><p>${esc(D.intro)}</p>
-          <div class="vs-stats">${(() => { const pages = DOCS.reduce((n, d) => n + (d.pages ? d.pages.length : 0), 0), ys = DOCS.map(d => d.year); return [[DOCS.length, 'FILES'], [D.drawers.length, 'DRAWERS'], [pages, 'PAGES SCANNED'], [Math.min(...ys) + '–' + Math.max(...ys), 'SPAN']].map(([v, k]) => `<span><b>${v}</b>${k}</span>`).join(''); })()}</div>
+        <section class="vs-hero"><h1>The government’s <em>UFO files.</em></h1><p>${esc(D.intro)}</p></section>
+        <div class="vs-startslot"></div>
+        <section class="vs-hero vs-hero--more"><div class="vs-stats">${(() => { const pages = DOCS.reduce((n, d) => n + (d.pages ? d.pages.length : 0), 0), ys = DOCS.map(d => d.year); return [[DOCS.length, 'FILES'], [D.drawers.length, 'DRAWERS'], [pages, 'PAGES SCANNED'], [Math.min(...ys) + '–' + Math.max(...ys), 'SPAN']].map(([v, k]) => `<span><b>${v}</b>${k}</span>`).join(''); })()}</div>
           <button type="button" class="vs-arcbtn" data-arc><i>${PSI('play','vault')}</i><div><b>THE DISCLOSURE ARC</b><span>${D.arc.length} chapters, 1947 → today: how the government handled UFOs, in the documents themselves.</span></div></button></section>
         <div class="vs-tools"><label class="vs-search"><span aria-hidden="true">${PSI('search','vault')}</span><input type="search" placeholder="Search files, places, years…" aria-label="Search the Vault" autocomplete="off"></label><div class="vs-chips" role="toolbar" aria-label="Filters"></div><details class="vs-legend"><summary>What the badges mean</summary><p><span class="vs-st record">OFFICIAL RECORD</span> a primary document. <span class="vs-st explained">EXPLAINED</span> the document itself attributes the reports to known causes. <span class="vs-st unresolved">UNRESOLVED</span> the case stayed unexplained. <span class="vs-st contested">CONTESTED</span> its conclusion is publicly disputed. <span class="vs-st claim">UNVERIFIED CLAIM</span> it relays an assertion nobody confirmed. Badges describe the record — not a verdict on what people saw.</p></details></div>
         <div class="vs-drawers"></div>
@@ -85,10 +86,9 @@
   function guideHTML() {
     const li = (d, line, n) => d ? `<li><button type="button" class="vs-g-item" data-doc="${d.id}">${n ? `<span class="n">${n}</span>` : ''}<span class="tx"><b>${esc(d.t)}</b><span>${esc(line)}</span><span class="row">${readTag(d)}<span class="vs-pp">${d.pages && d.pages.length ? `${d.pages.length} PAGE${d.pages.length > 1 ? 'S' : ''} SCANNED` : 'SUMMARY · LINK'}</span></span></span></button></li>` : '';
     const bb = DOCS.filter(isBB), bbPages = bb.reduce((s, d) => s + (d.pages ? d.pages.length : 0), 0);
-    return `<section class="vs-guide" aria-label="Start here"><header><b>START HERE</b><span>New to the files? Read these five, in this order.</span></header><ol>${START.map(([id, line], k) => li(pick(id), line, k + 1)).join('')}</ol></section>
-      <section class="vs-guide vs-guide--bb" aria-label="Project Blue Book guide"><header><b>PROJECT BLUE BOOK</b><span>The U.S. Air Force’s public UFO investigation, 1952 to 1969. The full archive is enormous, so it is split up here: ${bb.length} files, ${bbPages} scanned pages in the Vault.</span></header>
+    return [`<section class="vs-guide" aria-label="Start here"><header><b>START HERE</b><span>New to the files? Read these five, in this order.</span></header><ol>${START.map(([id, line], k) => li(pick(id), line, k + 1)).join('')}</ol></section>`, `<section class="vs-guide vs-guide--bb" aria-label="Project Blue Book guide"><header><b>PROJECT BLUE BOOK</b><span>The U.S. Air Force’s public UFO investigation, 1952 to 1969. The full archive is enormous, so it is split up here: ${bb.length} files, ${bbPages} scanned pages in the Vault.</span></header>
       <h5>What the project was</h5><ol>${BB_PROGRAM.map(id => { const d = pick(id); return li(d, d ? d.short : ''); }).join('')}</ol>
-      <h5>The most notable case files</h5><ol>${BB_CASES.map(id => { const d = pick(id); return li(d, d ? d.short : ''); }).join('')}</ol></section>`;
+      <h5>The most notable case files</h5><ol>${BB_CASES.map(id => { const d = pick(id); return li(d, d ? d.short : ''); }).join('')}</ol></section>`];
   }
   function card(d, solved) {
     const st = solved[d.id];
@@ -100,7 +100,9 @@
     const html = D.drawers.map(dr => { const list = DOCS.filter(d => d.drawer === dr.id && match(d)).sort((a, b) => (a.sort || a.year * 100) - (b.sort || b.year * 100) || a.t.localeCompare(b.t)); n += list.length; if (!list.length) return '';
       return `<section class="vs-drawer"><header class="vs-dh"><b>${esc(dr.label)}</b><span>${esc(dr.sub || '')}</span><em>${list.length} FILE${list.length > 1 ? 'S' : ''}</em></header><div class="vs-files">${list.map(d => card(d, solved)).join('')}</div></section>`; }).join('');
     const plain = !F.q && !F.agency && !F.decade && !F.motif && !F.status;
-    shell.querySelector('.vs-drawers').innerHTML = html ? (plain ? guideHTML() : '') + html : '<p class="vs-empty">No files match. Clear a filter to see more.</p>';
+    const [gStart, gBB] = plain && html ? guideHTML() : ['', ''];
+    shell.querySelector('.vs-startslot').innerHTML = gStart;
+    shell.querySelector('.vs-drawers').innerHTML = html ? gBB + html : '<p class="vs-empty">No files match. Clear a filter to see more.</p>';
     shell.querySelector('.vs-count').textContent = `${n} / ${DOCS.length} FILES`;
     if (!RM() && 'IntersectionObserver' in window) { if (!dio) dio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); dio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }); shell.querySelectorAll('.vs-drawer').forEach(d => dio.observe(d)); }
     else shell.querySelectorAll('.vs-drawer').forEach(d => d.classList.add('in'));

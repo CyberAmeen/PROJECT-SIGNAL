@@ -244,7 +244,7 @@
     const total = CH.reduce((s, c) => s + c.mins, 0);
     const line = f.briefed ? 'Welcome back, Agent. Replay any mission — the records keep growing.' : !nDone ? 'You don’t have to believe anything. You only have to look at what’s on the record. Eight short missions, about ' + total + ' minutes, and every claim comes with its receipt.' : 'Good to see you again, Cadet. Pick up where you left off.';
     view.innerHTML = `${bean(line)}
-      <div class="fc-stats3"><div><b>${nDone}<i>/${CH.length}</i></b><span>MISSIONS</span></div><div><b>${pts().toLocaleString('en-US')}</b><span>INTEL POINTS</span></div><div><b>${f.streak | 0}</b><span>BEST STREAK</span></div></div>
+      ${nDone || pts() || (f.streak | 0) ? `<div class="fc-stats3"><div><b>${nDone}<i>/${CH.length}</i></b><span>MISSIONS</span></div><div><b>${pts().toLocaleString('en-US')}</b><span>INTEL POINTS</span></div><div><b>${f.streak | 0}</b><span>BEST STREAK</span></div></div>` : ''}
       <ol class="fc-missions">${CH.map((c, i) => `<li><button type="button" class="fc-mis fc-ch-${c.id}${done[c.n] ? ' is-done' : ''}${i === next ? ' is-next' : ''}" data-ch="${i}">
           <span class="fc-mis-img" aria-hidden="true">${c.hero ? `<img src="${esc(c.hero.img)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(c.hero.pos || '50% 40%')}">` : `<img src="fc/flir1-poster.webp" alt="" loading="lazy" decoding="async">`}</span>
           <span class="fc-mis-n">${done[c.n] ? I('check') : String(c.n).padStart(2, '0')}</span>

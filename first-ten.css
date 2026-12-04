@@ -1,0 +1,63 @@
+/* PROJECT SIGNAL — THE FIRST TEN MINUTES (loaded after calm.css).
+   Layout and clarity fixes found by walking the app as a brand-new user on an iPhone. No animation is added here.
+   To revert the whole pass, remove the first-ten.css link from index.html. */
+
+/* ── POWER GATE: one plain line that says what this is ── */
+.pg-sub{margin:-2px 0 0;max-width:22em;font:500 clamp(13px,3.6vw,15px)/1.4 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:#c9d6ea;text-wrap:balance}
+.pg-charging .pg-sub{visibility:hidden}
+
+/* ── MISSION CONTROL on a phone ── */
+@media (max-width:520px){
+  /* the page wrapper already clears the notch; the header was clearing it a second time */
+  body>.wrap>header,.wrap>header{padding-top:10px!important}
+  .wrap{padding-top:calc(env(safe-area-inset-top) + 8px)!important}
+  /* the first two decks belong on the first screen: a shorter sky above the title */
+  .cosmic-bridge .bridge-content{padding-top:clamp(120px,19svh,170px)!important}
+  .bridge-hud-right{display:none!important}
+  .bridge-kicker{margin-bottom:12px!important}
+  .bridge-description{margin-top:12px!important;font-size:14px!important;line-height:1.45!important;max-width:24em}
+  .bridge-console-label{display:none!important}
+  /* tiles grow with their text instead of clipping it */
+  .bridge-console .ps-portal.ps-portal{height:auto!important;min-height:var(--pp-h,80px);padding-top:10px!important;padding-bottom:10px!important}
+  .bridge-console .ps-portal .ps-portal-text .ps-deck-tag{white-space:normal}
+}
+/* nothing scanned yet: no row of zeros, no "never" */
+body.ps-noscan .bridge-telemetry{display:none!important}
+body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
+.bridge-console-bottom:has(#notice:empty):has(#last:empty){display:none!important}
+
+/* ── INTEL DECK header on a phone: the title no longer slides under the tools ── */
+@media (max-width:520px){
+  .ix .stream-top{padding-left:12px;padding-right:10px}
+  .ix .stream-brand{flex:1 1 auto;min-width:0}
+  .ix .stream-brand small{max-width:none;letter-spacing:1.2px}
+  .ix .ix-brand{font-size:12px;letter-spacing:.8px}
+  .ix .stream-controls{flex:0 0 auto}
+  .ix .ix-tools{gap:4px}
+  /* 32 px buttons keep a 44 px touch area */
+  .ix .ix-tool,.ix .stream-close{position:relative}
+  .ix .ix-tool::after,.ix .stream-close::after{content:'';position:absolute;inset:-6px -2px}
+}
+
+/* ── ENCOUNTER ATLAS on a phone: the sky readout sat under the zoom buttons ── */
+@media (max-width:520px){
+  .ax-skyhud{display:none!important}
+  .atlas-lead p{font-size:14px;line-height:1.45}
+}
+
+/* ── THE VAULT: Start Here sits directly under the title ── */
+.vs-startslot:empty{display:none}
+.vs-startslot .vs-guide{margin-top:0}
+.vs-hero--more{padding-top:0!important}
+@media (max-width:520px){
+  .vs-stats{display:grid!important;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px!important}
+  .vs-stats b{font-size:17px!important}
+  .vs-stats span{letter-spacing:.08em!important}
+}
+
+/* ── THE LONG WATCH: the opening says how to move ── */
+.lw-co .hint.hint--first{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));justify-content:center;margin:0}
+.lw-co:first-child{position:relative}
+
+/* the hub copy stays readable over the planet */
+@media (max-width:520px){.bridge-description{text-shadow:0 1px 10px #050a1c,0 0 22px #050a1c}}

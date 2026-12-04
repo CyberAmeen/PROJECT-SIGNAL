@@ -23,6 +23,7 @@
   const blank = () => ({ v: 1, id: newId(), created: Date.now(), t: Date.now(), decrypt: { days: {}, cur: 0, best: 0, last: 0 }, codex: {}, log: {}, docs: {}, seen: {}, prefs: {} });
   const readLS = () => { try { const v = JSON.parse(localStorage.getItem(LS) || 'null'); return v && v.v === 1 ? v : null; } catch { return null; } };
   const existed = !!readLS();
+  window.PSFirstRun = !existed; if (!existed) document.documentElement.classList.add('ps-first-run');
   let A = readLS() || blank(), db = null;
   // FIRST CONTACT ranks: visitors who already had an agent file before First Contact launched keep AGENT; new visitors start as CADET
   const FC_T = Date.parse('2026-11-28T21:30:00Z');
@@ -90,7 +91,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261203n3', loaded = {};
+  const V = '20261204t1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -157,7 +158,7 @@
   }
   // the hub plays a signal-interrupt glitch the first time a new fragment is seen today
   function interrupt() {
-    const avail = signalAvailable(); if (!avail || A.seen['glitch' + avail] || document.documentElement.classList.contains('pg-lock')) return;
+    const avail = signalAvailable(); if (!existed) return; /* first visit: let Mission Control land before anything interrupts it */ if (!avail || A.seen['glitch' + avail] || document.documentElement.classList.contains('pg-lock')) return;
     A.seen['glitch' + avail] = Date.now(); save();
     const g = document.createElement('div'); g.className = 'hk-interrupt'; g.setAttribute('aria-hidden', 'true');
     g.innerHTML = '<i></i><i></i><i></i><b>◈ INCOMING TRANSMISSION</b><small>THE SIGNAL — AN ORIGINAL STORY (FICTION)</small>';

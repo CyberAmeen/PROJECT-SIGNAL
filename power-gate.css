@@ -19,8 +19,8 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 .pg-r1{stroke-dasharray:2 7;animation:pgSpin 40s linear infinite}
 .pg-r2{stroke:rgba(181,234,255,.28);stroke-width:2}
 .pg-r3{stroke-dasharray:60 18 4 18;stroke:rgba(255,216,156,.45);animation:pgSpin 18s linear infinite reverse}
-.pg-prog{fill:none;stroke:url(#pgGrad);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:616;stroke-dashoffset:616;transform:rotate(-90deg);transform-origin:120px 120px;filter:drop-shadow(0 0 6px rgba(244,169,215,.8))}
-.pg-orbit{transform-origin:120px 120px;animation:pgSpin 6s linear infinite}.pg-orbit circle{fill:#fff;filter:drop-shadow(0 0 6px #b5eaff)}
+.pg-prog{fill:none;stroke:url(#pgGrad);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:616;stroke-dashoffset:616;transform:rotate(-90deg);transform-origin:120px 120px}
+.pg-orbit{transform-origin:120px 120px;animation:pgSpin 6s linear infinite}.pg-orbit circle{fill:#fff;stroke:rgba(181,234,255,.35);stroke-width:5;paint-order:stroke}
 @keyframes pgSpin{to{transform:rotate(360deg)}}
 .pg-power{position:relative;width:58%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#0b0f26;background:radial-gradient(circle at 35% 30%,#fff8ec,#ffd89c 28%,#f4a9d7 62%,#9fc9ff 100%);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 0 30px rgba(244,169,215,.55),0 0 80px rgba(181,234,255,.35);animation:pgBreath 2.8s ease-in-out infinite;transition:transform .18s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
 .pg-power svg{width:46%;height:46%;fill:none;stroke:#141834;stroke-width:4;stroke-linecap:round}

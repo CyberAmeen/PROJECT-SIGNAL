@@ -42,6 +42,14 @@
   window.PSRoutes = { quiet, get popping() { return popping; } };
   let popping = false;
   addEventListener('popstate', () => { popping = true; quiet(); setTimeout(() => { popping = false; }, 0); });
+  // Forward swipe (iPhone app): history can land on a deck's address while that deck is closed. A deck address with
+  // nothing behind it is cleared, so the address bar and Back never disagree with what is on screen.
+  addEventListener('popstate', () => setTimeout(() => {
+    const m = location.hash.match(/^#(intel|atlas|other-earths|first-contact|long-watch|vault)(?:\/|$)/); if (!m) return;
+    const k = m[1], H = document.documentElement, B = document.body;
+    const open = DECKS[k] ? DECKS[k].open() : k === 'vault' ? B.classList.contains('vault-open') : k === 'long-watch' ? B.classList.contains('lw-open') : H.classList.contains('fc-open');
+    if (!open && early !== k) { try { history.replaceState(null, '', base()); } catch {} }
+  }, 350));
   const mine = h => Object.keys(DECKS).find(k => h === '#' + k || h.startsWith('#' + k + '/'));
   let was = {};
   function sync() {
