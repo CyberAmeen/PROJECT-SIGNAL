@@ -6,7 +6,7 @@
 
 ## Strategist report
 
-Interim, 2026-12-04 19:15 UTC. Updated as the builder ships.
+Interim, 2026-12-04 18:14 UTC. Updated as the builder ships.
 
 ### What was planned
 22 tasks in coord/PLAN.md across four areas, plus 5 decisions.

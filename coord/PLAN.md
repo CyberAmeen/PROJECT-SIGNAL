@@ -239,7 +239,7 @@ Status: TODO
 - Spec: index.html is 572 KB with 36 eager scripts. After R1, measure and record in STATUS.md: bytes of index.html, eager JS bytes, time to first hub paint in the app, and heap after opening and closing each deck twice (must return to within 10 percent). New modules in this plan (about.js, deepfile.js, ps-sharecard.js, ps-next.js) are lazy and add zero bytes to first paint. Move atlas-geo.js (104 KB) and atlas-recon2.js (93 KB) behind the Atlas boot if they are still eager.
 - Done when: numbers before and after are in STATUS.md.
 
-### Batch 2 (added 2026-12-04 19:10 UTC)
+### Batch 2 (added 2026-12-04 18:13 UTC)
 
 #### L3. Atlas case images: bundle them, with full licence lines (P1, build after R-tasks and C-tasks)
 Status: TODO
