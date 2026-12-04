@@ -2928,7 +2928,7 @@
 "short": "Hundreds of newly released files and videos, posted for the public to judge.",
 "summary": [
 "On 8 May 2026 the Pentagon began releasing UAP files on a new site, WAR.GOV/UFO, following a presidential order. The first release included about 160 files: State Department cables, FBI documents, NASA mission transcripts and military imagery.",
-"A second release on 22 May 2026 added 51 videos and 13 documents and images, including infrared footage from military platforms and first-hand testimony. More releases were promised on a rolling basis.",
+"A second release on 22 May 2026 added 51 videos and 13 documents and images, including infrared footage from military platforms and first-hand testimony. More releases were promised on a rolling basis. By late November 2026 the Department of War had published eight releases under PURSUE, from 8 May to 20 November 2026, as reported by EarthSky and other outlets.",
 "The Department said many files had been screened only for security and had not been analysed to resolve the anomalies; it invited the public to draw its own conclusions."
 ],
 "why": "It is the largest public release of UFO records ever \u2014 but a release, not an explanation. Most files arrive without analysis, and experts warned that sensor video is easy to misread.",
@@ -2954,7 +2954,13 @@
 "label": "WAR.GOV/UFO \u2014 the release collection",
 "url": "https://www.war.gov/UFO/"
 },
-"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105)."
+"lic": "U.S. federal government work \u2014 public domain (17 U.S.C. \u00a7 105).",
+"also": [
+{
+"label": "EarthSky \u2014 the eighth release, with the dates of all eight (22 Nov 2026)",
+"url": "https://earthsky.org/human-world/pentagon-uap-files-part-8-radar-track-analysis/"
+}
+]
 },
 {
 "id": "cia-csi-1953",
