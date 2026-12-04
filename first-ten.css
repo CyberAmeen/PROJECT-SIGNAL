@@ -81,3 +81,8 @@ body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
 .hk-trow.new .s{background:rgba(196,150,255,.16);border-color:rgba(196,150,255,.6);color:#f1e6ff}
 .hk-trow:disabled{cursor:default}
 @media (max-width:340px){.hk-trow{padding:10px 11px}.hk-trow .t{font-size:14px}.hk-trow .s{font-size:10px;max-width:40vw}}
+
+/* Vault Start Here: read items are ticked (plan A5) */
+.vs-g-item.is-read .n{background:#9B1C32;color:#fff}
+.vs-g-item.is-read .tx>b{opacity:.72}
+.vs-g-item.is-read .tx>b::after{content:" · READ";font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;color:#ff9aa6}

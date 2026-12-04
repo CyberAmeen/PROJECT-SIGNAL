@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261204h2';
+  const V = '20261204h4';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -179,6 +179,25 @@
   let OTD = null;
   const today = () => OTD || (OTD = fetch('data/onthisday.json').then(r => r.json()).then(j => { const d = new Date(); return j.days[String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')] || null; }).catch(() => { OTD = null; return null; }));
 
+  /* ---- resume lines on the Mission Control tiles (plan A5): say where the reader stopped, land on that exact spot */
+  const START5 = ['twining-1947', 'roswell-teletype-1947', 'robertson-1953', 'bluebook-end-1969', 'odni-2021'];
+  let lwAt = null;
+  function tiles() {
+    try {
+      const v = document.querySelector('#vault-launch .ps-sub'); if (v) { v.dataset.base = v.dataset.base || v.textContent; const n = START5.filter(id => seen.has('vault:' + id)).length; v.textContent = n && n < 5 ? `Start Here: ${n} of 5 read. Next up is number ${n + 1}.` : n === 5 ? 'Start Here: 5 of 5 read. 64 more files inside.' : v.dataset.base; }
+      const w = document.querySelector('#lw-launch .ps-sub'); let pos = null; try { pos = localStorage.getItem('ps-lw-pos'); } catch {}
+      if (w && pos) N.load().then(ix => { const it = ix.items.find(x => x[0] === 'watch' && x[1] === pos); if (!it) return; lwAt = pos; w.textContent = `Continue: ${it[3] < 0 ? -it[3] + ' BCE' : it[3]} · ${it[2]}`; }).catch(() => {});
+    } catch {}
+  }
+  document.addEventListener('click', e => { // the Long Watch tile lands on the record the reader stopped at
+    const b = e.target.closest && e.target.closest('#lw-launch'); if (!b || !lwAt || !e.isTrusted) return;   // only a real tap: other decks open the Long Watch by script and expect the river
+    e.preventDefault(); e.stopImmediatePropagation(); open('watch', lwAt);
+  }, true);
+  const tilesSoon = () => setTimeout(tiles, 500);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tilesSoon); else tilesSoon();
+  for (const ev of ['popstate', 'pageshow', 'lw:closed', 'ps:day']) addEventListener(ev, tilesSoon);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tilesSoon(); });
+
   N.rail = rail;
-  window.PSNext = { rail, open, load, step, today, get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };
+  window.PSNext = { rail, open, load, step, today, tiles, seen: k => seen.has(k), get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };
 })();
