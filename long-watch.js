@@ -77,7 +77,7 @@
       <div class="lw-scroll" tabindex="-1"><div class="lw-track">
         <svg class="lw-threads" aria-hidden="true"></svg>
         <section class="lw-prologue lw-cold">
-          ${SG.cold.map((c, k) => `<div class="lw-co${c.big ? ' is-big' : ''}">${c.k ? `<small>${esc(c.k)}</small>` : ''}${c.big ? `<b>${esc(c.big)}</b>` : ''}<p>${esc(c.t)}</p>${c.hint ? '<div class="hint"><i></i>Scroll to travel back</div>' : ''}${k === 0 ? '<button type="button" class="lw-resume" hidden></button>' : ''}</div>`).join('')}
+          ${SG.cold.map((c, k) => `<div class="lw-co${c.big ? ' is-big' : ''}">${c.k ? `<small>${esc(c.k)}</small>` : ''}${c.big ? `<b>${esc(c.big)}</b>` : ''}<p>${esc(c.t)}</p>${c.hint ? '<div class="hint"><i></i>Scroll to travel back</div>' : ''}${k === 0 ? '<button type="button" class="lw-resume" hidden></button><div class="hint hint--first"><i></i>Scroll to begin</div>' : ''}</div>`).join('')}
           <div class="lw-co lw-co-title"><div class="k">Watch Deck · Project Signal</div>
             <h1>THE LONG WATCH<span>A history of looking up, in five acts</span></h1>
             <p class="lw-integrity">Some of these accounts are well documented. Some are legends, and a few are hoaxes. Every entry tells you which, and what the doubters say.</p></div>

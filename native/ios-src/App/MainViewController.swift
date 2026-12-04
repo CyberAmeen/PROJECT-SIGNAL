@@ -15,6 +15,8 @@ class MainViewController: CAPBridgeViewController {
         webView?.backgroundColor = space
         webView?.scrollView.backgroundColor = space
         webView?.allowsLinkPreview = false
+        // the iPhone edge swipe goes Back: every deck, sheet and file has its own history entry (deck-routes.js)
+        webView?.allowsBackForwardNavigationGestures = true
     }
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
