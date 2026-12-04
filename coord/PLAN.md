@@ -16,7 +16,7 @@ Amin's message, in short: fix the Atlas World glitches now, and fill the globe: 
 Order: G1 (builder, now, before A6) > W1 (researcher, continuous) > W2 (builder, once, right after G1) > W3 (builder, each time a batch lands) > then the existing build order, with the cut-line items still required before submission.
 
 #### G1. Atlas World glitches and long-press behaviour on every deck (BUILDER, first)
-Status: TODO
+Status: DONE (a8ebdc7) for items 1 to 4 and the single-track slider; tick labels and the per-deck sweep list follow with W2
 - Evidence: Amin's iPhone screenshot of THE WHOLE WATCH globe shows the iOS Copy / Look Up / Translate menu over the globe after a long press, a faint "U.S. ATLAS" label showing through beside the ASIA · PACIFIC chip, and the year slider drawn as two separate track segments with a gap.
 - Spec:
   1. Selection and callout. On the globe canvas, the U.S. map, all chips, filter rows, deck tiles, tab bars, sliders, cards-as-buttons and every other control: `-webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent`, and on canvases and map surfaces also `touch-action` set for the gesture they handle. Put this in one stylesheet rule set keyed by a shared class or attribute (for example `[data-ui]`, plus `button, [role=button], canvas, input[type=range]`), not scattered per deck. Add a `contextmenu` preventDefault on the globe and map. In the iPhone app also confirm `allowsLinkPreview` stays false.
@@ -48,7 +48,7 @@ Status: TODO
 - Done when (per batch): the JSON validates against the schema with `tools/world/validate.mjs` (the builder writes it in W2; until it exists the researcher self-checks), every source URL was opened, every image has a licence line, and STATUS.md has the batch line.
 
 #### W2. Globe ready for 300+ records: clustering, lazy data, one source of truth for counts (BUILDER, once, after G1)
-Status: TODO
+Status: IN PROGRESS
 - Spec:
   1. Loader: the globe reads `data/world/index.json` (written by a build script from every batch file plus the existing world-data.js and world2 records): one compact row per record (id, lat, lon, year, status, region, tags, title). Full records and images load per region on demand (`data/world/region-<name>.json`), and a dossier's image loads only when the dossier opens.
   2. Clustering: at globe zoom, records within about 3 degrees merge into one dot with a count and a ring coloured by the mix of statuses; zooming in or tapping a cluster expands it (animated only if reduced motion is off, under 250 ms). Draw all dots on the existing canvas in one pass; no DOM node per record. Hit-testing uses a spatial grid.
@@ -232,7 +232,7 @@ Status: DONE (67071a1); share image card moves to A3
 - Done when: playable offline for 40 distinct days using `?now=`; no prompt has fewer than 6 accepted answers; a wrong free-text answer cannot crash it; every reveal sentence shows a source link; critic pass logged.
 
 #### A3. Share cards as images, no emoji
-Status: TODO
+Status: DONE (a8ebdc7); First Contact card has no tally bar
 - Goal: results people want to post, that look like Project Signal and carry no emoji (D2).
 - Spec: one canvas renderer (`ps-sharecard.js`, lazy) producing a 1080 x 1350 PNG shared through `navigator.share({files})` with a text fallback. Layouts: (a) Decrypt: "DECRYPT #N · 3/6", the tile grid drawn as coloured squares (emerald, violet, dim; never the letters), streak, URL. (b) Deep File: day total and three tier stamps, never the answers. (c) First Contact verdict: "I finished First Contact. My verdict: <option>" with the live tally bar if loaded. (d) Codex capture: the foil card. Plain-text fallback uses words, for example "DECRYPT #7 3/6 · 12 day streak" plus the link, with no emoji and no Unicode squares. Fonts must be loaded before drawing (document.fonts.ready). The card must not include any real person's image.
 - Where: new ps-sharecard.js; decrypt.js `shareText`/`share`; first-contact.js verdict; anomalies-fx.js capture card; deepfile.js.
@@ -262,7 +262,7 @@ Status: DONE for (a) to (c) (758ae52); (d) Signal hint and (e) Intel tease not b
 - Done when: killing and relaunching the app shows the correct resume line on each of the three tiles and tapping it lands on the exact record.
 
 #### A6. Progress and collection moments that feel earned
-Status: TODO
+Status: DONE (a8ebdc7); Long Watch counts entries not acts, Case Threads added as a part
 - Goal: Field Agent progress should be legible and satisfying without guilt mechanics.
 - Spec: the Agent File has a reserved, locked "FIELD AGENT CLEARANCE" panel and ranks CADET, FIELD AGENT (25), COMMANDER (60). Make it real:
   - One clearance number built from things done once each: First Contact chapters (8), Start Here files read (5), Vault files opened (cap 20), Long Watch acts finished (5), Atlas cases opened (cap 20), People files opened (cap 10), Decrypt solves (cap 30), Deep File days (cap 30), Anomalies captured, Signal fragments. Show the exact rule list in the panel so it is not a mystery meter.
@@ -395,7 +395,7 @@ Status: DONE (67071a1)
 - Done when: all 10 threads play end to end offline; every linking sentence has a source in the stop it links; the builder's critic pass confirms no thread presents an unresolved case without its skeptical reading.
 
 #### H3. Evidence Board: see everything you have explored
-Status: TODO
+Status: DONE (a8ebdc7)
 - Goal: collection that is about knowledge, not loot. People stay when they can see a map filling in and the gaps that remain.
 - Spec: a new section in the Agent File (and a hub entry "YOUR BOARD") with four simple, static views of what the user has opened: (a) Timeline: a horizontal strip from 8000 BCE to today with a dot per record opened, and faint dots for unopened ones in the era being viewed; tapping a faint dot opens it. (b) Map: the Atlas globe outline with opened cases lit. (c) Files: Vault drawers with "12 of 69 read" and a per-drawer bar. (d) People: 21 insignia, opened ones filled. One line at the top: "You have opened 47 of 334 files." Plus "Unopened and connected to what you have read" listing 5 records chosen through the H1 graph. No percent-complete nagging on the hub, no badges on the app icon.
 - Saved items: add a quiet "Pin to board" action on any record; pinned items appear first. This is the user's own reading list.

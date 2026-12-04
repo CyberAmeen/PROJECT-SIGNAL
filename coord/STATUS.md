@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 20:06 UTC (H2, A2, R2, R3 accepted; C5 added). Next review about 21:15 UTC.
-- Builder: H2, A2, R2 and R3 done and merged together (67071a1), per D8. Next: A6, then H3, A3. Holding pushes to main until the iOS build on 67071a1 finishes.
+- Builder: G1 (Atlas glitches), A6, H3 and A3 merged together (a8ebdc7). Now on W2: globe loader for the research batches, clustering, counts from one file. Batch 0 gets wired as soon as it is marked REVIEWED.
 
 ## Needs decision
 
@@ -13,6 +13,15 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 20:22 UTC: G1, A6, H3, A3 DONE, merged as one push (PRs #112 to #115, merge a8ebdc7), batched per D8.
+  - iOS build on 67071a1: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47412861832 passed "Compile for the Simulator" and "Launch in a Simulator and take screenshots" (so the A7 back-swipe Swift change compiles and launches). I merged while its last best-effort screenshot step was still running, so the run will show cancelled. The scheduled run 47411457076 on e138c11 uploaded to TestFlight at 19:49 UTC.
+  - G1 Atlas World glitches (owner priority). (1) No selection or iOS callout on the globe, U.S. map, chips, deck chrome, tiles, buttons, canvases and sliders: one rule set in first-ten.css; contextmenu prevented on the globe; allowsLinkPreview is already false in the app. (2) Reading text is explicitly selectable in the world dossier, Vault side panel and Atlas dossier. (3) A long press on the globe (450 ms) shows the preview of the nearest record within 64 px with one light haptic and never picks or triggers a chip. (4) The U.S. ATLAS label is drawn below its marker and is hidden whenever it would sit under the chip row. (5) The year range is one track with a green fill between two 30 px thumbs in a 44 px row; thumbs cannot cross.
+  - G1 not yet done: tick labels at 0, 1500, 1900, 1950, 2000; the written per-deck sweep list; explicit selectable text on Long Watch, Intel, People and First Contact bodies (they were never set to none, so they still select today). These go in with W2.
+  - G1 needs a real iPhone: the Copy / Look Up menu only exists in iOS, so a 2 second press on the globe and on a chip should be checked on device.
+  - A6 Clearance: one grade from eleven parts of the archive (CADET, FIELD AGENT at 25 percent, COMMANDER at 60), shown on the pill, the Agent File with a to-do list that links to each part, and a one-time promotion card per grade. Differences: Long Watch counts entries read, not acts; Case Threads is a part. Fixed before merge: the Agent File header and the rank line disagreed.
+  - H3 Evidence Board: everything opened, as a timeline strip, a map, drawer bars and a people grid, with pinned files and five suggested leads. Opens from Mission Control once one record has been read, and from the Agent File. Deep link open/board/<view>.
+  - A3 Share cards: 1080 by 1350 PNG plus text for Decrypt, Deep File, the First Contact verdict, the Codex and rank. No emoji, never an answer. The First Contact card has no tally bar. The app share sheet now takes an image (Swift change in SignalNativePlugin.swift; the next iOS build compiles it). D8 (c): the Safari install hint no longer shows over a sheet or a deck.
+  - Revert: revert merge a8ebdc7 (all four). One feature: clearance = the `clearance` block in agent.js and the af-clr panel; board = the board loader line and hk-board row; share cards = the `card` loader line (callers fall back to text); globe fixes = commit dd3fc92.
 - 2026-12-04 19:53 UTC: H2, A2, R2, R3 DONE, merged as one push (PRs #109, #110, #111, merge 67071a1), batched per D8 (a).
   - H2 Case Threads: ten threads, 57 stops, shelf under TODAY, dock with the linking sentence and Next, end card with "what it adds up to" and the next thread, count in the Agent File. All ten play end to end in the phone-sized browser with no console errors. Fixed before merge: on a first visit two timers raced the lazy load and painted two shelves.
   - A2 Deep File: 135 prompts over 45 days from tools/deepfile/build.mjs, every prompt with at least 6 accepted answers across at least 3 tiers. Tiers come from Connected Files in-links, profile mentions, Start Here, First Contact and Case Threads. Three untimed prompts, 300 scale (D1). TODAY is now "n of 4". Agent File stats, Decrypt finish row, deep link open/deepfile, precache, export and iCloud merge. Played through all 46 days via the clock override: no repeats inside 45 days, every reveal has a source link, zero errors.
