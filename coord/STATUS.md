@@ -161,3 +161,9 @@ No screenshots from me: I do not touch app code, so the globe changes only when 
   - Status: 6 explained (1 hoax, the Dropa stones), 9 disputed, 5 unverified claims.
   - Child witnesses are not named in any record (Kofu, Kera, Johor Bahru, Alor).
   - Images: 20 rendering briefs. Possible real image: Australian War Memorial photographs of Hobart's damage (P02562.007, P02562.012), licence unchecked.
+- 2026-12-04 21:23 UTC: BATCH 5 DONE, Oceania and the Pacific. 15 records, 7 countries (Australia 7, New Zealand 2, Papua New Guinea 2, Fiji, Vanuatu, Federated States of Micronesia, Chile for Rapa Nui). International total 181 (79 + 102), 61 ISO countries in the new data. Report: `data/atlas-world/BATCH-05.md`. File: `data/atlas-world/batch-05-oceania-pacific.json`.
+  - Every source URL was opened and read. Official or archival: two National Archives of Australia pages (Sea Fury 1954, Maralinga 1960), the Australian Space Agency finding on Green Head 2023, the New Zealand Defence Force file release of 2010.
+  - Status: 5 explained (Skylab 1979, Green Head 2023, John Frum, Nan Madol, Rapa Nui), 7 disputed, 2 unverified claims, 1 official record.
+  - Cross-link: Boianai 1959 carries `vault: bb-boianai-1959`.
+  - Weakest sourcing, for the strategist's eye: Balwyn 1966 (second source is a forum analysis) and Nabouwalu 1957 (one wire story plus its catalogue entry).
+  - Images: 15 rendering briefs.

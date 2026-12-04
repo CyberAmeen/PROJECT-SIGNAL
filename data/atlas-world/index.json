@@ -6,21 +6,25 @@
   "file": "world-data.js",
   "count": 79
  },
- "added": 87,
- "totalInternational": 166,
- "countriesInNewRecords": 55,
+ "added": 102,
+ "totalInternational": 181,
+ "countriesInNewRecords": 61,
  "isoCodes": [
   "AM",
   "AQ",
+  "AU",
   "BD",
   "BS",
   "CA",
   "CD",
   "CI",
+  "CL",
   "CN",
   "DE",
   "DZ",
   "EG",
+  "FJ",
+  "FM",
   "FR",
   "GB",
   "ID",
@@ -48,6 +52,7 @@
   "NA",
   "NZ",
   "PE",
+  "PG",
   "PH",
   "PK",
   "PL",
@@ -63,6 +68,7 @@
   "TZ",
   "UZ",
   "VN",
+  "VU",
   "ZA",
   "ZW"
  ],
@@ -70,19 +76,22 @@
   "africa-me": 28,
   "polar": 1,
   "americas": 4,
-  "asia-pacific": 36,
+  "asia-pacific": 51,
   "europe": 18
  },
  "byCountry": {
   "Algeria": 1,
   "Antarctica": 1,
   "Armenia": 1,
+  "Australia": 7,
   "Bangladesh": 1,
   "Canada": 1,
+  "Chile": 1,
   "China": 5,
   "Côte d’Ivoire": 1,
   "DR Congo": 1,
   "Egypt": 2,
+  "Fiji": 1,
   "France": 2,
   "Germany": 3,
   "India": 3,
@@ -104,12 +113,14 @@
   "Malaysia": 1,
   "Mali": 1,
   "Mexico": 1,
+  "Micronesia": 1,
   "Morocco": 1,
   "Myanmar": 1,
   "Namibia": 1,
-  "New Zealand": 1,
+  "New Zealand": 3,
   "North Korea": 1,
   "Pakistan": 2,
+  "Papua New Guinea": 2,
   "Peru": 1,
   "Philippines": 1,
   "Poland": 1,
@@ -129,20 +140,21 @@
   "Türkiye": 1,
   "United Kingdom": 6,
   "Uzbekistan": 1,
+  "Vanuatu": 1,
   "Vietnam": 2,
   "Zimbabwe": 1
  },
  "byStatus": {
-  "Conventional explanation documented": 39,
-  "Reported event · explanation disputed": 33,
-  "Allegation · not independently verified": 13,
-  "Official record / proceeding": 2
+  "Conventional explanation documented": 44,
+  "Reported event · explanation disputed": 40,
+  "Allegation · not independently verified": 15,
+  "Official record / proceeding": 3
  },
  "hoaxesMarked": 8,
  "images": {
   "real": 6,
   "renderingInRepo": 26,
-  "renderingToMake": 55
+  "renderingToMake": 70
  },
  "batches": [
   {
@@ -178,6 +190,13 @@
    "name": "Southeast and East Asia",
    "file": "data/atlas-world/batch-04-southeast-east-asia.json",
    "count": 20,
+   "date": "2026-12-04"
+  },
+  {
+   "n": 5,
+   "name": "Oceania and the Pacific",
+   "file": "data/atlas-world/batch-05-oceania-pacific.json",
+   "count": 15,
    "date": "2026-12-04"
   }
  ]
