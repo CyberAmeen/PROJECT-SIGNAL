@@ -52,7 +52,7 @@
     g.setAttribute('aria-label', `${c.name}: ${n} archive record${n === 1 ? '' : 's'}${sourced ? `, including ${c.cases.length} sourced case${c.cases.length === 1 ? '' : 's'}` : ', witness submissions only'}. Press Enter to open the hub.`);
   }
   const legend = $('.atlas-legend');
-  if (legend) legend.innerHTML = '<span style="color:#ff818d">●</span> TOP 10 REPORTING HUBS &nbsp; ◉ SOURCED CASES &nbsp; ◌ SUBMISSIONS ONLY';
+  if (legend) legend.innerHTML = '<span style="color:#ff818d">●</span> MOST REPORTS SINCE 2015 (NUFORC) &nbsp; ◉ SOURCED CASES &nbsp; ◌ SUBMISSIONS ONLY';
 
   /* ------------------------------------------------------------------ *
    * 2. CARTOGRAPHIC DEPTH — graticule + coastline light

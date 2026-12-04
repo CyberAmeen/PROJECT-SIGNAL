@@ -68,7 +68,7 @@ const EVENTS = [
   title: 'A shield crossing the sunset', hook: 'At sunset, an orb like a shield moved from west to east.',
   reported: 'For the year 100 BCE, Julius Obsequens lists a blazing torch seen far and wide at Tarquinii that fell suddenly, and, around sunset, a round object like a shield carried across the sky from west to east. Pliny the Elder records a burning shield crossing the sky in the same consulship.',
   text: { quote: 'orbis clipei similis ab occidente ad orientem visus perferri', translation: 'Julius Obsequens, Book of Prodigies 45. Our literal rendering: "an orb like a shield was seen borne from west to east."', ref: 'Obsequens, Prodigiorum liber' },
-  badge: 'later', skeptics: 'Obsequens compiled his list in the 4th century CE, about 400 years later, from Livy. A bright fireball crossing at dusk fits the description well, and meteor researchers catalogue it as one.',
+  badge: 'later', skeptics: 'Obsequens compiled his list in the 4th century CE, more than four centuries later, from Livy. A bright fireball crossing at dusk fits the description well, and meteor researchers catalogue it as one.',
   endures: 'The "flying shield" is the ancestor of the flying saucer: a round, bright object crossing the sky, described with the most familiar round thing to hand.',
   motifs: ['disc'], sources: [{ label: 'Obsequens, On Prodigies (ToposText translation)', url: 'https://topostext.org/work/742' }, { label: 'Obsequens, Book of Prodigies (attalus.org)', url: 'https://www.attalus.org/translate/obsequens.html' }, { label: 'Julius Obsequens (Wikipedia)', url: W('Julius_Obsequens') }] },
 /* ───────── MEDIEVAL ───────── */
