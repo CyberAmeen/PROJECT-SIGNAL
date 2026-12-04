@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261204h4';
+  const V = '20261204h7';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -197,6 +197,13 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tilesSoon); else tilesSoon();
   for (const ev of ['popstate', 'pageshow', 'lw:closed', 'ps:day']) addEventListener(ev, tilesSoon);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilesSoon(); });
+
+  // CASE THREADS (plan H2) load after Mission Control has settled: the data, then the shelf and dock
+  const lazy = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src + '?v=' + V; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+  let threadsAsked = false; // both timers below can fire before the files arrive: ask once
+  const threads = () => { if (threadsAsked || window.PSThreads || !document.querySelector('.bridge-console')) return; threadsAsked = true; (window.requestIdleCallback || setTimeout)(() => lazy('threads-data.js').then(() => lazy('threads.js')).catch(() => { threadsAsked = false; }), { timeout: 2500 }); };
+  if (document.getElementById('power-gate')) addEventListener('pg:done', () => setTimeout(threads, 700), { once: true }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(threads, 700)); else setTimeout(threads, 700);
+  setTimeout(threads, 4500);   // returning visitors skip the gate before this file runs
 
   N.rail = rail;
   window.PSNext = { rail, open, load, step, today, tiles, seen: k => seen.has(k), get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };

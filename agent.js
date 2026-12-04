@@ -20,11 +20,12 @@
   const LS = 'ps-agent-v1';
   const ALPHA = 'ACDEFHJKLMNPQRTUVWXY3479'; // no lookalikes
   const newId = () => { const r = crypto.getRandomValues(new Uint8Array(4)); return ALPHA[r[0] % ALPHA.length] + ALPHA[r[1] % ALPHA.length] + '-' + String(r[2] % 10) + String(r[3] % 10); };
-  const blank = () => ({ v: 1, id: newId(), created: Date.now(), t: Date.now(), decrypt: { days: {}, cur: 0, best: 0, last: 0 }, codex: {}, log: {}, docs: {}, seen: {}, prefs: {} });
+  const blank = () => ({ v: 1, id: newId(), created: Date.now(), t: Date.now(), decrypt: { days: {}, cur: 0, best: 0, last: 0 }, deepfile: { days: {}, cur: 0, best: 0 }, codex: {}, log: {}, docs: {}, seen: {}, prefs: {} });
   const readLS = () => { try { const v = JSON.parse(localStorage.getItem(LS) || 'null'); return v && v.v === 1 ? v : null; } catch { return null; } };
   const existed = !!readLS();
   window.PSFirstRun = !existed; if (!existed) document.documentElement.classList.add('ps-first-run');
-  let A = readLS() || blank(), db = null;
+  const fit = a => { if (!a.deepfile) a.deepfile = { days: {}, cur: 0, best: 0 }; return a; }; // files made before DEEP FILE existed
+  let A = fit(readLS() || blank()), db = null;
   // FIRST CONTACT ranks: visitors who already had an agent file before First Contact launched keep AGENT; new visitors start as CADET
   const FC_T = Date.parse('2026-11-28T21:30:00Z');
   const rankOf = a => a.rank || ((a.created || Date.now()) < FC_T ? 'agent' : 'cadet');
@@ -34,7 +35,7 @@
   const idbPut = v => { if (!db) return; try { db.transaction('kv', 'readwrite').objectStore('kv').put(v, 'agent'); } catch {} };
   const subs = new Set();
   function save() { A.t = Date.now(); try { localStorage.setItem(LS, JSON.stringify(A)); } catch {} idbPut(A); for (const f of subs) { try { f(A); } catch {} } }
-  idb().then(async d => { db = d; const v = await idbGet(); if (v && v.v === 1 && (v.t || 0) > (A.t || 0)) { A = v; try { localStorage.setItem(LS, JSON.stringify(A)); } catch {} for (const f of subs) f(A); } else save(); });
+  idb().then(async d => { db = d; const v = await idbGet(); if (v && v.v === 1 && (v.t || 0) > (A.t || 0)) { A = fit(v); try { localStorage.setItem(LS, JSON.stringify(A)); } catch {} for (const f of subs) f(A); } else save(); });
 
   /* merge for restore: union of everything, never lose progress */
   function merge(a, b) {
@@ -44,6 +45,9 @@
     m.decrypt.days = { ...(b.decrypt?.days || {}), ...(a.decrypt?.days || {}) };
     for (const [d, v] of Object.entries(b.decrypt?.days || {})) if (v.ok && !(m.decrypt.days[d] || {}).ok) m.decrypt.days[d] = v;
     m.decrypt.best = Math.max(a.decrypt?.best || 0, b.decrypt?.best || 0);
+    // DEEP FILE: keep whichever copy of a day has more locked answers (answers cannot be changed once locked)
+    m.deepfile = { days: { ...(a.deepfile?.days || {}) }, cur: 0, best: Math.max(a.deepfile?.best || 0, b.deepfile?.best || 0) };
+    for (const [d, v] of Object.entries(b.deepfile?.days || {})) if (((m.deepfile.days[d] || {}).a || []).length < (v.a || []).length) m.deepfile.days[d] = v;
     m.prefs = { ...(b.prefs || {}), ...(a.prefs || {}) };
     m.rank = (rankOf(a) === 'agent' || rankOf(b) === 'agent') ? 'agent' : 'cadet';
     m.fc = { ...(b.fc || {}), ...(a.fc || {}), ch: { ...((b.fc || {}).ch || {}), ...((a.fc || {}).ch || {}) } }; if ((a.fc || {}).briefed || (b.fc || {}).briefed) m.fc.briefed = (a.fc || {}).briefed || (b.fc || {}).briefed;
@@ -52,6 +56,8 @@
   function recount(m) { // streak from the solved days, ending today or yesterday
     const today = PSClock.day(), ok = d => (m.decrypt.days[d] || {}).ok; let d = ok(today) ? today : today - 1, n = 0;
     while (d >= 1 && ok(d)) { n++; d--; } m.decrypt.cur = n; m.decrypt.best = Math.max(m.decrypt.best || 0, n);
+    const f = fit(m).deepfile, fok = x => (f.days[x] || {}).done; d = fok(today) ? today : today - 1; n = 0;
+    while (d >= 1 && fok(d)) { n++; d--; } f.cur = n; f.best = Math.max(f.best || 0, n);
   }
 
   /* transfer code: PSA1-<base64url(deflate(json))>-<checksum> (falls back to plain JSON when CompressionStream is absent) */
@@ -70,7 +76,7 @@
     if (!m || sum(m[2]) !== m[3]) throw new Error('That code is incomplete or mistyped.');
     let bytes = ub64u(m[2]); if (m[1] === 'Z') bytes = await pipe(bytes, DecompressionStream, 'deflate-raw');
     const v = JSON.parse(new TextDecoder().decode(bytes)); if (!v || v.v !== 1) throw new Error('That code is not an agent file.');
-    A = merge(A, v); save(); return A;
+    A = merge(fit(A), v); save(); return A;
   }
 
   /* ---------------------------------------------------------------- public API */
@@ -84,19 +90,21 @@
     on(f) { subs.add(f); return () => subs.delete(f); },
     recount() { recount(A); save(); },
     exportCode, importCode,
-    mergeIn(v) { if (!v || v.v !== 1) return A; A = merge(A, v); save(); return A; }, // iCloud sync (iPhone app): union, never loses progress
+    mergeIn(v) { if (!v || v.v !== 1) return A; A = merge(fit(A), v); save(); return A; }, // iCloud sync (iPhone app): union, never loses progress
     exportFile() { const b = new Blob([JSON.stringify(A, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `project-signal-agent-${A.id}.psagent`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); },
-    async importFile(file) { const v = JSON.parse(await file.text()); if (!v || v.v !== 1) throw new Error('Not an agent file.'); A = merge(A, v); save(); return A; },
+    async importFile(file) { const v = JSON.parse(await file.text()); if (!v || v.v !== 1) throw new Error('Not an agent file.'); A = merge(fit(A), v); save(); return A; },
   };
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261204h3', loaded = {};
+  const V = '20261204h7', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
     V, js, css,
     async decrypt() { css('hooked.css'); await js('decrypt-data.js'); await js('decrypt.js'); return window.PSDecrypt; },
+    async deepfile() { css('hooked.css'); await Promise.all([js('deepfile-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('deepfile.js'); return window.PSDeepFile; },
+    async about() { css('hooked.css'); await js('about.js'); return window.PSAbout; },
     async signal() { css('hooked.css'); await js('signal-data.js'); await js('signal.js'); return window.PSSignal; },
     async file() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },
     // a fragment of THE SIGNAL may be waiting at this location: load the story engine only when that's possible
@@ -140,11 +148,12 @@
     if (!strip) {
       strip = document.createElement('section'); strip.className = 'hk-daily hk-today'; strip.setAttribute('aria-label', 'Today');
       const row = (c, k) => `<button type="button" class="hk-trow ${c}"><span class="k">${k}</span><b class="t"></b><span class="s"></span></button>`;
-      strip.innerHTML = `<h3 class="hk-thead" aria-live="polite"></h3>${row('hk-dc', 'DAILY DECRYPT')}${row('hk-otd', 'ON THIS DAY')}${row('hk-tx', 'THE SIGNAL <em>FICTION</em>')}`;
+      strip.innerHTML = `<h3 class="hk-thead" aria-live="polite"></h3>${row('hk-dc', 'DAILY DECRYPT')}${row('hk-df', 'DEEP FILE')}${row('hk-otd', 'ON THIS DAY')}${row('hk-tx', 'THE SIGNAL <em>FICTION</em>')}`;
       // someone who has been here before sees TODAY first; a first visit sees First Contact and the decks first
       const first = document.getElementById('fc-launch'), anchor = document.getElementById('scan-console');
       if (existed && first && first.parentNode === con) con.insertBefore(strip, first); else con.insertBefore(strip, anchor || null);
       strip.querySelector('.hk-dc').addEventListener('click', async () => (await PSHooked.decrypt()).open());
+      strip.querySelector('.hk-df').addEventListener('click', async () => (await PSHooked.deepfile()).open());
       strip.querySelector('.hk-tx').addEventListener('click', async () => (await PSHooked.signal()).openLatest());
       strip.querySelector('.hk-otd').addEventListener('click', () => { if (!otd) return; A.seen['otd' + PSClock.day()] = Date.now(); save(); renderStrip(); if (window.PSNext) window.PSNext.open(otdKind(otd), otd.id); else if (window.PSNav) window.PSNav.go(otdKind(otd), otd.id); });
       askOtd();
@@ -154,19 +163,21 @@
     const set = (el, t, st, done) => { el.querySelector('.t').textContent = t; el.querySelector('.s').textContent = st; el.classList.toggle('done', !!done); };
     const dcDone = !!(d.ok || d.done);
     set(dc, n >= 1 ? `Decrypt #${n}` : 'Decrypt', (d.ok ? `Solved in ${(d.g || []).length}/6` : d.done ? 'Missed today' : 'Unsolved') + (cur ? ` · ${cur} day streak` : ''), dcDone);
+    const f = (A.deepfile.days[n] || {}), fa = (f.a || []).length, fsum = (f.pts || []).reduce((x, y) => x + (y || 0), 0), dfDone = !!f.done;
+    set(strip.querySelector('.hk-df'), n >= 1 ? `Deep File #${n}` : 'Deep File', dfDone ? `${fsum} of 300` : fa ? `${fa} of 3 answered` : 'Not played', dfDone);
     const odDone = !!A.seen['otd' + n];
     od.querySelector('.k').textContent = otd && !otd.exact ? `THIS WEEK IN ${otd.year}` : otd ? `ON THIS DAY · ${otd.year}` : 'ON THIS DAY';
     set(od, otd ? otd.title : 'Finding today’s record', otd ? (odDone ? 'Opened' : 'Open') : '', odDone); od.disabled = !otd;
     const avail = signalAvailable(), got = Object.keys(A.log).filter(k => +k <= avail).length, fresh = avail > 0 && !A.log[avail] && !A.seen['tx' + avail];
     set(tx, avail ? `Fragment ${avail} of ${SIGNAL_TOTAL}` : 'No signal yet', avail ? (fresh ? 'Waiting' : 'Received') : 'Starts tomorrow', avail > 0 && !fresh);
     tx.classList.toggle('new', fresh);
-    strip.dataset.done = [dcDone, odDone, avail > 0 && !fresh].filter(Boolean).length;
+    strip.dataset.done = [dcDone, dfDone, odDone, avail > 0 && !fresh].filter(Boolean).length;
     tickCountdown();
   }
   function tickCountdown() {
     clearTimeout(cdT); if (!strip) return;
     const ms = PSClock.nextMidnight() - PSClock.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, done = +strip.dataset.done || 0;
-    strip.querySelector('.hk-thead').textContent = done >= 3 ? `All caught up. Next drop in ${h}h ${String(m).padStart(2, '0')}m` : `TODAY · ${done} of 3 done`;
+    strip.querySelector('.hk-thead').textContent = done >= 4 ? `All caught up. Next drop in ${h}h ${String(m).padStart(2, '0')}m` : `TODAY · ${done} of 4 done`;
     if (ms < 61000) { cdT = setTimeout(() => { recount(A); save(); otdAsked = false; otd = null; askOtd(); renderStrip(); window.dispatchEvent(new CustomEvent('ps:day')); }, ms + 500); }
     else cdT = setTimeout(tickCountdown, 60000);
   }
@@ -181,7 +192,14 @@
   }
   PSAgent.on(() => strip && renderStrip());
   window.addEventListener('ps:day', () => { recount(A); renderStrip(); });
-  function boot() { recount(A); pill(); renderStrip(); setTimeout(interrupt, 900); try { window.PSAnomalies && window.PSAnomalies.visit('hub'); } catch {} }
+  // ABOUT (plan R2): a quiet text row at the foot of Mission Control. Privacy policy in two taps, no alerts needed.
+  function aboutRow() {
+    const con = document.querySelector('.bridge-console'); if (!con || document.querySelector('.hk-about')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hk-about'; b.textContent = 'About · Privacy · Sources';
+    b.addEventListener('click', async () => (await PSHooked.about()).open());
+    con.parentNode.insertBefore(b, con.nextSibling);
+  }
+  function boot() { recount(A); pill(); renderStrip(); aboutRow(); setTimeout(interrupt, 900); try { window.PSAnomalies && window.PSAnomalies.visit('hub'); } catch {} }
   if (document.getElementById('power-gate')) window.addEventListener('pg:done', boot, { once: true }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   PSAgent.render = renderStrip;
 })();
