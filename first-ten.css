@@ -96,8 +96,8 @@ html.hk-lock .ps-hint,html.fc-open .ps-hint,html.oe-open .ps-hint,html.poi-open 
 
 /* NO ACCIDENTAL SELECTION (owner priority 1): a long press on a control, a chip, a map or a globe never selects text and
    never raises the iOS Copy / Look Up menu. Reading text (dossiers, Vault notes, stories, sources) stays selectable. */
-button,[role="button"],[role="tab"],[role="radio"],[role="option"],summary,label,canvas,svg,nav,input[type="range"],
-.wx,.atlas-map-frame,.atlas-header,.wx-top,.wx-tools,.wx-legend,.wx-count,.wx-tip,.wx-note,.vs-top,.lw-top,.lw-rail,.ix-top,.hk-head,.hk-kb,.hk-grid,.pt-dock,.pt-shelf,.hk-today,.sb-head,.bridge-hud-top,.bd-strip,.bd-people,.df-stamp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,[role="button"],[role="tab"],[role="radio"],[role="option"],summary,label,canvas,svg,nav,input[type="range"],a[class*="chip"],a[class*="btn"],a[class*="tile"],
+.wx,.atlas-map-frame,.atlas-header,.wx-top,.wx-tools,.wx-legend,.wx-count,.wx-tip,.wx-note,.vs-top,.lw-top,.lw-rail,.ix-top,.hk-head,.hk-kb,.hk-grid,.pt-dock,.pt-shelf,.hk-today,.sb-head,.bridge-hud-top,.bd-strip,.bd-people,.df-stamp{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 button,[role="button"],a,canvas,input[type="range"]{-webkit-tap-highlight-color:transparent}
-.wx-dossier,.wx-dossier *,.wx-list li b,.vv-side,.vv-side *,.ax-dossier,.ax-dossier p{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-.wx-dossier button,.wx-dossier nav,.vv-side button,.ax-dossier button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wx-dossier,.wx-dossier *,.wx-list li b,.vv-side,.vv-side *,.ax-dossier,.ax-dossier p{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+.wx-dossier button,.wx-dossier button *,.wx-dossier nav,.vv-side button,.vv-side button *,.ax-dossier button,.ax-dossier button *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
