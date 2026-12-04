@@ -53,15 +53,15 @@ window.PSThreadsData = {
         ['atlas:ps-044', 'On 16 March 1967 all ten missiles of Echo Flight drop off alert almost at once. The shutdown is documented. The glowing object in the story is not.'],
         ['people:robert-salas', 'The UFO account comes from this former missile officer, decades later. The official history gives a technical cause and records no UFO.'],
         ['atlas:ps-045', 'In 1975 security teams at four nuclear bases report unidentified objects, some described as helicopters. NORAD logged the reports; the intruders were never publicly identified.'],
-        ['atlas:ps-022', 'At Kirtland a civilian watched lights over the base and its weapons storage area, and guards reported lights too. Air Force agents later admitted feeding a civilian false documents about what he was seeing.'],
+        ['atlas:ps-022', 'At Kirtland a civilian watched lights over the base and its weapons storage area, and guards reported lights too. A former Air Force special investigator later said he passed the man false information about what he was seeing.'],
         ['vault:aaro-hrr-2024', 'The Pentagon’s 2024 historical review found no evidence that any sighting was confirmed as extraterrestrial technology. Critics dispute its scope.']
       ],
-      end: [['Echo Flight’s shutdown is on the record; contemporary records point to an electrical fault.', 'atlas:ps-044'], ['The 1975 base reports were logged by NORAD and remain publicly unidentified.', 'atlas:ps-045'], ['At Kirtland, Air Force agents admitted planting false stories.', 'atlas:ps-022']] },
+      end: [['Echo Flight’s shutdown is on the record; contemporary records point to an electrical fault.', 'atlas:ps-044'], ['The 1975 base reports were logged by NORAD and remain publicly unidentified.', 'atlas:ps-045'], ['At Kirtland, a former Air Force investigator said he passed the witness false information.', 'atlas:ps-022']] },
 
     { id: 'taken', t: 'Taken', sub: 'The abduction stories, and what holds them up.',
       stops: [
         ['world:w-vilasboas', 'A young Brazilian farmer said he was taken aboard an egg-shaped craft, one of the first abduction stories to draw wide attention. Skeptics suggest a hoax; he kept to his account for life.'],
-        ['watch:hill', 'A New Hampshire couple arrive home about two hours late. The abduction story came out under hypnosis three years later, which can create false memories.'],
+        ['watch:hill', 'A New Hampshire couple take about seven hours over a drive that should take four. The abduction story came out under hypnosis in 1964, more than two years later, after Betty had described vivid dreams; hypnosis can create false memories.'],
         ['people:betty-and-barney-hill', 'Their sessions were tape-recorded. Their own psychiatrist concluded the abduction was likely a fantasy drawn from Betty’s dreams.'],
         ['atlas:ps-033', 'Two shipyard workers go to the sheriff the same night. Left alone with a hidden recorder running, they still sound terrified. Skeptics questioned the polygraph examiner’s experience.'],
         ['atlas:ps-002', 'A logging crew says a beam struck Travis Walton, who was gone for five days. The crew passed a polygraph; his own early test was failed and kept quiet.']
@@ -82,7 +82,7 @@ window.PSThreadsData = {
 
     { id: 'before', t: 'Before aircraft', sub: 'Strange skies when nothing human could fly.',
       stops: [
-        ['watch:obsequens', 'A Roman list of omens records a round object “like a shield” crossing the sky at sunset. It was compiled about 400 years after the event, and meteor researchers catalogue it as a fireball.'],
+        ['watch:obsequens', 'A Roman list of omens records a round object “like a shield” crossing the sky at sunset. It was compiled more than four centuries after the event, and meteor researchers catalogue it as a fireball.'],
         ['watch:nuremberg', 'A 1561 broadsheet describes globes, crosses and tube-like shapes that seemed to fight around the rising Sun. Many researchers read it as a sun-halo display seen through religious fear.'],
         ['watch:basel', 'Five years later a Basel broadsheet describes dark spheres racing across the dawn sky. It is usually read the same way, as an atmospheric display at a low Sun.'],
         ['watch:cavallo', 'In 1783 a natural philosopher watches a fireball from Windsor Castle and writes it up for the Royal Society. It was recognised as a natural body at the time.'],
@@ -104,7 +104,7 @@ window.PSThreadsData = {
 
     { id: 'scientists', t: 'The scientists', sub: 'The people who tried to make it a science question.',
       stops: [
-        ['people:j-allen-hynek', 'The Air Force’s own scientific consultant from 1948 to 1969. He was hired to explain reports away and came to argue they deserved real science.'],
+        ['people:j-allen-hynek', 'The Air Force’s own scientific consultant from 1948 to 1969. He was brought in to check reports against astronomical explanations, and came to argue they deserved real science.'],
         ['vault:hasc-1966', 'His “swamp gas” explanation was ridiculed, and Congress held its first UFO hearing. It backed an independent university study.'],
         ['people:jacques-vallee', 'Hynek’s closest collaborator came to think the phenomenon is stranger than visiting aliens. Skeptics argue his hypotheses cannot be tested.'],
         ['vault:mcdonald-1968', 'An atmospheric physicist gives Congress a 60-page case for serious study. It is advocacy by one scientist, not a government finding.'],

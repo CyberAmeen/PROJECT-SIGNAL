@@ -1,5 +1,14 @@
 {
   "note": "Which research batches are live on the globe. The builder adds a batch number here once the strategist marks it REVIEWED in coord/STATUS.md. `hold` lists record ids the review said to leave out.",
-  "ship": [0, 1],
-  "hold": []
+  "ship": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hold": [
+    "w-dalnegorsk-1986"
+  ]
 }
