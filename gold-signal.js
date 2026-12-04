@@ -87,6 +87,7 @@
       <div class="gs-meta">${esc(when(g))} · ${esc(KIND[g.kind] || 'Gold Signal')}${g.outlet ? ' · ' + esc(g.outlet) : ''}</div>
       ${g.summary ? `<p class="gs-sum">${esc(g.summary)}</p>` : ''}
       ${g.why ? `<span class="gs-why">${esc(g.why)}</span>` : ''}
+      ${g.note ? `<p class="gs-crit">Correction (${esc(g.corrected || '')}): ${esc(g.note)}</p>` : ''}
       ${src.length ? `<ol class="gs-src">${src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name || host(s.url))}</a><small>${esc(s.tier === 'official' ? 'official source' : host(s.url))}</small></li>`).join('')}</ol>` : ''}
       ${okUrl(g.url) ? `<a class="gs-btn" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Read the primary source</a>` : ''}`;
   }
