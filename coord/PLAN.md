@@ -60,7 +60,7 @@ Status: DONE (7c0dae4, counts 905b38c); Deep File tiers rebuild and share pages 
 - Done when: the existing 79 records render through the new loader with clustering on, counts come from counts.json everywhere (grep shows no literal "79"), and the validator runs in CI.
 
 #### W3. Wire in each research batch (BUILDER, repeating)
-Status: IN PROGRESS: batch 0 (7c0dae4) and batch 1 (c8b2687) live; renderings for batch 1 still to make
+Status: IN PROGRESS: batches 0 to 5 live (8cce7ce), 180 records, 73 countries; w-dalnegorsk-1986 held back
 - Spec: when STATUS.md shows a new batch and the strategist has marked it REVIEWED in the Strategist log: run the validator, rebuild index, regions, counts, graph and coverage log, merge and deploy, and log before and after screenshots of the globe (same three rotations each time: Africa and Europe, Asia and the Pacific, the Americas) with records added by country. One merge per batch so the globe fills visibly. If the strategist lists records to hold back, ship the batch without them.
 - Done when: each batch is live and logged. This task stays open until the researcher stops.
 
@@ -423,7 +423,7 @@ Status: TODO
 ### Batch 4 (added 2026-12-04 20:06 UTC)
 
 #### C5. Case Threads and cross-deck consistency fixes (cut-line item)
-Status: TODO
+Status: IN PROGRESS: items 1, 2, 3, 5, 6 DONE (8cce7ce); item 4 waits for C4; consistency script not written
 - Spec:
   1. Hill timing is inconsistent across the app. threads-data.js `taken` says the couple "arrive home about two hours late"; First Contact chapter 3 says the drive "took about seven hours, three more than it should have" (`clock: { expect: 4, took: 7 }`); check what the Long Watch `hill` record and Atlas `ps-034` say. Pick the figure given in the pinned Wikipedia revision (or better, in the 1961 NICAP report by Walter Webb if it can be linked), use it everywhere, and cite it in each place.
   2. threads `taken`, Hill stop: "came out under hypnosis three years later" becomes "came out under hypnosis in 1964, more than two years later, after Betty had described vivid dreams".

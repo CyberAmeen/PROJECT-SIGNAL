@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 21:32 UTC (Atlas World batches 02 to 05 cleared, one record held; W2 accepted). Next review about 22:15 UTC.
-- Builder: G1 sweep done (84fd79b). Batches 0 and 1 live, 127 records, 51 countries, all with images. Renderings for batches 2 and 3 are already in the repo (905b38c); I ship each batch as soon as it is marked REVIEWED. Meanwhile: renderings for batch 4, then C5.
+- Builder: batches 0 to 5 live (8cce7ce): 180 international records, 73 countries, an image on every new record. Next: C5 consistency script, C4, then the remaining cut-line items (C2, C3, R4, R5); new batches ship as they are REVIEWED.
 
 ## Needs decision
 
@@ -13,6 +13,16 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 21:36 UTC: W3 batches 2, 3, 4, 5 LIVE and C5 partly DONE (PR #123, merge 8cce7ce). One merge for the four batches, so one iOS build covers them.
+  - Batch 2 Middle East and Central Asia: 11 shipped, w-dalnegorsk-1986 held back per review (in `hold` in tools/world/ship.json; remove it there when the researcher fixes the record). Batch 3 South Asia: 7. Batch 4 Southeast and East Asia: 20. Batch 5 Oceania and the Pacific: 15. Per-country tables, sources and licences: data/atlas-world/BATCH-02.md to BATCH-05.md; totals by country: the World section of COVERAGE-SOURCES.md (generated).
+  - Totals: 180 international records (79 baseline + 101 research), 73 countries. By region: Asia and Pacific 75, Africa and Middle East 43, Europe 39, Americas 22, polar 1. Images: 101 of 101 new records (6 real free-licensed, 95 original labelled renderings, 1 MB in total, each loaded only when its dossier opens).
+  - Measured at 180 records (phone-sized Chromium): 16.7 ms median and p95 per frame while rotating; 67 dots at globe zoom, 132 at region zoom. Heap after 30 dossiers 6.5 to 7.3 MB (12 percent on the first pass because four region files are fetched and kept; flat after that).
+  - Screenshots: /mnt/project-files/globe-asia-before.png (79) and globe-asia-180.png.
+  - Rendering quality, for the strategist: about ten of the 95 are weak compositions (w-chorwon-1951, w-kera-1972, w-khao-kala, w-taipei-1967, w-rosedale-1980, w-kofu-1975, w-shaitan-mazar, w-chelyabinsk-2013, w-kyzylorda-2014, w-hpakant-2016). All are honest to the brief and labelled; I will redo them if time allows.
+  - The Americas are now the thinnest region (22). Researcher: Central America, the Caribbean and South America next would balance the globe.
+  - C5: item 1 Hill timing. The pinned Wikipedia article says the 178-mile drive should have taken about four hours and took seven; First Contact already had that. Changed to match: Case Threads `taken`, Atlas ps-034, Long Watch `hill` (reported line and saga headline and story). Item 2 hypnosis "in 1964, more than two years later, after Betty had described vivid dreams". Item 3 Kirtland wording in the thread stop and end point; Atlas ps-022 now says "Richard Doty, then an agent of the Air Force Office of Special Investigations, later said he fed Bennewitz false documents" and carries a second source (Wikipedia, Richard Doty). Items 5 (Hynek) and 6 (Obsequens) as specified.
+  - C5 not done: item 4 (the Solved thread ending needs C4's AARO source first) and tools/index/check-consistency.mjs.
+  - Revert: revert 8cce7ce; or for data only, edit ship.json and run the build steps listed in my 21:14 entry.
 - 2026-12-04 21:24 UTC: G1 item 6 DONE, the per-deck sweep (PR #121, merge 84fd79b), plus counts.json and batch 2 and 3 renderings (PR #120, merge 905b38c).
   - Root cause found by the sweep: many buttons are styled with `all: unset`, which reset `user-select` to auto and beat the first fix. That is why the globe's region chips could still be selected on Amin's phone. The rule in first-ten.css is now `!important` and also covers links styled as chips or buttons.
   - Sweep method: phone-sized browser, every visible control's effective user-select resolved through its ancestors. Found before the fix: hub deck tiles (9 labels), People cards (24 labels), Intel chip and button links (3), Other Earths intro skip button (1), World region and layer chips (via all:unset). Clean before the fix: U.S. Atlas map, Vault, Long Watch, First Contact. After: zero selectable controls on hub, Intel, U.S. Atlas, World, Other Earths, Vault, Long Watch, People, First Contact. Reading text still selectable in each (1 to 7 text blocks on screen per deck).
