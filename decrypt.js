@@ -148,7 +148,9 @@
     const af = el.querySelector('.hk-after'); af.hidden = false;
     af.innerHTML = `<div class="hk-src"><span class="k">SOURCE DOCUMENT</span><b>${esc(s.title)}</b><span>${esc(s.agency)} · ${esc(s.date)} · PDF page ${s.page}</span><p>${esc(s.note)}</p>
         <span class="hk-srcl"><button type="button" class="hk-btn" data-vault>OPEN IN THE VAULT</button><a href="${esc(s.url)}" target="_blank" rel="noopener">Full document${PSI('ext','decrypt', 'psi-after')}</a></span><small>Public-domain record, reproduced as scanned. A line in an archive is a record of what was written — not proof of what it describes.</small></div>
-      <div class="hk-row"><button type="button" class="hk-btn hk-primary" data-share>SHARE RESULT</button><span class="hk-next"></span></div>${won ? '<p class="hk-filed">◈ Filed to your Agent File · Declassified Files</p>' : ''}`;
+      <div class="hk-row"><button type="button" class="hk-btn hk-primary" data-share>SHARE RESULT</button><span class="hk-next"></span></div>${won ? '<p class="hk-filed">◈ Filed to your Agent File · Declassified Files</p>' : ''}<div class="hk-otd"></div>`;
+    // A4: one more door after the puzzle, tied to today's date
+    try { window.PSNext && window.PSNext.today().then(o => { const h = el && el.querySelector('.hk-otd'); if (!o || !h) return; window.PSNext.step(h, { kicker: (o.exact ? 'ON THIS DAY · ' : 'THIS WEEK IN ') + o.year, title: o.title, sub: o.hook, go: () => { close(); setTimeout(() => window.PSNext.open(o.kind === 'lw' ? 'watch' : 'vault', o.id), 280); } }); }); } catch {}
     tickNext();
     if (window.PSAgent && window.PSAgent.render) window.PSAgent.render();
     try { window.PSHooked.at && window.PSHooked.at('decrypt'); } catch {}

@@ -222,6 +222,11 @@
           ${links ? `<div class="vv-sec"><h3>CONNECTIONS</h3><div class="vv-links">${links}</div></div>` : ''}
         </aside></div>`;
     try { const host = vv.querySelector('.vv-side') || vv.querySelector('.vv-body'); window.PSNav && window.PSNav.rail(host, 'vault', d.id); } catch {}
+    try { // A4: inside the Start Here five, the next one is the obvious next step
+      const k = START.findIndex(x => x[0] === d.id), nx = k >= 0 && START[k + 1] && pick(START[k + 1][0]), host = vv.querySelector('.vv-side');
+      if (window.PSNext && host) window.PSNext.step(host, nx ? { kicker: `NEXT IN START HERE · ${k + 2} OF ${START.length}`, title: nx.t, sub: START[k + 1][1], go: () => openDoc(nx.id) }
+        : k === START.length - 1 ? { kicker: 'START HERE COMPLETE · NEXT', title: 'The Disclosure Arc', sub: `${D.arc.length} chapters, 1947 to today: how the government handled UFOs, in the documents.`, go: () => { closeDoc(true); openArc(0); } } : null);
+    } catch {}
     vv.hidden = false; vv.classList.remove('in'); void vv.offsetWidth; vv.classList.add('in');
     vv.onclick = onViewer; bindStage(); if (d.pages && d.pages.length) showPage(0);
     vv.querySelector('[data-close]').focus({ preventScroll: true });
