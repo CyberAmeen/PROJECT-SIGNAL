@@ -33,7 +33,7 @@ self.addEventListener('install', event => {
     const oe = (html.match(/other-earths-boot\.js\?v=([^"&]+)/) || [])[1]; // OTHER EARTHS loads lazily with its boot stamp
     if (oe) for (const f of ['other-earths.css', 'other-earths.js', 'other-earths-data.js', 'other-earths-gl.js']) urls.add(f + '?v=' + oe);
     const wx = (html.match(/atlas-world-boot\.js\?v=([^"&]+)/) || [])[1]; // GLOBAL ATLAS loads lazily with its boot stamp
-    if (wx) for (const f of ['atlas-world.css', 'atlas-world.js', 'world-data.js']) urls.add(f + '?v=' + wx);
+    if (wx) for (const f of ['atlas-world.css', 'atlas-world.js', 'data/world/index.json', 'data/world/region-americas.json', 'data/world/region-europe.json', 'data/world/region-africa-me.json', 'data/world/region-asia-pacific.json', 'data/world/region-polar.json']) urls.add(f + '?v=' + wx);
     const hk = (html.match(/agent\.js\?v=([^"&]+)/) || [])[1]; // HOOKED modules load lazily with the agent stamp
     if (hk) for (const f of ['hooked.css', 'decrypt.js', 'decrypt-data.js', 'deepfile.js', 'deepfile-data.js', 'about.js', 'ps-sharecard.js', 'board.js', 'board-data.js', 'dc/words.txt', 'signal.js', 'signal-data.js', 'agent-file.js', 'anomalies.css', 'anomalies-fx.js']) urls.add(f + '?v=' + hk);
     const nx = (html.match(/ps-next\.js\?v=([^"&]+)/) || [])[1]; // CONNECTED FILES graph and the cross-deck index load lazily

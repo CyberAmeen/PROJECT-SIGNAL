@@ -5,14 +5,18 @@
  * Renders only while something moves; idle drift runs at a reduced rate and stops when hidden. */
 (() => {
   'use strict';
-  const G = window.PSGeo, W = window.PSWorldData; if (!G || !W) return;
+  const G = window.PSGeo, IX = window.PSWorldIndex; if (!G || !IX || !IX.rows) return;
   const D2R = Math.PI / 180, RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const unit = (lon, lat) => { const l = lon * D2R, p = lat * D2R, c = Math.cos(p); return [c * Math.sin(l), Math.sin(p), c * Math.cos(l)]; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const MOTIF = Object.fromEntries(((window.__PSMotifData && window.__PSMotifData.taxonomy) || []).map(t => [t.id, t.label]));
   const STATUS_C = { 'Official record / proceeding': '#9fd3ff', 'Reported event · explanation disputed': '#c496ff', 'Conventional explanation documented': '#7dffc8', 'Allegation · not independently verified': '#ff9b7a', 'Widely regarded as hoax or unreliable': '#8b949c' };
-  const CASES = W.cases.map(c => ({ ...c, u: unit(c.lon, c.lat) }));
+  // One compact row per record (data/world/index.json, built by tools/world/build.mjs). Full dossiers load per region on demand.
+  const CASES = IX.rows.map(r => ({ id: r[0], lat: r[1], lon: r[2], y: r[3], status: IX.status[r[4]], region: IX.regions[r[5]], tags: r[6], title: r[7], hist: !!(r[8] & 1), hoax: !!(r[8] & 2), u: unit(r[2], r[1]) }));
+  const BYID = new Map(CASES.map(c => [c.id, c])), REG = {}, VQ = window.__worldV ? '?v=' + window.__worldV : '';
+  const region = rg => REG[rg] || (REG[rg] = fetch(`data/world/region-${rg}.json${VQ}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => j.records).catch(e => { delete REG[rg]; throw e; }));
+  const full = k => region(k.region).then(m => ({ ...k, ...(m[k.id] || {}) }));
   const US = { id: 'us', lat: 39, lon: -98, u: unit(-98, 39) };
   const REGIONS = [['AMERICAS', -75, 10, 1.25], ['EUROPE', 12, 50, 2.1], ['AFRICA · MIDDLE EAST', 30, 10, 1.4], ['ASIA · PACIFIC', 125, 5, 1.2]];
 
@@ -46,7 +50,7 @@
       <header class="wx-top"><div class="wx-mark"><span>◈ ATLAS DECK · WORLD</span><b>THE WHOLE WATCH</b></div><button type="button" class="wx-us" data-us>${PSI('map','atlas','psi-gap')}U.S. MAP</button></header>
       <nav class="wx-regions" aria-label="Fly to a region">${REGIONS.map((r, i) => `<button type="button" data-reg="${i}">${r[0]}</button>`).join('')}</nav>
       <div class="wx-tools"><div class="wx-layers" role="group" aria-label="Layers"><button type="button" data-layer="density" aria-pressed="false">DENSITY</button><button type="button" data-layer="lines" aria-pressed="false">CONSTELLATIONS</button><button type="button" data-layer="lights" aria-pressed="true">CITY LIGHTS</button></div>
-        <div class="wx-time" role="group" aria-label="Year range"><span>FROM <b class="f"></b> TO <b class="t"></b></span><div class="wx-range"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="0" data-yr="0" aria-label="Earliest year"><input type="range" min="0" max="100" value="100" data-yr="1" aria-label="Latest year"></div></div>
+        <div class="wx-time" role="group" aria-label="Year range"><span>FROM <b class="f"></b> TO <b class="t"></b></span><div class="wx-range"><i aria-hidden="true"></i><input type="range" min="0" max="400" value="0" data-yr="0" aria-label="Earliest year"><input type="range" min="0" max="400" value="400" data-yr="1" aria-label="Latest year"></div><div class="wx-ticks" aria-hidden="true">${[[12, '0'], [26, '1500'], [44, '1900'], [62, '1950'], [84, '2000']].map(t => `<span style="--p:${t[0] / 100}">${t[1]}</span>`).join('')}</div></div>
         <div class="wx-legend" aria-label="Marker colours"><span><i style="--c:#9fd3ff"></i>Official record</span><span><i style="--c:#c496ff"></i>Disputed</span><span><i style="--c:#7dffc8"></i>Explained</span><span><i style="--c:#ff9b7a"></i>Unverified claim</span><span><i style="--c:#ffcf9a"></i>Historical</span></div>
         <span class="wx-count" aria-live="polite"></span></div>
       <button type="button" class="wx-listbtn" data-listbtn aria-expanded="false">${PSI('menu','atlas', 'psi-gap')}CASES</button>
@@ -58,16 +62,17 @@
     cv = el.querySelector('.wx-cv'); ctx = cv.getContext('2d');
     el.addEventListener('click', onClick); el.addEventListener('input', onInput);
     cv.addEventListener('contextmenu', e => e.preventDefault()); cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu); cv.addEventListener('pointerleave', () => { hover = null; tip(); });
-    cv.addEventListener('wheel', e => { e.preventDefault(); stopFly(); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0016), .8, 5); dirty = true; kick(); }, { passive: false });
+    cv.addEventListener('wheel', e => { e.preventDefault(); stopFly(); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0016), .8, 6.5); dirty = true; kick(); }, { passive: false });
     addEventListener('resize', size); document.addEventListener('visibilitychange', () => { if (!document.hidden && opened) kick(); });
     list(); paintTime();
   }
   function size() { if (!el || el.hidden) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = el.clientWidth; Ht = el.clientHeight; cv.width = Wd * dpr; cv.height = Ht * dpr; cv.style.width = Wd + 'px'; cv.style.height = Ht + 'px'; try { const nav = el.querySelector('.wx-regions'); uiTop = nav ? nav.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 6 : 0; } catch { uiTop = 0; } dirty = true; kick(); }
   let uiTop = 0, lpT = 0; // bottom edge of the region chips; long-press timer
   const YEARS = [...new Set(CASES.map(c => c.y))].sort((a, b) => a - b);
-  const sliderYear = v => { const lo = -8000, hi = 2026; if (v <= 20) return Math.round(lo + (v / 20) * (1500 - lo)); return Math.round(1500 + ((v - 20) / 80) * (hi - 1500)); }; // first fifth covers antiquity
+  const STOPS = [[0, -8000], [12, 0], [26, 1500], [44, 1900], [62, 1950], [84, 2000], [100, 2026]]; // uneven on purpose: most records fall after 1900
+  const sliderYear = v => { const p = v / 4; for (let i = 1; i < STOPS.length; i++) if (p <= STOPS[i][0]) { const a = STOPS[i - 1], b = STOPS[i]; return Math.round(a[1] + (p - a[0]) / (b[0] - a[0]) * (b[1] - a[1])); } return 2026; };
   const visible = c => c.y >= yr[0] && c.y <= yr[1];
-  function paintTime() { { const a = el.querySelectorAll('[data-yr]'), rg = el.querySelector('.wx-range'); if (rg && a.length === 2) { rg.style.setProperty('--lo', +a[0].value / 100); rg.style.setProperty('--hi', +a[1].value / 100); a[0].style.zIndex = +a[0].value > 90 ? 3 : 1; } } const f = el.querySelector('.wx-time .f'), t = el.querySelector('.wx-time .t'), fy = y => y < 0 ? `${-y} BCE` : String(y); f.textContent = fy(yr[0]); t.textContent = fy(yr[1]); const n = CASES.filter(visible).length; el.querySelector('.wx-count').textContent = `${n} INTERNATIONAL RECORD${n === 1 ? '' : 'S'}`; }
+  function paintTime() { { const a = el.querySelectorAll('[data-yr]'), rg = el.querySelector('.wx-range'); if (rg && a.length === 2) { rg.style.setProperty('--lo', +a[0].value / 400); rg.style.setProperty('--hi', +a[1].value / 400); a[0].style.zIndex = +a[0].value > 360 ? 3 : 1; const vt = y => y < 0 ? `${-y} BCE` : String(y); a[0].setAttribute('aria-valuetext', vt(yr[0])); a[1].setAttribute('aria-valuetext', vt(yr[1])); } } const f = el.querySelector('.wx-time .f'), t = el.querySelector('.wx-time .t'), fy = y => y < 0 ? `${-y} BCE` : String(y); f.textContent = fy(yr[0]); t.textContent = fy(yr[1]); const n = CASES.filter(visible).length; el.querySelector('.wx-count').textContent = `${n} INTERNATIONAL RECORD${n === 1 ? '' : 'S'}`; }
   function list() { el.querySelector('.wx-list').innerHTML = CASES.filter(visible).sort((a, b) => a.y - b.y).map(c => `<li><button type="button" data-case="${c.id}" class="${c.hist ? 'hist' : ''}"><i style="--c:${STATUS_C[c.status] || '#7dffc8'}"></i><span>${esc(c.title)}</span><em>${c.y < 0 ? -c.y + ' BCE' : c.y}</em></button></li>`).join(''); }
 
   /* ---------------------------------------------------------------- render */
@@ -120,22 +125,30 @@
     // limb highlight
     c.strokeStyle = 'rgba(160,255,215,.35)'; c.lineWidth = 1.2; c.beginPath(); c.arc(cx, cy, R, 0, 6.2832); c.stroke();
     // layers: density, constellations
-    const vis = CASES.filter(visible), pos = new Map();
+    const vis = clusters(), pos = new Map();
     for (const k of vis) { const r = V.rot(k.u); if (r[2] > 0) pos.set(k.id, [cx + r[0] * R, cy - r[1] * R, r[2]]); }
-    if (L.density) { c.globalCompositeOperation = 'lighter'; for (const [, p] of pos) { const gg = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], 46 * Math.sqrt(cam.z)); gg.addColorStop(0, 'rgba(196,150,255,.32)'); gg.addColorStop(1, 'rgba(196,150,255,0)'); c.fillStyle = gg; c.beginPath(); c.arc(p[0], p[1], 46 * Math.sqrt(cam.z), 0, 6.2832); c.fill(); } c.globalCompositeOperation = 'source-over'; }
+    if (L.density) { c.globalCompositeOperation = 'lighter'; for (const k of vis) { const p = pos.get(k.id); if (!p) continue; const rad = 46 * Math.sqrt(cam.z) * (k.cluster ? Math.min(1.8, 1 + k.n / 12) : 1), gg = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], rad); gg.addColorStop(0, `rgba(196,150,255,${k.cluster ? .46 : .32})`); gg.addColorStop(1, 'rgba(196,150,255,0)'); c.fillStyle = gg; c.beginPath(); c.arc(p[0], p[1], rad, 0, 6.2832); c.fill(); } c.globalCompositeOperation = 'source-over'; }
     if (L.lines) { c.lineWidth = 1.2; for (const [a, b] of pairs()) if (visible(a) && visible(b)) arc(V, a.u, b.u); }
     // U.S. cluster
     { const r = V.rot(US.u); if (r[2] > 0) { const x = cx + r[0] * R, y = cy - r[1] * R; c.fillStyle = 'rgba(125,255,200,.16)'; c.beginPath(); c.arc(x, y, 16, 0, 6.2832); c.fill(); c.strokeStyle = '#7dffc8'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 9, 0, 6.2832); c.stroke(); c.fillStyle = '#dfffee'; c.font = "700 10px Oxanium, sans-serif"; c.textAlign = 'center'; { const ly = y - 26 > uiTop ? y - 16 : y + 28; if (ly > uiTop + 10) c.fillText('U.S. ATLAS', x, ly); } pos.set('us', [x, y, r[2]]); } }
-    // hubs
-    const pulse = (Math.sin(now / 420) + 1) / 2;
-    for (const k of vis) { const p = pos.get(k.id); if (!p) continue; const col = STATUS_C[k.status] || '#7dffc8', on = sel && sel.id === k.id, hv = hover && hover.id === k.id, rr = (on ? 7 : hv ? 6 : 4.5) * (.8 + .2 * p[2]);
+    // hubs: single records, then merged dots with a count and a ring split by status
+    const pulse = (Math.sin(now / 420) + 1) / 2, pop = RM() ? 1 : clamp((now - clT) / 220, 0, 1), ps = .6 + .4 * ease(pop); if (pop < 1) dirty = true;
+    for (const k of vis) { if (k.cluster) continue; const p = pos.get(k.id); if (!p) continue; const col = STATUS_C[k.status] || '#7dffc8', on = sel && sel.id === k.id, hv = hover && hover.id === k.id, rr = (on ? 7 : hv ? 6 : 4.5) * (.8 + .2 * p[2]) * (on ? 1 : ps);
       c.globalAlpha = .25 + .2 * pulse; c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], rr * 2.6, 0, 6.2832); c.fill(); c.globalAlpha = 1;
       c.fillStyle = k.hist ? '#ffcf9a' : col; c.beginPath(); c.arc(p[0], p[1], rr, 0, 6.2832); c.fill();
       c.strokeStyle = k.hist ? 'rgba(255,207,154,.9)' : 'rgba(255,255,255,.85)'; c.lineWidth = on ? 2 : 1; c.beginPath(); c.arc(p[0], p[1], rr + (on ? 5 + pulse * 4 : 2), 0, 6.2832); c.stroke(); }
-    if (cam.z >= 1.9) { c.font = "600 10.5px 'Space Grotesk', sans-serif"; c.textAlign = 'left'; c.lineWidth = 3; c.strokeStyle = 'rgba(2,10,8,.85)'; c.fillStyle = 'rgba(225,255,240,.9)';
-      for (const k of vis) { const p = pos.get(k.id); if (!p || p[2] < .35) continue; const lab = k.title.length > 26 ? k.title.slice(0, 24) + '…' : k.title; c.strokeText(lab, p[0] + 10, p[1] + 4); c.fillText(lab, p[0] + 10, p[1] + 4); } }
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (const k of vis) { if (!k.cluster) continue; const p = pos.get(k.id); if (!p) continue; const hv = hover && hover.id === k.id, rr = (9 + Math.min(9, Math.sqrt(k.n) * 2.2)) * (.85 + .15 * p[2]) * ps * (hv ? 1.12 : 1);
+      c.globalAlpha = .16 + .1 * pulse; c.fillStyle = k.mix[0][0]; c.beginPath(); c.arc(p[0], p[1], rr + 7, 0, 6.2832); c.fill(); c.globalAlpha = 1;
+      c.fillStyle = 'rgba(3,18,15,.92)'; c.beginPath(); c.arc(p[0], p[1], rr, 0, 6.2832); c.fill();
+      c.lineWidth = 3; let a0 = -Math.PI / 2; for (const [col, n] of k.mix) { const a1 = a0 + n / k.n * 6.2832; c.strokeStyle = col; c.beginPath(); c.arc(p[0], p[1], rr, a0 + (k.mix.length > 1 ? .06 : 0), a1); c.stroke(); a0 = a1; }
+      c.fillStyle = '#f2fff9'; c.font = `700 ${rr > 14 ? 12 : 10.5}px Oxanium, sans-serif`; c.fillText(String(k.n), p[0], p[1] + .5); }
+    c.textBaseline = 'alphabetic';
+    if (cam.z >= 1.9) { c.font = "600 10.5px 'Space Grotesk', sans-serif"; c.textAlign = 'left'; c.lineWidth = 3; c.strokeStyle = 'rgba(2,10,8,.85)'; c.fillStyle = 'rgba(225,255,240,.9)'; const used = [];
+      for (const k of vis) { if (k.cluster) continue; const p = pos.get(k.id); if (!p || p[2] < .35) continue; const lab = k.title.length > 26 ? k.title.slice(0, 24) + '…' : k.title, x0 = p[0] + 10, y0 = p[1] - 8, w = lab.length * 6.1, on = sel && sel.id === k.id; if (!on && used.some(b => x0 < b[0] + b[2] && x0 + w > b[0] && y0 < b[1] + 15 && y0 + 15 > b[1])) continue; used.push([x0, y0, w]); c.strokeText(lab, x0, p[1] + 4); c.fillText(lab, x0, p[1] + 4); } }
+    grid = new Map(); for (const [id, p] of pos) { const g = ((p[0] >> 6) << 12) | ((p[1] >> 6) & 4095); const a = grid.get(g); a ? a.push(id) : grid.set(g, [id]); }
     hubPos = pos;
-    if (fly || (drift && !RM()) || sel || drag || inert) kick();
+    if (fly || (drift && !RM()) || sel || drag || inert || pop < 1) kick();
   }
   function arc(V, a, b) {
     const c = ctx, dot = clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1), om = Math.acos(dot); if (om < 1e-3) return; const so = Math.sin(om);
@@ -144,8 +157,26 @@
     c.stroke();
   }
   let hubPos = new Map(), drift = true, lastT = performance.now(), frame = 0;
+  /* ---------------------------------------------------------------- clusters
+   * Records closer than the merge radius for the current zoom band share one dot with a count; zooming in (or tapping the
+   * dot) splits it. Clusters are geographic, so they do not flicker while the globe turns, and are rebuilt only when the
+   * zoom band, the year range or the selection changes. */
+  const BANDS = [[1.5, 4.5], [2.3, 2.2], [3.4, 1], [4.8, .4], [99, 0]];
+  let clKey = '', CL = [], CLBY = new Map(), clT = 0, grid = new Map();
+  function clusters() {
+    const bi = BANDS.findIndex(b => cam.z < b[0]), thr = BANDS[bi][1], key = bi + '|' + yr[0] + '|' + yr[1] + '|' + (sel ? sel.id : '');
+    if (key === clKey) return CL; if (clKey && clKey.split('|')[0] !== String(bi)) clT = performance.now(); clKey = key;
+    const cs = Math.cos(thr * D2R), out = [];
+    for (const k of CASES) { if (!visible(k)) continue; let hit = null;
+      if (thr > 0 && !(sel && sel.id === k.id)) for (const c of out) { if (c.solo) continue; const u = c.u0; if (u[0] * k.u[0] + u[1] * k.u[1] + u[2] * k.u[2] >= cs) { hit = c; break; } }
+      if (hit) hit.m.push(k); else out.push({ u0: k.u, m: [k], solo: !!(sel && sel.id === k.id) }); }
+    CL = out.map(c => { if (c.m.length === 1) return c.m[0]; let x = 0, y = 0, z = 0; const mix = {}; for (const k of c.m) { x += k.u[0]; y += k.u[1]; z += k.u[2]; const col = k.hist ? '#ffcf9a' : (STATUS_C[k.status] || '#7dffc8'); mix[col] = (mix[col] || 0) + 1; } const m = Math.hypot(x, y, z) || 1, u = [x / m, y / m, z / m];
+      return { id: 'c:' + c.m[0].id, cluster: true, n: c.m.length, m: c.m, u, lat: Math.asin(u[1]) / D2R, lon: Math.atan2(u[0], u[2]) / D2R, mix: Object.entries(mix).sort((a, b) => b[1] - a[1]), next: Math.min(6.5, BANDS[bi][0] + .25), title: `${c.m.length} records` }; });
+    CLBY = new Map(CL.map(c => [c.id, c])); return CL;
+  }
+  const item = id => id === 'us' ? US : CLBY.get(id) || BYID.get(id) || null;
   const GENERIC = new Set(['mass', 'official', 'military']); let PAIRS = null;
-  function pairs() { if (PAIRS) return PAIRS; const out = new Set(); for (const a of CASES) { const near = CASES.filter(b => b !== a && b.tags.some(t => !GENERIC.has(t) && a.tags.includes(t))).map(b => [b, a.u[0] * b.u[0] + a.u[1] * b.u[1] + a.u[2] * b.u[2]]).sort((x, y) => y[1] - x[1]).slice(0, 2); for (const [b] of near) out.add([a.id, b.id].sort().join('|')); } PAIRS = [...out].map(k => k.split('|').map(id => CASES.find(c => c.id === id))); return PAIRS; }
+  function pairs() { if (PAIRS) return PAIRS; const out = new Set(); for (const a of CASES) { const near = CASES.filter(b => b !== a && b.tags.some(t => !GENERIC.has(t) && a.tags.includes(t))).map(b => [b, a.u[0] * b.u[0] + a.u[1] * b.u[1] + a.u[2] * b.u[2]]).sort((x, y) => y[1] - x[1]).slice(0, 2); for (const [b] of near) out.add([a.id, b.id].sort().join('|')); } PAIRS = [...out].map(k => k.split('|').map(id => BYID.get(id))); return PAIRS; }
   const kick = () => { raf || (raf = requestAnimationFrame(draw)); };
 
   /* ---------------------------------------------------------------- flights */
@@ -160,14 +191,14 @@
 
   /* ---------------------------------------------------------------- input */
   let drag = null, inert = null; const ptrs = new Map();
-  function near(e, rad) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = rad; for (const [id, p] of hubPos) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = id; } } return best; }
-  function pd(e) { clearTimeout(lpT); if (e.pointerType !== 'mouse') { const at = { clientX: e.clientX, clientY: e.clientY }; lpT = setTimeout(() => { if (!drag || drag.moved >= 8 || ptrs.size !== 1) return; drag.long = true; const id = near(at, 64); const h = id === 'us' ? US : id ? CASES.find(c => c.id === id) : null; if (!h) return; hover = h; dirty = true; kick(); tip(at); try { const N = window.PSNative; N && N.isNative && N.haptic('light'); } catch {} }, 450); }
+  function near(e, rad) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, n = Math.ceil(rad / 64); let best = null, bd = rad; for (let gx = (x >> 6) - n; gx <= (x >> 6) + n; gx++) for (let gy = (y >> 6) - n; gy <= (y >> 6) + n; gy++) { const a = grid.get((gx << 12) | (gy & 4095)); if (!a) continue; for (const id of a) { const p = hubPos.get(id); if (!p) continue; const d = Math.hypot(p[0] - x, p[1] - y) - (id.startsWith('c:') ? 8 : 0); if (d < bd) { bd = d; best = id; } } } return best; }
+  function pd(e) { clearTimeout(lpT); if (e.pointerType !== 'mouse') { const at = { clientX: e.clientX, clientY: e.clientY }; lpT = setTimeout(() => { if (!drag || drag.moved >= 8 || ptrs.size !== 1) return; drag.long = true; const id = near(at, 64); const h = id ? item(id) : null; if (!h) return; hover = h; dirty = true; kick(); tip(at); try { const N = window.PSNative; N && N.isNative && N.haptic('light'); } catch {} }, 450); }
     cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopFly(); drift = false; inert = null; drag = { x: e.clientX, y: e.clientY, lon: cam.lon, lat: cam.lat, z: cam.z, t: performance.now(), moved: 0, vx: 0, vy: 0, d0: ptrs.size === 2 ? dist() : 0 }; }
   const dist = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   function pm(e) {
     if (!drag) { hoverAt(e); return; }
     if (!ptrs.has(e.pointerId)) return; const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (ptrs.size === 2) { if (!drag.d0) { drag.d0 = dist(); drag.z = cam.z; } cam.z = clamp(drag.z * dist() / drag.d0, .8, 5); drag.moved += 10; dirty = true; kick(); return; }
+    if (ptrs.size === 2) { if (!drag.d0) { drag.d0 = dist(); drag.z = cam.z; } cam.z = clamp(drag.z * dist() / drag.d0, .8, 6.5); drag.moved += 10; dirty = true; kick(); return; }
     const k = 90 / (R || 300), dx = e.clientX - prev.x, dy = e.clientY - prev.y; drag.moved += Math.abs(dx) + Math.abs(dy);
     cam.lon -= dx * k; cam.lat = clamp(cam.lat + dy * k, -75, 80); const now = performance.now(), dt = Math.max(8, now - drag.t); drag.vx = -dx * k / dt; drag.vy = dy * k / dt; drag.t = now; dirty = true; kick();
   }
@@ -176,27 +207,35 @@
     clearTimeout(lpT); if (drag.long) { setTimeout(() => { hover = null; tip(); dirty = true; kick(); }, 2200); } else if (drag.moved < 8) pick(e); else if (!RM()) { inert = { vx: drag.vx, vy: drag.vy }; const step = () => { if (!inert) return; cam.lon += inert.vx * 16; cam.lat = clamp(cam.lat + inert.vy * 16, -75, 80); inert.vx *= .94; inert.vy *= .94; dirty = true; if (Math.abs(inert.vx) + Math.abs(inert.vy) < .0005) inert = null; else requestAnimationFrame(step); kick(); }; requestAnimationFrame(step); }
     drag = null;
   }
-  function hit(e) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 22; for (const [id, p] of hubPos) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = id; } } return best; }
-  function hoverAt(e) { if (e.pointerType !== 'mouse') return; const id = hit(e); const h = id && id !== 'us' ? CASES.find(c => c.id === id) : id === 'us' ? US : null; if ((h && h.id) !== (hover && hover.id)) { hover = h; dirty = true; kick(); tip(e); cv.style.cursor = h ? 'pointer' : 'grab'; } else if (h) tip(e); }
-  function tip(e) { const t = el.querySelector('.wx-tip'); if (!hover || !e) { t.classList.remove('on'); return; } t.textContent = hover.id === 'us' ? `U.S. ATLAS — ${(window.__atlas && window.__atlas.archive && window.__atlas.archive.length) || ''} records · fly back` : `${hover.title} · ${hover.y < 0 ? -hover.y + ' BCE' : hover.y}`; const r = el.getBoundingClientRect(); t.style.transform = `translate3d(${e.clientX - r.left + 14}px,${e.clientY - r.top + 10}px,0)`; t.classList.add('on'); }
-  function pick(e) { const id = hit(e); if (id === 'us') { toUS(); return; } if (id) select(id); }
+  const hit = e => near(e, 22);
+  function hoverAt(e) { if (e.pointerType !== 'mouse') return; const id = hit(e); const h = id ? item(id) : null; if ((h && h.id) !== (hover && hover.id)) { hover = h; dirty = true; kick(); tip(e); cv.style.cursor = h ? 'pointer' : 'grab'; } else if (h) tip(e); }
+  function tip(e) { const t = el.querySelector('.wx-tip'); if (!hover || !e) { t.classList.remove('on'); return; } t.textContent = hover.id === 'us' ? `U.S. ATLAS — ${(window.__atlas && window.__atlas.archive && window.__atlas.archive.length) || ''} records · fly back` : hover.cluster ? `${hover.n} records · tap to zoom in` : `${hover.title} · ${hover.y < 0 ? -hover.y + ' BCE' : hover.y}`; const r = el.getBoundingClientRect(); t.style.transform = `translate3d(${e.clientX - r.left + 14}px,${e.clientY - r.top + 10}px,0)`; t.classList.add('on'); }
+  function pick(e) { const id = hit(e); if (id === 'us') { toUS(); return; } const k = id && item(id); if (!k) return; if (k.cluster) { drift = false; hover = null; tip(); flyTo(k.lon, clamp(k.lat, -70, 78), k.next, 520); try { const N = window.PSNative; N && N.isNative && N.haptic('light'); } catch {} return; } select(id); }
 
   /* ---------------------------------------------------------------- dossier */
+  let selN = 0;
   function select(id, opts = {}) {
-    const k = CASES.find(c => c.id === id); if (!k) return; sel = k; drift = false;
-    if (!visible(k)) { yr = [-8000, 2026]; el.querySelectorAll('[data-yr]').forEach((r, i) => r.value = i ? 100 : 0); paintTime(); list(); }
+    const k = BYID.get(id); if (!k) return; sel = k; drift = false; const n = ++selN;
+    if (!visible(k)) { yr = [-8000, 2026]; el.querySelectorAll('[data-yr]').forEach((r, i) => r.value = i ? 400 : 0); paintTime(); list(); }
     flyTo(k.lon, clamp(k.lat, -60, 70), Math.max(cam.z, 2.1), opts.instant ? 1 : 1300);
     const d = el.querySelector('.wx-dossier'), col = STATUS_C[k.status] || '#7dffc8';
-    const links = [k.lw && `<button type="button" data-lw="${k.lw}"><b>LONG WATCH</b><span>Open the Long Watch entry</span></button>`, k.vault && `<button type="button" data-vault="${k.vault}"><b>THE VAULT</b><span>Read the original document</span></button>`].filter(Boolean).join('');
-    d.innerHTML = `<div class="wx-dh"><span>◈ INTERNATIONAL DOSSIER · ${esc(k.id.replace('w-', 'INTL-').toUpperCase())}</span><button type="button" class="wx-x" data-dx aria-label="Close dossier">${PSI('close','atlas')}</button></div>
-      <h3>${esc(k.title)}</h3><span class="wx-st" style="--c:${col}">${esc(k.status.toUpperCase())}</span>
-      <dl><div><dt>DATE</dt><dd>${esc(k.date)}</dd></div><div><dt>LOCATION</dt><dd>${esc(k.place)}</dd></div><div><dt>CLASSIFICATION</dt><dd>${esc(k.cat)}</dd></div></dl>
-      <p>${esc(k.summary)}</p>
-      ${k.tags && k.tags.length ? `<div class="wx-tags">${k.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div>` : ''}
-      ${links ? `<div class="wx-links">${links}</div>` : ''}
-      <div class="wx-src"><b>SOURCES</b>${k.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>`;
+    const head = `<div class="wx-dh"><span>◈ INTERNATIONAL DOSSIER · ${esc(k.id.replace('w-', 'INTL-').toUpperCase())}</span><button type="button" class="wx-x" data-dx aria-label="Close dossier">${PSI('close','atlas')}</button></div>
+      <h3>${esc(k.title)}</h3><span class="wx-st" style="--c:${col}">${esc(k.status.toUpperCase())}</span>${k.hoax ? '<span class="wx-st wx-hoax" style="--c:#8b949c">HOAX · KEPT AS A HOAX</span>' : ''}`;
+    d.innerHTML = head + '<p class="wx-wait" role="status">Opening the file…</p>'; d.scrollTop = 0;
     d.hidden = false; requestAnimationFrame(() => d.classList.add('in'));
     try { const s = window.SignalAudio; s && s.ui && s.ui('atlasSelect', {}); } catch {}
+    full(k).then(f => { if (n !== selN || !sel || sel.id !== k.id) return; d.innerHTML = head + body(f); }).catch(() => { if (n !== selN) return; d.innerHTML = head + `<p class="wx-wait" role="status">This file did not load. Check the connection and try again.</p><div class="wx-links"><button type="button" data-case="${esc(k.id)}"><b>TRY AGAIN</b><span>Reload this dossier</span></button></div>`; });
+  }
+  function body(k) {
+    const links = [k.lw && `<button type="button" data-lw="${esc(k.lw)}"><b>LONG WATCH</b><span>Open the Long Watch entry</span></button>`, k.vault && `<button type="button" data-vault="${esc(k.vault)}"><b>THE VAULT</b><span>Read the original document</span></button>`].filter(Boolean).join('');
+    const im = k.image && k.image.file ? k.image : null, cred = im ? (im.real ? [im.author, im.license].filter(Boolean).join(' · ') : (im.label || "ARTIST'S RENDERING")) : '';
+    const fig = im ? `<figure class="wx-fig${im.real ? '' : ' art'}"><img src="${esc(im.file)}" alt="${esc(im.caption || k.title)}" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"><figcaption><b>${esc(im.real ? (im.kind || 'Photograph').toUpperCase() : "ARTIST'S RENDERING")}</b>${esc(im.caption || '')}${im.real ? ` <span>${im.page ? `<a href="${esc(im.page)}" target="_blank" rel="noopener">${esc(cred)}</a>` : esc(cred)}</span>` : ''}</figcaption></figure>` : '';
+    return `${fig}<dl><div><dt>DATE</dt><dd>${esc(k.date)}</dd></div><div><dt>LOCATION</dt><dd>${esc(k.place)}</dd></div><div><dt>CLASSIFICATION</dt><dd>${esc(k.cat)}</dd></div></dl>
+      <p>${esc(k.summary)}</p>
+      ${k.skeptic ? `<p class="wx-skeptic"><b>THE SKEPTIC'S READ</b>${esc(k.skeptic)}</p>` : ''}
+      ${k.tags && k.tags.length ? `<div class="wx-tags">${k.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div>` : ''}
+      ${links ? `<div class="wx-links">${links}</div>` : ''}
+      <div class="wx-src"><b>SOURCES</b>${(k.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>`;
   }
   function closeDossier() { const d = el.querySelector('.wx-dossier'); d.classList.remove('in'); setTimeout(() => { d.hidden = true; }, 260); sel = null; dirty = true; kick(); }
   function onClick(e) {
@@ -210,7 +249,8 @@
     const lw = t.closest('[data-lw]'); if (lw) { const id = lw.dataset.lw; close(true); const as = document.getElementById('atlas-shell'), x = as && as.querySelector('#atlas-exit,.atlas-exit,[data-atlas-exit]'); if (x) x.click(); setTimeout(async () => { try { if (window.__lwLoad) await window.__lwLoad(); window.LongWatch && window.LongWatch.openEntry(id); } catch {} }, 450); return; }
     const vt = t.closest('[data-vault]'); if (vt && window.__vaultOpen) { const id = vt.dataset.vault; close(true); const as = document.getElementById('atlas-shell'), x = as && as.querySelector('#atlas-exit,.atlas-exit,[data-atlas-exit]'); if (x) x.click(); setTimeout(() => window.__vaultOpen({ doc: id }), 450); return; }
   }
-  function onInput(e) { const r = e.target.closest('[data-yr]'); if (!r) return; const a = el.querySelectorAll('[data-yr]'); let lo = +a[0].value, hi = +a[1].value; if (lo > hi) { if (r === a[0]) a[1].value = hi = lo; else a[0].value = lo = hi; } yr = [sliderYear(lo), sliderYear(hi)]; paintTime(); list(); dirty = true; kick(); }
+  function onInput(e) { const r = e.target.closest('[data-yr]'); if (!r) return; const a = el.querySelectorAll('[data-yr]'); let lo = +a[0].value, hi = +a[1].value; if (lo > hi) { if (r === a[0]) a[1].value = hi = lo; else a[0].value = lo = hi; } yr = [sliderYear(lo), sliderYear(hi)]; if (!yrRaf) yrRaf = requestAnimationFrame(() => { yrRaf = 0; paintTime(); list(); dirty = true; kick(); }); }
+  let yrRaf = 0;
 
   /* ---------------------------------------------------------------- enter / leave */
   const mapEl = () => document.querySelector('#atlas-shell .atlas-inner') || document.querySelector('#atlas-shell .atlas-grid');
@@ -229,5 +269,5 @@
   function closeDossierQuiet() { const d = el && el.querySelector('.wx-dossier'); if (d) { d.classList.remove('in'); d.hidden = true; } sel = null; }
   function close(fast) { if (!opened) return; opened = false; stopFly(); inert = null; cancelAnimationFrame(raf); raf = 0; document.removeEventListener('keydown', onKey); el.classList.remove('in'); el.classList.add('out'); const m = mapEl(); if (m) m.classList.remove('wx-away'); setTimeout(() => { if (!opened) { el.hidden = true; ctx && ctx.clearRect(0, 0, cv.width, cv.height); } }, fast ? 0 : 520); try { const s = window.SignalAudio; s && s.ui && s.ui('zoomIn', {}); } catch {} }
 
-  window.PSWorld = { open, close, select: id => open({ case: id }), get isOpen() { return opened; }, _cam: cam, _cases: CASES };
+  window.PSWorld = { open, close, select: id => open({ case: id }), get isOpen() { return opened; }, _cam: cam, _cases: CASES, _clusters: () => clusters(), _full: id => full(BYID.get(id)), _pos: () => hubPos };
 })();
