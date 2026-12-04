@@ -14,6 +14,7 @@ DECKS = {  # name: (query, hash, title, description)
  'atlas': ('deck=atlas', '#atlas', 'Encounter Atlas · Project Signal', 'Sourced cases on the map: the United States hub by hub, and the whole globe.'),
  'long-watch': ('deck=watch', '#long-watch', 'The Long Watch · Project Signal', 'What people said they saw in the sky, from carved rock to declassified files.'),
  'vault': ('deck=vault', '#vault', 'The Vault · Project Signal', 'Real government records, page by page, with the key passages marked.'),
+ 'people': ('deck=poi', '#people', 'Persons of Interest · Project Signal', 'The people at the centre of the UFO story: what they claim, what is verified, and what critics say.'),
  'other-earths': ('deck=oe', '#other-earths', 'Other Earths · Project Signal', 'Ten real rocky worlds in habitable zones, drawn from NASA’s exoplanet archive.'),
 }
 def planet_palette(w):
@@ -49,6 +50,14 @@ def items():
     for i, c in enumerate(json.loads(h[a0 + len('const archive='):a1 + 1])):
         q = urllib.parse.urlencode({'deck': 'atlas', 'label': f'Atlas Deck · {c["date"]} · {clip(c["place"], 22)}', 'title': clip(c['title'], 52), 'line': clip(c['summary'], 150), 'badge': clip(c['status'].split(' · ')[-1], 34), 'seed': 700 + i})
         out['atlas/' + c['id']] = (q, '#atlas/' + c['id'], f'{c["title"]} · Encounter Atlas · Project Signal', clip(c['summary'], 200))
+    # Persons of Interest: a dossier card per person (an insignia with initials; never a portrait)
+    pjs = "global.window={};require('./people-data.js');require('./people-registry.js');console.log(JSON.stringify({p:window.PSPeopleData,r:window.PSPeopleReg}))"
+    pd = json.loads(subprocess.run(['node', '-e', pjs], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    ini = {x['s']: x['i'] for x in pd['r']['people']}
+    for i, pp in enumerate(pd['p']['people']):
+        q = urllib.parse.urlencode({'deck': 'poi', 'label': f'Persons of Interest · {pd["p"]["cats"][pp["cat"]]}', 'title': clip(pp['name'], 40), 'line': clip(pp['line'], 150),
+                                    'badge': pd['p']['badges'][pp['badge']][0], 'mono': ini[pp['slug']], 'seed': 900 + i})
+        out['people/' + pp['slug']] = (q, '#people/' + pp['slug'], f'{pp["name"]} · Persons of Interest · Project Signal', pp['line'])
     q = urllib.parse.urlencode({'deck': 'vault', 'label': 'Daily Decrypt', 'title': 'Recover the redacted word', 'line': 'One real document a day, one blacked-out word, six guesses.', 'badge': 'A new file every day', 'seed': 42})
     out['decrypt'] = (q, '', 'Daily Decrypt · Project Signal', 'One real document a day, one blacked-out word, six guesses.')
     return out

@@ -60,6 +60,7 @@
       if (what === 'decrypt') { const H = window.PSHooked; if (H && H.decrypt) (await H.decrypt()).open(); return; }
       if (what === 'lw' && id && window.PSNav) return window.PSNav.go('watch', id);
       if (what === 'vault' && id && window.PSNav) return window.PSNav.go('vault', id);
+      if (what === 'people' && window.PSPeople) return window.PSPeople.open(id || undefined, { from: id ? 'link' : undefined });
       if (what === 'saved') return N.showSaved();
       if (what === 'vault' && window.PSNav) { const b = document.getElementById('vault-launch'); if (b) b.click(); return; }
       if (what === 'intel') { const b = document.getElementById('nav-stream'); if (b) b.click(); return; }
