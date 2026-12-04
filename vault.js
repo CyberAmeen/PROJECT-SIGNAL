@@ -104,7 +104,8 @@
     const [gStart, gBB] = plain && html ? guideHTML() : ['', ''];
     shell.querySelector('.vs-startslot').innerHTML = gStart;
     shell.querySelector('.vs-drawers').innerHTML = html ? gBB + html : '<p class="vs-empty">No files match. Clear a filter to see more.</p>';
-    shell.querySelector('.vs-count').textContent = `${n} / ${DOCS.length} FILES`;
+    const nRd = window.PSNext ? DOCS.filter(d => window.PSNext.seen('vault:' + d.id)).length : 0; // A6: a plain collection counter
+    shell.querySelector('.vs-count').textContent = plain && nRd ? `${nRd} / ${DOCS.length} READ` : `${n} / ${DOCS.length} FILES`;
     if (!RM() && 'IntersectionObserver' in window) { if (!dio) dio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); dio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }); shell.querySelectorAll('.vs-drawer').forEach(d => dio.observe(d)); }
     else shell.querySelectorAll('.vs-drawer').forEach(d => d.classList.add('in'));
   }

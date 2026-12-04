@@ -90,3 +90,14 @@ body.ps-noscan .cosmic-bridge .bridge-content{padding-bottom:28px!important}
 /* ABOUT row at the foot of Mission Control (plan R2): quiet, text only */
 .hk-about{all:unset;box-sizing:border-box;display:block;margin:14px auto 0;min-height:44px;padding:0 16px;cursor:pointer;text-align:center;font:600 12px/44px 'Oxanium',sans-serif;letter-spacing:.14em;color:rgba(214,236,244,.72);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(214,236,244,.3)}
 .hk-about:focus-visible{outline:2px solid #c9ffe4;outline-offset:2px;border-radius:8px}
+
+/* the Safari install hint never sits on top of an open sheet or deck (plan D8 c) */
+html.hk-lock .ps-hint,html.fc-open .ps-hint,html.oe-open .ps-hint,html.poi-open .ps-hint,body.vault-open .ps-hint,body.lw-open .ps-hint,body.stream-active .ps-hint{display:none!important}
+
+/* NO ACCIDENTAL SELECTION (owner priority 1): a long press on a control, a chip, a map or a globe never selects text and
+   never raises the iOS Copy / Look Up menu. Reading text (dossiers, Vault notes, stories, sources) stays selectable. */
+button,[role="button"],[role="tab"],[role="radio"],[role="option"],summary,label,canvas,svg,nav,input[type="range"],
+.wx,.atlas-map-frame,.atlas-header,.wx-top,.wx-tools,.wx-legend,.wx-count,.wx-tip,.wx-note,.vs-top,.lw-top,.lw-rail,.ix-top,.hk-head,.hk-kb,.hk-grid,.pt-dock,.pt-shelf,.hk-today,.sb-head,.bridge-hud-top,.bd-strip,.bd-people,.df-stamp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,[role="button"],a,canvas,input[type="range"]{-webkit-tap-highlight-color:transparent}
+.wx-dossier,.wx-dossier *,.wx-list li b,.vv-side,.vv-side *,.ax-dossier,.ax-dossier p{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.wx-dossier button,.wx-dossier nav,.vv-side button,.ax-dossier button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

@@ -55,9 +55,37 @@
   }
   function recount(m) { // streak from the solved days, ending today or yesterday
     const today = PSClock.day(), ok = d => (m.decrypt.days[d] || {}).ok; let d = ok(today) ? today : today - 1, n = 0;
-    while (d >= 1 && ok(d)) { n++; d--; } m.decrypt.cur = n; m.decrypt.best = Math.max(m.decrypt.best || 0, n);
+    // LEAVE PASS (plan A6): one missed day inside a streak is forgiven, at most once in any 7 days, worked out from the
+    // record itself so it is the same on every device. Never applied to today or yesterday while they can still be played.
+    const pass = []; let lastPass = Infinity;
+    while (d >= 1) { if (ok(d)) { n++; d--; } else if (n > 0 && d >= 2 && ok(d - 1) && lastPass - d >= 7) { pass.push(d); lastPass = d; d--; } else break; }
+    m.decrypt.cur = n; m.decrypt.best = Math.max(m.decrypt.best || 0, n); m.decrypt.pass = pass;
     const f = fit(m).deepfile, fok = x => (f.days[x] || {}).done; d = fok(today) ? today : today - 1; n = 0;
     while (d >= 1 && fok(d)) { n++; d--; } f.cur = n; f.best = Math.max(f.best || 0, n);
+  }
+
+  /* ---------------------------------------------------------------- CLEARANCE (plan A6)
+     One number built from things done once each. No part depends on notifications, and nothing ever counts down. */
+  const START5 = ['twining-1947', 'roswell-teletype-1947', 'robertson-1953', 'bluebook-end-1969', 'odni-2021']; // the Vault's Start Here shelf (vault.js START)
+  const GRADES = [['cadet', 'CADET', 0], ['agent', 'AGENT', 0], ['field', 'FIELD AGENT', 25], ['commander', 'COMMANDER', 60]];
+  function clearance(a = A) {
+    const seen = a.seen || {}, keys = Object.keys(seen), rec = d => keys.filter(k => k.startsWith('r:' + d + ':')).length;
+    const parts = [
+      ['fc', 'First Contact chapters finished', Object.values((a.fc || {}).ch || {}).filter(Boolean).length, 8],
+      ['start', 'Start Here files read', START5.filter(id => seen['r:vault:' + id]).length, 5],
+      ['vault', 'Vault files opened', rec('vault'), 20],
+      ['atlas', 'Atlas cases opened', rec('atlas') + rec('world'), 20],
+      ['watch', 'Long Watch entries opened', rec('watch'), 20],
+      ['people', 'People files opened', rec('people'), 10],
+      ['threads', 'Case Threads finished', keys.filter(k => k.startsWith('thread:')).length, 10],
+      ['decrypt', 'Decrypts solved', Object.values((a.decrypt || {}).days || {}).filter(d => d.ok).length, 30],
+      ['deepfile', 'Deep File days played', Object.values((a.deepfile || {}).days || {}).filter(d => d.done).length, 30],
+      ['codex', 'Anomalies captured', Object.keys(a.codex || {}).length, 20],
+      ['signal', 'Signal fragments received', Object.keys(a.log || {}).length, 30],
+    ].map(([id, label, n, cap]) => ({ id, label, n: Math.min(n, cap), cap }));
+    const total = parts.reduce((s, p) => s + p.n, 0);
+    const g = total >= 60 ? 3 : total >= 25 ? 2 : rankOf(a) === 'agent' ? 1 : 0, nx = g < 2 ? GRADES[2] : g < 3 ? GRADES[3] : null;
+    return { total, parts, grade: GRADES[g][0], name: GRADES[g][1], next: nx ? { name: nx[1], at: nx[2], need: nx[2] - total } : null };
   }
 
   /* transfer code: PSA1-<base64url(deflate(json))>-<checksum> (falls back to plain JSON when CompressionStream is absent) */
@@ -82,8 +110,9 @@
   /* ---------------------------------------------------------------- public API */
   const PSAgent = {
     get state() { return A; },
-    get id() { return (rankOf(A) === 'cadet' ? 'CADET ' : 'AGENT ') + A.id; },
+    get id() { return clearance(A).name + ' ' + A.id; },
     get rank() { return rankOf(A); },
+    clearance: () => clearance(A),
     get fc() { return A.fc || (A.fc = { ch: {} }); },
     promote() { A.rank = 'agent'; A.fc = A.fc || { ch: {} }; A.fc.briefed = A.fc.briefed || Date.now(); save(); },
     update(fn) { fn(A); save(); },
@@ -97,13 +126,16 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261204h7', loaded = {};
+  const V = '20261204i1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
     V, js, css,
     async decrypt() { css('hooked.css'); await js('decrypt-data.js'); await js('decrypt.js'); return window.PSDecrypt; },
     async deepfile() { css('hooked.css'); await Promise.all([js('deepfile-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('deepfile.js'); return window.PSDeepFile; },
+    async promo() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },
+    async board() { css('hooked.css'); await Promise.all([js('board-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('board.js'); return window.PSBoard; },
+    async card() { await js('ps-sharecard.js'); return window.PSShareCard; },
     async about() { css('hooked.css'); await js('about.js'); return window.PSAbout; },
     async signal() { css('hooked.css'); await js('signal-data.js'); await js('signal.js'); return window.PSSignal; },
     async file() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },
@@ -130,7 +162,8 @@
   function pill() {
     const head = document.querySelector('.sb-head') || document.querySelector('header .status')?.parentNode; if (!head || head.querySelector('.ag-pill')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'ag-pill'; b.setAttribute('aria-label', 'Open your Agent File');
-    const paint = () => { b.innerHTML = `${window.PSInsignia ? `<span class="ag-ins" aria-hidden="true">${PSInsignia.rank(rankOf(A) === 'cadet' ? 'cadet' : 'agent')}</span>` : '<i aria-hidden="true"></i>'}<span>${rankOf(A) === 'cadet' ? 'CADET' : 'AGENT'}</span>`; b.classList.toggle('is-cadet', rankOf(A) === 'cadet'); };
+    let shown = ''; const INS = { cadet: 'cadet', agent: 'agent', field: 'investigator', commander: 'director' };
+    const paint = () => { const c = clearance(); if (c.grade === shown) return; shown = c.grade; b.innerHTML = `${window.PSInsignia ? `<span class="ag-ins" aria-hidden="true">${PSInsignia.rank(INS[c.grade])}</span>` : '<i aria-hidden="true"></i>'}<span>${c.grade === 'field' ? 'FIELD' : c.name}</span>`; b.classList.toggle('is-cadet', c.grade === 'cadet'); };
     paint(); subs.add(paint);
     b.addEventListener('click', async () => { b.classList.add('is-loading'); try { (await PSHooked.file()).open(); } finally { b.classList.remove('is-loading'); } });
     head.insertBefore(b, head.firstChild);
@@ -198,8 +231,22 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'hk-about'; b.textContent = 'About · Privacy · Sources';
     b.addEventListener('click', async () => (await PSHooked.about()).open());
     con.parentNode.insertBefore(b, con.nextSibling);
+    // YOUR BOARD (plan H3): shown once something has been opened; no counts or percentages on the hub
+    if (Object.keys(A.seen).some(k => k.startsWith('r:'))) { const y = document.createElement('button'); y.type = 'button'; y.className = 'hk-about hk-board'; y.textContent = 'Your board · everything you have opened'; y.addEventListener('click', async () => (await PSHooked.board()).open()); con.parentNode.insertBefore(y, b); }
   }
-  function boot() { recount(A); pill(); renderStrip(); aboutRow(); setTimeout(interrupt, 900); try { window.PSAnomalies && window.PSAnomalies.visit('hub'); } catch {} }
+  // PROMOTION (plan A6): one card, once per grade, shown on Mission Control when nothing else is open
+  let promoT = 0;
+  function promoCheck() {
+    clearTimeout(promoT); promoT = setTimeout(async () => {
+      const c = clearance(); if (c.grade !== 'field' && c.grade !== 'commander') return; if (A.seen['promo:' + c.grade]) return;
+      const H = document.documentElement, B = document.body;
+      if (H.classList.contains('pg-lock') || H.classList.contains('hk-lock') || H.classList.contains('fc-open') || H.classList.contains('oe-open') || H.classList.contains('poi-open') || B.classList.contains('vault-open') || B.classList.contains('lw-open') || B.classList.contains('stream-active') || location.hash) return;
+      const at = document.getElementById('atlas-shell'); if (at && !at.hidden) return;
+      try { const F = await PSHooked.promo(); A.seen['promo:field'] = A.seen['promo:field'] || Date.now(); if (c.grade === 'commander') A.seen['promo:commander'] = Date.now(); save(); F.promote(c); } catch {}
+    }, 1400);
+  }
+  for (const ev of ['popstate', 'pageshow', 'lw:closed']) addEventListener(ev, promoCheck);
+  function boot() { recount(A); pill(); renderStrip(); aboutRow(); promoCheck(); setTimeout(interrupt, 900); try { window.PSAnomalies && window.PSAnomalies.visit('hub'); } catch {} }
   if (document.getElementById('power-gate')) window.addEventListener('pg:done', boot, { once: true }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   PSAgent.render = renderStrip;
 })();
