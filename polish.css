@@ -70,3 +70,8 @@
 /* the rank pill and sound toggle keep their size in the tight phone header; the hit area grows instead */
 .ag-pill,.sb-toggle{position:relative}
 .ag-pill::after,.sb-toggle::after{content:'';position:absolute;inset:-6px}
+
+/* PERSONS OF INTEREST tile: dossier rose; full width on wide consoles so the 2 × 2 grid above stays balanced */
+.bridge-console .ps-portal--poi{--k:#ff9db0}
+@media (min-width:900px){.bridge-console .ps-portal.ps-portal--poi{grid-column:1/-1}}
+.ps-portal--poi.is-loading{opacity:.75}

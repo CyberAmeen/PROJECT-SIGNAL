@@ -100,6 +100,8 @@ console.log(`widget data: ${puzzles.length} decrypt puzzles (launch ${launch.joi
     text: clip(d.short || d.summary || d.why, 240), keywords: [...new Set([...(d.tags || []), 'UFO', 'UAP', 'declassified', String(d.year || ''), (d.agency || '').split(/[\s—(]/)[0]].filter(Boolean))], kind: 'File' });
   for (const e of load('long-watch-data.js').LW_DATA.events) items.push({ id: 'lw/' + e.id, url: 'projectsignal://open/lw/' + e.id, title: e.title,
     text: clip([e.date, e.place].filter(Boolean).join(' · ') + (e.hook ? ' — ' + e.hook : ''), 240), keywords: [...new Set(['UFO', 'sighting', String(e.year || ''), e.place, ...(e.motifs || [])].filter(Boolean))], kind: 'Encounter' });
+  for (const pp of load('people-data.js').PSPeopleData.people) items.push({ id: 'people/' + pp.slug, url: 'projectsignal://open/people/' + pp.slug, title: pp.name,
+    text: clip(pp.role + ' — ' + pp.line, 240), keywords: [...new Set(['UFO', 'UAP', 'person of interest', ...pp.aliases])], kind: 'Person' });
   writeFileSync(join(WWW, 'spotlight.json'), JSON.stringify({ v: 1, items }));
   console.log(`spotlight: ${items.length} items`);
 }

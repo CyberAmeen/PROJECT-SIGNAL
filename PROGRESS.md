@@ -287,3 +287,10 @@ First Contact rebuilt around real records. Same eight subjects and the same sour
 - Atlas: all 73 sourced cases now carry a licensed Wikimedia Commons image (16 added: location, aircraft type, map or illustration; no portraits of real people). Every image credited and linked to its Commons page.
 
 - Intel Deck video: SENTINEL now picks a new video every day (newest unseen from the last 30 days; Reality Check episodes count as on-topic without the headline test; general channels still filtered; Shorts skipped). Shown as the 3rd card.
+
+## 2026-12-04 — PERSONS OF INTEREST (People deck)
+- New deck: 21 dossiers (military witnesses, insiders & officials, scientists & reporters, politicians, famous witnesses, disputed figures). Each: story, key-moment timeline, Claim / Verified / Critics columns, status badge with explainer, short on-record quote with source, related Atlas/Vault/Long Watch files, "Mentioned in" (site index + today's Intel), sources with primary first, share page + image.
+- Photo slot: insignia by default; a photo appears only when assets/people/<slug>.webp|jpg exists AND its CREDITS.json entry (author, licence, source) is filled. Guide in HANDOFF-PERSONS.md.
+- Site-wide links: one registry (aliases, full names only), first mention per story/entry/file/dossier, preview card then dossier, Back returns to the exact spot (verified in Atlas, Vault, Long Watch).
+- Mission Control tile (rose colourway, full width on desktop), Spotlight entries + projectsignal://open/people/<slug> in the app, offline cache.
+- Revert: see HANDOFF-PERSONS.md.
