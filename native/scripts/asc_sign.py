@@ -10,7 +10,7 @@ through the App Store Connect API, for this run only:
             and switches the Xcode project to manual signing with those profiles.
   cleanup - deletes this run's profiles and removes the keychain. The certificate is kept until the next
             run (Apple still checks the signature while it processes the upload), and the next run revokes
-            distribution certificates older than 6 hours, so they never pile up (Apple allows only a few).
+            distribution certificates older than an hour, so they never pile up (Apple allows only a few).
 
 Uses only the standard library plus the macOS openssl/security tools. Prints no key material.
 Env: ASC_KEY_ID, ASC_ISSUER_ID, TEAM_ID, BUNDLE_ID; key at build/AuthKey.p8.
@@ -85,7 +85,7 @@ def setup():
         exp = c['attributes'].get('expirationDate', '')
         try: created = time.mktime(time.strptime(exp[:19], '%Y-%m-%dT%H:%M:%S')) - 365 * 86400
         except ValueError: continue
-        if time.time() - created > 6 * 3600:
+        if time.time() - created > 3600:  # Apple finishes processing an upload well within an hour
             api('DELETE', '/v1/certificates/' + c['id']); print('Revoked an old CI distribution certificate')
     # 0b. capabilities the app uses beyond push + App Group: Game Center and iCloud (key-value store). Idempotent.
     try: ensure_capabilities(bundle_id_ref(app))
@@ -95,7 +95,15 @@ def setup():
     sh(OSSL, 'genrsa', '-out', str(B / 'dist.key'), '2048', capture_output=True)
     sh(OSSL, 'req', '-new', '-key', str(B / 'dist.key'), '-subj', '/CN=Project Signal CI/O=' + team, '-out', str(B / 'dist.csr'), capture_output=True)
     csr = (B / 'dist.csr').read_text()
-    cert = api('POST', '/v1/certificates', {'data': {'type': 'certificates', 'attributes': {'certificateType': 'DISTRIBUTION', 'csrContent': csr}}})['data']
+    body = {'data': {'type': 'certificates', 'attributes': {'certificateType': 'DISTRIBUTION', 'csrContent': csr}}}
+    try: cert = api('POST', '/v1/certificates', body)['data']
+    except SystemExit as e:
+        if '409' not in str(e): raise
+        # at the limit: retire the oldest CI distribution certificate (its builds were processed long ago) and try once more
+        olds = sorted(api('GET', '/v1/certificates?filter[certificateType]=DISTRIBUTION&limit=50').get('data', []), key=lambda c: c['attributes'].get('expirationDate', ''))
+        if not olds: raise
+        api('DELETE', '/v1/certificates/' + olds[0]['id']); print('Revoked the oldest CI distribution certificate to make room')
+        cert = api('POST', '/v1/certificates', body)['data']
     state = {'cert': cert['id'], 'profiles': []}; STATE.write_text(json.dumps(state))
     (B / 'dist.cer').write_bytes(base64.b64decode(cert['attributes']['certificateContent']))
     print('Distribution certificate created for this run')
