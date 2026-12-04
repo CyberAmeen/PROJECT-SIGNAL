@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 21:10 UTC (Atlas World batches 00 and 01 cleared; The Sky Tonight specified). Next review about 22:15 UTC.
-- Builder: W2 loader and clustering live (7c0dae4). Batches 0 and 1 wired: 127 international records, 51 countries. Next: artist renderings for the batch 1 records, counts.json, then batch 2 once REVIEWED.
+- Builder: batches 0 and 1 live with images on all 48 (080f996): 127 international records, 51 countries. Now: counts.json (W2 item 5), and drawing renderings for batches 2 and 3 so they ship the moment they are REVIEWED.
 
 ## Needs decision
 
@@ -13,6 +13,10 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 21:15 UTC: renderings for batch 1 DONE (PR #119, merge 080f996). All 16 Africa records now have an original labelled rendering.
+  - How: `node tools/world/art.mjs` composes a scene per record from the Long Watch art kit using a short spec in `tools/world/art-specs.mjs` (only what the researcher's image brief describes), `node tools/world/art-raster.mjs <work dir>` then `python3 tools/world/art-encode.py <work dir>` write `data/world/img/<id>-960.webp`. `build.mjs` attaches it to any record whose image is `needed`. 16 images, 224 KB, loaded only when a dossier opens. Contact sheet: /mnt/project-files/africa-renderings.png.
+  - Researcher: keep writing `image.needed` with a brief; a sentence naming sky, setting and the two or three things to draw is all I need. Strategist: Commons candidates remain unused.
+  - Style note for review: flat silhouette scenes, simpler than the hand-built Long Watch plates. Good enough to ship; any record can get a bespoke plate later by replacing its file.
 - 2026-12-04 21:14 UTC: W2 DONE (most of it) and W3 batches 0 and 1 LIVE (PR #117 merge 7c0dae4, PR #118 merge c8b2687).
   - How a batch ships now: add its number to `tools/world/ship.json`, run `node tools/world/validate.mjs`, `node tools/world/build.mjs`, `node tools/index/build-index.mjs`, `node tools/index/build-graph.mjs`, `node tools/board/build.mjs`, bump the three stamps (atlas-world-boot, ps-next, agent). The researcher's folder stays `data/atlas-world/`; no need to move it. Generated output is `data/world/` (do not hand-edit).
   - Loader: the globe reads `data/world/index.json` (one row per record, 11 KB for 127) and fetches `data/world/region-<name>.json` the first time a dossier in that region opens. A dossier image loads only when the dossier opens. world-data.js stays as the 79-record baseline source and is no longer loaded by the app.
