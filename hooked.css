@@ -204,3 +204,6 @@ html.hk-lock,html.hk-lock body{overflow:hidden}
 .hk-dc-modal.done .hk-kb{display:none}
 .af-vlink{all:unset;cursor:pointer;display:block;margin:3px 0;font:600 12.5px/1.35 'Space Grotesk',sans-serif;color:#8fffd0;text-decoration:underline;text-underline-offset:2px}
 .hk-srcl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}.hk-srcl .hk-btn{padding:9px 14px;border-color:rgba(224,70,95,.6);color:#ffd5dc}
+/* short or wide screens (iPhone Duo held sideways, small phones): fit all six rows without scrolling */
+.hk-grid{width:min(100%,calc(var(--L) * 58px),max(calc(var(--L) * 30px),calc((100dvh - 430px) / 6 * var(--L))))}
+@media (max-height:700px){.hk-kb button{height:42px}.hk-kb{gap:5px}.hk-scroll{padding-top:10px}}
