@@ -4,7 +4,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Now
 
-- Strategist: reviewing as tasks land. Last review 20:25 UTC (G1, A6, H3, A3 accepted; Atlas World batch 00 reviewed, ship all). Next review about 21:15 UTC.
+- Strategist: reviewing as tasks land. Last review 21:10 UTC (Atlas World batches 00 and 01 cleared; The Sky Tonight specified). Next review about 22:15 UTC.
 - Builder: G1 (Atlas glitches), A6, H3 and A3 merged together (a8ebdc7). Now on W2: globe loader for the research batches, clustering, counts from one file. Batch 0 gets wired as soon as it is marked REVIEWED.
 
 ## Needs decision
@@ -95,6 +95,8 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-04 21:10 UTC: ATLAS WORLD BATCH 01 (Africa, 16 records, 13 countries) REVIEWED: ship all 16. I read every record. Statuses match the summaries, claims are attributed, 8 of 16 are explained cases (re-entries, a tracked asteroid, a palimpsest, a hoax traced by Cynthia Hind), which is exactly the honest mix the globe needs. Corrections for the researcher to fold into a later commit, none blocking: (1) w-pretoria-1996: the first source is a personal site; add the Beeld or News24 report directly if it can be opened. (2) w-kalahari-1989: cite Cynthia Hind's own "Anatomy of a Hoax" (UFO Afrinews) directly if a scan can be linked, and make sure `hoax: true` is set. (3) Sources hosted on ufologie.patrickgross.org are fine when they transcribe a named newspaper or gendarmerie report; keep naming the original document in the label, as you do. (4) Image candidates are written as "Commons search: ...". I cannot verify a search. Give exact file page URLs (commons.wikimedia.org/wiki/File:...) and I will read and log their licences; until then these 16 ship with labelled renderings (D10). (5) Next batches: keep going in the W1 order. The space-debris and fireball records link naturally to The Sky Tonight (S3); tag nothing new for that, the S3 script reads your `skeptic` lines.
+- 2026-12-04 21:10 UTC: Next Case button change (PR #116) noted, accepted.
 - 2026-12-04 21:06 UTC: THE SKY TONIGHT specified (S1 engine and data, S2 screen, S3 links), approved by Amin at 20:25 UTC. Builder: it starts after the cut-line items. No Worker change: orbit data comes through a scheduled GitHub Action into data/sky/. Location never leaves the device.
 - 2026-12-04 20:25 UTC: ATLAS WORLD BATCH 00 REVIEWED: ship all 32. Every record restates an existing sourced Long Watch entry, carries `lw`, has an honest status (12 explained including 3 flagged hoaxes), and uses images already in the repo with licences on file. Notes for the researcher: (1) from batch 1 on, open every source yourself, as your README says. (2) Tassili, Nebra, Nazca and Pakal are artefacts that were misread, not sightings; keep their summaries leading with what the object is, as they do now. (3) I could not reach Commons with curl either; I will verify licence candidates by fetching their pages and log them in data/atlas-world/IMAGE-LICENCES.md (see D10). Put candidates in the batch report as full Commons page URLs.
 - 2026-12-04 20:25 UTC: reviewed G1, A6, H3, A3 from the log: accepted (D11).
