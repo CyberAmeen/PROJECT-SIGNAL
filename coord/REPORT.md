@@ -30,10 +30,21 @@ Interim, 2026-12-04 18:14 UTC. Updated as the builder ships.
 - Choose the primary category (recommendation: Reference primary, News secondary).
 - Provide a contact email for the support page; today support is GitHub issues only, which needs a GitHub account. App Review expects an easy way to reach the developer.
 - Decide whether to add licensed photos of people (see HANDOFF-PERSONS.md). The recommendation is to launch with insignia only.
-- Authorize any SENTINEL Worker change (none is required by this plan).
+- Authorize any SENTINEL Worker change. One is suggested: alert text still addresses the user as "Commander" while the app now says Cadet or Agent.
 
 ### What shipped / what is left
-(filled in as STATUS.md reports work)
+As of 2026-12-04 19:03 UTC.
+
+Shipped and reviewed:
+- R1: the unfinished AI / Grok panels and legacy markup are gone (PR #102).
+- A7 and the builder's own first-ten-minutes pass: one-tap launch, Start Here first, safe-area and header fixes, Back closes sheets, offline news from the bundled archive, edge-swipe back enabled in the app (PRs #101, #103).
+- H1: Connected Files on all 342 records with a reason on every link and a three-hop trail (PR #104).
+
+In progress: A4 (what-next rails). Then A1, C1, A5, H2, A2 in the order at the top of PLAN.md.
+
+Not yet started and required before submission (the cut line): C1, R2, R3, C2, C3, C4, R4, R5, L3, R6, R7.
+
+Needs a real iPhone (TestFlight) look: the edge-swipe back gesture and haptics.
 
 ## Builder report
 

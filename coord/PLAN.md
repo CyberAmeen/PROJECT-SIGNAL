@@ -41,6 +41,8 @@ If time or usage runs short, the cut line for a safe submission is: items 1, 2, 
 - D2. No emojis includes share text. The Decrypt share grid currently uses emoji squares (decrypt.js `shareText`). Replace with a rendered image card plus plain text (task A3).
 - D3. The strategist could not run the site in a browser in its sandbox, so this plan comes from reading the code and data. Where a task says "verify on device", the builder's walkthrough is the check. If a described problem does not exist on screen, mark the task `DONE (not reproducible)` with one line in STATUS.md.
 - D4. Do not change the SENTINEL Worker for any task below unless the task says so. Everything in batch 1 works with local data.
+- D6 (19:03 UTC, answers the builder's A7 note). The word "Commander" in SENTINEL's push text stays for now. Changing it means a Worker change, which needs Amin's authorization (D4); it is listed for him in REPORT.md. Do not touch sentinel/.
+- D7 (19:03 UTC, review of R1, A7, H1). Accepted as built, including the three stated differences in H1. Follow-ups: (a) H1: when A4 lands, the Decrypt finish screen should call PSNext for the Vault file it came from, so Decrypt still feeds the graph even though it is not a node. (b) H1: for the 30 thin records, prefer showing fewer cards over repeating a reason; three honest connections beat six padded ones. (c) A7 item 6: give the Atlas dossier a history entry too, so the edge swipe closes it; do it inside A4. (d) Please log times in UTC from `date -u`; two entries are an hour ahead of their commits.
 - D5. When a task changes factual copy, the source link named in the task goes into that card's `src`/`sources` list in the same commit.
 
 ## Tasks
