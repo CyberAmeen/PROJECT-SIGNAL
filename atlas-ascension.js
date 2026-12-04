@@ -249,6 +249,7 @@
         ${a && a.legacyIds?.length ? field('Archive lineage', `Consolidates original index entries ${a.legacyIds.join(', ')}.`) : ''}
       </dl>
       <div class="ax-sources"><h4>Source references</h4>${sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}</div>
+      <div class="ax-next"><button type="button" class="ax-next-btn" data-next="${esc(r.id)}"><span class="ax-next-k">NEXT CASE ›</span><span class="ax-next-s">Jump to a random file somewhere on the map</span></button></div>
       <p class="ax-dossier-note">Archive dossiers describe reports, allegations and investigations. Inclusion does not establish extraterrestrial activity.</p>`;
     $$('.ax-field', dossier).forEach((f, i) => f.style.setProperty('--d', `${120 + i * 70}ms`));
     lastFocus = document.activeElement;
@@ -262,7 +263,83 @@
     dossier.hidden = true; scrim.hidden = true;
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
-  dossier.addEventListener('click', e => { if (e.target.closest('.ax-close')) closeDossier(); });
+  dossier.addEventListener('click', e => {
+    if (e.target.closest('.ax-close')) return closeDossier();
+    const nb = e.target.closest('.ax-next-btn'); if (nb) nextCase(nb.dataset.next);
+  });
+
+  /* NEXT CASE — pick a random sourced case elsewhere and fly the map there */
+  const seen = new Set();
+  let flying = false;
+  const hubOf = id => { const a = archById[id], n = addById[id]; return a ? a.hubs.find(h => A.positions[h]) : n && n.hub; };
+  function pickNext(fromId) {
+    const fromHub = hubOf(fromId); seen.add(fromId);
+    const ok = r => r.id !== fromId && r.hubs.some(h => A.positions[h]);
+    let pool = A.archive.filter(r => ok(r) && !seen.has(r.id) && !r.hubs.includes(fromHub));
+    if (!pool.length) { seen.clear(); seen.add(fromId); pool = A.archive.filter(r => ok(r) && !r.hubs.includes(fromHub)); }
+    if (!pool.length) pool = A.archive.filter(ok);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function nextCase(fromId) {
+    if (flying) return;
+    const to = pickNext(fromId); if (!to) return;
+    const fromHub = hubOf(fromId) || A.active, toHub = to.hubs.find(h => A.positions[h]);
+    seen.add(to.id);
+    const go = () => { A.choose(toHub, false); openDossier(to.id); };
+    if (reduced() || !fromHub || !A.positions[fromHub] || !window.__atlasView) { closeDossier(); go(); return; }
+    flying = true;
+    try {
+      closeDossier();
+      const fr = frame.getBoundingClientRect();
+      if (fr.top < -40 || fr.bottom > innerHeight + 40) { frame.scrollIntoView({ behavior: 'smooth', block: 'start' }); await wait(450); }
+      const [x0, y0] = A.positions[fromHub], [x1, y1] = A.positions[toHub];
+      const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1;
+      // frame both hubs
+      const k = Math.max(1, Math.min(3.2, 975 / (Math.abs(dx) + 260), 610 / (Math.abs(dy) + 200)));
+      window.__atlasView.focus((x0 + x1) / 2, (y0 + y1) / 2, k);
+      const hud = document.createElement('div'); hud.className = 'ax-route-hud';
+      hud.innerHTML = `<b>ROUTING</b> ${esc(cityById[fromHub]?.name || '')} <i>→</i> ${esc(cityById[toHub]?.name || '')}`;
+      frame.append(hud);
+      await wait(520);
+      // arc: lift perpendicular to the route, always bowing upward
+      let nx = -dy / d, ny = dx / d; if (ny > 0) { nx = -nx; ny = -ny; }
+      const lift = Math.min(160, 40 + d * 0.32), cx = (x0 + x1) / 2 + nx * lift, cy = (y0 + y1) / 2 + ny * lift;
+      const g = svgEl('g', { class: 'ax-route', 'aria-hidden': 'true' }, contents);
+      const dPath = `M${x0},${y0}Q${cx},${cy} ${x1},${y1}`;
+      svgEl('path', { class: 'ax-route-ghost', d: dPath, 'vector-effect': 'non-scaling-stroke' }, g);
+      const trail = svgEl('path', { class: 'ax-route-trail', d: dPath, 'vector-effect': 'non-scaling-stroke' }, g);
+      const origin = svgEl('circle', { class: 'ax-route-origin', cx: x0, cy: y0, r: 6 }, g);
+      const glow = svgEl('circle', { class: 'ax-route-glow', r: 9 }, g);
+      const head = svgEl('circle', { class: 'ax-route-head', r: 3.6 }, g);
+      const len = trail.getTotalLength();
+      trail.style.strokeDasharray = `${len} ${len}`;
+      const dur = Math.max(1100, Math.min(1900, 900 + d * 1.6)), t0 = performance.now();
+      await new Promise(done => {
+        const step = now => {
+          const p = Math.min(1, (now - t0) / dur), e = ease(p), pt = trail.getPointAtLength(e * len);
+          const s = 1 / Math.sqrt((A.transform && A.transform.k) || 1);
+          trail.style.strokeDashoffset = len * (1 - e);
+          head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y); head.setAttribute('r', (3.6 * s).toFixed(2));
+          glow.setAttribute('cx', pt.x); glow.setAttribute('cy', pt.y); glow.setAttribute('r', ((9 + 5 * Math.sin(p * Math.PI)) * s).toFixed(2));
+          origin.setAttribute('r', (6 * s * (1 + p * 1.5)).toFixed(2)); origin.style.opacity = String(1 - p);
+          if (p < 1) requestAnimationFrame(step); else done();
+        };
+        requestAnimationFrame(step);
+      });
+      const burst = svgEl('circle', { class: 'ax-route-burst', cx: x1, cy: y1, r: 4 }, g);
+      burst.animate([{ r: 4, opacity: 1 }, { r: 34 / Math.sqrt((A.transform && A.transform.k) || 1), opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      try { if (window.SignalAudio && window.SignalAudio.ctx) window.SignalAudio.atlas.hit(x1 / 975 * 1.8 - 0.9, true); } catch {}
+      hud.classList.add('lock'); hud.innerHTML = `<b>LOCKED</b> ${esc(cityById[toHub]?.name || '')}`;
+      await wait(380);
+      A.choose(toHub, false);
+      await wait(520);
+      openDossier(to.id);
+      g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600 }).onfinish = () => g.remove();
+      hud.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 300 }).onfinish = () => hud.remove();
+    } catch (err) { go(); }
+    finally { flying = false; }
+  }
   scrim.addEventListener('click', closeDossier);
   if (detail) {
     detail.addEventListener('click', e => {
@@ -511,5 +588,5 @@
     if (!dossier.hidden) { e.stopImmediatePropagation(); e.preventDefault(); closeDossier(); }
   }, true);
 
-  window.__atlasAscension = { openDossier, closeDossier, signalPulse, startBoot, skipBoot: () => finishBoot(true), setLayers: s => { Object.assign(layerState, s); applyLayers(); } };
+  window.__atlasAscension = { openDossier, closeDossier, nextCase, signalPulse, startBoot, skipBoot: () => finishBoot(true), setLayers: s => { Object.assign(layerState, s); applyLayers(); } };
 })();
