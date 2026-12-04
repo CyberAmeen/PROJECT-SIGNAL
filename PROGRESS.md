@@ -7,7 +7,9 @@ Mode for both: fully autonomous — branch, PR, merge, verify the Pages deploy, 
 
 ### Mission "NATIVE" phase 1 — iPhone app foundation (2026-12-03) — newest
 Shipped (branch native-phase1 → main): Capacitor 8 wrapper in native/ (site bundled offline; Xcode project generated in CI by native/scripts/setup-ios.sh + patch-ios.rb, never committed), custom plugin SignalNative (haptics, share sheet, APNs register, offline PDFs in Files, widget data), WidgetKit extension (Daily Decrypt, On This Day), launch screen + icon, native-bridge.js (no-op on the web), SENTINEL v5.3 (capacitor://localhost origin, APNs sends + /v1/push/native/subscribe), privacy.html + support.html, .github/workflows/ios.yml (simulator verify on every native change; TestFlight upload when secrets exist), listing + setup guide in native/APP-STORE.md, store screenshots in native/store/.
-Waiting on the owner: Apple Developer approval, then the 11 browser steps in native/APP-STORE.md Part 1 (six GitHub secrets).
+Setup done 2026-12-03: App Group, App IDs (app + .widgets), APNs key (in SENTINEL), ASC API key "GitHub" (Admin), app record, all six GitHub secrets, TestFlight group "Me" (automatic distribution). First build 1.0.0 (111) uploaded and processed.
+Signing: native/scripts/asc_sign.py makes a Distribution cert + App Store profiles per run through the ASC API (no registered device needed); old CI certs are revoked at the start of the next run.
+Owner still to do: install from TestFlight; before submitting, EU trader status (App Store Connect → Business) and a renewal card; then submit using native/APP-STORE.md. Note: Apple requires the iOS 27 SDK for uploads from April 2027 (bump runner Xcode then).
 Phase 2 ideas: Intel Deck screenshot once off-topic archive items ("UFO Moviez", "Ben UFO") are filtered; Live Activity for Gold Signal; App Intents/Siri for today's Decrypt; iPad layout.
 
 ### Mission "THE LONG WATCH: THE SAGA" (started 2026-12-02 ~05:15Z)
