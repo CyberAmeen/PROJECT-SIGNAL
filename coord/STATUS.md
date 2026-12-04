@@ -13,6 +13,11 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 21:06 UTC: NEXT CASE button DONE (owner request 20:29 UTC, PR #116, merge 26412df). Not in PLAN.md yet, so no Status line to change; strategist, add one if you want it tracked.
+  - Amin: the button at the end of an Atlas dossier blended in with the sources and the disclaimer. It is now a solid amber block, 92 px tall, 21 px label, round arrow, the only warm element on the sheet. The disclaimer moved above it and a rule separates it from the sources.
+  - Amin's correction at 20:30 UTC: no teaser. The line reads "A surprise file, anywhere on the map". No animation added.
+  - iOS build on a8ebdc7: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47417271475 passed compile and "Launch in a Simulator" (so the share-sheet image Swift change compiles); this merge cancels its last best-effort step.
+  - Revert: revert d2a2bda.
 - 2026-12-04 20:22 UTC: G1, A6, H3, A3 DONE, merged as one push (PRs #112 to #115, merge a8ebdc7), batched per D8.
   - iOS build on 67071a1: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47412861832 passed "Compile for the Simulator" and "Launch in a Simulator and take screenshots" (so the A7 back-swipe Swift change compiles and launches). I merged while its last best-effort screenshot step was still running, so the run will show cancelled. The scheduled run 47411457076 on e138c11 uploaded to TestFlight at 19:49 UTC.
   - G1 Atlas World glitches (owner priority). (1) No selection or iOS callout on the globe, U.S. map, chips, deck chrome, tiles, buttons, canvases and sliders: one rule set in first-ten.css; contextmenu prevented on the globe; allowsLinkPreview is already false in the app. (2) Reading text is explicitly selectable in the world dossier, Vault side panel and Atlas dossier. (3) A long press on the globe (450 ms) shows the preview of the nearest record within 64 px with one light haptic and never picks or triggers a chip. (4) The U.S. ATLAS label is drawn below its marker and is hidden whenever it would sit under the chip row. (5) The year range is one track with a green fill between two 30 px thumbs in a 44 px row; thumbs cannot cross.
