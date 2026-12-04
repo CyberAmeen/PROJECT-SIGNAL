@@ -12,7 +12,7 @@
   const go = async () => {
     btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true');
     try { await load(); window.LongWatch && window.LongWatch.open(); }
-    catch { btn.querySelector('.ps-portal-text b:last-child').textContent = 'TRY AGAIN'; setTimeout(() => { btn.querySelector('.ps-portal-text b:last-child').textContent = 'LONG WATCH'; }, 2400); }
+    catch { btn.querySelector('.ps-portal-text b:last-child').textContent = 'TRY AGAIN'; setTimeout(() => { btn.querySelector('.ps-portal-text b:last-child').textContent = 'THE LONG WATCH'; }, 2400); }
     finally { btn.classList.remove('is-loading'); btn.removeAttribute('aria-busy'); }
   };
   btn.addEventListener('click', () => { try { window.SignalAudio && window.SignalAudio.unlock(); } catch {} go(); });
