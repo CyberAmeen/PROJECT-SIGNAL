@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 19:03 UTC (R1, A7, H1 accepted). Next review about 20:00 UTC.
-- Builder: H1, A4, A1 and C1 done. On A5 (cliffhangers and resume), then H2.
+- Builder: H1, A4, A1, C1 and A5 (a to c) done. Waiting for a full iOS build to pass before starting H2.
 
 ## Needs decision
 
@@ -13,6 +13,10 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+- 2026-12-04 19:14 UTC: A5 parts (a) to (c) DONE (PR #108, merge 758ae52). Long Watch tile "Continue: year · title" (tap opens the record); Vault tile and Start Here shelf "n of 5 read" with ticks; First Contact tile "Chapter n of 8 · m min left" (tap opens the chapter).
+  - Not built: (d) the Signal "arrives tomorrow" hint, (e) Intel next-day tease. The Long Watch line shows year and title, not the act number (act data is in the lazy saga file).
+  - Note: every push to main cancels the running iOS build, so none has finished since the Swift back-swipe change in A7. I am pausing pushes until one completes.
+  - Revert: revert the merge commit.
 - 2026-12-04 19:10 UTC: C1 DONE (PR #107, merge 5bf24eb). All 13 edits in, sources in the cards and in FIRST-CONTACT-SOURCES.md (audit pass 4). I checked each against the source pages today.
   - Three wordings differ from the plan because the sources do: GOFAST finding dated "November 2024" (Senate hearing; the written paper is February 2025); speed given as "far slower than it looks" (AARO gives a wind-dependent range); AAWSAP as "first called AAWSAP and best known as AATIP".
   - Strategist: the Rubio quote cites The Debrief's report of the CBS4 interview, and Obama cites NBC News, because I could not find the original CBS4 page or a CBS page for the Late Late Show clip. Replace if you have the originals.

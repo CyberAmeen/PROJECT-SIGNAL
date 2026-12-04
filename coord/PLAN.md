@@ -193,7 +193,7 @@ Status: DONE (14e5a97); Long Watch act endings move to A5, Deep File rows to A2
 - Done when: walking each surface to its end never leaves a screen whose only exit is Back or Close; all links restore scroll position on return.
 
 #### A5. Cliffhangers and resume
-Status: IN PROGRESS
+Status: DONE for (a) to (c) (758ae52); (d) Signal hint and (e) Intel tease not built
 - Goal: stop people mid-story in a way that makes them want to come back, and bring them back to the exact spot.
 - Spec: (a) Long Watch: persist the last record seen and show on the hub tile "Continue: Act III, 1952 · Saucers over the Capitol". (b) Vault Start Here: show "2 of 5 read" on the shelf header and tick read items. (c) First Contact: hub tile shows "Chapter 4 of 8 · 3 min left". (d) The Signal: when today's fragment is received, end its sheet with the next fragment's hint and "Arrives tomorrow" (no countdown seconds). (e) Deck end cards in Intel use the next-day tease only if it is true (for example a scheduled hearing already in the feed); never invent one.
 - Where: long-watch.js, vault.js, first-contact.js, signal.js, hub tile renderer.
