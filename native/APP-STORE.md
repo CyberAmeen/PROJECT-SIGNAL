@@ -94,10 +94,13 @@ Tip from an iPhone: open the `.p8` in the Files app → share → Copy, or open 
 Today's Daily Decrypt is live. Recover the redacted word from a real declassified record, then open the file it came from in the Vault.
 
 **Description:**
-Project Signal is a home for the real UFO and UAP record: the government files, the history and the news, presented clearly and honestly.
+Project Signal is a home for the real UFO and UAP record: the government files, the history and the news, presented clearly and honestly. Project Signal is independent and is not affiliated with any government agency.
 
 THE VAULT
 Sixty-nine real government documents from 1947 to today. Air Force memos, FBI teletypes, CIA panels, cockpit reports and Pentagon briefings, each with the original scanned pages and a plain-English account of why it matters. Save any file for offline reading as a PDF.
+
+THE ATLAS
+More than 250 cases from more than 70 countries on a map of the United States and a globe of the world. Every record names its sources and carries an honest status: official record, explained, disputed or unverified claim. Solved cases and hoaxes are included and say so.
 
 THE LONG WATCH
 Eighty years of sightings and investigations, told in order, from the 1947 saucer wave to the latest congressional hearings. Save whole chapters to read anywhere.
@@ -107,6 +110,12 @@ Every day, a new line from a real declassified record with one word blacked out.
 
 INTEL DECK
 A daily feed of UFO and UAP news from across the web, grouped by story, with every report linked to its original source. Credibility labels describe who published a story, never whether a claim is true, and unverified reports are marked as unverified.
+
+PERSONS OF INTEREST
+Twenty-one people who shaped the record: witnesses, officials, scientists and critics, each with a sourced profile that separates what is documented from what is claimed.
+
+DEEP FILE AND CASE THREADS
+Deep File is a daily game: name a real case from its clues, and the rarest right answer scores best. Case Threads are ten curated trails that walk you through the archive one file at a time.
 
 OTHER EARTHS
 Visit ten real planets beyond our Sun, rendered from published scientific models, with clear labels on what is known and what is artistic interpretation.
@@ -120,10 +129,11 @@ Optional alerts for Gold Signal stories and major breaking news. At most three a
 PRIVATE BY DESIGN
 No account, no ads, no tracking. Your progress stays on your devices.
 
-**Keywords (99/100 characters):**
-`uap,ufos,aliens,roswell,area 51,disclosure,declassified,archive,sightings,news,puzzle,decrypt,space`
+**Keywords (100/100 characters):**
+`uap,ufos,roswell,area 51,blue book,pentagon,declassified,archive,sightings,news,puzzle,decrypt,space`
+("aliens" and "disclosure" were dropped for "blue book" and "pentagon", which describe content the app really has.)
 
-**Category:** Primary **News**. Secondary **Education**. (Alternative: primary Reference.)
+**Category:** recommended Primary **Reference**, Secondary **News**, because most of the app's depth is the archive and the news feed needs a connection. Keep News as primary only if the Intel Deck is full and fresh on the day you submit. You choose this in App Store Connect.
 
 **Support URL:** https://cyberameen.github.io/PROJECT-SIGNAL/support.html
 **Privacy Policy URL:** https://cyberameen.github.io/PROJECT-SIGNAL/privacy.html
@@ -132,6 +142,7 @@ No account, no ads, no tracking. Your progress stays on your devices.
 
 **App Review notes (paste into "Notes"):**
 No sign-in is required. Native features to try: the Daily Decrypt and On This Day Home Screen widgets; haptics when solving the Daily Decrypt, capturing an anomaly and opening the Vault door; SAVE on any Vault file or SAVE CHAPTER in The Long Watch creates an offline PDF, listed under SAVED in the Vault and in the Files app; the Share buttons use the iOS share sheet; ALERTS (radio-wave button) registers for push notifications. All archive content is bundled and works offline.
+The Signal is a clearly labelled original fiction serial. Anomalies are a collectible mini-game. The news feed links to publishers and requires a connection; everything else works offline. Project Signal is independent and is not affiliated with any government agency.
 
 ---
 
@@ -143,7 +154,7 @@ Answer **None** / **No** to everything, except:
 |---|---|---|
 | Horror/Fear Themes | **Infrequent/Mild** | Some witness accounts (e.g. abduction claims) are mildly unsettling |
 
-Everything else: Cartoon/Realistic violence None; Profanity None; Sexual content/Nudity None; Alcohol, tobacco, drugs None; Medical None; Gambling/Contests None; Unrestricted web access **No** (links to sources open in Safari, there is no in-app browser); User-generated content **No**; Messaging/chat **No**; Advertising **No**; Parental controls / Age assurance **No**.
+Everything else: Cartoon/Realistic violence None; Profanity None; Sexual content/Nudity None; Alcohol, tobacco, drugs None; Medical None; Gambling/Contests None; Unrestricted web access **No** (links to sources open in Safari, there is no in-app browser; checked in code on 2026-12-04: capacitor.config.json allows no outside navigation, so every external link leaves the app); User-generated content **No** (there is no posting, commenting or profile of any kind); Messaging/chat **No**; Advertising **No**; Parental controls / Age assurance **No**.
 
 Expected result: **9+** (or 4+ if you answer None for Horror/Fear, which is also defensible).
 
