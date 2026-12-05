@@ -1,0 +1,18 @@
+# THE SKY TONIGHT: compares the engine with published predictions (USNO, JPL Horizons). Run by hand or by pushing the
+# branch sky-accuracy-run. Reads only; commits nothing. The table is in the job log and the run summary.
+name: sky-accuracy
+on:
+  workflow_dispatch: {}
+  push: { branches: ['sky-accuracy-run'] }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Orbital data from main
+        run: git fetch -q origin main && mkdir -p data/sky && git show origin/main:data/sky/elements.json > data/sky/elements.json || true
+      - run: node tools/sky/accuracy.mjs

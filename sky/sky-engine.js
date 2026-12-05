@@ -231,7 +231,7 @@
 
   /* Positions for one historical or future moment: Sun, Moon and planets only (these can be computed for any date). */
   function skyAt(q) {
-    const lat = Math.round(q.lat * 10) / 10, lon = Math.round(q.lon * 10) / 10, d = new Date(q.date), obs = new A.Observer(lat, lon, 0);
+    const lat = Math.round(q.lat * 10) / 10, lon = Math.round(q.lon * 10) / 10, d = q.date ? new Date(q.date) : new Date(), obs = new A.Observer(lat, lon, 0);
     const one = (b, id) => { const h = hor(b, d, obs); return { id, name: b === 'Moon' ? 'The Moon' : b, alt: r1(h.alt), az: r1(h.az), dir: compass(h.az), up: h.alt > 0, mag: r1(A.Illumination(b, d).mag) }; };
     const ang = A.MoonPhase(d);
     return { place: { lat, lon }, date: d.toISOString(), sunAlt: r1(hor('Sun', d, obs).alt), moon: Object.assign(one('Moon', 'moon'), { phase: phaseName(ang), illuminated: Math.round(A.Illumination('Moon', d).phase_fraction * 100) }), planets: PLANETS.map(p => one(p, p.toLowerCase())) };
