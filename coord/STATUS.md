@@ -5,13 +5,19 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: H4 and H5 merged (PRs 132, 133). Next: the 05:23 UTC sky-data run for Starlinks, then A8, L1, L2, C3 items 3 to 5, A9, A10.
+- Builder: PR 134 merged (iOS Duo step limits, F1 to F3, C3 items 4 and 5). Watching the iOS run on that merge. Next: Starlink diagnostics from the 05:23 UTC sky-data run, then A8, L1, A9, F4, F5, A10.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 04:50 UTC. iOS hang found, PR 134 merged
+- **iOS run 47462527690 (d1938c2): failure, but not from the app.** Compile and "Launch in a Simulator" both passed. The best-effort "iPhone Duo simulator screenshot" step then hung from 01:47 to 02:34 UTC, past its 6 minute step limit, and the job failed. A step limit does not stop a hung simctl call on this runner. Fix: every simctl call in that step now runs under its own hard limit (perl alarm), and the step exits 0 if one runs out.
+- **F1 to F3 and C3 items 4 and 5** are in the same PR. Field Test bank rebuilt (587, check passes), sky links rebuilt, share page for ps-030 has no "weather balloon".
+- Work paused from about 02:10 to 04:40 UTC while usage was unavailable.
+- Revert: revert the merge of PR 134.
 
 ### 5 Dec, 01:50 UTC. L2 marks and names: grep report
 - Searched every js, html, css, swift and json file in the bundle.

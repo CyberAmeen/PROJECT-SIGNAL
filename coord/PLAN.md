@@ -194,7 +194,7 @@ Status: DONE except item 1, the Los Alamos line (e55adf5)
 - Done when: the six edits are in, the build script has been re-run, and share pages for changed taglines are regenerated.
 
 #### C3. Long Watch and Vault opening: small precision fixes
-Status: IN PROGRESS: items 1, 2 and the legend label DONE (e55adf5); items 3 to 5 open
+Status: DONE except item 3 (PR 134 for items 4 and 5; e55adf5 for 1 and 2). Item 3 skipped as the spec allows: the two Nebra papers were not opened.
 - Spec:
   1. long-watch-saga.js bridge `obsequens`: "a Roman scribe is listing the year's omens" implies a contemporary; Obsequens wrote about 450 years later. Use "Twenty-seven years earlier, the Roman record of that year's omens." Act V cliff "the same one a Roman scribe had" becomes "the same one the Roman record asks".
   2. long-watch-data.js `obsequens` skeptics: "about 400 years later" becomes "more than four centuries later".
@@ -508,16 +508,16 @@ Status: DONE (PR 130, merge 8f02a3e) for the sky that night in Atlas and World d
 What is left in this plan, in order: F1, F2, F3 (small, do first), then A8, L1, L2, C3 items 3 to 5, A9, F4, F5, A10. Everything on the submission cut line is done; nothing below blocks submission except L1 (the asset ledger should exist before Amin submits) and F1 (a factual fix).
 
 #### F1. Carter record: the second explanation is a barium cloud, not a weather balloon
-Status: TODO
+Status: DONE (PR 134)
 - Spec: Atlas `ps-030` and the first stop of the thread "Things in the sky that fool people" say "others pointed to a weather balloon". The source says otherwise: Robert Sheaffer's page (http://www.debunker.com/texts/carter_ufo.html, opened 5 Dec) points to a barium cloud released by a research rocket as "even a better fit" than his own Venus reading. Change both to "others have proposed a barium cloud released by a research rocket". Add the Sheaffer page to the record's sources (it currently leans on Wikipedia). Rebuild the Field Test bank and sky links afterwards.
 - Done when: no "weather balloon" remains in ps-030 or the thread; the check scripts pass.
 
 #### F2. Store listing: one line each for Field Test and Surprise me
-Status: TODO
+Status: DONE (PR 134)
 - Spec: answer to the builder's question, yes. Add to the App Store description in native/APP-STORE.md: "Field Test: an endless, untimed quiz drawn from the files, where every answer opens its source." and "Surprise me: one tap to a file you have not opened yet." Keep `tools/store/check-counts.mjs` passing. Do not quote the 587 figure in the listing; it will change.
 
 #### F3. Field Test: make "Which came first?" a real question
-Status: TODO
+Status: DONE (PR 134): pairs within 15 years, 190 questions of this type
 - Spec: many pairs are centuries or decades apart (1882 against 1962, 1969 against 2016), which is a giveaway. In tools/fieldtest/build.mjs build pairs only from records within 15 years of each other, and never pair two records from the same year. Keep the count above 100 for this type; if it falls below, widen to 25 years.
 - Done when: the rebuilt bank passes check.mjs and a sample of 20 "which came first" questions has no pair more than 25 years apart.
 
