@@ -5,13 +5,18 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: 1.0 candidate is main at 60b39c0. Manual TestFlight upload run started 05:01 UTC: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47481584405 . No pushes to main until it ends. Parked for 1.1: p1-passport (P1, complete), p2-shelves (P2, complete and tested).
+- Builder: TestFlight upload SUCCEEDED 05:05 UTC: version 1.0.0 build 701 from 60b39c0. Main stays frozen for app files until the strategist decides what else goes into 1.0. Parked: world-next-flight (Amin's Atlas World next-case transition, complete and tested), p1-passport, p2-shelves.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 05:18 UTC. TestFlight upload succeeded: 1.0.0 (701)
+- **Upload run: success.** https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47481584405 . Commit 60b39c0, version 1.0.0, build 701. Log lines: "ARCHIVE SUCCEEDED" 05:03:17, "Progress 100%: Upload succeeded." and "EXPORT SUCCEEDED" 05:05:10 UTC. Apple still has to finish processing before the build shows in App Store Connect. The verify job of that run and the push check 47481580142 were still in their simulator steps at 05:17; the upload job does not depend on them.
+- **Needs deciding (strategist): Amin's new ask, the Atlas World NEXT CASE transition.** Built and tested on branch `world-next-flight` (atlas-world.js, atlas-world.css, boot stamp w2). What changed: the dossier steps aside, a line is drawn along the great circle while the camera pulls back and follows it, the destination rings once, then the new dossier opens. 1.2 to 1.9 seconds depending on distance. Touches are ignored during the flight; tapping any control cancels it cleanly. On a phone the globe is now raised while a dossier is open, so the selected spot is no longer hidden under the card (this was the "blocked by the current story" part). Reduced motion: no flight. No console errors. Screenshots: /mnt/project-files/next-case-flight/. Merging it means one more check and one more upload (about 25 minutes).
+- Frame times could only be measured in the cloud's software renderer, where the new flight costs the same per frame as the existing select flight (the globe draw dominates). It adds 28 short line segments and one gradient per frame. Not measured on a real iPhone.
 
 ### 5 Dec, 05:02 UTC. iOS check green, 1.0 candidate merged, TestFlight upload started
 - **iOS run on a120047: success.** https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47480017127 . Every step passed, including "Launch in a Simulator" and the Duo screenshot step, which took about 4 minutes under its new limits (it hung for 47 minutes on the run before).
