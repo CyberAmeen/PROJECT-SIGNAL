@@ -60,7 +60,8 @@
   /* When, inside the dark intervals, the body stands above `minAlt`. Sampled every 5 minutes: enough for "from about 18:40". */
   function visibleWindow(at, dark, minAlt) {
     let from = null, to = null, best = -90, bestT = null, bestAz = 0;
-    for (const [a, b] of dark) for (let t = a; t <= b; t += 5 * MIN) { const h = at(new Date(t)); if (h.alt > minAlt) { if (from == null) from = t; to = t; if (h.alt > best) { best = h.alt; bestT = t; bestAz = h.az; } } }
+    /* the first unbroken stretch only: a planet that sets before dawn is not "visible until tomorrow evening" */
+    scan: for (const [a, b] of dark) { for (let t = a; t <= b; t += 5 * MIN) { const h = at(new Date(t)); if (h.alt > minAlt) { if (from == null) from = t; to = t; if (h.alt > best) { best = h.alt; bestT = t; bestAz = h.az; } } else if (from != null) break scan; } if (from != null) break; }
     return from == null ? { visible: false } : { visible: true, visibleFrom: new Date(from).toISOString(), visibleTo: new Date(to).toISOString(), bestAt: new Date(bestT).toISOString(), bestAlt: r1(best), bestDir: compass(bestAz) };
   }
   function planetInfo(name, obs, start, dark) {
@@ -128,8 +129,14 @@
   const magWords = m => m <= -2.5 ? 'very bright, brighter than any star' : m <= -1 ? 'very bright' : m <= 1 ? 'bright' : 'easy to see';
   function describePass(p) {
     const mins = Math.max(1, Math.round((p.end - p.start) / MIN));
-    let s = `Appears ${heightWord(p.startAlt)} in the ${compass(p.startAz)}, climbs to ${heightWord(p.peakAlt)} in the ${compass(p.peakAz)}, moving toward the ${compass(p.endAz)}; visible for about ${mins} minute${mins === 1 ? '' : 's'}`;
-    if (p.entersShadow) s += ', then fades out as it enters the Earth\'s shadow'; else if (p.leavesShadow) s += ' after it comes out of the Earth\'s shadow';
+    const dur = `visible for about ${mins} minute${mins === 1 ? '' : 's'}`, hi = `${heightWord(p.peakAlt)} in the ${compass(p.peakAz)}`;
+    let s;
+    if (p.peakT - p.start < 20000) s = `${p.leavesShadow ? 'Comes out of the Earth\'s shadow' : 'First seen'} ${heightWord(p.startAlt)} in the ${compass(p.startAz)} and sinks toward the ${compass(p.endAz)}; ${dur}`;
+    else if (p.end - p.peakT < 20000) s = `Appears ${heightWord(p.startAlt)} in the ${compass(p.startAz)} and climbs to ${hi}${p.entersShadow ? ', where it fades into the Earth\'s shadow' : ''}; ${dur}`;
+    else {
+      s = `Appears ${heightWord(p.startAlt)} in the ${compass(p.startAz)}, climbs to ${hi}, moving toward the ${compass(p.endAz)}; ${dur}`;
+      if (p.entersShadow) s += ', then fades out as it enters the Earth\'s shadow'; else if (p.leavesShadow) s += ' after it comes out of the Earth\'s shadow';
+    }
     return s + '.';
   }
   function passObj(base, p, extra) {
@@ -152,8 +159,8 @@
       const ph = near.map(phase).sort((a, b) => a - b), mPh = ph[ph.length >> 1], group = near.filter(r => ad(phase(r), mPh) <= 20);
       if (group.length < 5) continue;
       group.sort((a, b) => ad(phase(a), mPh) - ad(phase(b), mPh));
-      const age = group[0][14], launched = new Date(Date.parse(group[0][3] + 'Z') - age * DAY);
-      out.push({ launch, count: group.length, lead: group[0], ageDays: age, launchedAbout: launched.toISOString().slice(0, 10) });
+      const age = group[0][14], low = mN >= 15.5; /* below about 410 km: still climbing, and at its brightest */
+      out.push({ launch, count: group.length, lead: group[0], ageDays: age, low, launchedAbout: age == null ? null : new Date(Date.parse(group[0][3] + 'Z') - age * DAY).toISOString().slice(0, 10) });
     }
     return out;
   }
@@ -181,7 +188,8 @@
     const dark = darkIntervals(obs, t0, t1, 2 * MIN);
     const sun = sunInfo(obs, start), moon = moonInfo(obs, start, dark);
     const planets = PLANETS.map(p => planetInfo(p, obs, start, dark));
-    const res = { place: { lat, lon }, from: start.toISOString(), to: new Date(t1).toISOString(), sun, moon, planets, passes: [], trains: [], showers: showers(start, obs, dark), dark: dark.map(d => d.map(x => new Date(x).toISOString())), polar: dark.length === 0 ? (sun.altNow > 0 ? 'day' : 'twilight') : (dark.length === 1 && dark[0][1] - dark[0][0] >= DAY - 4 * MIN ? 'night' : null) };
+    const res = { place: { lat, lon }, from: start.toISOString(), to: new Date(t1).toISOString(), sun, moon, planets, passes: [], trains: [], showers: showers(start, obs, dark), dark: dark.map(d => d.map(x => new Date(x).toISOString())), polar: !sun.sunrise && !sun.sunset ? (sun.altNow > 0 ? 'day' : 'night') : (dark.length === 0 ? 'twilight' : null) };
+    const byStart = (a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0;
     // satellites
     const el = q.elements, data = { available: false };
     if (el && Array.isArray(el.sats) && el.fetched) {
@@ -195,15 +203,17 @@
           const station = row[12] === 'station';
           for (const p of passesOf(rec, gd, dark, 10)) {
             if (station) { const m = stationMag(row[1], p, gd, rec); res.passes.push(passObj({ kind: 'pass', id: row[1] === 25544 ? 'iss' : 'tiangong', norad: row[1], name: row[0] }, p, { mag: m, brightness: m == null ? 'bright' : magWords(m), approximate: data.approximate })); }
-            else if (p.peakAlt >= 30) res.passes.push(passObj({ kind: 'pass', id: 'sat-' + row[1], norad: row[1], name: row[0] }, p, { brightness: p.peakAlt >= 60 ? 'bright' : 'faint', approximate: data.approximate }));
+            /* other catalogued bright satellites: low orbits and high passes only, and never called bright; their brightness is not predicted here */
+            else if (row[4] >= 13 && p.peakAlt >= 40) res.passes.push(passObj({ kind: 'pass', id: 'sat-' + row[1], norad: row[1], name: row[0] }, p, { brightness: 'modest', approximate: data.approximate }));
           }
         }
         for (const tr of trains(el.sats, t0)) {
           let rec; try { rec = satrecOf(tr.lead); } catch (e) { continue; }
-          for (const p of passesOf(rec, gd, dark, 15)) res.trains.push(passObj({ kind: 'train', id: 'starlink-' + tr.launch, name: 'Starlink train', count: tr.count, countWords: `about ${Math.round(tr.count / 5) * 5 || tr.count} satellites`, launchedAbout: tr.launchedAbout, ageDays: tr.ageDays }, p, { brightness: tr.ageDays <= 7 ? 'bright' : 'faint', approximate: data.approximate }));
+          for (const p of passesOf(rec, gd, dark, 15)) res.trains.push(passObj({ kind: 'train', id: 'starlink-' + tr.launch, name: 'Starlink train', count: tr.count, countWords: `about ${Math.round(tr.count / 5) * 5 || tr.count} satellites`, launchedAbout: tr.launchedAbout, ageDays: tr.ageDays }, p, { brightness: tr.low || (tr.ageDays != null && tr.ageDays <= 7) ? 'bright' : 'faint', approximate: data.approximate }));
         }
       }
     }
+    res.passes.sort(byStart); res.trains.sort(byStart);
     res.data = data;
     // one time-ordered list of what can be seen
     const ev = [];

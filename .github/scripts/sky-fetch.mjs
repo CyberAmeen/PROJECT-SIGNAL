@@ -25,7 +25,7 @@ async function group(name) {
   const lines = r.text.trim().split(/\r?\n/), head = lines.shift().split(',');
   return lines.map(l => { const c = l.split(','), o = {}; head.forEach((h, i) => o[h] = c[i]); return o; });
 }
-const out = [], seen = new Set(), counts = {};
+const out = [], seen = new Set(), counts = {}, note = { header: null, minAgeDays: null, low: 0 };
 for (const [g, kind] of GROUPS) {
   const rows = await group(g); counts[g] = rows.length;
   for (const o of rows) {
@@ -35,7 +35,9 @@ for (const [g, kind] of GROUPS) {
     if (kind === 'starlink') {
       // days since launch, from the revolution count at epoch: approximate, and labelled as such in the app
       age = +o.REV_AT_EPOCH > 0 ? +(+o.REV_AT_EPOCH / n).toFixed(1) : null;
-      if (age == null || age > FRESH_DAYS) continue;
+      note.header = note.header || Object.keys(o).join(','); if (age != null && (note.minAgeDays == null || age < note.minAgeDays)) note.minAgeDays = age; if (n >= 15.5) note.low++;
+      // kept when recently launched, or still low (above 15.5 revolutions a day is below about 410 km): the two cases where a train can be seen
+      if (!(age != null && age <= FRESH_DAYS) && !(n >= 15.5)) continue;
       launch = String(o.OBJECT_ID || '').replace(/[A-Z]+$/, '');
     }
     seen.add(id);
@@ -43,6 +45,6 @@ for (const [g, kind] of GROUPS) {
   }
 }
 if (!out.some(r => r[1] === 25544)) { console.error('The space station is missing from the reply; keeping the previous file.'); process.exit(1); }
-const doc = { v: 1, fetched: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), source: 'CelesTrak GP data (celestrak.org), derived from U.S. Space Force catalogue data', received: counts, cols: ['name', 'norad', 'intlDes', 'epoch', 'n', 'e', 'i', 'raan', 'argp', 'ma', 'bstar', 'ndot', 'kind', 'launch', 'ageDays'], sats: out };
+const doc = { v: 1, fetched: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), source: 'CelesTrak GP data (celestrak.org), derived from U.S. Space Force catalogue data', received: counts, starlinkCheck: note, cols: ['name', 'norad', 'intlDes', 'epoch', 'n', 'e', 'i', 'raan', 'argp', 'ma', 'bstar', 'ndot', 'kind', 'launch', 'ageDays'], sats: out };
 fs.mkdirSync('data/sky', { recursive: true }); fs.writeFileSync('data/sky/elements.json', JSON.stringify(doc) + '\n');
 console.log(`data/sky/elements.json: ${out.length} objects (${out.filter(r => r[12] === 'station').length} stations, ${out.filter(r => r[12] === 'bright').length} bright, ${out.filter(r => r[12] === 'starlink').length} Starlinks under ${FRESH_DAYS} days), ${(fs.statSync('data/sky/elements.json').size / 1024).toFixed(0)} KB`);
