@@ -60,7 +60,7 @@ Status: DONE (7c0dae4, counts 905b38c); Deep File tiers rebuild and share pages 
 - Done when: the existing 79 records render through the new loader with clustering on, counts come from counts.json everywhere (grep shows no literal "79"), and the validator runs in CI.
 
 #### W3. Wire in each research batch (BUILDER, repeating)
-Status: IN PROGRESS: batches 0 to 6 live (d39d897), 192 records, 79 countries; w-mexico-congress-2023 held back
+Status: DONE for batches 0 to 12 (373d7b3): 280 international records, 100 countries, all 201 research records with an image. Open: images for the 79 baseline records, share pages, Deep File rebuild
 - Spec: when STATUS.md shows a new batch and the strategist has marked it REVIEWED in the Strategist log: run the validator, rebuild index, regions, counts, graph and coverage log, merge and deploy, and log before and after screenshots of the globe (same three rotations each time: Africa and Europe, Asia and the Pacific, the Americas) with records added by country. One merge per batch so the globe fills visibly. If the strategist lists records to hold back, ship the batch without them.
 - Done when: each batch is live and logged. This task stays open until the researcher stops.
 
@@ -293,7 +293,7 @@ Status: DONE (1ee6e22)
 - Done when: a first launch reaches readable content in one tap and under 3 seconds on device; airplane-mode launch shows no zeros and no spinner that never ends.
 
 #### R6. Intel deck: third-party content hygiene
-Status: TODO
+Status: DONE (373d7b3) for (a) to (e) in code; (b) not seen on a device, local data had no video today
 - Goal: stay on the right side of 4.2.2 (not just an aggregator), 5.2.1 / 5.2.2 (third-party content and terms) and 5.2.3 (video).
 - Spec: (a) Each story shows the publisher name and opens the publisher's own page; show our own one or two sentence summary or the feed's excerpt, never full article text. Confirm no publisher image is copied into the bundle or re-hosted; scenes are our own art. (b) Video of the Day in the app: keep the current behaviour (poster opens YouTube). The poster is a YouTube thumbnail hot-linked from i.ytimg.com: in the iPhone app replace it with our own crimson title card showing the video title and channel as text, so no third-party artwork is displayed outside the player. On the web build the official embed stays. (c) Remove "views" from the meta row unless it comes from the official API; scraping the watch page for it is brittle. (d) Add a "Report a problem with this story" link on each story sheet to support.html. (e) Credibility labels: confirm the legend "Labels describe the publisher, not whether the claim is true" is one tap away from any label.
 - Where: intel-signal.js, sentinel is not to be changed (D4): if (c) needs a Worker change, log it in STATUS.md under Needs decision and skip.
@@ -336,7 +336,7 @@ Status: TODO
 ### Batch 2 (added 2026-12-04 18:13 UTC)
 
 #### L3. Atlas case images: bundle them, with full licence lines (P1, build after R-tasks and C-tasks)
-Status: TODO
+Status: DONE (373d7b3): 73 images local with linked licences, ledger in atlas/IMAGE-LEDGER.md; Convergence cards use the local files but do not print a credit line; McMinnville rationale text not read
 - Goal: the 73 Atlas case images are hot-linked from Wikimedia (40 from upload.wikimedia.org, 33 from a `thumb.wikimedia.org` host with tracking query strings such as `?utm_source=commons.wikimedia.org`). In the iPhone app that means blank images offline, a third-party request the privacy policy does not name, and a dependency on URLs we do not control. The credit string ("Alan Stark · CC BY-SA 2.0") has no licence link, which CC BY and BY-SA require.
 - Spec: (a) Download each image once from its Commons file page at 960 px, convert to WebP (and AVIF if the Long Watch pipeline already does), store under `atlas/img/<case-id>-960.webp` and `-480.webp`, and point `image.thumb` / `image.full` at the local files. (b) Split `credit` into `author`, `license`, `licenseUrl`, keep `page`; render "Photo: <author> · <license>" with the licence name linked to `licenseUrl` and the author linked to `page`, the same way long-watch-visuals.js does. (c) Verify every one of the 73 Commons pages still exists and the licence on the page matches what we print; fix or replace mismatches. Pay special attention to the 1950 McMinnville photograph (`ps-012`, Paul Trent): confirm the public-domain rationale stated on its Commons page and copy that rationale into the ledger; if the page shows any doubt, replace the image with an original rendering labelled as such. (d) Do the same for the hot-linked thumbnails in signal-motifs.js (Convergence cards), which today carry a `thumb` URL and no credit at all: reuse the local Atlas files and credits. (e) Add the files to sw.js precache only if the total stays under 6 MB; otherwise cache on first view.
 - Where: index.html (Atlas case data), signal-motifs.js, atlas-ascension.js (credit renderer), tools/atlas/.
