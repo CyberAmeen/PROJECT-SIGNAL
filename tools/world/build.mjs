@@ -5,8 +5,11 @@
 // Run from the repo root: node tools/world/build.mjs            (--preview also includes batches not yet shipped)
 import fs from 'fs';
 import { base, batches, ship, STATUS, REGIONS } from './lib.mjs';
+import { BASE_CAPTIONS } from './art-specs.mjs';
 const preview = process.argv.includes('--preview'), S = ship(), hold = new Set(S.hold || []);
-const B = base(), all = [...B], seen = new Set(B.map(c => c.id)), extra = [], shipped = [];
+// A baseline record with no picture of its own gets the builder's original rendering (tools/world/art-specs.mjs, BASE).
+const withArt = c => { const art = `data/world/img/${c.id}-960.webp`; return !c.image && BASE_CAPTIONS[c.id] && fs.existsSync(art) ? { ...c, image: { file: art, real: false, kind: "Artist's rendering", label: "ARTIST'S RENDERING, based on the recorded account", caption: BASE_CAPTIONS[c.id], author: 'Original artwork for Project Signal', license: 'Original artwork' } } : c; };
+const B = base().map(withArt), all = [...B], seen = new Set(B.map(c => c.id)), extra = [], shipped = [];
 for (const b of batches()) {
   if (!preview && !S.ship.includes(b.batch)) continue;
   let n = 0; for (const r0 of b.records) { let r = r0; if (hold.has(r.id) || seen.has(r.id)) continue;
