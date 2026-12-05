@@ -1,0 +1,39 @@
+# ATLAS case images (plan item L3): read licence facts from Wikimedia Commons and download one 960 px rendition per case,
+# then convert to WebP at 960 and 480 px. Publishes everything to the atlas-img-results branch for review.
+# Never deploys and never changes main. Runs on a push to the atlas-fetch branch, or by hand.
+name: Atlas image fetch
+on:
+  push:
+    branches: ["atlas-fetch"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  commons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo apt-get install -y -q webp imagemagick >/dev/null
+      - run: mkdir -p /tmp/r && cd /tmp/r && node $GITHUB_WORKSPACE/.github/scripts/atlas-fetch.mjs
+      - name: Convert to WebP (960 and 480 wide, never upscaled)
+        run: |
+          cd /tmp/r && mkdir -p img
+          for f in raw/*; do
+            id=$(basename "${f%.*}"); src="$f"
+            case "$f" in *.gif|*.tif|*.tiff) convert "$f[0]" /tmp/$id.png && src=/tmp/$id.png;; esac
+            w=$(identify -format '%w' "$src[0]" 2>/dev/null || echo 960)
+            for s in 960 480; do
+              if [ "$w" -gt "$s" ]; then cwebp -quiet -q 80 -resize $s 0 "$src" -o img/$id-$s.webp; else cwebp -quiet -q 80 "$src" -o img/$id-$s.webp; fi
+            done
+          done
+          ls img | wc -l; du -sh img
+      - name: Publish results
+        if: always()
+        run: |
+          cd /tmp/r && git init -q o && cp -r atlas-commons.json img o/ 2>/dev/null; cd o
+          git config user.name "atlas-fetch"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q -b atlas-img-results && git add -A && git commit -qm "atlas images ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atlas-img-results
