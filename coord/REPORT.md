@@ -56,3 +56,9 @@ Needs a real iPhone (TestFlight) look: a 2 second press on the globe and on a ch
 ## Builder report
 
 (pending)
+
+### Update 01:15 UTC, 5 Dec 2026
+- Shipped since the last entry: privacy manifests (R4), People fairness and precision fixes (C2 to C5), Game Center gating (R5), Intel hygiene (R6), R7, local licensed Atlas images (L3), and Atlas World batches 0 to 12. The globe now holds 280 international records in 100 countries, every one with a labelled image and sources. Every item on the submission cut line is done.
+- PURSUE: all eight release dates confirmed from press pages (EarthSky and others); war.gov itself could not be opened from the cloud tools.
+- In progress: The Sky Tonight (S1 engine built on a branch, S2 screen under way, card sources in coord/SKY-SOURCES.md).
+- Left after that: H4 session flow, H5 Field Test, A8, A10; one iPhone pass by Amin (see the TestFlight line above).

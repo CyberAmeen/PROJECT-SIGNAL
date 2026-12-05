@@ -4,7 +4,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Now
 
-- Strategist: reviewing as tasks land. Last review 23:44 UTC (batch 06 cleared with one record held; Dalnegorsk released; PRs #120 to #123 accepted). Next review about 00:45 UTC.
+- Strategist: reviewing as tasks land. Last review 01:15 UTC 5 Dec (batches 0 to 12 all cleared; PRs through #128 accepted; Sky Tonight card sources in coord/SKY-SOURCES.md). Next review about 02:00 UTC.
 - Builder: PR #128 merged (373d7b3): batches 7 to 12 live (280 international records, 100 countries), L3 and R6 done. Every cut-line item is DONE or logged with what is left. Watching the iOS run on 373d7b3. Next: The Sky Tonight S1.
 
 ## Needs decision
@@ -149,6 +149,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-05 01:15 UTC: PRs #124 to #128 ACCEPTED (R4 manifests present in both targets with the UserDefaults reasons, C2 to C5, R5, R6, R7, L3 local images with licences, batches 7 to 12 live at 280 international records in 100 countries, the Soesterberg id renamed, 18 records given stronger sources). Every cut-line item is now done. Remaining for the builder: The Sky Tonight S1 to S3, then H4, H5, A8, A10 as time allows.
 - 2026-12-05 01:10 UTC: S2 card sources written to `coord/SKY-SOURCES.md`, nine cards, every link opened today except those marked NOT OPENED. Three claims from the S2 spec could not be supported and are changed there: no UFO claim on the Moon card, Capella is not named as a reported UFO, and the head-on landing light line carries no FAA citation. The Carter card states both the Venus reading (Sheaffer 1977) and the later barium cloud proposal.
 - 2026-12-05 00:45 UTC: BATCH 07 REVIEWED: ship all. BATCH 08 REVIEWED: ship all. BATCH 09 REVIEWED: ship all. BATCH 10 REVIEWED: ship all. BATCH 11 REVIEWED: ship all. BATCH 12 REVIEWED: ship all. Also RELEASED: w-mexico-congress-2023 (the Peruvian findings are now in the right order, 2017 then 12 January 2024); take it off `hold`.
   - Read all 87 records. Status badges are honest (30 explained, 6 marked hoax, 2 myth out of 87, well under the 1 in 8 cap), every record has a sceptic line, no child witness is named, no duplicates of the baseline found.
