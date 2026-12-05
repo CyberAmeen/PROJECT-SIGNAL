@@ -4,6 +4,7 @@
 // Run from the repo root:  node tools/atlas/apply-images.mjs
 import fs from 'fs';
 const C = JSON.parse(fs.readFileSync('tools/atlas/commons.json', 'utf8'));
+const NOTE = { 'ps-012': 'Public domain per Wikimedia Commons (API read 5 Dec 2026); rationale text not read' };
 const PD = { 'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/' };
 let html = fs.readFileSync('index.html', 'utf8'), n = 0; const ledger = [], credits = {};
 html = html.replace(/"id":"(ps-\d+)"[\s\S]*?(?="id":"ps-\d+"|$)/g, (block, id) => block.replace(/"image":\{[^}]*\}/, img => {
@@ -11,7 +12,7 @@ html = html.replace(/"id":"(ps-\d+)"[\s\S]*?(?="id":"ps-\d+"|$)/g, (block, id) =
   const author = o.author || String(o.credit || '').split(' · ')[0] || c.author, license = c.license === 'No restrictions' ? 'No known copyright restrictions' : c.license;
   const licenseUrl = (c.licenseUrl || PD[c.license] || '').replace(/^http:/, 'https:');
   const out = { thumb: `atlas/img/${id}-480.webp`, full: `atlas/img/${id}-960.webp`, page: o.page, author, license, licenseUrl, credit: author + ' · ' + license, kind: o.kind, caption: o.caption };
-  n++; credits[id] = out; ledger.push(`| ${id} | [${c.file.replace(/\|/g, '/')}](${o.page}) | ${author.replace(/\|/g, '/')} | ${licenseUrl ? `[${license}](${licenseUrl})` : license} | ${o.kind} |`);
+  n++; credits[id] = out; ledger.push(`| ${id} | [${c.file.replace(/\|/g, '/')}](${o.page}) | ${author.replace(/\|/g, '/')} | ${licenseUrl ? `[${license}](${licenseUrl})` : license} | ${o.kind}${NOTE[id] ? ' — ' + NOTE[id] : ''} |`);
   return '"image":' + JSON.stringify(out);
 }));
 fs.writeFileSync('index.html', html);

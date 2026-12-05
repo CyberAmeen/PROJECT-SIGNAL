@@ -148,7 +148,7 @@ export const SPECS = {
   'w-ireland-pilots-2018': { sky: 'dawn', ground: 'none', items: [['orb', 700, 300, .3, { color: '#ffffff' }], ['orb', 860, 280, .3, { color: '#ffffff' }], ['streak', 1150, 250, .6, { rot: 12, color: '#ffffff', n: 4, seed: 4 }], ['cockpit', 0, 0, 1, { front: true }]] },
   'w-zanfretta-1978': { sky: 'night', ground: 'hills', gy: 760, items: [['orb', 1050, 360, .9, { color: '#ff7a5a', core: '#fff0e0' }], ['blocks', 420, 800, .35, { seed: 5 }], ['fence', 0, 900, 1, { front: true }]] },
   'w-italy-air-force-ovni-1978': { sky: 'indoor', ground: 'none', items: [['lamp', 460, 340, 1.3], ['page', 820, 520, 1.15, { rot: 4, stamp: 'OVNI' }]] },
-  'w-gorredijk-soesterberg-1979': { sky: 'night', ground: 'field', gy: 840, items: [['tri', 860, 360, 1.2], ['blocks', 0, 842, .35, { seed: 83 }], ['fence', 0, 900, 1, { front: true }], ['snow', 0, 0, 1, { front: true, seed: 8 }]] },
+  'w-soesterberg-1979': { sky: 'night', ground: 'field', gy: 840, items: [['tri', 860, 360, 1.2], ['blocks', 0, 842, .35, { seed: 83 }], ['fence', 0, 900, 1, { front: true }], ['snow', 0, 0, 1, { front: true, seed: 8 }]] },
   'w-lemos-ferreira-1957': { sky: 'night', ground: 'none', items: [['orb', 1150, 560, 1, { color: '#ff6a4a', core: '#ffe0d0' }], ['jet', 360, 420, .5, { rot: -4 }], ['jet', 520, 480, .5, { rot: -4 }], ['jet', 400, 560, .5, { rot: -4 }], ['jet', 600, 600, .5, { rot: -4 }], ['clouds', 200, 800, 1.6]] },
   'w-ummo-1967': { sky: 'indoor', ground: 'none', items: [['lamp', 420, 320, 1.3], ['page', 820, 520, 1.15, { rot: -5, stamp: ')+(' }]] },
   'w-spain-files-2016': { sky: 'indoor', ground: 'none', items: [['lamp', 1100, 340, 1.3], ['folders', 780, 620, 1.2]] },
