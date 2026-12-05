@@ -6,8 +6,8 @@
   "file": "world-data.js",
   "count": 79
  },
- "added": 201,
- "totalInternational": 280,
+ "added": 203,
+ "totalInternational": 282,
  "countriesInNewRecords": 94,
  "isoCodes": [
   "AM",
@@ -108,7 +108,7 @@
  "byRegion": {
   "africa-me": 32,
   "polar": 6,
-  "americas": 41,
+  "americas": 43,
   "asia-pacific": 65,
   "europe": 57
  },
@@ -122,7 +122,7 @@
   "Bangladesh": 1,
   "Belarus": 1,
   "Belgium": 1,
-  "Belize": 1,
+  "Belize": 3,
   "Bolivia": 1,
   "Bosnia and Herzegovina": 1,
   "Brazil": 2,
@@ -213,7 +213,7 @@
   "Zimbabwe": 1
  },
  "byStatus": {
-  "Conventional explanation documented": 80,
+  "Conventional explanation documented": 82,
   "Reported event · explanation disputed": 67,
   "Allegation · not independently verified": 28,
   "Official record / proceeding": 26
@@ -222,7 +222,7 @@
  "images": {
   "real": 6,
   "renderingInRepo": 26,
-  "renderingToMake": 169
+  "renderingToMake": 171
  },
  "batches": [
   {
@@ -314,6 +314,13 @@
    "name": "Asia, Oceania, Middle East and Africa extras",
    "file": "data/atlas-world/batch-12-asia-oceania-extras.json",
    "count": 20,
+   "date": "2026-12-05"
+  },
+  {
+   "n": 13,
+   "name": "Belize",
+   "file": "data/atlas-world/batch-13-belize.json",
+   "count": 2,
    "date": "2026-12-05"
   }
  ]
