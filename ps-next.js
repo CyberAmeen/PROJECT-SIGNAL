@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261205f1';
+  const V = '20261205p2';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -264,7 +264,7 @@
   // CASE THREADS (plan H2) load after Mission Control has settled: the data, then the shelf and dock
   const lazy = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src + '?v=' + V; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
   let threadsAsked = false; // both timers below can fire before the files arrive: ask once
-  const threads = () => { if (threadsAsked || window.PSThreads || !document.querySelector('.bridge-console')) return; threadsAsked = true; (window.requestIdleCallback || setTimeout)(() => lazy('threads-data.js').then(() => lazy('threads.js')).then(() => setTimeout(cont, 60)).catch(() => { threadsAsked = false; }), { timeout: 2500 }); };
+  const threads = () => { if (threadsAsked || window.PSThreads || !document.querySelector('.bridge-console')) return; threadsAsked = true; (window.requestIdleCallback || setTimeout)(() => lazy('threads-data.js').then(() => lazy('threads.js')).then(() => { setTimeout(cont, 60); setTimeout(() => { try { window.PSHooked && window.PSHooked.shelves().catch(() => {}); } catch {} }, 400); /* shelves: P2 */ }).catch(() => { threadsAsked = false; }), { timeout: 2500 }); };
   if (document.getElementById('power-gate')) addEventListener('pg:done', () => setTimeout(threads, 700), { once: true }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(threads, 700)); else setTimeout(threads, 700);
   setTimeout(threads, 4500);   // returning visitors skip the gate before this file runs
 
