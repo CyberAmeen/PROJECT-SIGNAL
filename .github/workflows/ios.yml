@@ -9,7 +9,7 @@ name: iOS app
 on:
   push:
     branches: [main, 'native-*']
-    paths: ['**.js', '**.css', '**.html', 'app/**', 'vault/**', 'lw/**', 'dc/**', 'fc/**', 'env/**', 'native/**', '.github/workflows/ios.yml']
+    paths: ['**.js', '**.css', '**.html', 'app/**', 'vault/**', 'lw/**', 'atlas/**', 'dc/**', 'fc/**', 'env/**', 'native/**', '.github/workflows/ios.yml']
   schedule:
     - cron: '17 11 * * *'   # 3:17 am Pacific: nightly TestFlight build if the app changed
   workflow_dispatch:
@@ -65,19 +65,26 @@ jobs:
           APP=$(find build/dd/Build/Products -name "App.app" -maxdepth 3 | head -1)
           ls -la "$APP/PrivacyInfo.xcprivacy" "$APP/PlugIns/SignalWidgets.appex/PrivacyInfo.xcprivacy"
       - name: Launch in a Simulator and take screenshots
-        timeout-minutes: 15   # two runs on 4 Dec hung here until the runner was lost; fail fast so the console step below still prints
+        # On 4 and 5 Dec 2026 this step hung on the hosted runner three times with no log (once until the runner was lost).
+        # Every simctl call now has its own time limit and says which one ran out, and the step reports a warning instead of
+        # hanging. The compile step above is the gate; these screenshots are a smoke check and are best effort until the hang is understood.
+        continue-on-error: true
+        timeout-minutes: 15
         run: |
-          set -x
+          lim() { local t=$1; shift; echo "+ $*"; perl -e 'alarm shift; exec @ARGV' "$t" "$@"; local rc=$?; if [ $rc -ne 0 ]; then echo "::warning::Simulator smoke check: '$*' ended with code $rc (142 means it ran past ${t}s)"; fi; return $rc; }
           APP=$(find build/dd/Build/Products -name "App.app" -maxdepth 3 | head -1); echo "app: $APP"
           ls "$APP/PlugIns" || echo "no PlugIns folder"
-          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 1') and 'Pro Max' not in x['name']]; c=c or [x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; print(c[-1]['udid'])")
-          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
-          xcrun simctl install "$DEV" "$APP"
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 1') and 'Pro Max' not in x['name']]; c=c or [x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; print(c[-1]['udid'] if c else '')")
+          echo "device: $DEV"; [ -n "$DEV" ] || { echo "::warning::Simulator smoke check: no iPhone simulator on this runner"; exit 1; }
           mkdir -p build/shots
-          xcrun simctl launch --stdout="$PWD/build/shots/console.txt" --stderr="$PWD/build/shots/console-err.txt" "$DEV" "$BUNDLE_ID"; sleep 4; xcrun simctl io "$DEV" screenshot build/shots/1-launch.png
-          sleep 26; xcrun simctl io "$DEV" screenshot build/shots/2-hub.png
-          xcrun simctl openurl "$DEV" "projectsignal://open/decrypt"; sleep 8; xcrun simctl io "$DEV" screenshot build/shots/3-deeplink-decrypt.png
-          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "App"' --style compact 2>/dev/null | grep -iE "error|SignalNative|capacitor" | tail -60 > build/shots/app-log.txt || true
+          lim 240 xcrun simctl boot "$DEV" || exit 1
+          lim 300 xcrun simctl bootstatus "$DEV" -b || exit 1
+          lim 120 xcrun simctl install "$DEV" "$APP" || exit 1
+          lim 60 xcrun simctl launch "$DEV" "$BUNDLE_ID" || exit 1
+          sleep 6; lim 60 xcrun simctl io "$DEV" screenshot build/shots/1-launch.png
+          sleep 24; lim 60 xcrun simctl io "$DEV" screenshot build/shots/2-hub.png
+          lim 30 xcrun simctl openurl "$DEV" "projectsignal://open/decrypt"; sleep 8; lim 60 xcrun simctl io "$DEV" screenshot build/shots/3-deeplink-decrypt.png
+          lim 60 xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "App"' --style compact 2>/dev/null | grep -iE "error|SignalNative|capacitor" | tail -60 > build/shots/app-log.txt || true
       - name: iPhone Duo simulator screenshot (best effort)
         continue-on-error: true
         timeout-minutes: 6

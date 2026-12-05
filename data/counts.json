@@ -1,13 +1,13 @@
 {
  "built": "2026-12-05",
- "international": 192,
- "countries": 79,
+ "international": 280,
+ "countries": 100,
  "usCases": 73,
- "encounters": 265,
+ "encounters": 353,
  "vaultFiles": 69,
  "longWatch": 92,
  "people": 21,
  "threads": 10,
  "deepFileDays": 45,
- "worldImages": 113
+ "worldImages": 201
 }

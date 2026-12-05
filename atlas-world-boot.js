@@ -1,7 +1,7 @@
 /* PROJECT SIGNAL — GLOBAL ATLAS boot (eager, tiny): adds the ◎ WORLD control to the Atlas and loads the globe on demand. */
 (() => {
   'use strict';
-  const V = '20261204j5'; let loading = null;
+  const V = '20261205a1'; let loading = null;
   const css = () => new Promise(res => { if (document.getElementById('wx-css')) return res(); const l = document.createElement('link'); l.id = 'wx-css'; l.rel = 'stylesheet'; l.href = 'atlas-world.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
   const js = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src + '?v=' + V; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const idx = () => window.PSWorldIndex ? Promise.resolve() : fetch('data/world/index.json?v=' + V).then(r => { if (!r.ok) throw new Error('world index ' + r.status); return r.json(); }).then(j => { window.PSWorldIndex = j; });

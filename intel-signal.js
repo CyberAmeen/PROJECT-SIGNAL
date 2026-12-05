@@ -260,7 +260,7 @@
     const SHOW = 3;
     const chip = (o, k) => `<a class="ix-chip c-${h(o.tier || 'web')}${k >= SHOW ? ' ix-extra' : ''}" href="${h(o.url)}" target="_blank" rel="noopener noreferrer" title="${h(tierText(o.tier))}"><i class="ix-dot" aria-hidden="true"></i>${h(o.name)}${PSI('ext','intel', 'psi-after')}</a>`;
     const chips = c.outlets.map(chip).join('') + (c.outlets.length > SHOW ? `<button type="button" class="ix-chip ix-more" data-ix-more aria-expanded="false">+${c.outlets.length - SHOW} more</button>` : '');
-    const cred = `<span class="ix-cred c-${h(c.tier || 'web')}" title="Credibility describes the publisher, not whether the claim is true">◇ ${h(tierText(c.tier))}${c.topTier && c.topTier !== c.tier && C.TIERS && C.TIERS[c.topTier] && C.TIERS[c.topTier].rank > C.TIERS[c.tier || 'web'].rank ? ` · also ${h(tierText(c.topTier))}` : ''}</span>`;
+    const cred = `<span class="ix-cred c-${h(c.tier || 'web')}" role="button" tabindex="0" data-ix-credinfo title="Credibility describes the publisher, not whether the claim is true">◇ ${h(tierText(c.tier))}${c.topTier && c.topTier !== c.tier && C.TIERS && C.TIERS[c.topTier] && C.TIERS[c.topTier].rank > C.TIERS[c.tier || 'web'].rank ? ` · also ${h(tierText(c.topTier))}` : ''}</span>`;
     return `<article ${rgAttr(i)} class="stream-slide${c.echoes && c.echoes.length ? ' has-echo' : ''} ix-slide${sotd ? ' ix-sotd' : ''}" data-index="${i}" data-cluster="${h(c.id)}" aria-label="Transmission ${i + 1} of ${total}">
       <div class="ix-scene-slot" data-slot="${i}"></div>
       <div class="ix-panel">${FOIL}
@@ -281,6 +281,7 @@
           <button class="ix-btn" type="button" data-ix-share="${h(c.id)}">${PSI('share','intel', 'psi-gap')}Share</button>
           ${at ? `<button class="ix-btn ix-atlas" type="button" data-ix-atlas="${h(at.id)}">◈ ${h(at.label)} on Atlas</button>` : ''}
         </div>
+        <a class="ix-report" href="https://cyberameen.github.io/PROJECT-SIGNAL/support.html" target="_blank" rel="noopener noreferrer">Report a problem with this story</a>
         ${i < total - 1 ? '<div class="ix-swipe">SWIPE UP · NEXT TRANSMISSION</div>' : ''}
       </div></article>`;
   }
@@ -325,17 +326,16 @@
   }
   function videoHTML(c, i, total) {
     const v = c.video;
-    const views = v.views ? (v.views >= 1e6 ? (v.views / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : v.views >= 1e3 ? Math.round(v.views / 1e3) + 'K' : v.views) + ' views' : '';
     const dur = v.duration > 0 ? (v.duration >= 3600 ? Math.floor(v.duration / 3600) + ':' + String(Math.floor(v.duration / 60) % 60).padStart(2, '0') : Math.floor(v.duration / 60)) + ':' + String(v.duration % 60).padStart(2, '0') : '';
     const up = Date.parse(v.published), date = up ? new Date(up).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-    const meta = [v.channel || 'YouTube', views, dur, date].filter(Boolean);
+    const meta = [v.channel || 'YouTube', dur, date].filter(Boolean);
     const today = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
     return `<article class="stream-slide ix-slide ix-video vx" data-index="${i}" data-cluster="${h(c.id)}" data-vx-slide="${i}" aria-label="Video of the day: ${h(v.title)}. Transmission ${i + 1} of ${total}">
       <div class="vx-bg" aria-hidden="true"><div class="vx-neb"></div><div class="vx-stars s1" style="box-shadow:${stars(rngFrom(c.seed + 5), 90, ['#ffffff', '#ffd6dc', '#ff9aa6', '#c9d8ff'])}"></div><div class="vx-stars s2" style="box-shadow:${stars(rngFrom(c.seed + 9), 34, ['#ffffff', '#ffc2ca'])}"></div><div class="vx-planet"></div><i></i><b></b></div>
       <div class="vx-wrap">
         <div class="vx-card"><span class="vx-k"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12" rx="2.5"/><path d="M8.2 7.4v5.2l4.4-2.6z"/></svg>VIDEO OF THE DAY</span><span class="vx-d">${h(today)} · TX ${pad(i + 1)}/${pad(total)}</span></div>
         <div class="vx-screen" data-vx-id="${h(v.id)}" data-vx-url="${h(v.url)}">
-          <button type="button" class="vx-poster" aria-label="Play: ${h(v.title)}"><img alt="" decoding="async" referrerpolicy="no-referrer" data-src="https://i.ytimg.com/vi/${h(v.id)}/maxresdefault.jpg" data-fb="https://i.ytimg.com/vi/${h(v.id)}/sddefault.jpg|https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg"><span class="vx-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></span></button>
+          <button type="button" class="vx-poster${nativeApp() ? ' vx-own' : ''}" aria-label="Play: ${h(v.title)}">${nativeApp() ? `<span class="vx-owncard"><b>${h(v.title)}</b><small>${h(v.channel || 'YouTube')}</small></span>` : `<img alt="" decoding="async" referrerpolicy="no-referrer" data-src="https://i.ytimg.com/vi/${h(v.id)}/maxresdefault.jpg" data-fb="https://i.ytimg.com/vi/${h(v.id)}/sddefault.jpg|https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg">`}<span class="vx-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></span></button>
         </div>
         <h2 class="vx-title">${h(v.title)}</h2>
         <p class="vx-meta">${meta.map(x => `<span>${h(x)}</span>`).join('<i aria-hidden="true">·</i>')}</p>
@@ -605,6 +605,7 @@
     setTimeout(() => { go(); setTimeout(() => { fx.remove(); btn.classList.remove('fired'); }, 400); }, 560);
   }
   function onClick(e) {
+    const ci = e.target.closest('[data-ix-credinfo]'); if (ci && shell.contains(ci)) { toast('<b>Credibility labels</b><br>Labels describe the publisher, not whether the claim is true.', true); return; }
     const t = e.target.closest('button,a'); if (!t || !shell.contains(t)) return;
     if (t.matches('[data-ix-go]')) return go(Number(t.dataset.ixGo));
     if (t.matches('[data-ix-top]')) return go(0);

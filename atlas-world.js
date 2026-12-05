@@ -161,7 +161,7 @@
    * Records closer than the merge radius for the current zoom band share one dot with a count; zooming in (or tapping the
    * dot) splits it. Clusters are geographic, so they do not flicker while the globe turns, and are rebuilt only when the
    * zoom band, the year range or the selection changes. */
-  const BANDS = [[1.5, 8], [2.3, 4.2], [3.4, 2.2], [4.8, 1], [6, .45], [99, 0]];
+  const BANDS = [[1.5, 12], [2.3, 5.4], [3.4, 2.2], [4.8, 1], [6, .45], [99, 0]];
   let clKey = '', CL = [], CLBY = new Map(), clT = 0, grid = new Map();
   function clusters() {
     const bi = BANDS.findIndex(b => cam.z < b[0]), thr = BANDS[bi][1], key = bi + '|' + yr[0] + '|' + yr[1] + '|' + (sel ? sel.id : '');
