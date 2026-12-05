@@ -116,7 +116,7 @@ PERSONS OF INTEREST
 Twenty-one people who shaped the record: witnesses, officials, scientists and critics, each with a sourced profile that separates what is documented from what is claimed.
 
 DEEP FILE AND CASE THREADS
-Deep File is a daily game: name a real case from its clues, and the rarest right answer scores best. Case Threads are eleven curated trails that walk you through the archive one file at a time.
+Deep File is a daily game: name a real case from its clues, and the rarest right answer scores best. Case Threads are eleven curated trails that walk you through the archive one file at a time. Field Test: an endless, untimed quiz drawn from the files, where every answer opens its source. Surprise me: one tap to a file you have not opened yet.
 
 THE SKY TONIGHT
 See what is really overhead where you are: the Moon, the bright planets, the space station and meteor showers, worked out on your iPhone. Each comes with a sourced note on why it gets reported as a UFO. Your location stays on your device, or you can pick a city instead.

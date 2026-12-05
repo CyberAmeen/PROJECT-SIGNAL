@@ -92,3 +92,8 @@ Every entry now also has a hero visual (real image or labelled artist's renderin
 
 **By continent:** Europe 12 · Africa 2 · Asia 6 · North America 22 · Antarctica 1 · Oceania 2 · South America 2  
 **By badge:** Modern reinterpretation 2 · Explained 3 · Hoax 2 · Later retelling 5 · Primary account 8 · Disputed 17 · Unresolved 10
+
+## Source notes, 5 December 2026 (plan C3)
+- `winthrop`, `leadmasks`, `tully` and `canary` are sourced only to Wikipedia or History.com. Each record's source list now ends with the line "Secondary sources only. No primary or scholarly source is linked for this entry yet." so the gap is declared in the app.
+- The attribution for the Atlas red markers (BetUS count, reported by VICE) moved from the first screen to the archive note under the dossier panel. The legend reads "MOST REPORTS SINCE 2015 (NUFORC)".
+- `nebra` dating clause (C3 item 3) not added: the two 2020 papers were not opened by the builder.

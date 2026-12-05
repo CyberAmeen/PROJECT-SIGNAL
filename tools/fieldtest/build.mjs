@@ -10,13 +10,13 @@ const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z
 // q: [id, type, prompt, context line, options (correct one first unless fixed), answer index, fixed order 0/1, explanation, deck, record id]
 const add = (id, type, prompt, sub, opts, ans, fixed, why, deck, rid) => Q.push([id, type, prompt, sub, opts, ans, fixed, why, deck, rid]);
 
-// 1. Which came first? Two dated records at least three years apart.
+// 1. Which came first? Two dated records from different years, no more than 15 years apart (plan F3).
 {
   const pool = shuffle([...D.atlas, ...D.world, ...D.vault, ...D.watch].filter(r => r.y != null && r.title.length <= 64 && !/\b\d{4}\b/.test(r.title)));
   const used = new Set(); let n = 0;
   for (let i = 0; i < pool.length && n < 190; i++) {
     const a = pool[i]; if (used.has(a.id)) continue;
-    const b = pool.find((x, j) => j > i && !used.has(x.id) && Math.abs(x.y - a.y) >= 3 && Math.abs(x.y - a.y) <= 90); if (!b) continue;
+    const b = pool.find((x, j) => j > i && !used.has(x.id) && x.y !== a.y && Math.abs(x.y - a.y) <= 15); if (!b) continue;
     used.add(a.id); used.add(b.id); const [e, l] = a.y < b.y ? [a, b] : [b, a];
     add(`f:${e.id}:${l.id}`, 'first', 'Which came first?', '', [e.title, l.title], 0, 0, `${e.title}: ${fmtY(e.y)}. ${l.title}: ${fmtY(l.y)}.`, e.deck, e.id); n++;
   }
