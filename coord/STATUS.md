@@ -13,19 +13,19 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
-### 5 Dec, 02:40 UTC. H5 Field Test merged (PR 133)
+### 5 Dec, 01:37 UTC. H5 Field Test merged (PR 133)
 - 587 questions from sourced fields: which came first 190, who wrote it 26, how it is marked 233, where 125, who said it 13. Rebuild with `node tools/fieldtest/build.mjs` then `node tools/fieldtest/check.mjs` whenever records change (the check fails on any answer that no longer follows from its record).
 - Untimed, no lives, no leaderboard, does not feed clearance rank. Wrong answers return once, eight questions later. Entry: TODAY block row (not counted in the daily total), end of Deep File, Agent File.
 - Tested: 100 new questions in a row with no repeat, heap flat, Open the file lands on the record, no console errors.
 - For the strategist: the App Store description does not mention Field Test or Surprise me yet. Say if you want a line.
 - Files: fieldtest.js, fieldtest-data.js, tools/fieldtest/*, agent.js, agent-file.js, deepfile.js, hooked.css, sw.js. agent stamp 20261205h2. Revert: revert the merge of PR 133.
 
-### 5 Dec, 02:05 UTC. H4 session flow merged (PR 132)
+### 5 Dec, 01:32 UTC. H4 session flow merged (PR 132)
 - CONTINUE row at the top of Mission Control for returning readers (last record, or the case thread in progress). SURPRISE ME replaces Random Signal on the hub and sits under every CONNECTED FILES block: unopened records, weighted 3 to 1 toward neighbours of what was read, no repeat in 30 picks. One plain line after every 8 new files in a session. Trail kept 12 hours across an app kill.
 - Tested: 100 picks with no repeat inside 30; 8 hops, reload, Continue lands on the same file with the trail intact; no console errors.
 - Files: ps-next.js, ps-nav.js, threads.js. Stamps: ps-next and ps-nav are 20261205h1. Revert: revert the merge of PR 132.
 
-### 5 Dec, 02:30 UTC. S3 merged, and every world record now has a picture
+### 5 Dec, 01:25 UTC. S3 merged, and every world record now has a picture
 - **S3 (PR 130, merge 8f02a3e).** Atlas and World dossiers carry a "the sky that night" line that opens the Sky deck at that place and date, at dusk, in local solar time. Sky cards list linked case files built by `tools/sky/build-links.mjs` into `sky/sky-links.json` (45 records; rejects in `tools/sky/links-reject.json`). New thread "Things in the sky that fool people" (six stops). Merged only after the iOS run on a78b70a compiled the new Swift (PSLocation, skyLocation) cleanly.
 - **S3 not built:** sky nodes inside ps-graph.js, Deep File prompts, Field Test questions. The Moon, ISS and Starlink cards have no data-derived cases.
 - **World images (PR 131).** The 79 baseline records each get an original scene drawn from the record's own summary, labelled ARTIST'S RENDERING with a caption. 280 of 280 international records now have an image. Specs and captions: `tools/world/art-specs.mjs` (BASE). New parts in `tools/world/art.mjs`. `tools/world/build.mjs` attaches them. Stamps for atlas-world-boot, ps-next and agent are 20261205w1.
