@@ -12,7 +12,7 @@ for (const q of Q) {
   if (!why || why.length < 12) fail(q, 'no explanation');
   const r = by[deck + ':' + rid]; if (!r) { fail(q, 'record not found'); continue; }
   if (type === 'first') { const [a, b] = id.slice(2).split(':'); const find = x => Object.values(by).find(v => v.id === x && v.deck !== 'people'); const A = find(a), B = find(b);
-    if (!A || !B) fail(q, 'pair not found'); else if (!(A.y + 3 <= B.y) || opts[0] !== A.title || opts[1] !== B.title || ans !== 0 || !why.includes(fmtY(A.y)) || !why.includes(fmtY(B.y))) fail(q, 'years do not support the answer'); }
+    if (!A || !B) fail(q, 'pair not found'); else if (!(A.y < B.y && B.y - A.y <= 25) || opts[0] !== A.title || opts[1] !== B.title || ans !== 0 || !why.includes(fmtY(A.y)) || !why.includes(fmtY(B.y))) fail(q, 'years do not support the answer'); }
   else if (type === 'agency') { if (agencyOf(r.agency) !== opts[ans]) fail(q, 'agency line says ' + r.agency); if (sub.toLowerCase().includes(opts[ans].toLowerCase())) fail(q, 'prompt gives the answer'); }
   else if (type === 'status') { const want = deck === 'vault' ? VAULT_ST[r.status] : deck === 'watch' ? WATCH_ST[r.badge] : WORLD_ST[r.status]; if (!want || opts[ans] !== want) fail(q, 'status field says ' + (r.status || r.badge)); }
   else if (type === 'where') { if (r.country !== opts[ans]) fail(q, 'country field says ' + r.country); if (sub.toLowerCase().includes(String(r.country).toLowerCase())) fail(q, 'prompt gives the answer'); }
