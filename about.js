@@ -32,7 +32,8 @@
       <section><h3>Credits and licences</h3><ul class="ab-ul">
         <li>Typefaces: Oxanium and Space Grotesk, SIL Open Font License 1.1.</li>
         <li>Decrypt word list: ENABLE, public domain.</li>
-        <li>Map and globe outlines: Natural Earth, public domain.</li>
+        <li>Map and globe outlines, and the city list in The Sky Tonight: Natural Earth, public domain.</li>
+        <li>The Sky Tonight. Orbital data: CelesTrak (celestrak.org), from U.S. Space Force catalogue data. Planet and Moon positions: Astronomy Engine (MIT). Satellite propagation: satellite.js (MIT). Meteor showers: International Meteor Organization. Background stars: Yale Bright Star Catalogue, public domain.</li>
         <li>FLIR1 video in First Contact: U.S. Navy, public domain.</li>
         <li>Document scans: public-domain government records, credited on each file.</li>
         <li>Wikimedia Commons images: each credited on its own record.</li>

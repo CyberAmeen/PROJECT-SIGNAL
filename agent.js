@@ -126,7 +126,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261205a1', loaded = {};
+  const V = '20261205s1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -240,7 +240,7 @@
     clearTimeout(promoT); promoT = setTimeout(async () => {
       const c = clearance(); if (c.grade !== 'field' && c.grade !== 'commander') return; if (A.seen['promo:' + c.grade]) return;
       const H = document.documentElement, B = document.body;
-      if (H.classList.contains('pg-lock') || H.classList.contains('hk-lock') || H.classList.contains('fc-open') || H.classList.contains('oe-open') || H.classList.contains('poi-open') || B.classList.contains('vault-open') || B.classList.contains('lw-open') || B.classList.contains('stream-active') || location.hash) return;
+      if (H.classList.contains('pg-lock') || H.classList.contains('hk-lock') || H.classList.contains('fc-open') || H.classList.contains('oe-open') || H.classList.contains('sky-open') || H.classList.contains('poi-open') || B.classList.contains('vault-open') || B.classList.contains('lw-open') || B.classList.contains('stream-active') || location.hash) return;
       const at = document.getElementById('atlas-shell'); if (at && !at.hidden) return;
       try { const F = await PSHooked.promo(); A.seen['promo:field'] = A.seen['promo:field'] || Date.now(); if (c.grade === 'commander') A.seen['promo:commander'] = Date.now(); save(); F.promote(c); } catch {}
     }, 1400);

@@ -45,10 +45,12 @@
     register: () => call('pushRegister'), // → {granted, token, env}
     openSettings: () => call('openSettings')
   };
+  /* The Sky Tonight: one approximate position, asked for only after the user taps "Use my location" → {state, lat, lon} */
+  N.skyLocation = () => call('skyLocation');
   N.pushPerm = 'default'; N.push.status().then(p => { N.pushPerm = p; });
 
   /* ---------- live data: network first, bundled copy as the fallback */
-  const LIVE = [/(^|\/)data\/intel-archive\.json/];
+  const LIVE = [/(^|\/)data\/intel-archive\.json/, /(^|\/)data\/sky\/elements\.json/]; // the same file for everyone; the request carries nothing about the user
   const realFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     try {
@@ -81,6 +83,7 @@
       if (what === 'lw' && id && window.PSNav) return window.PSNav.go('watch', id);
       if (what === 'vault' && id && window.PSNav) return window.PSNav.go('vault', id);
       if (what === 'people' && window.PSPeople) return window.PSPeople.open(id || undefined, { from: id ? 'link' : undefined });
+      if (what === 'sky') { if (window.__skyOpen) window.__skyOpen(); return; }
       if (what === 'saved') return N.showSaved();
       if (what === 'vault' && window.PSNav) { const b = document.getElementById('vault-launch'); if (b) b.click(); return; }
       if (what === 'intel') { const b = document.getElementById('nav-stream'); if (b) b.click(); return; }

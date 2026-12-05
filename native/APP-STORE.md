@@ -144,6 +144,7 @@ No account, no ads, no tracking. Your progress stays on your devices.
 **App Review notes (paste into "Notes"):**
 No sign-in is required. Native features to try: the Daily Decrypt and On This Day Home Screen widgets; haptics when solving the Daily Decrypt, capturing an anomaly and opening the Vault door; SAVE on any Vault file or SAVE CHAPTER in The Long Watch creates an offline PDF, listed under SAVED in the Vault and in the Files app; the Share buttons use the iOS share sheet; ALERTS (radio-wave button) registers for push notifications. All archive content is bundled and works offline.
 Tap paths: Game Center leaderboard: home screen → Daily Decrypt → the trophy button at the top of the puzzle (signs in to Game Center only when tapped). iCloud: progress syncs automatically through the iCloud key-value store when the person is signed in to iCloud; it is optional and needs no setup. Widgets: long-press the Home Screen → + → Project Signal. Alerts: the radio-wave ALERTS button on the home screen. Offline PDFs: The Vault → any file → SAVE, then SAVED.
+Location: The Sky Tonight asks for location only after the user taps "Use my location"; a city can be chosen instead, and the feature is fully usable without location. The position is rounded to about 11 km and used on the device only; it is never transmitted.
 The Signal is a clearly labelled original fiction serial. Anomalies are a collectible mini-game. The news feed links to publishers and requires a connection; everything else works offline. Project Signal is independent and is not affiliated with any government agency.
 
 ---
@@ -175,11 +176,13 @@ Everything else (contact info, location, contacts, health, financial, browsing h
 
 The label will read: **Data Not Linked to You: Identifiers, Other Data.** No "Data Used to Track You".
 
+**Location:** stays **Not collected**. Apple's definition of "collect" is transmitting data off the device; The Sky Tonight uses an approximate position on the device only and never sends it, so no Location entry is added to the label. (The privacy policy describes this under "Location (optional)".)
+
 **Game Center:** the best Decrypt streak is submitted to Apple's Game Center only when the person opens the leaderboard. Apple handles that data under its own Game Center terms, so Gameplay Content needs no label entry from us.
 
 **iCloud:** progress syncs through iCloud key-value storage in the person's own iCloud account. It is the user's own storage, the developer cannot read it, and it is not "collected" for the label.
 
-**Third-party image hosts:** record images load from Wikimedia Commons and video preview images from YouTube; nothing is sent beyond the request itself. These are named in the privacy policy (4 December 2026 edition).
+**Third-party image hosts:** record images load from Wikimedia Commons and video preview images from YouTube; nothing is sent beyond the request itself. These are named in the privacy policy (5 December 2026 edition).
 
 **Encryption:** already answered in the build (`ITSAppUsesNonExemptEncryption = NO`, the app only uses standard HTTPS), so TestFlight won't ask.
 
