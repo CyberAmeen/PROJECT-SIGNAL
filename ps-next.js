@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261205w1';
+  const V = '20261205h1';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -27,8 +27,13 @@
   const toAgent = ks => { try { const A = window.PSAgent; if (!A) return; const add = ks.filter(k => !A.state.seen['r:' + k]); if (add.length) A.update(s => { for (const k of add) s.seen['r:' + k] = 1; }); } catch {} };
   setTimeout(() => toAgent([...seen]), 1200);
   const markSeen = k => { toAgent([k]); if (seen.has(k)) return; seen.add(k); const a = [...seen]; jset(localStorage, 'ps-seen', a.length > 700 ? a.slice(-700) : a); };
-  let trail = jget(sessionStorage, 'ps-trail', []);   // [{ k: 'deck:id', t: title, s: scrollTop }]
-  const saveTrail = () => { if (trail.length > 60) trail = trail.slice(-60); jset(sessionStorage, 'ps-trail', trail); };
+  // the trail lives in sessionStorage; a copy in localStorage brings it back after the app is killed (plan H4d), for 12 hours
+  const kept = jget(localStorage, 'ps-trail-keep', null);
+  let trail = jget(sessionStorage, 'ps-trail', null) || (kept && Date.now() - kept.ts < 432e5 && Array.isArray(kept.trail) ? kept.trail : []);   // [{ k: 'deck:id', t: title, s: scrollTop }]
+  const saveTrail = () => { if (trail.length > 60) trail = trail.slice(-60); jset(sessionStorage, 'ps-trail', trail); jset(localStorage, 'ps-trail-keep', { ts: Date.now(), trail }); };
+  // H4: the last record opened (for CONTINUE), the records opened this session, and the last 30 SURPRISE ME picks
+  let session = new Set(jget(sessionStorage, 'ps-session', []));
+  const noteOpen = (k, t) => { jset(localStorage, 'ps-last', { k, t, ts: Date.now() }); if (session.has(k)) return false; session.add(k); jset(sessionStorage, 'ps-session', [...session]); return true; };
   let pending = null;   // { k, s, mode: 'hop' | 'return' } while a jump is in flight
   let busyUntil = 0;
 
@@ -90,6 +95,7 @@
     const top = host.closest('.vv-body') || host;   // the Vault's notes sit under the scan on a phone: the trail goes above both
     top.querySelectorAll(':scope > .pn-trail').forEach(n => n.remove());
     markSeen(k); if (deck === 'atlas' || deck === 'world') atlasCount();
+    const fresh = noteOpen(k, G.n[i][2]), milestone = fresh && session.size >= 8 && session.size % 8 === 0;
     // trail: arrived by a card (push), by Back or the trail chip (cut back to it), or opened fresh (start over)
     const p = pending && pending.k === k ? pending : null; pending = null;
     const at = trail.map(t => t.k).lastIndexOf(k);
@@ -100,9 +106,10 @@
 
     const c = pick(i, k); if (!c.length) return;
     const box = document.createElement('section'); box.className = 'pn-rail pn-next'; box.dataset.k = k;
-    box.innerHTML = `<h4>${I('layers', 'hub')}CONNECTED FILES<small>and why they belong together</small></h4><div class="pn-cards">${c.slice(0, 3).map(card).join('')}</div>${c.length > 3 ? `<div class="pn-cards pn-more-cards" hidden>${c.slice(3).map(card).join('')}</div><button type="button" class="pn-more" aria-expanded="false">More connections</button>` : ''}<button type="button" class="pn-pin" aria-pressed="${pinned(k)}">${pinned(k) ? 'Pinned to your board' : 'Pin to your board'}</button>`;
+    box.innerHTML = `<h4>${I('layers', 'hub')}CONNECTED FILES<small>and why they belong together</small></h4><div class="pn-cards">${c.slice(0, 3).map(card).join('')}</div>${c.length > 3 ? `<div class="pn-cards pn-more-cards" hidden>${c.slice(3).map(card).join('')}</div><button type="button" class="pn-more" aria-expanded="false">More connections</button>` : ''}<button type="button" class="pn-pin" aria-pressed="${pinned(k)}">${pinned(k) ? 'Pinned to your board' : 'Pin to your board'}</button><button type="button" class="pn-surprise">${I('shuffle', 'hub')}Surprise me<small>a file you have not opened</small></button>${milestone ? `<p class="pn-session">You have read ${session.size} files this session. Your trail is saved on your board.</p>` : ''}`;
     box.addEventListener('click', e => {
       const pb = e.target.closest('.pn-pin'); if (pb) { e.stopPropagation(); const on = !pinned(k); try { window.PSAgent.update(s => { if (on) s.seen['pin:' + k] = Date.now(); else delete s.seen['pin:' + k]; }); } catch {} pb.setAttribute('aria-pressed', on); pb.textContent = on ? 'Pinned to your board' : 'Pin to your board'; return; }
+      if (e.target.closest('.pn-surprise')) { e.stopPropagation(); surprise().then(x => { if (x) hop(box, x.k, 'hop'); }); return; }
       const m = e.target.closest('.pn-more'); if (m) { e.stopPropagation(); box.querySelector('.pn-more-cards').hidden = false; m.remove(); return; }
       const b = e.target.closest('[data-pn-k]'); if (!b) return; e.stopPropagation(); hop(box, b.dataset.pnK, 'hop');
     });
@@ -114,6 +121,42 @@
       top.insertBefore(chip, top.firstChild);
     }
     if (p && p.mode === 'return' && p.s) { const put = () => { const sc = scroller(box) || scroller(host); if (sc && box.isConnected) sc.scrollTop = p.s; }; requestAnimationFrame(put); setTimeout(put, 120); setTimeout(put, 420); }
+  }
+
+  /* ---- SURPRISE ME (plan H4b): an unopened record, three times likelier when it connects to something already read; never one of the last 30 picks */
+  async function surprise() {
+    try { await load(); } catch { return null; }
+    const last = jget(localStorage, 'ps-surprise', []), no = new Set(last); for (const t of trail.slice(-3)) no.add(t.k);
+    const rec = n => n[0] === 'atlas' || n[0] === 'world' || n[0] === 'vault' || n[0] === 'watch';
+    const near = new Set();
+    G.n.forEach((n, i) => { if (!seen.has(n[0] + ':' + n[1])) return; const e = G.e[i]; for (let j = 0; j < e.length; j += 2) near.add(e[j]); });
+    let pool = [], total = 0;
+    const fill = unopenedOnly => { pool = []; total = 0; G.n.forEach((n, i) => { const k = n[0] + ':' + n[1]; if (!rec(n) || no.has(k) || (unopenedOnly && seen.has(k))) return; const w = near.has(i) ? 3 : 1; pool.push([i, w]); total += w; }); };
+    fill(true); if (!pool.length) fill(false); if (!pool.length) return null;
+    let r = Math.random() * total, at = pool[pool.length - 1][0]; for (const [i, w] of pool) { r -= w; if (r <= 0) { at = i; break; } }
+    const n = G.n[at], k = n[0] + ':' + n[1]; last.push(k); jset(localStorage, 'ps-surprise', last.slice(-30));
+    return { k, deck: n[0], id: n[1], title: n[2] };
+  }
+  // the hub button keeps its jump; only the choice changes
+  const jumpRandom = N.random;
+  N.random = async () => { const x = await surprise(); return x ? jumpRandom([x.deck, x.id, x.title]) : jumpRandom(); };
+
+  /* ---- CONTINUE (plan H4a): one row at the top of Mission Control for someone who has been here before */
+  function cont() {
+    try {
+      const con = document.querySelector('.bridge-console'); if (!con) return;
+      const last = jget(localStorage, 'ps-last', null), TP = jget(localStorage, 'ps-threads', {});
+      let th = null; if (window.PSThreads) for (const t of window.PSThreads.list()) { const p = TP[t.id] || {}; if (!t.done && t.at > 0 && t.at < t.stops && (!th || (p.t || 0) > th.ts)) th = { id: t.id, title: t.title, at: t.at, stops: t.stops, ts: p.t || 0 }; }
+      let o = null;
+      if (th && (!last || th.ts >= last.ts - 4000)) o = { key: 'th:' + th.id + ':' + th.at, kicker: 'CONTINUE · CASE THREAD', title: th.title, sub: `Stop ${th.at + 1} of ${th.stops}`, go: () => window.PSThreads.play(th.id) };
+      else if (last && last.k) { const [d, ...r] = last.k.split(':'), D = DECK[d] || DECK.atlas; o = { key: last.k, kicker: 'CONTINUE · ' + D[0], title: last.t, sub: 'Where you left off', go: () => open(d, r.join(':')) }; }
+      let el = con.querySelector(':scope > .pn-continue');
+      if (!o) { if (el) el.remove(); return; }
+      if (el && el.dataset.k === o.key) return;
+      if (!el) { el = document.createElement('button'); el.type = 'button'; el.className = 'pn-continue'; const today = con.querySelector(':scope > .hk-today'); con.insertBefore(el, today || con.firstChild); }
+      el.dataset.k = o.key; el.innerHTML = `<span><small>${esc(o.kicker)}</small><b>${esc(o.title)}</b><em>${esc(o.sub)}</em></span><i aria-hidden="true">›</i>`;
+      el.onclick = () => { try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui('select', {}); } catch {} o.go(); };
+    } catch {}
   }
 
   /* ---- Back (button or edge swipe) that closes a record reached through a card returns to the one before it */
@@ -153,6 +196,17 @@
 .pn-pin{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 4px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.75;text-decoration:underline;text-underline-offset:4px}
 .pn-pin[aria-pressed="true"]{opacity:1;text-decoration:none}
 .pn-pin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pn-surprise{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:2px;width:100%;min-height:44px;margin-top:4px;padding:0 4px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.pn-surprise small{margin-left:10px;font:400 12px/1.2 ui-sans-serif,system-ui;letter-spacing:0;text-transform:none;opacity:.7}
+.pn-surprise:focus-visible,.pn-continue:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pn-session{margin:10px 0 0;padding:10px 12px;border-left:2px solid rgba(255,255,255,.35);font:400 13px/1.4 ui-sans-serif,system-ui;opacity:.85}
+.pn-continue{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0 0 12px;text-align:left;padding:12px 16px;border-radius:16px;border:1px solid rgba(125,255,200,.38);background:linear-gradient(120deg,rgba(10,40,30,.7),rgba(8,24,30,.7));color:#eafff6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pn-continue span{display:grid;gap:4px;flex:1;min-width:0}
+.pn-continue small{font:700 10px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;color:#7dffc8}
+.pn-continue b{font:700 16px/1.25 ui-sans-serif,system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-continue em{font:400 12.5px/1.3 ui-sans-serif,system-ui;font-style:normal;opacity:.7}
+.pn-continue i{font:400 22px/1 ui-sans-serif,system-ui;font-style:normal;opacity:.6}
+.pn-continue:active{background:rgba(125,255,200,.14)}
 .pn-step{margin:22px 0 6px}
 .pn-step-go{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:inherit;cursor:pointer}
 .pn-step-go span{display:grid;gap:5px;flex:1;min-width:0}
@@ -194,6 +248,7 @@
     try {
       const v = document.querySelector('#vault-launch .ps-sub'); if (v) { v.dataset.base = v.dataset.base || v.textContent; const n = START5.filter(id => seen.has('vault:' + id)).length; v.textContent = n && n < 5 ? `Start Here: ${n} of 5 read. Next up is number ${n + 1}.` : n === 5 ? 'Start Here: 5 of 5 read. 64 more files inside.' : v.dataset.base; }
       const w = document.querySelector('#lw-launch .ps-sub'); let pos = null; try { pos = localStorage.getItem('ps-lw-pos'); } catch {}
+      cont();
       if (w && pos) N.load().then(ix => { const it = ix.items.find(x => x[0] === 'watch' && x[1] === pos); if (!it) return; lwAt = pos; w.textContent = `Continue: ${it[3] < 0 ? -it[3] + ' BCE' : it[3]} · ${it[2]}`; }).catch(() => {});
     } catch {}
   }
@@ -209,7 +264,7 @@
   // CASE THREADS (plan H2) load after Mission Control has settled: the data, then the shelf and dock
   const lazy = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src + '?v=' + V; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
   let threadsAsked = false; // both timers below can fire before the files arrive: ask once
-  const threads = () => { if (threadsAsked || window.PSThreads || !document.querySelector('.bridge-console')) return; threadsAsked = true; (window.requestIdleCallback || setTimeout)(() => lazy('threads-data.js').then(() => lazy('threads.js')).catch(() => { threadsAsked = false; }), { timeout: 2500 }); };
+  const threads = () => { if (threadsAsked || window.PSThreads || !document.querySelector('.bridge-console')) return; threadsAsked = true; (window.requestIdleCallback || setTimeout)(() => lazy('threads-data.js').then(() => lazy('threads.js')).then(() => setTimeout(cont, 60)).catch(() => { threadsAsked = false; }), { timeout: 2500 }); };
   if (document.getElementById('power-gate')) addEventListener('pg:done', () => setTimeout(threads, 700), { once: true }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(threads, 700)); else setTimeout(threads, 700);
   setTimeout(threads, 4500);   // returning visitors skip the gate before this file runs
 
@@ -223,5 +278,5 @@
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#atlas-launch')) setTimeout(() => load().then(atlasCount).catch(() => {}), 900); });
 
   N.rail = rail;
-  window.PSNext = { rail, open, load, step, today, tiles, seen: k => seen.has(k), get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };
+  window.PSNext = { rail, open, load, step, today, tiles, surprise, cont, seen: k => seen.has(k), get trail() { return trail.map(t => t.k); }, neighbours: async (deck, id) => { await load(); const k = deck + ':' + id, i = KEY.get(k); return i == null ? [] : pick(i, k).map(c => ({ deck: c.n[0], id: c.n[1], title: c.n[2], reason: c.r })); } };
 })();

@@ -61,7 +61,7 @@
   }
   async function go(i) {
     const t = BY[cur.id]; cur.i = i; const [d, ...r] = t.stops[i][0].split(':');
-    P[t.id] = Object.assign({}, P[t.id], { i }); save();
+    P[t.id] = Object.assign({}, P[t.id], { i, t: Date.now() }); save(); try { window.PSNext.cont(); } catch {}
     try { sessionStorage.setItem('ps-thread-on', JSON.stringify(cur)); } catch {}
     await ready.catch(() => {}); paintDock(); moving = performance.now(); hubSeen = 0;
     window.PSNext.open(d, r.join(':'));

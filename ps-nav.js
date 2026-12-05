@@ -48,7 +48,7 @@
   function jump(label) {
     return new Promise(res => {
       const el = document.createElement('div'); el.className = 'pn-jump'; el.setAttribute('aria-hidden', 'true');
-      el.innerHTML = `<canvas></canvas><div class="pn-jump-t"><small>RANDOM SIGNAL · LOCKING ON</small><b>${esc(label)}</b></div>`;
+      el.innerHTML = `<canvas></canvas><div class="pn-jump-t"><small>SURPRISE ME · LOCKING ON</small><b>${esc(label)}</b></div>`;
       document.body.appendChild(el);
       try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui('warp', {}); } catch {}
       if (RM()) { requestAnimationFrame(() => el.classList.add('in')); setTimeout(() => { res(); setTimeout(() => el.classList.add('out'), 200); setTimeout(() => el.remove(), 700); }, 650); return; }
@@ -73,9 +73,9 @@
     });
   }
   let lastRandom = '';
-  async function random() {
-    const I = await load(); let it;
-    do { it = I.items[Math.floor(Math.random() * I.items.length)]; } while (I.items.length > 1 && it[1] === lastRandom);
+  async function random(given) {   // given: [deck, id, title] chosen by ps-next.js (SURPRISE ME); without it, any item
+    let it = Array.isArray(given) ? given : null;
+    if (!it) { const I = await load(); do { it = I.items[Math.floor(Math.random() * I.items.length)]; } while (I.items.length > 1 && it[1] === lastRandom); }
     lastRandom = it[1];
     const jp = jump(it[2]);
     await sleep(RM() ? 300 : 640); // navigate while the jump is at full speed
@@ -117,9 +117,9 @@
   function mount() {
     const grid = document.querySelector('.bridge-console'); if (!grid || document.getElementById('random-signal')) return;
     const bar = document.createElement('div'); bar.className = 'pn-bar';
-    bar.innerHTML = `<button type="button" id="random-signal" class="pn-random" aria-label="Random Signal: jump to a random case, file or entry">${window.PSI ? PSI('shuffle', 'hub', 'psi-gap') : ''}<b>RANDOM SIGNAL</b><small>jump anywhere</small></button><p class="pn-totals" aria-live="polite"></p>`;
+    bar.innerHTML = `<button type="button" id="random-signal" class="pn-random" aria-label="Surprise me: jump to a case, file or entry you have not opened">${window.PSI ? PSI('shuffle', 'hub', 'psi-gap') : ''}<b>SURPRISE ME</b><small>a file you have not opened</small></button><p class="pn-totals" aria-live="polite"></p>`;
     grid.after(bar);
-    bar.querySelector('#random-signal').addEventListener('click', () => { try { window.SignalAudio && window.SignalAudio.unlock && window.SignalAudio.unlock(); } catch {} random(); });
+    bar.querySelector('#random-signal').addEventListener('click', () => { try { window.SignalAudio && window.SignalAudio.unlock && window.SignalAudio.unlock(); } catch {} window.PSNav.random(); });
     const paint = I => { const t = I.totals; bar.querySelector('.pn-totals').textContent = `${t.encounters} encounters · ${t.files} files · ${t.entries} entries across ${t.eras} eras of history`; };
     (window.requestIdleCallback || setTimeout)(() => load().then(paint).catch(() => {}), { timeout: 2500 });
   }
