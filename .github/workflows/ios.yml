@@ -92,9 +92,16 @@ jobs:
           DUO=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'Duo' in x['name']]; print(c[-1] if c else '')")
           if [ -z "$DUO" ]; then echo "No iPhone Duo simulator on this runner"; exit 0; fi
           APP=$(find build/dd -name "App.app" -path "*iphonesimulator*" | head -1)
-          xcrun simctl boot "$DUO"; xcrun simctl bootstatus "$DUO" -b; xcrun simctl install "$DUO" "$APP"
-          xcrun simctl launch "$DUO" "$BUNDLE_ID"; sleep 20; xcrun simctl io "$DUO" screenshot build/shots/4-duo.png
-          xcrun simctl openurl "$DUO" "projectsignal://open/decrypt"; sleep 8; xcrun simctl io "$DUO" screenshot build/shots/5-duo-decrypt.png
+          # On 5 Dec 2026 (run 47462527690) a simctl call here hung past the step limit and failed the whole job after 54 minutes.
+          # Each call now has its own hard limit, as in the step above.
+          lim() { local t=$1; shift; echo "+ $*"; perl -e 'alarm shift; exec @ARGV' "$t" "$@"; local rc=$?; if [ $rc -ne 0 ]; then echo "::warning::Duo screenshot: '$*' ended with code $rc (142 means it ran past ${t}s)"; fi; return $rc; }
+          lim 90 xcrun simctl boot "$DUO" || exit 0
+          lim 120 xcrun simctl bootstatus "$DUO" -b || exit 0
+          lim 60 xcrun simctl install "$DUO" "$APP" || exit 0
+          lim 30 xcrun simctl launch "$DUO" "$BUNDLE_ID" || exit 0
+          sleep 20; lim 30 xcrun simctl io "$DUO" screenshot build/shots/4-duo.png || exit 0
+          lim 20 xcrun simctl openurl "$DUO" "projectsignal://open/decrypt" || exit 0
+          sleep 8; lim 30 xcrun simctl io "$DUO" screenshot build/shots/5-duo-decrypt.png || true
       - name: Print the app console and small screenshots into the log (readable without downloading artifacts)
         if: always()
         run: |
