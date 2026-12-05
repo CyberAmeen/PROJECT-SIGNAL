@@ -335,7 +335,7 @@
       <div class="vx-wrap">
         <div class="vx-card"><span class="vx-k"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12" rx="2.5"/><path d="M8.2 7.4v5.2l4.4-2.6z"/></svg>VIDEO OF THE DAY</span><span class="vx-d">${h(today)} · TX ${pad(i + 1)}/${pad(total)}</span></div>
         <div class="vx-screen" data-vx-id="${h(v.id)}" data-vx-url="${h(v.url)}">
-          <button type="button" class="vx-poster${nativeApp() ? ' vx-own' : ''}" aria-label="Play: ${h(v.title)}">${nativeApp() ? `<span class="vx-owncard"><b>${h(v.title)}</b><small>${h(v.channel || 'YouTube')}</small></span>` : `<img alt="" decoding="async" referrerpolicy="no-referrer" data-src="https://i.ytimg.com/vi/${h(v.id)}/maxresdefault.jpg" data-fb="https://i.ytimg.com/vi/${h(v.id)}/sddefault.jpg|https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg">`}<span class="vx-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></span></button>
+          <button type="button" class="vx-poster" aria-label="Play: ${h(v.title)}"><img alt="" decoding="async" referrerpolicy="no-referrer" data-src="https://i.ytimg.com/vi/${h(v.id)}/maxresdefault.jpg" data-fb="https://i.ytimg.com/vi/${h(v.id)}/sddefault.jpg|https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg"><span class="vx-owncard" aria-hidden="true"><small>${h(v.channel || 'YouTube')}</small><small class="vx-ownnote">Preview image unavailable</small></span><span class="vx-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></span></button>
         </div>
         <h2 class="vx-title">${h(v.title)}</h2>
         <p class="vx-meta">${meta.map(x => `<span>${h(x)}</span>`).join('<i aria-hidden="true">·</i>')}</p>
@@ -376,7 +376,7 @@
     $$('.vx', view).forEach(slide => {
       const k = Number(slide.dataset.vxSlide), d = Math.abs(k - center), screen = $('.vx-screen', slide), img = $('.vx-poster img', slide);
       if (d <= 1 && img && !img.getAttribute('src')) {
-        const next = () => { const fb = (img.dataset.fb || '').split('|').filter(Boolean); if (!fb.length) return; img.src = fb.shift(); img.dataset.fb = fb.join('|'); };
+        const next = () => { const fb = (img.dataset.fb || '').split('|').filter(Boolean); if (!fb.length) { const po = img.closest('.vx-poster'); if (po) po.classList.add('vx-own'); img.remove(); return; } img.src = fb.shift(); img.dataset.fb = fb.join('|'); };
         img.onerror = next; img.onload = () => { if (img.naturalWidth && img.naturalWidth <= 120) next(); };
         img.src = img.dataset.src;
       }

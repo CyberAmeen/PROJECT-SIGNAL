@@ -149,7 +149,7 @@
       c.fillStyle = '#f2fff9'; c.font = `700 ${rr > 14 ? 12 : 10.5}px Oxanium, sans-serif`; c.fillText(String(k.n), p[0], p[1] + .5); }
     c.textBaseline = 'alphabetic';
     if (cam.z >= 1.9) { c.font = "600 10.5px 'Space Grotesk', sans-serif"; c.textAlign = 'left'; c.lineWidth = 3; c.strokeStyle = 'rgba(2,10,8,.85)'; c.fillStyle = 'rgba(225,255,240,.9)'; const used = [];
-      for (const k of vis) { if (k.cluster) continue; const p = pos.get(k.id); if (!p || p[2] < .35) continue; const lab = k.title.length > 26 ? k.title.slice(0, 24) + '…' : k.title, x0 = p[0] + 10, y0 = p[1] - 8, w = lab.length * 6.1, on = sel && sel.id === k.id; if (!on && used.some(b => x0 < b[0] + b[2] && x0 + w > b[0] && y0 < b[1] + 15 && y0 + 15 > b[1])) continue; used.push([x0, y0, w]); c.strokeText(lab, x0, p[1] + 4); c.fillText(lab, x0, p[1] + 4); } }
+      for (const k of vis) { if (k.cluster) continue; const p = pos.get(k.id); if (!p || p[2] < .35) continue; const lab = k.title.length > 26 ? k.title.slice(0, 24) + '…' : k.title, x0 = p[0] + 10, y0 = p[1] - 8, w = lab.length * 6.1, on = sel && sel.id === k.id; if (!on && y0 - 10 < uiTop) continue; if (!on && used.some(b => x0 < b[0] + b[2] && x0 + w > b[0] && y0 < b[1] + 15 && y0 + 15 > b[1])) continue; used.push([x0, y0, w]); c.strokeText(lab, x0, p[1] + 4); c.fillText(lab, x0, p[1] + 4); } }
     grid = new Map(); for (const [id, p] of pos) { const g = ((p[0] >> 6) << 12) | ((p[1] >> 6) & 4095); const a = grid.get(g); a ? a.push(id) : grid.set(g, [id]); }
     hubPos = pos;
     if (fly || (drift && !RM()) || sel || drag || inert || pop < 1) kick();
