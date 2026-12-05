@@ -40,6 +40,13 @@
 @media (max-width:760px){.wx-list{display:none}}
 .wx-tip{position:absolute;left:0;top:0;padding:6px 10px;border-radius:10px;background:rgba(3,16,13,.92);border:1px solid rgba(125,255,200,.35);font:600 11.5px/1.2 'Space Grotesk',sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
 .wx-tip.on{opacity:1}
+.wx-route{position:absolute;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));z-index:6;display:grid;gap:3px;justify-items:center;width:max-content;max-width:calc(100% - 40px);padding:11px 18px;border-radius:14px;background:rgba(3,16,13,.86);border:1px solid rgba(125,255,200,.4);text-align:center;pointer-events:none;opacity:0;transform:translate3d(-50%,10px,0);transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.25,1)}
+@media (max-width:760px){.wx-tools,.wx-legend,.wx-count,.wx-note{transition:opacity .2s}.wx.is-route .wx-tools,.wx.is-route .wx-legend,.wx.is-route .wx-count,.wx.is-route .wx-note{opacity:.1}}
+.wx-route.on{opacity:1;transform:translate3d(-50%,0,0)}
+.wx-route b{font:700 10.5px/1.2 'Oxanium',sans-serif;letter-spacing:.2em;color:#7dffc8}
+.wx-route span{font:700 17px/1.2 'Space Grotesk',sans-serif;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wx-route small{font:500 12.5px/1.2 'Space Grotesk',sans-serif;color:#b9dccb;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.wx-route{transition:none}}
 .wx-dossier{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(70px + env(safe-area-inset-top,0px));width:min(380px,calc(100% - 28px));max-height:calc(100% - 100px);overflow:auto;padding:16px;border-radius:16px;background:linear-gradient(170deg,rgba(8,34,28,.96),rgba(3,14,12,.97));border:1px solid rgba(125,255,200,.35);box-shadow:0 20px 60px rgba(0,0,0,.6);transform:translate3d(20px,0,0);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .3s}
 .wx-dossier.in{transform:none;opacity:1}
 @media (max-width:760px){.wx-dossier{left:10px;right:10px;width:auto;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:56svh;transform:translate3d(0,30px,0)}}
