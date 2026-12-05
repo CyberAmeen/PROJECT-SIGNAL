@@ -407,7 +407,7 @@ Status: DONE (a8ebdc7)
 - Done when: the board renders 334 nodes at 60fps on scroll (use one canvas or CSS transforms, no per-dot DOM listeners), survives export / restore, and each view deep-links.
 
 #### H4. Session flow: Continue, Surprise me, and an honest stopping point
-Status: IN PROGRESS (builder, 5 Dec 01:30 UTC)
+Status: DONE (PR 132). First Contact chapters are not counted in the session line or offered by Continue (they have their own resume on the tile).
 - Goal: make starting and continuing effortless, and make stopping feel complete so people come back tomorrow.
 - Spec: (a) Hub top row for returning users: a single "CONTINUE" card showing the last thing in progress (thread stop, Long Watch record, First Contact chapter, Vault file) with one tap to resume. (b) "SURPRISE ME" button on the hub and at the bottom of every CONNECTED FILES block: opens a random unopened record, weighted toward records connected to what the user has read; the index already has a Random Signal concept, so reuse it. (c) After 8 records in one session, the next CONNECTED FILES block carries one extra plain line: "You have read 8 files this session. Your trail is saved on your board." No prompt to stop, no prompt to continue, just the fact and the save. (d) Reading position and trail survive app kill.
 - Where: hub markup, agent.js, ps-next.js, deck-routes.js.

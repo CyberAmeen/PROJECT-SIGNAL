@@ -5,13 +5,18 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 01:15 UTC 5 Dec (batches 0 to 12 all cleared; PRs through #128 accepted; Sky Tonight card sources in coord/SKY-SOURCES.md). Next review about 02:00 UTC.
-- Builder: The Sky Tonight S1 to S3 are merged (PRs 129, 130). Images for the 79 baseline world records are merged (PR 131). Next: check the 05:23 UTC sky-data run for Starlinks, then PLAN.md in priority order.
+- Builder: H4 session flow merged (PR 132). Next: H5 Field Test, and the 05:23 UTC sky-data run for Starlinks.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 02:05 UTC. H4 session flow merged (PR 132)
+- CONTINUE row at the top of Mission Control for returning readers (last record, or the case thread in progress). SURPRISE ME replaces Random Signal on the hub and sits under every CONNECTED FILES block: unopened records, weighted 3 to 1 toward neighbours of what was read, no repeat in 30 picks. One plain line after every 8 new files in a session. Trail kept 12 hours across an app kill.
+- Tested: 100 picks with no repeat inside 30; 8 hops, reload, Continue lands on the same file with the trail intact; no console errors.
+- Files: ps-next.js, ps-nav.js, threads.js. Stamps: ps-next and ps-nav are 20261205h1. Revert: revert the merge of PR 132.
 
 ### 5 Dec, 02:30 UTC. S3 merged, and every world record now has a picture
 - **S3 (PR 130, merge 8f02a3e).** Atlas and World dossiers carry a "the sky that night" line that opens the Sky deck at that place and date, at dusk, in local solar time. Sky cards list linked case files built by `tools/sky/build-links.mjs` into `sky/sky-links.json` (45 records; rejects in `tools/sky/links-reject.json`). New thread "Things in the sky that fool people" (six stops). Merged only after the iOS run on a78b70a compiled the new Swift (PSLocation, skyLocation) cleanly.
