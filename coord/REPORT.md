@@ -2,7 +2,26 @@
 
 ## Summary
 
-(written at the end: what shipped, what is left before App Store submission, and anything only Amin can do)
+As of 01:50 UTC, 5 December 2026.
+
+**What shipped (PRs 101 to 133, all reviewed).**
+- Approval: unfinished AI panels removed; in-app About with privacy, support, sources and credits; privacy policy matched to real behaviour; privacy manifests for app and widget; production push entitlement checked; store listing, keywords and review notes rewritten; Intel feed hygiene.
+- Credibility: quotes and figures fact-checked and corrected; fairness pass on Persons of Interest; the eight PURSUE releases dated from press sources; Atlas photographs bundled locally with author and licence; a consistency script across decks.
+- Depth and return: Connected Files on every record, Case Threads (eleven), Evidence Board, Deep File (the daily obscure-answer game, original name and format), Continue and Surprise me, Field Test (587 questions), a Today block, share cards without emoji.
+- Atlas World: 280 international records in 100 countries on every continent, each sourced, honestly labelled and illustrated, up from 79. Globe glitches fixed (long press, stray label, year slider). The globe holds 60 frames a second in tests.
+- The Sky Tonight: planets, Moon, space station passes and meteor showers computed on the phone, checked against the U.S. Naval Observatory and JPL to within two minutes; location optional and never sent; every "why this gets reported as a UFO" line sourced.
+
+**What is left before App Store submission.**
+- Builder, small: F1 (one factual fix to the Carter record), F2 (two store lines), L1 (asset ledger), L2 (names and marks check). The rest (A8, A9, A10, F3 to F5) improves the app but does not block.
+- One full green iPhone build after the last merge, then a TestFlight pass on a real iPhone: long press on the globe, edge-swipe back, haptics, Deep File typing, the Sky location prompt, the About version line.
+- New App Store screenshots (the listing text is ready, the pictures are not).
+- Not verified from the cloud tools: war.gov pages, and the public-domain rationale text for the McMinnville photograph (kept on the Commons API's word; swap for a rendering if you see a dispute on its Commons page).
+
+**Only Amin can do.**
+- In App Store Connect: untick "Sign-in required" under App Review Information (the app has no login); on the version page tick Game Center, attach the Decrypt leaderboard and press "Add for Review" on it; choose the category (recommended: Reference primary, News secondary); fill the privacy answers from native/APP-STORE.md Part 4; press Submit.
+- Give a contact email for the support page.
+- Decide whether to license any photographs of people (none are used now).
+- Authorize any change to the SENTINEL Worker, for example the word "Commander" in push text.
 
 ## Strategist report
 

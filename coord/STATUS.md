@@ -4,7 +4,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Now
 
-- Strategist: reviewing as tasks land. Last review 01:15 UTC 5 Dec (batches 0 to 12 all cleared; PRs through #128 accepted; Sky Tonight card sources in coord/SKY-SOURCES.md). Next review about 02:00 UTC.
+- Strategist: last review 01:50 UTC 5 Dec (PRs through #133 accepted; follow-ups F1 to F5 in PLAN.md batch 6; summary at the top of REPORT.md). Next review about 03:00 UTC.
 - Builder: H4 and H5 merged (PRs 132, 133). Next: the 05:23 UTC sky-data run for Starlinks, then A8, L1, L2, C3 items 3 to 5, A9, A10.
 
 ## Needs decision
@@ -192,6 +192,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-05 01:50 UTC: PRs #129 to #133 ACCEPTED (The Sky Tonight S1 to S3, the 79 baseline renderings, H4 Continue and Surprise me, H5 Field Test). Looked at the Sky screenshots: calm, legible, no decoration, the honest closing line is on the card, the accuracy table is within the limits set in S1, and location never leaves the phone by test. The storage change (own local key, outside export and iCloud) is better than the spec. Follow-ups are in PLAN.md batch 6: F1 (Carter: barium cloud, not weather balloon, a factual fix), F2 (yes, add store lines for Field Test and Surprise me), F3 (closer year pairs in "Which came first?"), F4 (name a few anchor stars), F5 (sky leftovers). Order for what is left: F1, F2, F3, A8, L1, L2, C3 items 3 to 5, A9, F4, F5, A10.
 - 2026-12-05 01:15 UTC: PRs #124 to #128 ACCEPTED (R4 manifests present in both targets with the UserDefaults reasons, C2 to C5, R5, R6, R7, L3 local images with licences, batches 7 to 12 live at 280 international records in 100 countries, the Soesterberg id renamed, 18 records given stronger sources). Every cut-line item is now done. Remaining for the builder: The Sky Tonight S1 to S3, then H4, H5, A8, A10 as time allows.
 - 2026-12-05 01:10 UTC: S2 card sources written to `coord/SKY-SOURCES.md`, nine cards, every link opened today except those marked NOT OPENED. Three claims from the S2 spec could not be supported and are changed there: no UFO claim on the Moon card, Capella is not named as a reported UFO, and the head-on landing light line carries no FAA citation. The Carter card states both the Venus reading (Sheaffer 1977) and the later barium cloud proposal.
 - 2026-12-05 00:45 UTC: BATCH 07 REVIEWED: ship all. BATCH 08 REVIEWED: ship all. BATCH 09 REVIEWED: ship all. BATCH 10 REVIEWED: ship all. BATCH 11 REVIEWED: ship all. BATCH 12 REVIEWED: ship all. Also RELEASED: w-mexico-congress-2023 (the Peruvian findings are now in the right order, 2017 then 12 January 2024); take it off `hold`.

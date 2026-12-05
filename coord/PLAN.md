@@ -503,3 +503,32 @@ Status: DONE (PR 130, merge 8f02a3e) for the sky that night in Atlas and World d
   5. Field Test (H5) gets a "Planet, satellite or plane?" set built from the object cards.
 - Done when: every sky object card has at least 3 connected cases with data-derived reasons; "The sky that night" appears on every dated record and its caption is present; the new thread plays end to end.
 
+### Batch 6 (01:50 UTC, 5 Dec): follow-ups from the review of PRs 129 to 133
+
+What is left in this plan, in order: F1, F2, F3 (small, do first), then A8, L1, L2, C3 items 3 to 5, A9, F4, F5, A10. Everything on the submission cut line is done; nothing below blocks submission except L1 (the asset ledger should exist before Amin submits) and F1 (a factual fix).
+
+#### F1. Carter record: the second explanation is a barium cloud, not a weather balloon
+Status: TODO
+- Spec: Atlas `ps-030` and the first stop of the thread "Things in the sky that fool people" say "others pointed to a weather balloon". The source says otherwise: Robert Sheaffer's page (http://www.debunker.com/texts/carter_ufo.html, opened 5 Dec) points to a barium cloud released by a research rocket as "even a better fit" than his own Venus reading. Change both to "others have proposed a barium cloud released by a research rocket". Add the Sheaffer page to the record's sources (it currently leans on Wikipedia). Rebuild the Field Test bank and sky links afterwards.
+- Done when: no "weather balloon" remains in ps-030 or the thread; the check scripts pass.
+
+#### F2. Store listing: one line each for Field Test and Surprise me
+Status: TODO
+- Spec: answer to the builder's question, yes. Add to the App Store description in native/APP-STORE.md: "Field Test: an endless, untimed quiz drawn from the files, where every answer opens its source." and "Surprise me: one tap to a file you have not opened yet." Keep `tools/store/check-counts.mjs` passing. Do not quote the 587 figure in the listing; it will change.
+
+#### F3. Field Test: make "Which came first?" a real question
+Status: TODO
+- Spec: many pairs are centuries or decades apart (1882 against 1962, 1969 against 2016), which is a giveaway. In tools/fieldtest/build.mjs build pairs only from records within 15 years of each other, and never pair two records from the same year. Keep the count above 100 for this type; if it falls below, widen to 25 years.
+- Done when: the rebuilt bank passes check.mjs and a sample of 20 "which came first" questions has no pair more than 25 years apart.
+
+#### F4. Sky dome: name a few anchor stars
+Status: TODO (P2)
+- Spec: the dome shows unlabelled stars, so a newcomer cannot orient. Label at most five of the brightest stars above 15 degrees at the chosen time (for example Sirius, Vega, Capella, Arcturus, Polaris when up), in the dimmest text tone, drawn with the same collision avoidance as planet labels and dropped first when space is short. No constellation lines.
+
+#### F5. Sky leftovers from S2 and S3
+Status: TODO (P2)
+- Starlink rows: act on the 05:23 UTC diagnostics; if the train filter cannot be made reliable, leave trains out and keep the explanatory card, which is the honest state.
+- Sky nodes in ps-graph.js, the Deep File prompt and the Field Test "Planet, satellite or plane?" set: build only if time allows; do not invent links for the Moon, ISS or Starlink cards, which have no data-derived cases.
+- The optional once-a-day station pass notification rides with A8, off by default.
+- Credit text on Convergence echo thumbnails (left over from L3): print the `credit` the data already carries.
+
