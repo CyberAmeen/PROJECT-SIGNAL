@@ -18,16 +18,18 @@
 
   /* Major annual showers. Dates, radiants and rates follow the International Meteor Organization working list
      (https://www.imo.net/resources/calendar/). Month-day values; a shower is listed only inside its active dates. */
+  /* Checked row by row against the IMO calendar page on 5 Dec 2026. IMO gives each peak as a night (for example
+     "22 to 23 April"); `peak` is the second date of that pair, the morning when the radiant stands highest. */
   const SHOWERS = [
-    { id: 'quadrantids', name: 'Quadrantids', from: '12-28', to: '01-12', peak: '01-03', ra: 230, dec: 49, zhr: 80 },
-    { id: 'lyrids', name: 'Lyrids', from: '04-14', to: '04-30', peak: '04-22', ra: 271, dec: 34, zhr: 18 },
+    { id: 'quadrantids', name: 'Quadrantids', from: '12-28', to: '01-12', peak: '01-03', ra: 229.5, dec: 49.5, zhr: 80 },
+    { id: 'lyrids', name: 'Lyrids', from: '04-14', to: '04-30', peak: '04-23', ra: 271, dec: 34, zhr: 18 },
     { id: 'eta-aquariids', name: 'Eta Aquariids', from: '04-19', to: '05-28', peak: '05-06', ra: 338, dec: -1, zhr: 50 },
-    { id: 'southern-delta-aquariids', name: 'Southern Delta Aquariids', from: '07-12', to: '08-23', peak: '07-30', ra: 340, dec: -16, zhr: 25 },
-    { id: 'perseids', name: 'Perseids', from: '07-17', to: '08-24', peak: '08-12', ra: 48, dec: 58, zhr: 100 },
-    { id: 'orionids', name: 'Orionids', from: '10-02', to: '11-07', peak: '10-21', ra: 95, dec: 16, zhr: 20 },
-    { id: 'leonids', name: 'Leonids', from: '11-06', to: '11-30', peak: '11-17', ra: 152, dec: 22, zhr: 10 },
-    { id: 'geminids', name: 'Geminids', from: '12-04', to: '12-20', peak: '12-14', ra: 112, dec: 33, zhr: 150 },
-    { id: 'ursids', name: 'Ursids', from: '12-17', to: '12-26', peak: '12-22', ra: 217, dec: 76, zhr: 10 }
+    { id: 'southern-delta-aquariids', name: 'Southern Delta Aquariids', from: '07-12', to: '08-23', peak: '07-30', ra: 340, dec: -16.4, zhr: 25 },
+    { id: 'perseids', name: 'Perseids', from: '07-17', to: '08-24', peak: '08-12', ra: 48, dec: 57.6, zhr: 100 },
+    { id: 'orionids', name: 'Orionids', from: '10-02', to: '11-07', peak: '10-21', ra: 95, dec: 15.5, zhr: 20 },
+    { id: 'leonids', name: 'Leonids', from: '11-06', to: '11-30', peak: '11-17', ra: 152, dec: 21.6, zhr: 10 },
+    { id: 'geminids', name: 'Geminids', from: '12-01', to: '12-20', peak: '12-14', ra: 112, dec: 32.2, zhr: 150 },
+    { id: 'ursids', name: 'Ursids', from: '12-17', to: '12-26', peak: '12-22', ra: 217, dec: 74.8, zhr: 10 }
   ].map(s => Object.assign(s, { source: 'https://www.imo.net/resources/calendar/' }));
 
   // ---------- Sun, Moon, planets ----------
