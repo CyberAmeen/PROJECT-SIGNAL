@@ -555,7 +555,7 @@ Status: TODO
 - Spec: make sure the generator reads all 280 World records and the Vault as well as Atlas and Long Watch, exact dates only. Prefer a file the reader has not opened when several match. Run it over all 366 days and log in STATUS.md how many days have an exact match and how many fall back to "this week in". If World and Vault are already included, mark DONE with the two numbers.
 
 #### F6. Hero line on Mission Control (owner's pick, 05:25 UTC 5 Dec): goes into the next build
-Status: TODO
+Status: DONE (PR 139, 766713d, 5 Dec 05:32 UTC): two lines at 393 px, 24 px clear of the first tile; store description opens with the same four sentences.
 - Replace the current hero sentence with, exactly:
   **"Pilots saw it. Radar tracked it. Governments filed it. Now you can open the file."**
 - Store listing, same commit (native/APP-STORE.md): the description opens with the same four sentences, followed by the existing independence sentence. Promotional text may use them too (81 characters).

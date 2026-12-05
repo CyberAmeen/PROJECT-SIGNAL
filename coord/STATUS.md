@@ -5,13 +5,21 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: next 1.0 candidate is main at 4820f61 (Next Case flight + Video of the Day fix). Upload run started 05:26 UTC: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47483730492 . Build 701 (60b39c0) is the fallback. F6 hero line on hold, nothing of it merged. Parked for 1.1: p1-passport, p2-shelves.
+- Builder: TestFlight has 1.0.0 build 741 (4820f61: Next Case flight + Video of the Day). F6 hero line merged (PR 139, 766713d); its upload run started 05:32 UTC: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47484301772 . Fallbacks: 741, then 701. Parked for 1.1: p1-passport, p2-shelves.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 05:33 UTC. Build 741 uploaded; F6 merged; next upload started
+- **TestFlight upload succeeded: 1.0.0 build 741** from 4820f61 (PR 137 Next Case flight, PR 138 Video of the Day). Run https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47483730492 : "ARCHIVE SUCCEEDED" 05:27:23, "Upload succeeded" 05:29:09 UTC. Its verify job was still in the simulator step when the next run replaced it.
+- **F6 DONE (PR 139, 766713d).** Hero line: "Pilots saw it. Radar tracked it. Governments filed it. Now you can open the file." Amin picked the wording and approved on a decision card to merge it after the 741 upload. Store description in native/APP-STORE.md opens with the same four sentences. Count check passes.
+- **Upload run for 766713d:** https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47484301772 . Result will be logged here.
+- The runs on 60b39c0 (47481580142 and the verify job of 47481584405) ended cancelled, not green: each newer push or manual run replaces the one before. Their upload (build 701) had already succeeded.
+- **F5 Starlink:** data/sky/elements.json on main has no `starlinkCheck` field yet, so there is nothing to judge. Starlink trains stay out of the Sky view.
+- Revert: revert the merge of PR 139.
 
 ### 5 Dec, 05:27 UTC. PR 137 and PR 138 merged, one build for both
 - **PR 137 (a09569b): Atlas World NEXT CASE flight** (Amin's ask, coordinator and strategist both said 1.0).
