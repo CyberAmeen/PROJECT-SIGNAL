@@ -219,7 +219,7 @@
           <div class="vv-sec why"><h3>WHY IT MATTERS</h3><p>${esc(d.why)}</p></div>
           ${d.hl && d.hl.length ? `<div class="vv-sec"><h3>KEY LINES</h3><ol class="vv-notes">${d.hl.map((h, i) => `<li><button type="button" data-note="${i}"><i>${i + 1}</i><div>${h.q ? `<q>${esc(h.q)}</q>` : ''}<span>${esc(h.n)}</span></div></button></li>`).join('')}</ol></div>` : ''}
           ${d.red ? `<div class="vv-sec"><h3>REDACTIONS</h3><p class="vv-red">${esc(d.red)}</p></div>` : ''}
-          <div class="vv-sec vv-src"><h3>OFFICIAL SOURCE</h3>${d.src ? `<a href="${esc(d.src.url)}" target="_blank" rel="noopener">${esc(d.src.label)}${PSI('ext','vault', 'psi-after')}</a>` : ''}<small>${esc(d.lic || '')}${d.viaUrl ? ` · Scan: <a href="${esc(d.viaUrl)}" target="_blank" rel="noopener">public-domain copy on ${esc(d.via)}</a>` : ''}</small></div>
+          <div class="vv-sec vv-src"><h3>OFFICIAL SOURCE</h3>${d.src ? `<a href="${esc(d.src.url)}" target="_blank" rel="noopener">${esc(d.src.label)}${PSI('ext','vault', 'psi-after')}</a>` : ''}${(d.also || []).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)}${PSI('ext','vault', 'psi-after')}</a>`).join('')}<small>${esc(d.lic || '')}${d.viaUrl ? ` · Scan: <a href="${esc(d.viaUrl)}" target="_blank" rel="noopener">public-domain copy on ${esc(d.via)}</a>` : ''}</small></div>
           ${(d.tags || []).length ? `<div class="vv-sec"><h3>MOTIFS</h3><div class="vv-tags">${d.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div></div>` : ''}
           ${links ? `<div class="vv-sec"><h3>CONNECTIONS</h3><div class="vv-links">${links}</div></div>` : ''}
         </aside></div>`;
