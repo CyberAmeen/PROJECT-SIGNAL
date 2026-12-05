@@ -248,6 +248,7 @@
         ${field('Location uncertainty', precision)}
         ${a && a.legacyIds?.length ? field('Archive lineage', `Consolidates original index entries ${a.legacyIds.join(', ')}.`) : ''}
       </dl>
+      ${(() => { const c = cityById[hubs.find(h => cityById[h])]; return c && window.PSSkyNight ? window.PSSkyNight.line(r.date, c.lat, c.lon, c.name + ' region', 'atlas:' + r.id) : ''; })()}
       <div class="ax-sources"><h4>Source references</h4>${sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}</div>
       <p class="ax-dossier-note">Archive dossiers describe reports, allegations and investigations. Inclusion does not establish extraterrestrial activity.</p>
       <div class="ax-next"><button type="button" class="ax-next-btn" data-next="${esc(r.id)}"><span class="ax-next-t"><span class="ax-next-k">NEXT CASE</span><span class="ax-next-s">A surprise file, anywhere on the map</span></span><span class="ax-next-go" aria-hidden="true">›</span></button></div>`;

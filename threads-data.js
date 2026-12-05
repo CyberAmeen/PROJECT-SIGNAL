@@ -1,5 +1,5 @@
 /* PROJECT SIGNAL — CASE THREADS: data (plan H2).
-   Ten finite paths through records that already exist. The only new copy is one linking sentence per stop and three
+   Eleven finite paths through records that already exist. The only new copy is one linking sentence per stop and three
    closing points per thread. Every sentence restates what the record it sits on already says, and every unresolved case
    carries its skeptical reading at the same stop. Stops are 'deck:id' (decks: atlas, world, vault, watch, people).
    If a record changes, re-read its line here. */
@@ -111,6 +111,17 @@ window.PSThreadsData = {
         ['vault:condon-1969', 'The university study recommends the opposite: further study is probably not justified. A National Academy of Sciences panel endorsed its methods; critics have argued about it ever since.'],
         ['vault:nasa-2023', 'In 2023 NASA’s panel calls it a data problem. It found no conclusive evidence of an extraterrestrial origin and asked for better measurements and less stigma.']
       ],
-      end: [['Hynek spent twenty years as the Air Force’s consultant and ended up asking for real science.', 'people:j-allen-hynek'], ['McDonald and Condon gave Congress opposite advice within months of each other.', 'vault:mcdonald-1968'], ['NASA’s 2023 panel said the main problem is poor data.', 'vault:nasa-2023']] }
+      end: [['Hynek spent twenty years as the Air Force’s consultant and ended up asking for real science.', 'people:j-allen-hynek'], ['McDonald and Condon gave Congress opposite advice within months of each other.', 'vault:mcdonald-1968'], ['NASA’s 2023 panel said the main problem is poor data.', 'vault:nasa-2023']] },
+
+    { id: 'fooled', t: 'Things in the sky that fool people', sub: 'A planet, a meteor train, an aurora and two rockets.', sky: true,
+      stops: [
+        ['atlas:ps-030', 'Jimmy Carter and about a dozen others watch a bright light in the western sky in January 1969. Investigators later suggested it was Venus, which was bright in that part of the sky; others pointed to a weather balloon. Carter only ever called it unidentified.'],
+        ['watch:tehran', 'Two F-4 crews report a brilliant flashing object and failing instruments over Tehran in 1976. Philip Klass argued the light was Jupiter and the failures were ordinary equipment faults. The case is still listed as unresolved.'],
+        ['watch:procession', 'On 9 February 1913 groups of fireballs cross the sky slowly, one after another on the same level track, seen from Canada to ships off Brazil. Astronomers regard it as a rare natural event: fragments skimming the upper atmosphere.'],
+        ['watch:maunder', 'In 1882 an astronomer on the roof of the Royal Observatory watches a green spindle cross the sky in about two minutes. The spectroscope showed the same green line as the aurora, and astronomers concluded it was a rare kind of auroral beam.'],
+        ['world:w-cosford-1993', 'In 1993 some seventy people across Britain see fast white lights that many take for one huge triangular craft. Researchers then matched the lights to the re-entry of the rocket that had launched Cosmos 2238.'],
+        ['world:w-petrozavodsk', 'A glowing “jellyfish” is reported before dawn in 1977 from Scandinavia to the Soviet Far East. It is widely attributed to the launch of the Kosmos-955 satellite from the Plesetsk cosmodrome.']
+      ],
+      end: [['A bright planet has been offered for two of the best-known cases, and neither reading is settled.', 'atlas:ps-030'], ['Lights in formation and craft-like shapes have come from meteors and from rockets breaking up.', 'world:w-cosford-1993'], ['A trained astronomer at Greenwich needed a spectroscope to settle what he had seen.', 'watch:maunder']] }
   ]
 };

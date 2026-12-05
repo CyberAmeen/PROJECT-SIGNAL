@@ -47,6 +47,7 @@
       if (e.target.closest('[data-pt-here]')) return go(cur.i);
       const o = e.target.closest('[data-pt-open]'); if (o) { const [d, ...r] = o.dataset.ptOpen.split(':'); endCard(false); moving = performance.now(); window.PSNext.open(d, r.join(':')); return; }
       const n = e.target.closest('[data-pt-start]'); if (n) { endCard(false); play(n.dataset.ptStart); return; }
+      if (e.target.closest('[data-pt-sky]')) { endCard(false); stop(); try { window.__skyOpen && window.__skyOpen(); } catch {} return; }
       if (e.target.closest('[data-pt-done]')) { endCard(false); stop(); }
     });
     document.documentElement.appendChild(dock); return dock;   // outside body: decks hide body's other children while open
@@ -84,6 +85,7 @@
       <h3 class="pt-end-t">${esc(t.t)}</h3><p class="pt-end-k">WHAT THIS THREAD SHOWED</p>
       <ul class="pt-end">${t.end.map(e => `<li><span>${esc(e[0])}</span><button type="button" data-pt-open="${esc(e[1])}">${esc(DECKN[e[1].split(':')[0]] || 'Record')}: ${esc(title(e[1]))}</button></li>`).join('')}</ul>
       <p class="pt-end-s">Filed to your Agent File.</p>
+      ${t.sky ? `<button type="button" class="pt-next pt-sky" data-pt-sky>See what is overhead tonight</button>` : ''}
       ${nx ? `<button type="button" class="pt-next" data-pt-start="${nx.id}">Start the next thread: ${esc(nx.t)}</button>` : `<button type="button" class="pt-next" data-pt-done>All ${T.length} threads finished</button>`}`;
     cur.ended = true;
   }
@@ -108,7 +110,7 @@
 .pt-k{flex:1;min-width:0;font:700 10.5px/1.3 'Oxanium',sans-serif;letter-spacing:.13em;color:#7dffc8;text-transform:uppercase}
 .pt-x{all:unset;box-sizing:border-box;min-height:44px;min-width:44px;margin:-6px -6px -6px 0;padding:0 8px;display:grid;place-items:center;font:600 12px/1 ui-sans-serif,system-ui;color:rgba(234,255,245,.75);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pt-line{margin:4px 0 10px;font:400 14px/1.42 ui-sans-serif,system-ui;color:#eafff5;max-height:5.7em;overflow:auto}
-.pt-next{all:unset;box-sizing:border-box;display:block;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;background:#7dffc8;color:#032016;font:700 14px/1.25 ui-sans-serif,system-ui;text-align:center;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+.pt-sky.pt-sky{margin-bottom:8px;background:#93a5ff;color:#060a1c}.pt-next{all:unset;box-sizing:border-box;display:block;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;background:#7dffc8;color:#032016;font:700 14px/1.25 ui-sans-serif,system-ui;text-align:center;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
 .pt-next:focus-visible,.pt-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pt-dock.is-end{top:0;overflow:auto;padding-top:calc(18px + env(safe-area-inset-top,0px));background:#061210;border-top:0}
 .pt-end-t{margin:18px 0 4px;font:700 26px/1.15 'Space Grotesk',ui-sans-serif,system-ui,sans-serif}

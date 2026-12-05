@@ -233,6 +233,7 @@
     return `${fig}<dl><div><dt>DATE</dt><dd>${esc(k.date)}</dd></div><div><dt>LOCATION</dt><dd>${esc(k.place)}</dd></div><div><dt>CLASSIFICATION</dt><dd>${esc(k.cat)}</dd></div></dl>
       <p>${esc(k.summary)}</p>
       ${k.skeptic ? `<p class="wx-skeptic"><b>THE SKEPTIC'S READ</b>${esc(k.skeptic)}</p>` : ''}
+      ${window.PSSkyNight ? window.PSSkyNight.line(k.date, k.lat, k.lon, k.place, 'world:' + k.id) : ''}
       ${k.tags && k.tags.length ? `<div class="wx-tags">${k.tags.map(t => `<span>${esc(MOTIF[t] || t)}</span>`).join('')}</div>` : ''}
       ${links ? `<div class="wx-links">${links}</div>` : ''}
       <div class="wx-src"><b>SOURCES</b>${(k.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>

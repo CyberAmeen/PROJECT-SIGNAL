@@ -33,7 +33,7 @@ self.addEventListener('install', event => {
     const oe = (html.match(/other-earths-boot\.js\?v=([^"&]+)/) || [])[1]; // OTHER EARTHS loads lazily with its boot stamp
     if (oe) for (const f of ['other-earths.css', 'other-earths.js', 'other-earths-data.js', 'other-earths-gl.js']) urls.add(f + '?v=' + oe);
     const sk = (html.match(/sky\/sky-boot\.js\?v=([^"&]+)/) || [])[1]; // THE SKY TONIGHT loads lazily with its boot stamp; the orbit file is fetched fresh by the page
-    if (sk) { for (const f of ['sky/sky.css', 'sky/sky-data.js', 'sky/sky-cards.js', 'sky/sky.js', 'sky/sky-engine.js', 'sky/stars.json', 'sky/places.json']) urls.add(f + '?v=' + sk); urls.add('sky/vendor/astronomy.min.js'); urls.add('sky/vendor/satellite.min.js'); urls.add('data/sky/elements.json'); }
+    if (sk) { for (const f of ['sky/sky.css', 'sky/sky-data.js', 'sky/sky-cards.js', 'sky/sky.js', 'sky/sky-engine.js', 'sky/stars.json', 'sky/places.json', 'sky/sky-links.json']) urls.add(f + '?v=' + sk); urls.add('sky/vendor/astronomy.min.js'); urls.add('sky/vendor/satellite.min.js'); urls.add('data/sky/elements.json'); }
     const wx = (html.match(/atlas-world-boot\.js\?v=([^"&]+)/) || [])[1]; // GLOBAL ATLAS loads lazily with its boot stamp
     if (wx) for (const f of ['atlas-world.css', 'atlas-world.js', 'data/world/index.json', 'data/world/region-americas.json', 'data/world/region-europe.json', 'data/world/region-africa-me.json', 'data/world/region-asia-pacific.json', 'data/world/region-polar.json']) urls.add(f + '?v=' + wx);
     const hk = (html.match(/agent\.js\?v=([^"&]+)/) || [])[1]; // HOOKED modules load lazily with the agent stamp

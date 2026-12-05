@@ -1,0 +1,7 @@
+{
+  "_note": "Matches read by eye and rejected because the sentence does not offer the object as an explanation (it describes the witness's own aircraft, a response to the event, or something else). Checked 5 Dec 2026.",
+  "mars": ["world:w-nakhla-1911"],
+  "satellite": ["watch:procession", "world:w-setka-1978"],
+  "meteor": ["world:w-almahata-sitta-2008"],
+  "aircraft": ["watch:jal1628", "atlas:ps-063", "world:w-manises", "atlas:ps-045", "world:w-hobart-1968", "world:w-british-saucer-hoax-1967", "world:w-panama-1958", "world:w-foo", "world:w-melchor-2012", "atlas:ps-062", "world:w-jeffreysbay-2016", "world:w-campeche", "world:w-naga", "atlas:ps-024"]
+}

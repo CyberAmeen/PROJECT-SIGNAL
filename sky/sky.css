@@ -11,6 +11,7 @@ html.sky-open .ps-hint{display:none!important}
 .sk h1,.sk h2,.sk h3,.sk p{margin:0}
 .sk-top{flex:none;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line);background:rgba(5,8,22,.86)}
 .sk-ic{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;color:var(--k2);cursor:pointer}
+.sk-ic[hidden]{display:none}
 .sk-ic .psi{width:22px;height:22px}
 .sk-ic:active{background:rgba(147,165,255,.14)}
 .sk-title{text-align:center;min-width:0}
@@ -143,7 +144,7 @@ html.sky-open .ps-hint{display:none!important}
 .sk-why a{text-decoration:underline;text-underline-offset:3px;min-height:24px}
 .sk-why a .psi{width:13px;height:13px;margin-left:4px;vertical-align:-2px}
 .sk-src{color:var(--dim)}
-.sk-files{display:grid;gap:8px}
+.sk-files{display:grid;gap:8px;margin-top:10px}
 .sk-file{all:unset;box-sizing:border-box;display:grid;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(147,165,255,.06);cursor:pointer}
 .sk-file b{font-weight:600}.sk-file span{font-size:13px;color:var(--dim)}
 .sk-sheet .sk-honest{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
