@@ -1,0 +1,810 @@
+{
+ "v": 1,
+ "batch": 12,
+ "name": "Asia, Oceania, Middle East and Africa extras",
+ "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs.",
+ "date": "2026-12-05",
+ "count": 20,
+ "records": [
+  {
+   "id": "w-murchison-1969",
+   "y": 1969,
+   "date": "28 September 1969",
+   "title": "The Murchison meteorite",
+   "place": "Murchison, Victoria",
+   "country": "Australia",
+   "iso": "AU",
+   "region": "asia-pacific",
+   "lat": -36.62,
+   "lon": 145.22,
+   "cat": "Reported event",
+   "status": "Official record / proceeding",
+   "tags": [
+    "mass",
+    "crash",
+    "official"
+   ],
+   "summary": "At about 10.58 on a Sunday morning a fireball split into three over the town of Murchison, about 160 kilometres north of Melbourne, and stones rained across the district. One piece went through a roof and landed in hay. About 100 kilograms were collected. Inside the dark, carbon-rich rock scientists found more than 70 amino acids, 19 of them also known on Earth, along with grains of stardust older than the sun, some dated in 2020 to about seven billion years. One scientist who opened a sealed sample said it smelled \"just like methylated spirits\".",
+   "skeptic": "The amino acids are evidence that the chemistry of life's building blocks happens in space, and not evidence of life itself.",
+   "sources": [
+    {
+     "label": "Museums Victoria: The Murchison meteorite",
+     "url": "https://museumsvictoria.com.au/article/the-murchison-meteorite/"
+    },
+    {
+     "label": "Wikipedia: Murchison meteorite",
+     "url": "https://en.wikipedia.org/wiki/Murchison_meteorite"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A black crumbly meteorite fragment resting in straw inside a tin-roofed shed, a shaft of daylight coming through a fresh hole in the roof.",
+    "brief": "A black crumbly meteorite fragment resting in straw inside a tin-roofed shed, a shaft of daylight coming through a fresh hole in the roof.",
+    "candidates": [
+     "Museums Victoria specimen photographs; licence to confirm in the image pass"
+    ]
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-raaf-files-1994",
+   "y": 1994,
+   "date": "1950s to 1994",
+   "title": "The RAAF closes its sighting files",
+   "place": "Canberra",
+   "country": "Australia",
+   "iso": "AU",
+   "region": "asia-pacific",
+   "lat": -35.3,
+   "lon": 149.13,
+   "cat": "UFO/UAP archive",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military",
+    "radar"
+   ],
+   "summary": "In the postwar decades the Royal Australian Air Force took reports of unusual aerial sightings on special forms, and the files are now held by the National Archives of Australia. They include a navy pilot's 1954 report of two lights pacing his Sea Fury, confirmed on radar at Nowra, and a confidential 1960 security report from the Maralinga test range in which officers could not identify a light and a physics officer argued it was an unidentified flying object. In 1994 the air force stopped investigating. It reasoned that only about three per cent of reports could not be explained and that these posed little or no threat to security.",
+   "skeptic": "By the air force's own count, around 97 in 100 reports had ordinary causes, and the Maralinga security officer himself put that light down to a meteor or static electricity.",
+   "sources": [
+    {
+     "label": "National Archives of Australia: Flying saucers, fact or fiction?",
+     "url": "https://www.naa.gov.au/blog/flying-saucers-fact-or-fiction"
+    },
+    {
+     "label": "National Archives of Australia: UFO sightings at weapons testing site (A6456, R029/284)",
+     "url": "https://www.naa.gov.au/learn/learning-resources/learning-resource-themes/war/defence-equipment-and-weapons/ufo-sightings-weapons-testing-site-woomera"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A buff Australian government file with a printed sighting report form clipped inside, a hand-drawn sketch of two lights, and an archive stamp.",
+    "brief": "A buff Australian government file with a printed sighting report form clipped inside, a hand-drawn sketch of two lights, and an archive stamp.",
+    "candidates": [
+     "National Archives of Australia digitised file pages; reuse terms to confirm in the image pass"
+    ]
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-parkes-perytons-2015",
+   "y": 2015,
+   "date": "1998 to 2015",
+   "title": "The Parkes signals that came from the kitchen",
+   "place": "Parkes Observatory, New South Wales",
+   "country": "Australia",
+   "iso": "AU",
+   "region": "asia-pacific",
+   "lat": -32.998,
+   "lon": 148.263,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "official"
+   ],
+   "summary": "For years the Parkes radio telescope recorded rare bursts, nicknamed perytons, that looked like signals from deep space but appeared in all thirteen of its receiver beams at once, which meant they were local. They also clustered around lunchtime. In January 2015 a new interference monitor caught three of them together with a spike at the frequency used by microwave ovens. On 17 March staff reproduced the bursts on demand: they appeared when someone opened an oven door before the timer finished while the dish was pointed the right way. \"It was quite surprising that it ended up being microwaves,\" said astronomer Emily Petroff.",
+   "skeptic": "The team stressed that they were never looking for extraterrestrial life, and that genuine fast radio bursts from distant galaxies are a separate, real phenomenon.",
+   "sources": [
+    {
+     "label": "Emily Petroff, Swinburne University: How we found the source of the mystery signals at The Dish",
+     "url": "https://www.swinburne.edu.au/news/2015/05/how-we-found-the-source-of-the-mystery-signals-at-the-dish"
+    },
+    {
+     "label": "National Geographic: Rogue microwave ovens are the culprits behind mysterious radio signals",
+     "url": "https://www.nationalgeographic.com/science/article/rogue-microwave-ovens-are-the-culprits-behind-mysterious-radio-signals"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. The great Parkes dish tilted over sheep paddocks at midday, and in the foreground a staff kitchen window with a microwave oven, its door ajar.",
+    "brief": "The great Parkes dish tilted over sheep paddocks at midday, and in the foreground a staff kitchen window with a microwave oven, its door ajar."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-blc1-2019",
+   "y": 2019,
+   "date": "April and May 2019",
+   "title": "BLC1, the signal that seemed to come from the nearest star",
+   "place": "Parkes Observatory, New South Wales",
+   "country": "Australia",
+   "iso": "AU",
+   "region": "asia-pacific",
+   "lat": -33.02,
+   "lon": 148.29,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "official"
+   ],
+   "summary": "While the Parkes telescope watched Proxima Centauri, the closest star to the sun, for the Breakthrough Listen search, it recorded a narrow radio tone near 982 megahertz that lasted about five hours and seemed to come from the star. A student intern found it in the data in 2020. It was the first candidate to pass the project's initial interference checks. The team looked again in later months and never saw it return. They then found lookalike tones at related frequencies and concluded in two papers in Nature Astronomy in October 2021 that it was human-made radio interference.",
+   "skeptic": "Lead analyst Sofia Sheikh said the source was \"some technology, probably on the surface of Earth\", most likely malfunctioning electronics within a few hundred kilometres.",
+   "sources": [
+    {
+     "label": "Scientific American: A mysterious alien beacon was actually a false alarm",
+     "url": "https://www.scientificamerican.com/article/a-mysterious-alien-beacon-was-actually-a-false-alarm/"
+    },
+    {
+     "label": "Berkeley SETI Research Center: BLC1, Breakthrough Listen's first signal of interest",
+     "url": "https://seti.berkeley.edu/blc1/overview.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A radio spectrogram glowing on a monitor with one thin drifting diagonal line, the Parkes dish under southern stars visible through the control room window.",
+    "brief": "A radio spectrogram glowing on a monitor with one thin drifting diagonal line, the Parkes dish under southern stars visible through the control room window."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-china-jet-chase-1998",
+   "y": 1998,
+   "date": "1998",
+   "title": "The interceptor and the mushroom-shaped light",
+   "place": "Cangzhou, Hebei",
+   "country": "China",
+   "iso": "CN",
+   "region": "asia-pacific",
+   "lat": 38.3,
+   "lon": 116.84,
+   "cat": "Reported event",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "military",
+    "radar",
+    "mass"
+   ],
+   "summary": "In 1998, according to accounts gathered by Chinese researchers and reported by the South China Morning Post, a two-seat air force interceptor was sent after an object near a military training base. Four radar stations were said to have tracked it and more than a hundred people watched from the ground. The crew described a mushroom shape with rotating bright lights underneath, \"like the UFOs in foreign sci-fi movies\". When the jet closed to about 4,000 metres the object shot upward, and ground control refused the pilot's request to fire. An Associated Press report in January 2000 also noted the unsuccessful pursuit.",
+   "skeptic": "No official Chinese document on the chase has been published, and the newspaper that reported it spelled the place Changzhou, so even the location is uncertain.",
+   "sources": [
+    {
+     "label": "South China Morning Post: Aliens invade China",
+     "url": "https://scmp.com/article/435752/aliens-invade-china"
+    },
+    {
+     "label": "Associated Press via Deseret News, 3 January 2000: China astir with UFO sightings",
+     "url": "https://www.deseret.com/2000/1/3/19551833/china-astir-with-ufo-sightings"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A twin-seat 1990s jet climbing at dusk toward a mushroom-shaped glow with a ring of lights under it, a radar dish in the foreground.",
+    "brief": "A twin-seat 1990s jet climbing at dusk toward a mushroom-shaped glow with a ring of lights under it, a radar dish in the foreground."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-fast-signals-2022",
+   "y": 2022,
+   "date": "14 June 2022",
+   "title": "The FAST telescope report that vanished",
+   "place": "FAST radio telescope, Guizhou",
+   "country": "China",
+   "iso": "CN",
+   "region": "asia-pacific",
+   "lat": 25.653,
+   "lon": 106.857,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "official"
+   ],
+   "summary": "In June 2022 a Chinese state science newspaper reported that the 500-metre FAST radio telescope had found \"several possible technical traces and suspected signals of extraterrestrial civilizations\". The team at Beijing Normal University, led by Zhang Tongjie, had flagged two groups of narrow signals in 2019 survey data and another in 2022 while watching stars with known planets. Zhang himself cautioned that the chance of radio interference was \"also very high\". The report was deleted soon after it spread. Dan Werthimer, an American collaborator on the project, said every signal found so far was interference: \"They're not from extraterrestrials. They're from terrestrials.\"",
+   "skeptic": "Werthimer co-wrote a paper with the FAST team that describes the detections as false positives caused by interference from Earth.",
+   "sources": [
+    {
+     "label": "EarthSky: Did China's FAST telescope detect alien intelligence?",
+     "url": "https://earthsky.org/space/did-chinas-fast-telescope-detect-alien-intelligence/"
+    },
+    {
+     "label": "Universe Today: Chinese astronomers detect an interesting, probably not alien, signal with FAST",
+     "url": "https://www.universetoday.com/articles/chinese-astronomers-detect-an-interesting-probably-not-alien-signal-with-the-fast-radio-observatory"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. The vast FAST dish set in green karst hills at dusk, seen from a ridge, with a faint narrow line across a spectrogram inset.",
+    "brief": "The vast FAST dish set in green karst hills at dusk, seen from a ridge, with a faint narrow line across a spectrogram inset."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-nakhla-1911",
+   "y": 1911,
+   "date": "28 June 1911",
+   "title": "The stones from Mars that fell on Nakhla",
+   "place": "El Nakhla El Bahariya, Beheira",
+   "country": "Egypt",
+   "iso": "EG",
+   "region": "africa-me",
+   "lat": 31.1,
+   "lon": 30.3,
+   "cat": "Historical testimony",
+   "status": "Official record / proceeding",
+   "tags": [
+    "crash",
+    "official"
+   ],
+   "summary": "At about nine in the morning on 28 June 1911 a fireball was seen near Alexandria and about forty stones fell around the village of El Nakhla El Bahariya, southeast of Alexandria. Two were sent to the Smithsonian that August. For decades scientists knew only that they were unlike other meteorites. After the Viking landers measured the atmosphere of Mars in 1976, gases trapped in such stones were matched to it, and in 1983 Nakhla was recognised as a piece of Mars. It formed about 1.3 billion years ago and carries minerals altered by water.",
+   "skeptic": "A farmer's report that one stone killed a dog is unsubstantiated, and claims of fossil-like shapes inside the rock were judged in 2014 to be best explained without biology.",
+   "sources": [
+    {
+     "label": "Smithsonian Magazine: One hundred years ago today, a Mars meteorite fell in a blaze",
+     "url": "https://www.smithsonianmag.com/smithsonian-institution/one-hundred-years-ago-today-a-mars-meteorite-fell-in-a-blaze-23722099/"
+    },
+    {
+     "label": "Wikipedia: Nakhla meteorite",
+     "url": "https://en.wikipedia.org/wiki/Nakhla_meteorite"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A dark fusion-crusted stone the size of a fist lying in a Nile delta field of 1911, a smoke trail fading in the morning sky above palm trees.",
+    "brief": "A dark fusion-crusted stone the size of a fist lying in a Nile delta field of 1911, a smoke trail fading in the morning sky above palm trees.",
+    "candidates": [
+     "Smithsonian photographs of the Nakhla stones exist; licence to confirm in the image pass"
+    ]
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-hong-kong-observatory-2023",
+   "y": 2023,
+   "date": "2010 to 2023",
+   "title": "The weather service that answers UFO calls",
+   "place": "Hong Kong Observatory, Kowloon",
+   "country": "Hong Kong",
+   "iso": "HK",
+   "region": "asia-pacific",
+   "lat": 22.302,
+   "lon": 114.174,
+   "cat": "UFO/UAP archive",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official"
+   ],
+   "summary": "In Hong Kong, reports of strange things in the sky go to the weather service. The Hong Kong Observatory told lawmakers in 2024 that it had received seven reports in the previous year and 71 over five years, most often from Sha Tin and the outlying islands, with the busiest hours between ten at night and midnight. When it can, it explains them. After eight reports on one night in September 2010 it announced that three sightings near the Tai Lam Tunnel were a street lamp, and that a light on its own weather camera at Cheung Chau was a lamp reflected in the protective glass.",
+   "skeptic": "The other four reports that night came with no photograph or detail, so the Observatory said no study was possible.",
+   "sources": [
+    {
+     "label": "Hong Kong Government press release, 10 September 2010: Public's reports of unidentified flying objects",
+     "url": "https://www.info.gov.hk/gia/general/201009/10/P201009100305_print.htm"
+    },
+    {
+     "label": "The Standard, 7 May 2024: HKO says seven UFO sightings reported last year",
+     "url": "https://www.thestandard.com.hk/news/article/216134/HKO-says-seven-UFO-sightings-reported-last-year"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A hillside road tunnel entrance in Hong Kong at night with one very bright street lamp flaring in a camera lens, tower blocks behind.",
+    "brief": "A hillside road tunnel entrance in Hong Kong at night with one very bright street lamp flaring in a camera lens, tower blocks behind."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-kolkata-2007",
+   "y": 2007,
+   "date": "29 October 2007",
+   "title": "The shape-shifting light over Kolkata",
+   "place": "Kalikapur, Kolkata",
+   "country": "India",
+   "iso": "IN",
+   "region": "asia-pacific",
+   "lat": 22.5,
+   "lon": 88.39,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "orb",
+    "mass"
+   ],
+   "summary": "At about twenty past three in the morning a company executive filmed a bright, multicoloured light from his tenth-floor flat in east Kolkata. He said it stayed for about three hours, low above the horizon with a halo around it, and on his video it seemed to change from a ball to a triangle to a straight line. A Bengali television channel broadcast the footage and set off a rush in the city to spot it. The director of the M. P. Birla Planetarium, Debprosad Duari, urged caution and suggested an optical illusion from city light on clouds, or digital trickery.",
+   "skeptic": "A physicist at the Saha Institute of Nuclear Physics said television footage alone was not enough to draw any conclusion.",
+   "sources": [
+    {
+     "label": "IANS via TwoCircles, 30 October 2007: Kolkata scientist punches holes in UFO theory",
+     "url": "https://twocircles.net/?p=24826"
+    },
+    {
+     "label": "Wikipedia: UFO sightings in India (cites The Times of India, 30 October 2007)",
+     "url": "https://en.wikipedia.org/wiki/UFO_sightings_in_India"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. View from a high-rise balcony over sleeping Kolkata before dawn, a bright multicoloured point with a halo low over the skyline.",
+    "brief": "View from a high-rise balcony over sleeping Kolkata before dawn, a bright multicoloured point with a halo low over the skyline."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-sleman-crop-circle-2011",
+   "y": 2011,
+   "date": "23 January 2011",
+   "title": "The crop circle in the Sleman rice field",
+   "place": "Berbah, Sleman, Yogyakarta",
+   "country": "Indonesia",
+   "iso": "ID",
+   "region": "asia-pacific",
+   "lat": -7.8,
+   "lon": 110.45,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "mass",
+    "official"
+   ],
+   "summary": "On a Sunday morning a farmer near Yogyakarta found a geometric pattern 70 metres wide pressed into his rice. Within a day thousands of visitors were arriving, villagers were charging for parking, police had cordoned the field and an air force helicopter photographed it from above. The national nuclear agency checked the site and found radiation at zero. \"We found no anomaly here,\" its officer said. A second, smaller circle appeared in a neighbouring district. An anonymous confession by a student circulated online, and a dean at Gadjah Mada University offered to compensate the farmer if his students were responsible, calling it creative work and not a crime.",
+   "skeptic": "An astronomer said that a landing craft would almost certainly have left traces, and the local police chief said only that the cause was still being investigated.",
+   "sources": [
+    {
+     "label": "The Jakarta Post, 25 January 2011: Mysterious crop circle found by farmer in Yogyakarta",
+     "url": "https://www.thejakartapost.com/news/2011/01/25/mysterious-crop-circle-found-farmer-yogyakarta.html"
+    },
+    {
+     "label": "The Jakarta Post, 26 January 2011: Crop circle harmless, nuclear body says",
+     "url": "https://www.thejakartapost.com/news/2011/01/26/crop-circle-harmless-pa-nuclear-body-says.html"
+    },
+    {
+     "label": "Universitas Gadjah Mada: UGM is looking for crop circle makers",
+     "url": "https://ugm.ac.id/en/news/6141-ready-to-give-compensation-ugm-is-looking-for-crop-circle-makers/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Aerial view of bright green Javanese rice terraces with a large geometric flattened pattern, a ring of onlookers along the paddy walls and a volcano on the horizon.",
+    "brief": "Aerial view of bright green Javanese rice terraces with a large geometric flattened pattern, a ring of onlookers along the paddy walls and a volcano on the horizon."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-eshed-2020",
+   "y": 2020,
+   "date": "2 December 2020",
+   "title": "A retired space chief and the \"Galactic Federation\"",
+   "place": "Tel Aviv",
+   "country": "Israel",
+   "iso": "IL",
+   "region": "africa-me",
+   "lat": 32.08,
+   "lon": 34.78,
+   "cat": "Historical testimony",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "official",
+    "beings"
+   ],
+   "summary": "Haim Eshed, born in 1933, directed the space programmes of the Israeli Ministry of Defence for nearly thirty years and is often called the father of the country's satellite effort. On 2 December 2020, promoting a book, he told the newspaper Yedioth Ahronoth that the United States had long been in contact with extraterrestrials, that a \"Galactic Federation\" had signed an agreement with American officials, and that there was a shared underground base on Mars. The interview went round the world within days. NASA replied that it had \"yet to find signs of extraterrestrial life\". No space agency or scientific body has confirmed any of it.",
+   "skeptic": "The chairman of the Israel Space Agency said Eshed had gone too far, and former British official Nick Pope suggested a publicity stunt or a translation problem.",
+   "sources": [
+    {
+     "label": "Snopes: Galactic Federation? NASA releases statement following alien rumors",
+     "url": "https://www.snopes.com/news/2020/12/08/galactic-federation-nasa-aliens/"
+    },
+    {
+     "label": "Wikipedia: Haim Eshed (cites Yedioth Ahronoth, NBC News and The Times of Israel)",
+     "url": "https://en.wikipedia.org/wiki/Haim_Eshed"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A folded Hebrew-language newspaper weekend supplement on a cafe table beside a model satellite, with no face shown.",
+    "brief": "A folded Hebrew-language newspaper weekend supplement on a cafe table beside a model satellite, with no face shown."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-japan-mod-protocol-2020",
+   "y": 2020,
+   "date": "14 September 2020",
+   "title": "Japan tells its forces to record what they see",
+   "place": "Ministry of Defense, Tokyo",
+   "country": "Japan",
+   "iso": "JP",
+   "region": "asia-pacific",
+   "lat": 35.693,
+   "lon": 139.728,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "In 2018 the Japanese cabinet stated that it had no procedure for unidentified aerial objects and that \"no confirmation has been made of their existence\". Two years later, after the Pentagon released navy videos and Defence Minister Taro Kono discussed the matter with his American counterpart in Guam, the ministry changed course. From 14 September 2020 members of the Self-Defense Forces who meet an unidentified object in the air must record it in writing and in photographs so that it can be analysed, and reports from the public are to be collected too. Kono said he personally did not believe in such objects.",
+   "skeptic": "The minister described the targets as things that cannot be identified, such as drones, and not objects from space.",
+   "sources": [
+    {
+     "label": "The Diplomat: Japan's Defense Ministry launches protocol for UFO sightings",
+     "url": "https://thediplomat.com/2020/09/japans-defense-ministry-launches-protocol-for-ufo-sightings"
+    },
+    {
+     "label": "KTVU / Fox: Japan is now tracking and investigating UFOs",
+     "url": "https://www.ktvu.com/news/japan-is-now-tracking-and-investigating-ufos"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A Japanese fighter cockpit view at high altitude with a small unidentified point of light ahead, and a kneeboard report form in the foreground.",
+    "brief": "A Japanese fighter cockpit view at high altitude with a small unidentified point of light ahead, and a kneeboard report form in the foreground."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-japan-diet-uap-2024",
+   "y": 2024,
+   "date": "6 June 2024",
+   "title": "Japan's lawmakers form a UAP league",
+   "place": "National Diet, Tokyo",
+   "country": "Japan",
+   "iso": "JP",
+   "region": "asia-pacific",
+   "lat": 35.676,
+   "lon": 139.745,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "On 6 June 2024 more than eighty members of the Japanese parliament, from government and opposition parties, launched a group to press for serious study of unidentified aerial phenomena as a security matter. It was chaired by former defence minister Yasukazu Hamada, with Shinjiro Koizumi as secretary general and Shigeru Ishiba as an adviser. The group wants Japan to build an office like the Pentagon's and share data with the United States, whose 2023 report named the region from western Japan to China as a hotspot. \"It is extremely irresponsible of us to be resigned to the fact that something is unknowable,\" Hamada said.",
+   "skeptic": "The founders spoke of secret weapons and spying drones in disguise, and the defence ministry already strongly presumes that recent objects over Japan were Chinese surveillance balloons.",
+   "sources": [
+    {
+     "label": "CBS News / AFP: Japan lawmakers launch UFO investigation",
+     "url": "https://www.cbsnews.com/news/ufo-investigation-japan-us-says-region-hotspot-uap-sightings"
+    },
+    {
+     "label": "South China Morning Post: Japan sets up parliamentary group to probe UFO sightings",
+     "url": "https://www.scmp.com/week-asia/politics/article/3264559/japan-sets-parliamentary-group-probe-ufo-sightings-move-research-mainstream"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. The stepped granite tower of the National Diet Building in Tokyo under a grey sky, with a small white balloon-like dot high above it.",
+    "brief": "The stepped granite tower of the National Diet Building in Tokyo under a grey sky, with a small white balloon-like dot high above it."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-gorredijk-1974",
+   "y": 1974,
+   "date": "11 January to 26 February 1974",
+   "title": "The winter Gorredijk watched the sky",
+   "place": "Gorredijk, Friesland",
+   "country": "Netherlands",
+   "iso": "NL",
+   "region": "europe",
+   "lat": 53.006,
+   "lon": 6.065,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "mass",
+    "triangle",
+    "orb"
+   ],
+   "summary": "In the first weeks of 1974 the Frisian village of Gorredijk became the centre of a wave of sightings. It began on 11 January, when a resident reported a light in the sky and was mocked for it. On 29 January he and others reported an object with red lights, and reports then came from adults and many schoolchildren. Observation posts were set up, researchers arrived from across the country, a broadcaster made a documentary, and the village split between believers and those who laughed. The reports stopped after 26 February. Fifty years on, a book and a museum exhibition revisited the witnesses.",
+   "skeptic": "The historian who rebuilt the story found no police, provincial or air base records and says he does not know what was seen.",
+   "sources": [
+    {
+     "label": "Vox (Radboud University): How a Frisian village became obsessed with UFOs",
+     "url": "https://www.voxweb.nl/en/how-a-frisian-village-became-obsessed-with-ufos"
+    },
+    {
+     "label": "Boeddhistisch Dagblad: review of De ufo's van Gorredijk by Taede Smedes",
+     "url": "https://boeddhistischdagblad.nl/boekbespreking/213313-boeken-de-ufos-van-gorredijk"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A flat Frisian village on a winter night in 1974, a small wooden lookout platform beside a canal with figures in silhouette, and a cluster of red lights low in the sky.",
+    "brief": "A flat Frisian village on a winter night in 1974, a small wooden lookout platform beside a canal with figures in silhouette, and a cluster of red lights low in the sky."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-sikhote-alin-1947",
+   "y": 1947,
+   "date": "12 February 1947",
+   "title": "The iron rain of Sikhote-Alin",
+   "place": "Sikhote-Alin Mountains, Primorye",
+   "country": "Russia",
+   "iso": "RU",
+   "region": "asia-pacific",
+   "lat": 46.16,
+   "lon": 134.65,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "crash",
+    "official"
+   ],
+   "summary": "At about half past ten on a February morning, people in the Soviet Far East saw a fireball brighter than the sun come down from the north over the Sikhote-Alin Mountains. The flash and the roar carried for some 300 kilometres, and a trail of smoke and dust about 30 kilometres long hung in the sky for hours. An iron body of roughly 90 tonnes had broken apart in the air. More than 23 tonnes reached the ground, and the largest crater was about 26 metres across. The artist P. I. Medvedev sketched it from his window, and his painting appeared on a Soviet stamp in 1957.",
+   "skeptic": "This is a fully explained iron meteorite fall, kept here to show how a large space rock looks to witnesses on the ground.",
+   "sources": [
+    {
+     "label": "Arizona State University Buseck Center for Meteorite Studies: Sikhote-Alin",
+     "url": "https://meteorites.asu.edu/meteorites/sikhote-alin"
+    },
+    {
+     "label": "Wikipedia: Sikhote-Alin meteorite",
+     "url": "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A snow-covered Far Eastern town in 1947 seen through a window, a blinding fireball descending at an angle and leaving a thick dark smoke trail.",
+    "brief": "A snow-covered Far Eastern town in 1947 seen through a window, a blinding fireball descending at an angle and leaving a thick dark smoke trail.",
+    "candidates": [
+     "1957 Soviet stamp reproducing the Medvedev painting; exact file page and licence to confirm in the image pass"
+    ]
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-setka-1978",
+   "y": 1978,
+   "date": "1978 to 1990",
+   "title": "Setka, the Soviet state study",
+   "place": "Moscow",
+   "country": "Russia",
+   "iso": "RU",
+   "region": "europe",
+   "lat": 55.75,
+   "lon": 37.62,
+   "cat": "UFO/UAP archive",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "After the strange sky display seen over Petrozavodsk on 20 September 1977, the Soviet Union began a state research programme known as Setka, \"the Network\". From 1978 it ran along two lines, one in the Ministry of Defence and one in the Academy of Sciences, and lasted thirteen years. About 3,000 reports were gathered. According to its coordinators, the scientist Yulii Platov and Colonel Boris Sokolov, roughly nine in ten were traced to human activity, above all rocket launches and research balloons, and about 300 stayed anomalous. They found no evidence of visitors, writing that most such phenomena \"have a real explanation\".",
+   "skeptic": "The Petrozavodsk display itself was matched to a rocket launched from the Plesetsk cosmodrome minutes earlier.",
+   "sources": [
+    {
+     "label": "The Moscow Times: Little green men, a look at the official Soviet X-files investigation",
+     "url": "https://www.themoscowtimes.com/archive/little-green-men-a-look-at-the-official-soviet-x-files-investigation"
+    },
+    {
+     "label": "Platov and Sokolov: History of UFO state research in the USSR (scan and summary)",
+     "url": "https://www.ufoscans.com/history-of-ufo-state-research-in-the-uss/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A Soviet institute office of the 1980s with a wall map of the USSR marked with pins and launch-site symbols, and typed report folders on a desk.",
+    "brief": "A Soviet institute office of the 1980s with a wall map of the USSR marked with pins and launch-site symbols, and typed report folders on a desk."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-vitim-2002",
+   "y": 2002,
+   "date": "25 September 2002",
+   "title": "The Vitim fireball",
+   "place": "Mama, Irkutsk Oblast",
+   "country": "Russia",
+   "iso": "RU",
+   "region": "asia-pacific",
+   "lat": 58.31,
+   "lon": 112.9,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "crash",
+    "official"
+   ],
+   "summary": "At about ten to two in the morning the sky over the Siberian taiga near the Vitim river turned white. Fishermen said the light was like a welding torch and hurt to look at. Minutes later the ground shook, plates fell from shelves, and in the village of Mama people reported lamps glowing dimly although the power was off. A United States satellite tracked the object down to about 30 kilometres. Expeditions from Irkutsk in 2002 and 2003 found broken and uprooted trees and tiny meteoritic spheres in the snow, but no crater and no large fragments.",
+   "skeptic": "Scientists treat it as a stony meteoroid that exploded in the air, though the amount of forest damage has not been fully reconciled with the height of the blast.",
+   "sources": [
+    {
+     "label": "Poisk newspaper, 5 November 2002 (Russian Academy of Sciences meteorite laboratory)",
+     "url": "https://meteorites.ru/menu/encyclopaedia-e/vitimskybolid2-e.html"
+    },
+    {
+     "label": "Innovations Report: Traces of the Vitim meteoroid",
+     "url": "https://innovations-report.com/?p=46999"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Siberian taiga and a frozen river at night lit stark white by a fireball, a small wooden village with dark windows in the foreground.",
+    "brief": "Siberian taiga and a frozen river at night lit stark white by a fireball, a small wooden village with dark windows in the foreground."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-seoul-1976",
+   "y": 1976,
+   "date": "14 October 1976",
+   "title": "The night Seoul fired on the lights",
+   "place": "Central Seoul",
+   "country": "South Korea",
+   "iso": "KR",
+   "region": "asia-pacific",
+   "lat": 37.586,
+   "lon": 126.975,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "formation",
+    "military",
+    "mass",
+    "official"
+   ],
+   "summary": "On the evening of 14 October 1976 residents of Seoul saw bright lights crossing the capital toward the presidential Blue House, and air defence units opened fire. Stray rounds fell on the city. Korean accounts put the toll at one civilian killed and 31 injured. The next day the defence and transport ministries told the National Assembly that a Northwest Airlines Boeing 707 cargo flight had strayed into the prohibited zone and warning shots had been fired. A 2020 investigation by the broadcaster SBS interviewed witnesses who insisted they saw several lights and not one airliner, and found that state agencies held no records.",
+   "skeptic": "The official account of a strayed cargo jet is the documented explanation, and the event took place under heavy press control two months after a border crisis.",
+   "sources": [
+    {
+     "label": "Asia Economy: report on the SBS investigation of the 1976 Seoul incident",
+     "url": "https://view.asiae.co.kr/en/article/2020110814451833079"
+    },
+    {
+     "label": "Pepper Note (Korean): the 1976 Seoul incident",
+     "url": "https://maily.so/pepper.note/posts/1do1916xzx6"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Night over 1970s Seoul rooftops with tracer fire arcing up toward a curved line of bright lights, the hills behind the city in silhouette.",
+    "brief": "Night over 1970s Seoul rooftops with tracer fire arcing up toward a curved line of bright lights, the hills behind the city in silhouette."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-candarli-2001",
+   "y": 2001,
+   "date": "Reported 8 August 2001",
+   "title": "Two trainee pilots over the Aegean",
+   "place": "Off Çandarlı, İzmir",
+   "country": "Turkey",
+   "iso": "TR",
+   "region": "africa-me",
+   "lat": 38.94,
+   "lon": 26.94,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "military",
+    "official",
+    "radar"
+   ],
+   "summary": "Two Turkish Air Force trainee pilots on a routine flight in a T-37 off the Aegean town of Çandarlı reported that a bright object came at their aircraft at high speed and then stayed around them for about half an hour. They told their controller it had an unusual shape \"that looked like a cross between a cone and a disc\". Turkish newspapers printed the radio exchange: \"Object approaching the wings. Now it's behind the plane ... now it's in front of us.\" The pilots asked for it to be tracked on radar. Air force sources said they were investigating.",
+   "skeptic": "Air force authorities suggested the pilots may have seen a weather balloon or a flock of birds.",
+   "sources": [
+    {
+     "label": "ABC News, 8 August 2001: Turkish pilots encounter UFOs over Aegean",
+     "url": "https://abcnews.com/International/story?id=80672"
+    },
+    {
+     "label": "Patrick Gross: press digest for August 2001 (Turkish Daily News, Hürriyet, Sabah)",
+     "url": "https://ufology.patrickgross.org/htm/2001aug.htm"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A small twin-jet trainer banking over the Aegean coast in summer haze with a bright cone-shaped light off its wing.",
+    "brief": "A small twin-jet trainer banking over the Aegean coast in summer haze with a bright cone-shaped light off its wing."
+   },
+   "batch": 12
+  },
+  {
+   "id": "w-kumburgaz-2007",
+   "y": 2007,
+   "date": "2007 to 2009",
+   "title": "The Kumburgaz videos",
+   "place": "Kumburgaz, Istanbul",
+   "country": "Turkey",
+   "iso": "TR",
+   "region": "africa-me",
+   "lat": 41.03,
+   "lon": 28.45,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "official"
+   ],
+   "summary": "Between 2007 and 2009 Yalçın Yalman, a guard at a residential compound in Kumburgaz on the coast west of Istanbul, filmed strange shapes in the night sky, close to thirty clips in all. A Turkish UFO group presented them to the press in Istanbul on 17 January 2008. The national science council's observatory examined the footage, and its director reported that it was not computer animation, a video effect or a studio model, and that the objects fitted no familiar category such as aircraft, planets or lanterns. He labelled them unidentified, while noting that the images give no information on their real location, distance or size.",
+   "skeptic": "With no reference object in the close-ups, distance cannot be measured, and critics say the \"figures\" some viewers see in the frames are pareidolia.",
+   "sources": [
+    {
+     "label": "Yeni Şafak, 6 February 2008: It may be a UFO, but not an alien",
+     "url": "https://www.yenisafak.com/hayat/ufo-olabilir-ama-uzayli-degil-97985"
+    },
+    {
+     "label": "Metabunk discussion thread: 2008 UFO footage from Kumburgaz, Turkey",
+     "url": "https://www.metabunk.org/threads/2008-ufo-footage-from-kumburgaz-turkey.9844/latest"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A dark beach on the Sea of Marmara before dawn, a video camera on a tripod, and a curved metallic-looking shape with a bright rim low over the water.",
+    "brief": "A dark beach on the Sea of Marmara before dawn, a video camera on a tripod, and a curved metallic-looking shape with a bright rim low over the water."
+   },
+   "batch": 12
+  }
+ ]
+}
