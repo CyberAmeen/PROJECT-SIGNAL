@@ -26,7 +26,7 @@ OLD = {x['id']: x for x in json.load(open('vault-built.json'))} if os.path.exist
 data = []
 for d in spec.DOCS:
   if only and d['id'] not in only and d['id'] in OLD: data.append(OLD[d['id']]); continue
-  o = {k: d[k] for k in ['id', 'drawer', 't', 'year', 'written', 'agency', 'cls', 'decl', 'route', 'short', 'summary', 'why', 'status', 'tags'] if k in d}
+  o = {k: d[k] for k in ['id', 'drawer', 't', 'year', 'written', 'agency', 'cls', 'decl', 'route', 'short', 'summary', 'why', 'status', 'tags', 'also'] if k in d}
   for k in ['links', 'red', 'noScan', 'place']:
     if d.get(k): o[k] = d[k]
   o['src'] = d.get('src') or spec.SRC.get(d['id'])

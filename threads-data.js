@@ -44,7 +44,7 @@ window.PSThreadsData = {
         ['watch:tulli', 'An “Egyptian papyrus” describing circles of fire has never been produced or photographed. Even UFO historians call it a hoax.'],
         ['vault:caseclosed-1997', 'The Air Force traced the Roswell debris to Project Mogul, a classified balloon programme, and said the “bodies” were test dummies. Critics noted the dummy drops began years after 1947.'],
         ['watch:belgium', 'The best-known photograph of the Belgian triangles was admitted to be a hoax in 2011. The radar contacts have been put down to atmospheric effects.'],
-        ['vault:navy-videos-2020', 'Independent analysts argue that camera effects and parallax explain the apparent motion in GIMBAL and GOFAST. The Pentagon still describes the objects as unidentified.']
+        ['vault:navy-videos-2020', 'The Pentagon’s own UAP office found that GOFAST shows no unusual speed. What the object was is still not identified, so call this one half solved.']
       ],
       end: [['Roswell has an official answer on file: Project Mogul.', 'vault:caseclosed-1997'], ['The Petit-Rechain photograph was admitted to be a hoax in 2011.', 'watch:belgium'], ['Aurora and the Tulli papyrus came apart when someone went back to the original source.', 'watch:tulli']] },
 
