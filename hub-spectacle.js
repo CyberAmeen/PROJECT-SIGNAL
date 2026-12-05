@@ -365,7 +365,7 @@
   // a sheet (Decrypt, Agent File, a Signal fragment) only pauses the scene: rebuilding the GL context when it closes froze the hub for a moment
   const sheet = () => H5.classList.contains('hk-lock');
   const covered = () => sheet() || heavy();
-  const heavy = () => H5.classList.contains('fc-open') || H5.classList.contains('oe-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || !!document.querySelector('.wx:not([hidden])') || document.body.classList.contains('stream-active') || document.body.classList.contains('lw-open') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden) || !!document.querySelector('.ax-boot:not(.ax-leave)');
+  const heavy = () => H5.classList.contains('fc-open') || H5.classList.contains('oe-open') || H5.classList.contains('sky-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || !!document.querySelector('.wx:not([hidden])') || document.body.classList.contains('stream-active') || document.body.classList.contains('lw-open') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden) || !!document.querySelector('.ax-boot:not(.ax-leave)');
   const wanted = () => !document.hidden && onScreen && !covered();
   function sync() { if (heavy()) { if (alive) dispose(); return; } if (wanted()) start(); else stop(); }
   document.addEventListener('visibilitychange', sync);

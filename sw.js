@@ -32,6 +32,8 @@ self.addEventListener('install', event => {
     if (fcv) for (const f of ['first-contact.css', 'first-contact.js', 'first-contact-data.js', 'fc-beam.js']) urls.add(f + '?v=' + fcv);
     const oe = (html.match(/other-earths-boot\.js\?v=([^"&]+)/) || [])[1]; // OTHER EARTHS loads lazily with its boot stamp
     if (oe) for (const f of ['other-earths.css', 'other-earths.js', 'other-earths-data.js', 'other-earths-gl.js']) urls.add(f + '?v=' + oe);
+    const sk = (html.match(/sky\/sky-boot\.js\?v=([^"&]+)/) || [])[1]; // THE SKY TONIGHT loads lazily with its boot stamp; the orbit file is fetched fresh by the page
+    if (sk) { for (const f of ['sky/sky.css', 'sky/sky-data.js', 'sky/sky-cards.js', 'sky/sky.js', 'sky/sky-engine.js', 'sky/stars.json', 'sky/places.json']) urls.add(f + '?v=' + sk); urls.add('sky/vendor/astronomy.min.js'); urls.add('sky/vendor/satellite.min.js'); urls.add('data/sky/elements.json'); }
     const wx = (html.match(/atlas-world-boot\.js\?v=([^"&]+)/) || [])[1]; // GLOBAL ATLAS loads lazily with its boot stamp
     if (wx) for (const f of ['atlas-world.css', 'atlas-world.js', 'data/world/index.json', 'data/world/region-americas.json', 'data/world/region-europe.json', 'data/world/region-africa-me.json', 'data/world/region-asia-pacific.json', 'data/world/region-polar.json']) urls.add(f + '?v=' + wx);
     const hk = (html.match(/agent\.js\?v=([^"&]+)/) || [])[1]; // HOOKED modules load lazily with the agent stamp
@@ -70,6 +72,7 @@ self.addEventListener('fetch', event => {
   if (url.origin === self.location.origin) {
     if (url.pathname.endsWith('/sw.js')) return;
     if (req.mode === 'navigate') { event.respondWith(shellFirst(req)); return; }
+    if (url.pathname.endsWith('/data/sky/elements.json')) { event.respondWith(freshFirst(req)); return; } // orbit data ages: the network copy wins, the cached copy is the offline fallback
     event.respondWith(cacheFirst(req));
     return;
   }
@@ -82,6 +85,20 @@ async function shellFirst(req) {
   const hit = await cache.match(HTML);
   if (hit) return hit;
   try { return await fetch(req); } catch { return new Response('<h1 style="font-family:sans-serif;color:#9fffd6;background:#02090b">Signal lost</h1>', { headers: { 'Content-Type': 'text/html' } }); }
+}
+async function freshFirst(req) {
+  const cache = await caches.open(SHELL);
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+    const res = await fetch(req, { cache: 'no-cache', signal: ctl.signal }); clearTimeout(t);
+    if (res.ok && res.type === 'basic') cache.put(req, res.clone()).catch(() => {});
+    if (res.ok) return res;
+    throw new Error(String(res.status));
+  } catch (e) {
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    throw e;
+  }
 }
 async function cacheFirst(req) {
   const cache = await caches.open(SHELL);

@@ -69,6 +69,9 @@ set_kv LSSupportsOpeningDocumentsInPlace bool true
 set_kv UIUserInterfaceStyle string Dark
 set_kv UIStatusBarStyle string UIStatusBarStyleLightContent
 set_kv NSSupportsLiveActivities bool true
+# The Sky Tonight: asked only after the user taps "Use my location"; a city can be chosen instead.
+$PB -c "Delete :NSLocationWhenInUseUsageDescription" "$P" 2>/dev/null || true
+$PB -c "Add :NSLocationWhenInUseUsageDescription string Project Signal uses your approximate location to show which planets and satellites are above you tonight. It is used on your device only and is never sent to us." "$P"
 $PB -c "Delete :CFBundleURLTypes" "$P" 2>/dev/null || true
 $PB -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLName string ${BUNDLE_ID}" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string projectsignal" "$P"

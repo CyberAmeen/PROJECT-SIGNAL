@@ -13,13 +13,14 @@
   const DECKS = {
     intel: { open: () => document.body.classList.contains('stream-active'), close: () => { const b = document.getElementById('stream-close'); b && b.click(); }, launch: () => { const b = document.getElementById('refresh'); b && b.click(); } },
     atlas: { open: () => { const e = shell(); return !!e && !e.hidden && getComputedStyle(e).display !== 'none'; }, close: () => { const b = document.getElementById('atlas-exit'); b && b.click(); }, launch: () => { const b = document.getElementById('atlas-launch'); b && b.click(); } },
-    'other-earths': { open: () => document.documentElement.classList.contains('oe-open'), close: () => { try { window.PSOtherEarths.close({ instant: true }); } catch {} } }
+    'other-earths': { open: () => document.documentElement.classList.contains('oe-open'), close: () => { try { window.PSOtherEarths.close({ instant: true }); } catch {} } },
+    sky: { open: () => document.documentElement.classList.contains('sky-open'), close: () => { try { window.PSSkyDeck.close({ instant: true }); } catch {} } }
   };
   let pushed = null;
   const base = () => location.pathname + location.search;
   try { history.scrollRestoration = 'manual'; } catch {}
   // decks that keep their own address still want it set early; they adopt it when they open
-  const LAUNCH = { refresh: 'intel', 'open-stream': 'intel', 'nav-stream': 'intel', 'atlas-launch': 'atlas', 'oe-launch': 'other-earths', 'fc-launch': 'first-contact', 'lw-launch': 'long-watch', 'vault-launch': 'vault' };
+  const LAUNCH = { refresh: 'intel', 'open-stream': 'intel', 'nav-stream': 'intel', 'atlas-launch': 'atlas', 'oe-launch': 'other-earths', 'sky-launch': 'sky', 'fc-launch': 'first-contact', 'lw-launch': 'long-watch', 'vault-launch': 'vault' };
   const OWN = ['first-contact', 'long-watch', 'vault'];
   let early = null, earlyT = 0;
   document.addEventListener('click', e => {
@@ -45,7 +46,7 @@
   // Forward swipe (iPhone app): history can land on a deck's address while that deck is closed. A deck address with
   // nothing behind it is cleared, so the address bar and Back never disagree with what is on screen.
   addEventListener('popstate', () => setTimeout(() => {
-    const m = location.hash.match(/^#(intel|atlas|other-earths|first-contact|long-watch|vault)(?:\/|$)/); if (!m) return;
+    const m = location.hash.match(/^#(intel|atlas|other-earths|sky|first-contact|long-watch|vault)(?:\/|$)/); if (!m) return;
     const k = m[1], H = document.documentElement, B = document.body;
     const open = DECKS[k] ? DECKS[k].open() : k === 'vault' ? B.classList.contains('vault-open') : k === 'long-watch' ? B.classList.contains('lw-open') : H.classList.contains('fc-open');
     if (!open && early !== k) { try { history.replaceState(null, '', base()); } catch {} }

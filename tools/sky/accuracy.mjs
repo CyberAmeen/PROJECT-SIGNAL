@@ -12,7 +12,7 @@ const PLACES = [['Washington DC', 38.9, -77.0], ['London', 51.5, -0.1], ['Sydney
 const day = process.argv[2] || new Date().toISOString().slice(0, 10), t0 = new Date(day + 'T00:00:00Z');
 const elements = fs.existsSync(path.join(ROOT, 'data/sky/elements.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sky/elements.json'), 'utf8')) : null;
 const get = async (u, json) => { const r = await fetch(u, { headers: { 'User-Agent': 'ProjectSignal-SkyTonight-accuracy-check/1.0' } }); if (!r.ok) throw new Error(`${r.status} from ${new URL(u).host}`); return json ? r.json() : r.text(); };
-const hm = iso => iso ? iso.slice(11, 16) : null, mins = s => s == null ? null : +s.slice(0, 2) * 60 + +s.slice(3, 5);
+const hm = iso => iso ? new Date(Math.round(Date.parse(iso) / 6e4) * 6e4).toISOString().slice(11, 16) : null, /* to the nearest minute, as the tables are */ mins = s => s == null ? null : +s.slice(0, 2) * 60 + +s.slice(3, 5);
 const diff = (a, b) => { if (a == null || b == null) return null; let d = mins(a) - mins(b); if (d > 720) d -= 1440; if (d < -720) d += 1440; return d; };
 const MON = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
 const rows = [], notes = []; let worst = 0, fail = false;

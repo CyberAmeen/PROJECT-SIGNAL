@@ -17,7 +17,7 @@
   let titles = null; const title = k => (titles && titles.get(k)) || '';
   const ready = window.PSNext.load().then(G => { titles = new Map(G.n.map(n => [n[0] + ':' + n[1], n[2]])); });
   const hubShowing = () => { const H = document.documentElement, B = document.body, a = document.getElementById('atlas-shell'), s = document.getElementById('stream-shell');
-    return !(B.classList.contains('vault-open') || B.classList.contains('lw-open') || H.classList.contains('poi-open') || H.classList.contains('fc-open') || H.classList.contains('oe-open') || (a && !a.hidden) || (s && !s.hidden) || (window.PSWorld && window.PSWorld.isOpen)); };
+    return !(B.classList.contains('vault-open') || B.classList.contains('lw-open') || H.classList.contains('poi-open') || H.classList.contains('fc-open') || H.classList.contains('oe-open') || H.classList.contains('sky-open') || (a && !a.hidden) || (s && !s.hidden) || (window.PSWorld && window.PSWorld.isOpen)); };
 
   /* ---- the shelf on Mission Control */
   let shelf = null;

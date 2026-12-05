@@ -67,6 +67,7 @@ public class SignalNativePlugin: CAPPlugin, CAPBridgedPlugin, QLPreviewControlle
         CAPPluginMethod(name: "gcShow", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "gcStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "skyLocation", returnType: CAPPluginReturnPromise),
     ]
 
     var webReady = false
@@ -166,6 +167,12 @@ public class SignalNativePlugin: CAPPlugin, CAPBridgedPlugin, QLPreviewControlle
     }
 
     // MARK: Live Activities
+    /// The Sky Tonight: one approximate position (see PSLocation). Resolves {state: "ok", lat, lon} or {state: "denied" | "unavailable"}.
+    @objc func skyLocation(_ call: CAPPluginCall) {
+        PSLocation.shared.once { lat, lon, state in
+            if let lat = lat, let lon = lon { call.resolve(["state": "ok", "lat": lat, "lon": lon]) } else { call.resolve(["state": state]) }
+        }
+    }
     @objc func liveStatus(_ call: CAPPluginCall) { call.resolve(["enabled": PSLive.enabled]) }
 
     // MARK: haptics

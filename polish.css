@@ -53,7 +53,7 @@
 /* ART BIBLE §11.10 — Mission Control tiles: one dark tile, lit by the destination deck's key colour */
 .bridge-console .ps-portal{--k:#78e8ff;--pp-grad:linear-gradient(135deg,color-mix(in srgb,var(--k) 30%,#0a101c) 0%,#0a101c 58%,color-mix(in srgb,var(--k) 16%,#0a101c) 100%)!important;--pp-ink:#f3f7ff!important;--pp-edge:color-mix(in srgb,var(--k) 70%,transparent)!important;--pp-chip:color-mix(in srgb,var(--k) 16%,transparent)!important;color:#f3f7ff!important}
 .bridge-console .ps-portal--fc{--k:#9fd2ff}.bridge-console .ps-portal--intel{--k:#7fd6ff}.bridge-console .ps-portal--atlas{--k:#7dffc8}
-.bridge-console .ps-portal--watch{--k:#e3b65a}.bridge-console .ps-portal--vault{--k:#e9eef2}.bridge-console .ps-portal--oe{--k:#5fe3d4}
+.bridge-console .ps-portal--watch{--k:#e3b65a}.bridge-console .ps-portal--vault{--k:#e9eef2}.bridge-console .ps-portal--oe{--k:#5fe3d4}.bridge-console .ps-portal--oe.ps-portal--sky{--k:#93a5ff}
 .bridge-console .ps-portal::after{opacity:.18!important}
 .bridge-console .ps-portal .ps-deck-tag,.bridge-console .ps-portal small{color:var(--k)!important}
 .bridge-console .ps-portal b,.bridge-console .ps-portal strong,.bridge-console .ps-portal em,.bridge-console .ps-portal p{color:#f3f7ff!important;text-shadow:none!important}

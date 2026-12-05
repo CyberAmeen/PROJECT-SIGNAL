@@ -2,7 +2,7 @@
    porthole while the tile is on screen, and lazy-loads the deck. Deep link: #other-earths (or #other-earths/<world-id>). */
 (() => {
   'use strict';
-  const V = '20261204u1';
+  const V = '20261205s1';
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const H5 = document.documentElement;
   const css = () => new Promise(res => { if (document.getElementById('oe-css')) return res(); const l = document.createElement('link'); l.id = 'oe-css'; l.rel = 'stylesheet'; l.href = 'other-earths.css?v=' + V; l.onload = res; l.onerror = res; document.head.appendChild(l); });
@@ -14,7 +14,7 @@
 
   /* ---------- live mini planet in the tile (only while visible; one tiny GL context, released when the deck opens) ---------- */
   const mini = { gl: null, raf: 0, on: false, i: 0, t0: 0, last: 0, swap: 0 };
-  const coveredByDeck = () => H5.classList.contains('oe-open') || H5.classList.contains('fc-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('hk-lock') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || document.body.classList.contains('lw-open') || !!document.querySelector('.wx:not([hidden])') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden);
+  const coveredByDeck = () => H5.classList.contains('oe-open') || H5.classList.contains('sky-open') || H5.classList.contains('fc-open') || H5.classList.contains('fc-lifting') || H5.classList.contains('hk-lock') || H5.classList.contains('rc-lock') || document.body.classList.contains('vault-open') || document.body.classList.contains('lw-open') || !!document.querySelector('.wx:not([hidden])') || !!(document.getElementById('atlas-shell') && !document.getElementById('atlas-shell').hidden);
   function miniName() { const s = document.querySelector('#oe-launch .oe-sub'); if (s && window.OEData) s.title = 'In the porthole: ' + window.OEData.worlds[mini.i].name + ' · ' + window.OEData.worlds[mini.i].ly.toFixed(1) + ' light-years'; } // the line itself stays a plain description
   function miniStop(release) {
     cancelAnimationFrame(mini.raf); mini.raf = 0;

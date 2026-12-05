@@ -60,10 +60,10 @@
     q = q || {}; const p = isFinite(q.lat) && isFinite(q.lon) ? q : place();
     if (!p) throw new Error('No place has been chosen.');
     const el = await loadElements();
-    return ask('tonight', { lat: round1(+p.lat), lon: round1(+p.lon), date: q.date ? new Date(q.date).toISOString() : null, elements: el });
+    return ask('tonight', { lat: round1(+p.lat), lon: round1(+p.lon), date: new Date(q.date || Date.now()).toISOString(), elements: el });
   }
   /* skyAt({lat, lon, date}) -> where the Sun, Moon and planets stand at one moment (for the time scrubber) */
-  function skyAt(q) { const p = isFinite(q.lat) && isFinite(q.lon) ? q : place(); if (!p) return Promise.reject(new Error('No place has been chosen.')); return ask('skyAt', { lat: round1(+p.lat), lon: round1(+p.lon), date: q.date ? new Date(q.date).toISOString() : null }); }
+  function skyAt(q) { const p = isFinite(q.lat) && isFinite(q.lon) ? q : place(); if (!p) return Promise.reject(new Error('No place has been chosen.')); return ask('skyAt', { lat: round1(+p.lat), lon: round1(+p.lon), date: new Date(q.date || Date.now()).toISOString() }); }
 
   const CREDITS = 'Orbital data: CelesTrak (celestrak.org), from U.S. Space Force catalogue data. Planet and Moon positions: Astronomy Engine (MIT). Satellite propagation: satellite.js (MIT). Meteor showers: International Meteor Organization.';
   window.PSSky = { tonight, skyAt, place, setPlace, forget, stop, loadElements, dataInfo: () => elements ? { fetched: elements.fetched, source: elements.source, count: elements.sats.length } : null, CREDITS, round1 };

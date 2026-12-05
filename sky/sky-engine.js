@@ -105,17 +105,18 @@
     return out;
   }
   function refine(rec, gd, t0, t1, minPeak) {
-    let first = null, last = null, peak = null, entersShadow = false, leavesShadow = false, prev = null;
+    let first = null, last = null, peak = null, entersShadow = false, leavesShadow = false, prev = null, k = 0; const path = [];
     for (let t = t0; t <= t1; t += 2000) {
       const l = look(rec, t, gd); if (!l) continue;
       const lit = sunlit(l.p, sunVec(t)), vis = l.alt > 0 && lit;
-      if (vis) { if (!first) { first = { t, alt: l.alt, az: l.az }; if (prev && prev.alt > 0 && !prev.lit) leavesShadow = true; } last = { t, alt: l.alt, az: l.az }; if (!peak || l.alt > peak.alt) peak = { t, alt: l.alt, az: l.az, range: l.range }; }
+      if (vis) { if (!first) { first = { t, alt: l.alt, az: l.az }; if (prev && prev.alt > 0 && !prev.lit) leavesShadow = true; } last = { t, alt: l.alt, az: l.az }; if (k++ % 5 === 0) path.push(t, r1(l.alt), r1(l.az)); if (!peak || l.alt > peak.alt) peak = { t, alt: l.alt, az: l.az, range: l.range }; }
       else if (first && l.alt > 2 && !lit && prev && prev.vis) entersShadow = true;
       prev = { alt: l.alt, lit, vis };
     }
     if (!peak || peak.alt < minPeak) return null;
     // the stretch above 10 degrees is what a person can actually watch
-    return { start: first.t, end: last.t, startAz: first.az, endAz: last.az, startAlt: first.alt, endAlt: last.alt, peakT: peak.t, peakAlt: peak.alt, peakAz: peak.az, peakRange: peak.range, entersShadow, leavesShadow };
+    path.push(last.t, r1(last.alt), r1(last.az)); for (let i = path.length - 3; i >= 0; i -= 3) path[i] = Math.round((path[i] - first.t) / 1000); /* seconds from the start, altitude, azimuth: the arc drawn on the chart */
+    return { path, start: first.t, end: last.t, startAz: first.az, endAz: last.az, startAlt: first.alt, endAlt: last.alt, peakT: peak.t, peakAlt: peak.alt, peakAz: peak.az, peakRange: peak.range, entersShadow, leavesShadow };
   }
   /* Estimated peak magnitude for the two stations: standard magnitude at 1000 km and half phase, scaled by range and by
      how much of the lit side faces the observer. Good to about one magnitude; shown rounded to the nearest half. */
@@ -142,7 +143,7 @@
     return s + '.';
   }
   function passObj(base, p, extra) {
-    return Object.assign({ start: new Date(p.start).toISOString(), peak: new Date(p.peakT).toISOString(), end: new Date(p.end).toISOString(), peakAlt: Math.round(p.peakAlt), peakDir: compass(p.peakAz), from: compass(p.startAz), toward: compass(p.endAz), startAz: r1(p.startAz), endAz: r1(p.endAz), peakAz: r1(p.peakAz), startAlt: r1(p.startAlt), endAlt: r1(p.endAlt), entersShadow: p.entersShadow, minutes: Math.max(1, Math.round((p.end - p.start) / MIN)), where: describePass(p) }, base, extra);
+    return Object.assign({ start: new Date(p.start).toISOString(), peak: new Date(p.peakT).toISOString(), end: new Date(p.end).toISOString(), peakAlt: Math.round(p.peakAlt), peakDir: compass(p.peakAz), from: compass(p.startAz), toward: compass(p.endAz), startAz: r1(p.startAz), endAz: r1(p.endAz), peakAz: r1(p.peakAz), startAlt: r1(p.startAlt), endAlt: r1(p.endAlt), entersShadow: p.entersShadow, minutes: Math.max(1, Math.round((p.end - p.start) / MIN)), where: describePass(p), path: p.path }, base, extra);
   }
   /* Starlink trains: satellites of one recent launch that still fly together. From the data only: same launch, same
      orbital plane (node within 1.5 degrees), nearly the same height (mean motion within 0.03 rev/day, a few km) and
@@ -215,6 +216,12 @@
         }
       }
     }
+    /* Where the Sun, Moon and planets stand every 5 minutes of the 24 hours, so the screen can scrub through the night
+       by redrawing a canvas and nothing else. Flat arrays: [alt, az, alt, az, ...]; the Sun carries altitude only. */
+    { const step = 5 * MIN, n = Math.round(DAY / step) + 1, tr = { t0, step, n, sun: [], sunAz: [], bodies: {} }, names = ['Moon'].concat(PLANETS);
+      for (const b of names) tr.bodies[b.toLowerCase()] = [];
+      for (let i = 0; i < n; i++) { const d = new Date(t0 + i * step); { const h = hor('Sun', d, obs); tr.sun.push(r1(h.alt)); tr.sunAz.push(r1(h.az)); } for (const b of names) { const h = hor(b, d, obs); tr.bodies[b.toLowerCase()].push(r1(h.alt), r1(h.az)); } }
+      res.track = tr; }
     res.passes.sort(byStart); res.trains.sort(byStart);
     res.data = data;
     // one time-ordered list of what can be seen

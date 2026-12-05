@@ -11,6 +11,7 @@ import UIKit
 import CoreSpotlight
 import UniformTypeIdentifiers
 import GameKit
+import CoreLocation
 #if canImport(ActivityKit)
 import ActivityKit
 #endif
@@ -210,3 +211,51 @@ struct PSShortcuts: AppShortcutsProvider {
     }
 }
 #endif
+
+// MARK: - The Sky Tonight: one approximate position
+/// Asked for only after the user taps "Use my location". When-in-use, reduced accuracy, one fix, and the
+/// coordinates are rounded to 0.1 degree (about 11 km) before they leave this class. Nothing is stored here
+/// and nothing is sent anywhere: the web layer does the sky calculation on the device.
+final class PSLocation: NSObject, CLLocationManagerDelegate {
+    static let shared = PSLocation()
+    private let manager = CLLocationManager()
+    private var waiters: [(Double?, Double?, String) -> Void] = []
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyReduced
+    }
+
+    /// Calls back on the main queue with (latitude, longitude, "ok") or (nil, nil, "denied" | "unavailable").
+    func once(_ done: @escaping (Double?, Double?, String) -> Void) {
+        DispatchQueue.main.async {
+            self.waiters.append(done)
+            switch self.manager.authorizationStatus {
+            case .notDetermined: self.manager.requestWhenInUseAuthorization()
+            case .authorizedWhenInUse, .authorizedAlways: self.manager.requestLocation()
+            default: self.finish(nil, "denied")
+            }
+        }
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        guard !waiters.isEmpty else { return }
+        switch manager.authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways: manager.requestLocation()
+        case .notDetermined: break
+        default: finish(nil, "denied")
+        }
+    }
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) { finish(locations.last, "unavailable") }
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { finish(nil, "unavailable") }
+
+    private func finish(_ location: CLLocation?, _ failure: String) {
+        let pending = waiters
+        waiters = []
+        let round1 = { (v: Double) -> Double in (v * 10).rounded() / 10 }
+        for done in pending {
+            if let c = location?.coordinate { done(round1(c.latitude), round1(c.longitude), "ok") } else { done(nil, nil, failure) }
+        }
+    }
+}
