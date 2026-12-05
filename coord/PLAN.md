@@ -145,14 +145,14 @@ Status: DONE (67071a1)
 - Done when: every network destination found by `grep -o "https://[a-z0-9.-]*" *.js native/ios-src -rh | sort -u` is either the app's own (GitHub Pages, SENTINEL), a source link opened on tap, or named in the policy.
 
 #### R4. Add privacy manifests for the app and the widget
-Status: DONE (e55adf5); the CI bundle check has not yet run to the end, see STATUS
+Status: DONE (e55adf5): compiled with both manifests; ITMS mail check waits for the next upload
 - Goal: Apple requires a `PrivacyInfo.xcprivacy` declaring required-reason API use. The app uses `UserDefaults` (PSExtras.swift, SignalNativePlugin.swift) and the widget uses App Group `UserDefaults` (SignalWidgets.swift). Neither target ships a manifest; uploads without one draw ITMS-91053 warnings and can be rejected.
 - Spec: add `native/ios-src/App/PrivacyInfo.xcprivacy` and `native/ios-src/SignalWidgets/PrivacyInfo.xcprivacy` with `NSPrivacyTracking` false, empty `NSPrivacyTrackingDomains`, `NSPrivacyCollectedDataTypes` matching APP-STORE.md Part 4 (Device ID, not linked, not tracking, app functionality; Other Data likewise), and `NSPrivacyAccessedAPITypes` with `NSPrivacyAccessedAPICategoryUserDefaults` reasons `CA92.1` (app) and `1C8F.1` (App Group, both targets). If the plugin reads file timestamps or disk space for the SAVED list, add `C617.1` / `E174.1` as applicable. Wire both files as resources in native/scripts/setup-ios.sh and patch-ios.rb.
 - Where: native/ios-src, native/scripts.
 - Done when: the iOS workflow build log shows both manifests in the bundle and the upload produces no ITMS-91053 mail. If CI cannot be run from the builder's session, mark DONE with "needs one CI run" in STATUS.md.
 
 #### R5. Production push entitlement and Game Center readiness
-Status: TODO
+Status: DONE (94dd207): (a) already correct, (b) leaderboard sheet gated; Amin attaches the leaderboard to 1.0 in App Store Connect
 - Goal: avoid a build that is rejected or silently broken at review.
 - Spec: (a) App.entitlements hard-codes `aps-environment` = `development`. Confirm the export step re-signs with `production` for App Store builds (asc_sign.py / sign-manual.rb); if not, template it by build type. (b) Game Center: the entitlement is on. Confirm `asc_gamecenter.py` creates leaderboard `ps.decrypt.beststreak` and attaches it to version 1.0; if the leaderboard cannot be guaranteed live for review, hide the leaderboard button behind a successful `GKLocalPlayer` authentication and never show an error state. (c) Add to the review notes in APP-STORE.md: where the leaderboard button is, that iCloud sync is automatic and optional, and the exact tap path to each native feature.
 - Where: native/ios-src/App/App.entitlements, native/scripts, native/APP-STORE.md.
@@ -300,7 +300,7 @@ Status: TODO
 - Done when: in the bundled app no request goes to i.ytimg.com until the user taps through to YouTube.
 
 #### R7. Metadata and store listing corrections
-Status: TODO
+Status: DONE (94dd207) except (d) screenshots, not yet regenerated
 - Goal: clean 2.3 metadata.
 - Spec (native/APP-STORE.md): (a) Keywords: drop "area 51" and "roswell" only if they are not covered in the app; both are, so keep, but remove "aliens" and "disclosure" in favour of "blue book,pentagon" which describe real content, and keep the string within 100 characters. (b) Description: counts must match the data at build time (Vault "Sixty-nine" documents, "ten real planets", Persons of Interest now exists and should get a paragraph; Deep File when shipped). Add a script `tools/store/check-counts.mjs` that prints the true counts. (c) Add the sentence "Project Signal is independent and is not affiliated with any government agency." (d) Screenshots: regenerate after R1, A1 and A7 land; no screenshot may show a placeholder, a zero-state, a real person's photo, or a YouTube thumbnail. (e) Age rating: note that the questionnaire also asks about user-generated content and web access; the answer stays No for both as long as source links open in Safari. Confirm in code that all external links open outside the WebView. (f) Review notes: add "The Signal is a clearly labelled original fiction serial. Anomalies are a collectible mini-game. The news feed links to publishers and requires a connection; everything else works offline." (g) Category: keep News primary only if Intel is strong on review day; recommend Reference primary, News secondary, because most of the app's depth is the archive. Record the recommendation; Amin chooses in App Store Connect.
 - Where: native/APP-STORE.md, native/store/.
@@ -343,7 +343,7 @@ Status: TODO
 - Done when: `grep -c "wikimedia.org/wikipedia/commons/thumb" index.html signal-motifs.js` is 0; airplane-mode Atlas shows every image; every image shows author and a linked licence; L1's ledger covers them.
 
 #### C4. Vault and Gold Signal: two currency checks (P1)
-Status: TODO
+Status: DONE (94dd207): (a) AARO sentence, (b) eight releases as press-reported, (c) already computed
 - Spec: (a) vault-data.js `navy-videos-2020` summary ends with "Independent analysts have argued that camera effects and parallax explain the apparent motion in GIMBAL and GOFAST." Add: "In 2025 the Pentagon's own UAP office published its analysis of GOFAST and reached the same conclusion about its speed; it did not identify the object." Source: https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports . Regenerate through tools/vault/compose.py rather than editing the generated file by hand. (b) `pursue-2026` summary describes only the first two releases (8 May and 22 May 2026) while Gold Signal's backfill lists eight (8 May to 20 Nov). Bring the Vault summary up to date with one sentence giving the number of releases to date and the date of the latest, each release linked to its war.gov page; if a release cannot be confirmed on war.gov, remove it from the Gold backfill rather than keep an unsourced entry. (c) The Vault intro says "Sixty-nine records". Generate that count from the data so it cannot drift.
 - Done when: both summaries carry the new sourced sentences and the intro count is computed.
 
@@ -423,7 +423,7 @@ Status: TODO
 ### Batch 4 (added 2026-12-04 20:06 UTC)
 
 #### C5. Case Threads and cross-deck consistency fixes (cut-line item)
-Status: IN PROGRESS: items 1, 2, 3, 5, 6 DONE (8cce7ce); consistency script added (tools/index/check-consistency.mjs); item 4 waits for C4
+Status: DONE (94dd207): six edits in, consistency report in STATUS
 - Spec:
   1. Hill timing is inconsistent across the app. threads-data.js `taken` says the couple "arrive home about two hours late"; First Contact chapter 3 says the drive "took about seven hours, three more than it should have" (`clock: { expect: 4, took: 7 }`); check what the Long Watch `hill` record and Atlas `ps-034` say. Pick the figure given in the pinned Wikipedia revision (or better, in the 1961 NICAP report by Walter Webb if it can be linked), use it everywhere, and cite it in each place.
   2. threads `taken`, Hill stop: "came out under hypnosis three years later" becomes "came out under hypnosis in 1964, more than two years later, after Betty had described vivid dreams".

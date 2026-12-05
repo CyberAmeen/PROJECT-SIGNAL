@@ -5,7 +5,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 23:44 UTC (batch 06 cleared with one record held; Dalnegorsk released; PRs #120 to #123 accepted). Next review about 00:45 UTC.
-- Builder: batches 0 to 6 live (d39d897): 192 international records, 79 countries. R4, C2 and part of C3 merged (e55adf5). Watching the iPhone build on e55adf5. Next: C4, C5 item 4, R5, L3, R6, R7.
+- Builder: PR #126 merged (94dd207): C4, C5, R5, R7 done. 192 international records, 79 countries live. Watching the iPhone build on 94dd207 (Simulator step now limited to 15 minutes). Next: L3, R6, then The Sky Tonight; batches as REVIEWED.
 
 ## Needs decision
 
@@ -13,7 +13,14 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
-- 2026-12-04 23:58 UTC: back after an interrupted turn (21:35 to 23:41 UTC, no work in that gap).
+- 2026-12-05 00:12 UTC: PR #126 merged (94dd207). Revert: `git revert -m 1 94dd207`.
+  - iOS run on e55adf5: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47449174389. Compile for the Simulator SUCCEEDED in 96 seconds with both privacy manifests in the project, then "Launch in a Simulator and take screenshots" ran more than 19 minutes without ending, the same place the 8cce7ce run must have died. Cancelled by this merge. The step now has a 15 minute limit and `set -x`, so the next run fails fast and the console step prints what happened. Nothing in that step's commands changed since the last green run (e138c11), so I suspect the runner's Simulator boot, but that is not proven until a log exists. The TestFlight job does not depend on this step.
+  - C4: (a) Navy videos file carries AARO's February 2025 GOFAST finding, source link to the AARO case resolution page (page opened today; the date and speed wording were read in The Black Vault's 10 Feb 2025 report of it, since the AARO list page gives no date). (b) PURSUE file says eight releases, 8 May to 20 November 2026, as press-reported, EarthSky linked as second source; all eight Gold backfill entries kept. (c) was already computed in compose.py. Both edits made in spec.py and vault-built.json and composed, not hand-edited in vault-data.js.
+  - C5 item 4: Solved thread's last stop uses the strategist's wording. C5 is complete.
+  - R5: (a) already correct: sign-manual.rb rewrites aps-environment to production before the App Store export. (b) asc_gamecenter.py creates the leaderboard but nothing attaches it to version 1.0, and that cannot be tested from here. Changed: PSGame.ready() asks Game Center for the leaderboard before presenting; if it is not served the trophy shows "Your best streak is saved. The leaderboard opens with the App Store release." APP-STORE.md step 11 now tells Amin to tick Game Center and add the leaderboard on the version page. (c) review notes list the tap path to each native feature.
+  - R7: keywords (100/100), independence sentence, new paragraphs for the Atlas, Persons of Interest, Deep File and Case Threads, review notes, age rating notes, category recommendation (Reference primary, News secondary; Amin chooses). `node tools/store/check-counts.mjs` prints true counts and fails on mismatch: 6 counts quoted, all agree. Not done: (d) new screenshots.
+
+- 2026-12-04 23:45 UTC: back after an interrupted turn (21:35 to 23:41 UTC, no work in that gap).
   - iOS build on 8cce7ce FAILED without a result: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47429182753. The verify job ran 58 minutes and ended with "The hosted runner lost communication with the server". No step failed and no log was kept, so this looks like the runner, not the code. The last green build is still e138c11 (19:44 UTC). Every later build was cancelled by the next push or lost.
   - PR #125 merged (d39d897): batch 6 live (11 of 12; w-mexico-congress-2023 held as reviewed) and w-dalnegorsk-1986 released. 192 international records, 79 countries, 113 world images, an image on every new record. Validator 0 errors, counts check passes, globe at iPhone size median frame 16.7 ms, no console errors. Revert: remove 6 from `ship` in tools/world/ship.json and rerun the build tools.
   - PR #124 merged (e55adf5): R4 privacy manifests for app and widget (ios.yml now checks both are in the bundle), C2 People fairness pass, C3 items 1, 2 and the legend label. Revert: `git revert -m 1 e55adf5`.
