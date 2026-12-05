@@ -8,6 +8,7 @@ const recs = [
     'At about nine in the morning on 28 June 1911 a fireball was seen near Alexandria and about forty stones fell around the village of El Nakhla El Bahariya, southeast of Alexandria. Two were sent to the Smithsonian that August. For decades scientists knew only that they were unlike other meteorites. After the Viking landers measured the atmosphere of Mars in 1976, gases trapped in such stones were matched to it, and in 1983 Nakhla was recognised as a piece of Mars. It formed about 1.3 billion years ago and carries minerals altered by water.',
     'A farmer\'s report that one stone killed a dog is unsubstantiated, and claims of fossil-like shapes inside the rock were judged in 2014 to be best explained without biology.',
     [src('Smithsonian Magazine: One hundred years ago today, a Mars meteorite fell in a blaze', 'https://www.smithsonianmag.com/smithsonian-institution/one-hundred-years-ago-today-a-mars-meteorite-fell-in-a-blaze-23722099/'),
+     src('Arizona State University Buseck Center for Meteorite Studies: Nakhla', 'https://meteorites.asu.edu/meteorites/nakhla'),
      src('Wikipedia: Nakhla meteorite', 'https://en.wikipedia.org/wiki/Nakhla_meteorite')],
     art('A dark fusion-crusted stone the size of a fist lying in a Nile delta field of 1911, a smoke trail fading in the morning sky above palm trees.', ['Smithsonian photographs of the Nakhla stones exist; licence to confirm in the image pass'])),
 
@@ -15,6 +16,7 @@ const recs = [
     'At about half past ten on a February morning, people in the Soviet Far East saw a fireball brighter than the sun come down from the north over the Sikhote-Alin Mountains. The flash and the roar carried for some 300 kilometres, and a trail of smoke and dust about 30 kilometres long hung in the sky for hours. An iron body of roughly 90 tonnes had broken apart in the air. More than 23 tonnes reached the ground, and the largest crater was about 26 metres across. The artist P. I. Medvedev sketched it from his window, and his painting appeared on a Soviet stamp in 1957.',
     'This is a fully explained iron meteorite fall, kept here to show how a large space rock looks to witnesses on the ground.',
     [src('Arizona State University Buseck Center for Meteorite Studies: Sikhote-Alin', 'https://meteorites.asu.edu/meteorites/sikhote-alin'),
+     src('Project 1947 (Joel Carpenter): Sikhote-Alin meteorite, with the Medvedev painting', 'https://www.project1947.com/gfb/sikhote_alin.htm'),
      src('Wikipedia: Sikhote-Alin meteorite', 'https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite')],
     art('A snow-covered Far Eastern town in 1947 seen through a window, a blinding fireball descending at an angle and leaving a thick dark smoke trail.', ['1957 Soviet stamp reproducing the Medvedev painting; exact file page and licence to confirm in the image pass'])),
 
@@ -22,6 +24,7 @@ const recs = [
     'At about 10.58 on a Sunday morning a fireball split into three over the town of Murchison, about 160 kilometres north of Melbourne, and stones rained across the district. One piece went through a roof and landed in hay. About 100 kilograms were collected. Inside the dark, carbon-rich rock scientists found more than 70 amino acids, 19 of them also known on Earth, along with grains of stardust older than the sun, some dated in 2020 to about seven billion years. One scientist who opened a sealed sample said it smelled "just like methylated spirits".',
     'The amino acids are evidence that the chemistry of life\'s building blocks happens in space, and not evidence of life itself.',
     [src('Museums Victoria: The Murchison meteorite', 'https://museumsvictoria.com.au/article/the-murchison-meteorite/'),
+     src('Arizona State University Buseck Center for Meteorite Studies: Murchison', 'https://meteorites.asu.edu/meteorites/murchison'),
      src('Wikipedia: Murchison meteorite', 'https://en.wikipedia.org/wiki/Murchison_meteorite')],
     art('A black crumbly meteorite fragment resting in straw inside a tin-roofed shed, a shaft of daylight coming through a fresh hole in the roof.', ['Museums Victoria specimen photographs; licence to confirm in the image pass'])),
 
@@ -35,7 +38,8 @@ const recs = [
   rec('w-seoul-1976', 1976, '14 October 1976', 'The night Seoul fired on the lights', 'Central Seoul', 'South Korea', 'KR', AP, 37.586, 126.975, RE, ED, ['formation', 'military', 'mass', 'official'],
     'On the evening of 14 October 1976 residents of Seoul saw bright lights crossing the capital toward the presidential Blue House, and air defence units opened fire. Stray rounds fell on the city. Korean accounts put the toll at one civilian killed and 31 injured. The next day the defence and transport ministries told the National Assembly that a Northwest Airlines Boeing 707 cargo flight had strayed into the prohibited zone and warning shots had been fired. A 2020 investigation by the broadcaster SBS interviewed witnesses who insisted they saw several lights and not one airliner, and found that state agencies held no records.',
     'The official account of a strayed cargo jet is the documented explanation, and the event took place under heavy press control two months after a border crisis.',
-    [src('Asia Economy: report on the SBS investigation of the 1976 Seoul incident', 'https://view.asiae.co.kr/en/article/2020110814451833079'),
+    [src('OSEN, Nov 2020: SBS Unanswered Questions special on the 1976 firing over Seoul', 'https://www.osen.co.kr/article/G1111456380'),
+     src('Asia Economy: report on the SBS investigation of the 1976 Seoul incident', 'https://view.asiae.co.kr/en/article/2020110814451833079'),
      src('Pepper Note (Korean): the 1976 Seoul incident', 'https://maily.so/pepper.note/posts/1do1916xzx6')],
     art('Night over 1970s Seoul rooftops with tracer fire arcing up toward a curved line of bright lights, the hills behind the city in silhouette.', null)),
 
@@ -121,6 +125,7 @@ const recs = [
     'Haim Eshed, born in 1933, directed the space programmes of the Israeli Ministry of Defence for nearly thirty years and is often called the father of the country\'s satellite effort. On 2 December 2020, promoting a book, he told the newspaper Yedioth Ahronoth that the United States had long been in contact with extraterrestrials, that a "Galactic Federation" had signed an agreement with American officials, and that there was a shared underground base on Mars. The interview went round the world within days. NASA replied that it had "yet to find signs of extraterrestrial life". No space agency or scientific body has confirmed any of it.',
     'The chairman of the Israel Space Agency said Eshed had gone too far, and former British official Nick Pope suggested a publicity stunt or a translation problem.',
     [src('Snopes: Galactic Federation? NASA releases statement following alien rumors', 'https://www.snopes.com/news/2020/12/08/galactic-federation-nasa-aliens/'),
+     src('KTVU / Fox, 16 Dec 2020: Former Israeli space chief says US in contact with galactic federation', 'https://www.ktvu.com/news/former-israeli-space-chief-says-us-in-contact-with-galactic-federation-of-aliens-and-trump-knows'),
      src('Wikipedia: Haim Eshed (cites Yedioth Ahronoth, NBC News and The Times of Israel)', 'https://en.wikipedia.org/wiki/Haim_Eshed')],
     art('A folded Hebrew-language newspaper weekend supplement on a cafe table beside a model satellite, with no face shown.', null)),
 

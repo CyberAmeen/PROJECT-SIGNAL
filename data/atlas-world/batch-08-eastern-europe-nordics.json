@@ -3,7 +3,7 @@
  "batch": 8,
  "name": "Eastern Europe, the Balkans, Nordic and Baltic states",
  "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs.",
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "count": 16,
  "records": [
   {
@@ -192,6 +192,10 @@
    "skeptic": "An observatory astronomer said at the time that it was most likely a meteor, and the defence ministry says it has never found a trace of anything extraterrestrial.",
    "sources": [
     {
+     "label": "Telex.hu, 12 Jan 2021: the Kecskemét incident in the CIA files (CIA item C05515991; Kurír, 20 Jan 1991)",
+     "url": "https://telex.hu/after/2021/01/12/ufo-cia-titok-igazsag-dokumentumok-magyarorszag-foldonkivuliek"
+    },
+    {
      "label": "Daily News Hungary, \"Hungarian incidents found in CIA secret UFO files\", 14 Jan 2021",
      "url": "https://dailynewshungary.com/hungarian-incidents-found-in-cia-secret-ufo-files/"
     },
@@ -271,6 +275,10 @@
     {
      "label": "The Baltic Times, \"The meteorite in Mazsalaca was a fake\", 26 Oct 2009",
      "url": "https://www.baltictimes.com/news/articles/23755"
+    },
+    {
+     "label": "AFP via Taipei Times, 28 Oct 2009: Latvian meteorite crater was a hoax",
+     "url": "https://www.taipeitimes.com/News/world/archives/2009/10/28/2003457018"
     },
     {
      "label": "Wikipedia: 2009 Latvian meteorite hoax",
@@ -475,6 +483,10 @@
    "skeptic": "Doctors and a 2004 DNA test identified a premature, malformed human infant, in a district still marked by the 1957 Kyshtym nuclear accident.",
    "sources": [
     {
+     "label": "Historic Mysteries: The Kyshtym dwarf (cites E1.ru, Argumenty i Fakty and Komsomolskaya Pravda)",
+     "url": "https://www.historicmysteries.com/unexplained-mysteries/kyshtym-dwarf/40233/"
+    },
+    {
      "label": "Wikipedia: Alyoshenka (citing Argumenty i Fakty, Chelpress and Novye Izvestia)",
      "url": "https://en.wikipedia.org/wiki/Alyoshenka"
     },
@@ -555,6 +567,10 @@
     {
      "label": "AFP via Malay Mail, \"The unexplained: Giant Swedish archive logs paranormal phenomena\", 25 Mar 2024",
      "url": "https://malaymail.com/news/life/2024/03/25/the-unexplained-giant-swedish-archive-logs-paranormal-phenomena/125309"
+    },
+    {
+     "label": "Atlas Obscura: There is a huge UFO archive hiding in these Swedish apartment cellars",
+     "url": "https://atlasobscura.com/articles/theres-a-huge-ufo-archive-hiding-in-these-swedish-apartment-cellars"
     },
     {
      "label": "Wikipedia: Archives for the Unexplained",

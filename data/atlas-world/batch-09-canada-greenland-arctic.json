@@ -3,7 +3,7 @@
  "batch": 9,
  "name": "Canada, Greenland and the Arctic",
  "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs.",
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "count": 9,
  "records": [
   {
@@ -29,6 +29,10 @@
     {
      "label": "The Canadian Encyclopedia, Matthew Hayes, \"UFOs in Canada\", 20 Oct 2020",
      "url": "https://thecanadianencyclopedia.ca/en/article/ufos-in-canada"
+    },
+    {
+     "label": "University of Ottawa Archives: Project Magnet records, Wilbert B. Smith fonds",
+     "url": "https://biblio.uottawa.ca/atom/index.php/project-magnet"
     },
     {
      "label": "Wikipedia: Project Magnet (citing Library and Archives Canada, \"Canada’s UFOs\")",
@@ -280,6 +284,10 @@
     {
      "label": "NPR, \"The U.S. military shot down an unidentified object over Canada’s Yukon territory\", 11 Feb 2023",
      "url": "https://www.npr.org/2023/02/11/1156347424/us-military-shot-down-unidentified-object-canada"
+    },
+    {
+     "label": "RCMP news release, 17 Feb 2023: Yukon search for debris suspended",
+     "url": "https://rcmp.ca/en/news/2023/02/yukon-search-debris-suspended"
     },
     {
      "label": "Wikipedia: 2023 Yukon high-altitude object (citing the RCMP release of 17 Feb 2023)",

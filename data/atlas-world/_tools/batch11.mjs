@@ -23,6 +23,7 @@ const recs = [
     'Carlisle fireman Jim Templeton photographed his young daughter on the marshes beside the Solway Firth in late May 1964. One print showed a white figure standing behind her head that looked like a person in a space suit. Templeton said nobody had been there. Kodak and the police found no sign of tampering with the negative, the picture went round the world, and Templeton said two men who gave only numbers as names later questioned him, a visit the local police said they knew nothing about. The Ministry of Defence offered to analyse the film but he declined to hand it over.',
     'Researcher David Clarke concluded in 2014 that the figure is Templeton\'s wife walking away with her back to the camera, her pale blue dress bleached white by overexposure.',
     [src('David Clarke and Andy Roberts: The Solway Spaceman photograph (Fortean Times 286)', 'https://drdavidclarke.co.uk/secret-files/the-solway-spaceman-photograph/'),
+     src('National Space Centre: Blue Streak, success, failure and extraterrestrials?', 'https://spacecentre.co.uk/blog-post/blue-streak-success-failure-extraterrestrials/'),
      src('Wikipedia: Solway Firth Spaceman', 'https://en.wikipedia.org/wiki/Solway_Firth_Spaceman')],
     art('A flat green marsh under a bright overexposed sky, and in the distance a small white figure seen from behind, slightly tilted. No recognisable people.', null)),
 
@@ -45,6 +46,7 @@ const recs = [
     'On the morning of 4 September 1967, six silver discs were found lying in fields in a line across southern England, from Clevedon in the west to the Isle of Sheppey in the east. Some bleeped. Police, the army and the Royal Air Force turned out, a helicopter carried one away, and bomb disposal men blew up the one at Chippenham. Within about twelve hours it was revealed as a hoax. Apprentices at the Royal Aircraft Establishment in Farnborough had built the fibreglass saucers for roughly thirty pounds each, filled them with flour paste and a battery beeper, and placed them overnight for a charity week.',
     'The students said they wanted to see whether the authorities had any plan for a landing, and no action was taken against them.',
     [src('Smithsonian Magazine: How British college students convinced authorities that flying saucers were invading', 'https://www.smithsonianmag.com/history/how-british-college-students-convinced-authorities-that-flying-saucers-were-invading-the-uk-180985442/'),
+     src('Surrey Live, 2017: Farnborough pranksters behind the UFO hoax', 'https://www.getsurrey.co.uk/news/hampshire-news/farnborough-pranksters-behind-ufo-hoax-13532270'),
      src('Wikipedia: 1967 British flying saucer hoax', 'https://en.wikipedia.org/wiki/1967_British_flying_saucer_hoax')],
     art('A small silver fibreglass disc lying in a dewy English field at dawn with a policeman and a soldier in 1960s uniform standing well back, faces not shown. Labelled as a documented hoax.', null), { hoax: true }),
 
@@ -67,6 +69,7 @@ const recs = [
     'Night watchman Pier Fortunato Zanfretta, 26, radioed his control room from a villa in the hills above Genoa, shouting that what he faced were not men. Colleagues found him in shock. He described beings about three metres tall and a huge bright craft. The Carabinieri recorded a flattened semicircle of grass in the garden and collected 52 accounts of strange lights from the area that night. After a second episode on 27 December, when searchers reported giant footprints near his car, a Genoa magistrate opened a file. Under hypnosis he told of being taken aboard, and he later claimed eleven abductions.',
     'Critics note that hypnosis can create false memories, that the grass patch matched where a horse was tethered, and that Italy\'s national UFO centre does not regard the case as valid.',
     [src('Mentelocale Genova: Il caso Zanfretta, the second episode', 'https://www.mentelocale.it/genova/86345-il-caso-zanfretta-e-gli-ufo-a-genova-il-secondo-episodio-e-l-incontro-con-gli-alieni-a-rossi.htm'),
+     src("Il Faro Online, 6 May 2024: Italy's most famous close encounter and abduction case", 'https://www.ilfaroonline.it/2024/05/06/incontro-ravvicinato-ed-abduction-il-caso-italiano-piu-famoso/568770/'),
      src('Wikipedia: Zanfretta UFO incident (cites the Genoa magistrate\'s dossier, RaiNews and La Repubblica)', 'https://en.wikipedia.org/wiki/Zanfretta_UFO_Incident')],
     art('A dark Ligurian hillside villa at night, a security guard\'s small car with its door open and radio handset hanging, and a strong glow behind the house.', null)),
 
@@ -88,6 +91,7 @@ const recs = [
     'Swiss farmer Eduard "Billy" Meier, born in Bülach in 1937, says that on 28 January 1975 he began meeting a visitor named Semjase from the Pleiades. He produced photographs of discs over the Swiss countryside and founded an organisation of followers in the late 1970s. The evidence did not hold. Meier admitted using models for some scenes. In 1997 his former wife said the craft were made from household items, including a dustbin lid, and that the stories were invented. Photographs said to show two alien women were found to be dancers from an American television show.',
     'Neurologist Steven Novella, among others, has shown that the base of one famous craft matches a particular make of dustbin lid.',
     [src('Steven Novella, Neurologica: The Billy Meier affair, wedding cake edition', 'https://theness.com/neurologicablog/the-billy-meier-affair-wedding-cake-edition/'),
+     src("Sotheby's, 27 Nov 2019: the Meier photographs at auction", 'https://www.sothebys.com/en/articles/believe-it-bid-on-the-vintage-ufo-photos-made-famous-in-x-files?locale=en'),
      src('Wikipedia: Billy Meier (cites Kinder, Korff, Nickell and Prothero and Callahan)', 'https://en.wikipedia.org/wiki/Billy_Meier')],
     art('A small metallic disc model hanging beside a thin tree over a Swiss meadow, the supporting thread faintly visible. Labelled as a rendering of a discredited claim.', null)),
 
@@ -114,15 +118,17 @@ const recs = [
 
   rec('w-cometa-1999', 1999, '16 July 1999', 'The COMETA report', 'Paris', 'France', 'FR', EU, 48.857, 2.31, AR, ED, ['official', 'military'],
     'In July 1999 a private group of retired French generals, an admiral, engineers and former auditors of the national defence institute published a ninety-page study titled "UFOs and Defence: What must we be prepared for?" Chaired by Air Force General Denis Letty, with a preface by General Bernard Norlain and a foreword by a former head of the space agency, it was sent to President Jacques Chirac and Prime Minister Lionel Jospin before release. It reviewed French and foreign cases and argued that the physical reality of some objects was almost certain and that an extraterrestrial origin was the most probable explanation, though unproven.',
-    'The report was never an official document, the government did not respond to it, and the weekly L\'Express dismissed it at the time as delirious.',
+    'The report was never an official document: its authors describe a private association, and they concede that "we do not have irrefutable tangible proof".',
     [src('Patrick Gross: the COMETA report, summary and membership', 'https://ufologie.patrickgross.org/htm/cometa.htm'),
-     src('Wikipedia: COMETA report (cites L\'Express, 4 August 1999, and the report text)', 'https://en.wikipedia.org/wiki/COMETA_report')],
+     src('COMETA: UFOs and Defense, What Should We Prepare For? (English text of the report)', "https://ia801803.us.archive.org/27/items/pdfy-NRIQie2ooVehep7K/The%20Cometa%20Report%20%5BUFO's%20And%20Defense%20-%20What%20Should%20We%20Prepare%20For%5D.pdf"),
+     src('Wikipedia: COMETA report', 'https://en.wikipedia.org/wiki/COMETA_report')],
     art('A plain bound French report titled in block capitals on a dark desk beside an air force officer\'s cap, with a window onto Paris rooftops.', null)),
 
   rec('w-condign-2006', 2006, 'Written 1997 to 2000, released 15 May 2006', 'Project Condign', 'Ministry of Defence, London', 'United Kingdom', 'GB', EU, 51.504, -0.125, GI, OR, ['official', 'military', 'radar'],
     'Between 1997 and 2000 British Defence Intelligence produced a secret study of about 400 pages titled "Unidentified Aerial Phenomena in the UK Air Defence Region". It drew on roughly 10,000 sightings and called the existence of the phenomena "indisputable", but found no evidence that any were "hostile or under any type of control". Most, it said, were aircraft and natural events, and it proposed that some were glowing plasmas in the atmosphere. Researcher David Clarke obtained it under freedom of information law after about eighteen months, and it was released on 15 May 2006.',
     'Clarke told Nature that "the science it\'s been based on is very questionable", and astronomer Ian Ridpath said the report only restated what sceptics already knew.',
     [src('Nature news, 8 May 2006: report on the Condign study', 'https://www.nature.com/news/2006/060508/full/news060508-6.html'),
+     src('Sheffield Hallam University via Phys.org, May 2006: Classified MoD report reveals the secrets behind UFOs', 'https://phys.org/news/2006-05-mod-reveals-secrets-ufos.amp'),
      src('Wikipedia: Project Condign', 'https://en.wikipedia.org/wiki/Project_Condign')],
     art('A thick grey ministry report stamped with a struck-through secrecy marking on a Whitehall desk, a diagram of a glowing atmospheric plasma on the open page.', null)),
 
