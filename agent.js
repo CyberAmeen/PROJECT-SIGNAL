@@ -127,12 +127,13 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261205f1', loaded = {};
+  const V = '20261205p1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
     V, js, css,
     async decrypt() { css('hooked.css'); await js('decrypt-data.js'); await js('decrypt.js'); return window.PSDecrypt; },
+    async passport() { css('hooked.css'); await js('passport.js'); return window.PSPassport; },
     async fieldtest() { css('hooked.css'); await js('fieldtest-data.js'); await js('fieldtest.js'); return window.PSFieldTest; },
     async deepfile() { css('hooked.css'); await Promise.all([js('deepfile-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('deepfile.js'); return window.PSDeepFile; },
     async promo() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },

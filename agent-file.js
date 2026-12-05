@@ -52,6 +52,8 @@
       <section class="af-sec"><h3>DAILY DECRYPT</h3><div class="af-nums"><span><b>${s.decrypt.cur}</b>CURRENT STREAK</span><span><b>${s.decrypt.best}</b>BEST</span><span><b>${st.won}</b>SOLVED</span><span><b>${st.played ? Math.round(st.won / st.played * 100) : 0}%</b>WIN RATE</span></div>
         <div class="af-dist" aria-label="Guess distribution">${st.dist.map((v, i) => `<div><span>${i + 1}</span><i style="--w:${Math.max(6, v / max * 100)}%">${v}</i></div>`).join('')}</div>
         <button type="button" class="hk-btn hk-primary" data-dc>${s.decrypt.days[day] && s.decrypt.days[day].done ? 'REVIEW TODAY\'S DECRYPT' : `PLAY DECRYPT #${Math.max(1, day)}`}</button></section>
+      <section class="af-sec"><h3>FIELD PASSPORT</h3>${(() => { const P = window.PSPassport && window.PSPassport.summary(); return P ? `<div class="af-nums"><span><b>${P.got}</b>OF ${P.total} COUNTRIES</span><span><b>${P.files}</b>OF ${P.all} FILES</span></div>` : '<p class="af-fine">Counting countries.</p>'; })()}
+        <p class="af-fine">Countries you have opened a file from. Kept on this device; nothing is sent anywhere.</p><button type="button" class="hk-btn" data-pp>OPEN PASSPORT</button></section>
       ${(() => { const f = s.fieldtest || {}; return `<section class="af-sec"><h3>FIELD TEST</h3><div class="af-nums"><span><b>${f.n || 0}</b>ANSWERED</span><span><b>${f.ok || 0}</b>CORRECT</span></div>
         <p class="af-fine">An endless, untimed quiz. Every answer comes from a sourced record in this archive.</p><button type="button" class="hk-btn" data-ft>OPEN FIELD TEST</button></section>`; })()}
       ${(() => { const f = s.deepfile || { days: {} }, done = Object.values(f.days).filter(d => d.done), sums = done.map(d => (d.pts || []).reduce((x, y) => x + (y || 0), 0)), td = f.days[day] || {};
@@ -83,6 +85,7 @@
         <p class="af-msg" role="status" aria-live="polite"></p></section>
       <section class="af-sec"><h3>YOUR BOARD</h3><p class="af-fine">Everything you have opened, on a timeline and a map, with what connects to it next.</p><button type="button" class="hk-btn" data-board>OPEN YOUR BOARD</button></section>
       <section class="af-sec"><h3>ABOUT PROJECT SIGNAL</h3><p class="af-fine">What is real, what is fiction, sources, credits, privacy and support.</p><button type="button" class="hk-btn" data-about>ABOUT, PRIVACY AND SOURCES</button></section>`;
+    if (!(window.PSPassport && window.PSPassport.summary())) H.passport().then(P => P.load()).then(() => el && !el.hidden && render()).catch(() => {});
     if (!fx) H.js('anomalies-fx.js').then(() => el && !el.hidden && render()).catch(() => {});
   }
   const msg = t => { const m = el.querySelector('.af-msg'); if (m) m.textContent = t; };
@@ -95,6 +98,7 @@
     if (t.closest('[data-about]')) { (await H.about()).open(); return; }
     if (t.closest('[data-df]')) { (await H.deepfile()).open(); return; }
     if (t.closest('[data-ft]')) { (await H.fieldtest()).open(); return; }
+    if (t.closest('[data-pp]')) { (await H.passport()).open(); return; }
     if (t.closest('[data-fc]')) { close(); setTimeout(() => window.__fcOpen && window.__fcOpen(), 260); return; }
     if (t.closest('[data-log]')) { (await H.signal()).log(); return; }
     const vl = t.closest('[data-vault]'); if (vl && window.__vaultOpen) { const n = +vl.dataset.vault; await (window.__vaultLoad && window.__vaultLoad()); const doc = window.PSVaultData && window.PSVaultData.docs.find(x => (x.decrypt || []).includes(n)); close(); window.__vaultOpen(doc ? { doc: doc.id } : undefined); return; }

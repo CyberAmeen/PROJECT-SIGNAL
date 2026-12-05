@@ -49,7 +49,8 @@
     el.innerHTML = `<canvas class="wx-cv" aria-hidden="true"></canvas>
       <header class="wx-top"><div class="wx-mark"><span>◈ ATLAS DECK · WORLD</span><b>THE WHOLE WATCH</b></div><button type="button" class="wx-us" data-us>${PSI('map','atlas','psi-gap')}U.S. MAP</button></header>
       <nav class="wx-regions" aria-label="Fly to a region">${REGIONS.map((r, i) => `<button type="button" data-reg="${i}">${r[0]}</button>`).join('')}</nav>
-      <div class="wx-tools"><div class="wx-layers" role="group" aria-label="Layers"><button type="button" data-layer="density" aria-pressed="false">DENSITY</button><button type="button" data-layer="lines" aria-pressed="false">CONSTELLATIONS</button><button type="button" data-layer="lights" aria-pressed="true">CITY LIGHTS</button></div>
+      <div class="wx-tools"><div class="wx-layers" role="group" aria-label="Layers"><button type="button" data-layer="density" aria-pressed="false">DENSITY</button><button type="button" data-layer="lines" aria-pressed="false">CONSTELLATIONS</button><button type="button" data-layer="lights" aria-pressed="true">CITY LIGHTS</button><button type="button" data-unread aria-pressed="false">UNREAD ONLY</button></div>
+        <div class="wx-focus" hidden><span>Showing only <b></b></span><button type="button" data-focus-x>Show all</button></div>
         <div class="wx-time" role="group" aria-label="Year range"><span>FROM <b class="f"></b> TO <b class="t"></b></span><div class="wx-range"><i aria-hidden="true"></i><input type="range" min="0" max="400" value="0" data-yr="0" aria-label="Earliest year"><input type="range" min="0" max="400" value="400" data-yr="1" aria-label="Latest year"></div><div class="wx-ticks" aria-hidden="true">${[[12, '0'], [26, '1500'], [44, '1900'], [62, '1950'], [84, '2000']].map(t => `<span style="--p:${t[0] / 100}">${t[1]}</span>`).join('')}</div></div>
         <div class="wx-legend" aria-label="Marker colours"><span><i style="--c:#9fd3ff"></i>Official record</span><span><i style="--c:#c496ff"></i>Disputed</span><span><i style="--c:#7dffc8"></i>Explained</span><span><i style="--c:#ff9b7a"></i>Unverified claim</span><span><i style="--c:#ffcf9a"></i>Historical</span></div>
         <span class="wx-count" aria-live="polite"></span></div>
@@ -71,7 +72,10 @@
   const YEARS = [...new Set(CASES.map(c => c.y))].sort((a, b) => a - b);
   const STOPS = [[0, -8000], [12, 0], [26, 1500], [44, 1900], [62, 1950], [84, 2000], [100, 2026]]; // uneven on purpose: most records fall after 1900
   const sliderYear = v => { const p = v / 4; for (let i = 1; i < STOPS.length; i++) if (p <= STOPS[i][0]) { const a = STOPS[i - 1], b = STOPS[i]; return Math.round(a[1] + (p - a[0]) / (b[0] - a[0]) * (b[1] - a[1])); } return 2026; };
-  const visible = c => c.y >= yr[0] && c.y <= yr[1];
+  let only = null, onlyName = '', unread = false;   // P1: a country focus (set of ids) and the Show unread only switch
+  const isRead = c => { try { return !!window.PSAgent.state.seen['r:world:' + c.id]; } catch { return false; } };
+  const visible = c => c.y >= yr[0] && c.y <= yr[1] && (!only || only.has(c.id)) && (!unread || !isRead(c));
+  function paintFocus() { if (!el) return; const f = el.querySelector('.wx-focus'); f.hidden = !only; if (only) f.querySelector('b').textContent = onlyName; el.querySelector('[data-unread]').setAttribute('aria-pressed', String(unread)); list(); paintTime(); dirty = true; kick(); }
   function paintTime() { { const a = el.querySelectorAll('[data-yr]'), rg = el.querySelector('.wx-range'); if (rg && a.length === 2) { rg.style.setProperty('--lo', +a[0].value / 400); rg.style.setProperty('--hi', +a[1].value / 400); a[0].style.zIndex = +a[0].value > 360 ? 3 : 1; const vt = y => y < 0 ? `${-y} BCE` : String(y); a[0].setAttribute('aria-valuetext', vt(yr[0])); a[1].setAttribute('aria-valuetext', vt(yr[1])); } } const f = el.querySelector('.wx-time .f'), t = el.querySelector('.wx-time .t'), fy = y => y < 0 ? `${-y} BCE` : String(y); f.textContent = fy(yr[0]); t.textContent = fy(yr[1]); const n = CASES.filter(visible).length; el.querySelector('.wx-count').textContent = `${n} INTERNATIONAL RECORD${n === 1 ? '' : 'S'}`; }
   function list() { el.querySelector('.wx-list').innerHTML = CASES.filter(visible).sort((a, b) => a.y - b.y).map(c => `<li><button type="button" data-case="${c.id}" class="${c.hist ? 'hist' : ''}"><i style="--c:${STATUS_C[c.status] || '#7dffc8'}"></i><span>${esc(c.title)}</span><em>${c.y < 0 ? -c.y + ' BCE' : c.y}</em></button></li>`).join(''); }
 
@@ -243,6 +247,8 @@
   function onClick(e) {
     const t = e.target;
     if (t.closest('[data-us]')) { toUS(); return; }
+    if (t.closest('[data-unread]')) { unread = !unread; paintFocus(); return; }
+    if (t.closest('[data-focus-x]')) { only = null; paintFocus(); return; }
     const lb = t.closest('[data-listbtn]'); if (lb) { const on = !el.classList.contains('show-list'); el.classList.toggle('show-list', on); lb.setAttribute('aria-expanded', String(on)); return; }
     if (t.closest('[data-dx]')) { closeDossier(); return; }
     if (t.closest('[data-wnext]')) { const cur = sel, pool = CASES.filter(c => visible(c) && (!cur || c.id !== cur.id)), far = pool.filter(c => !cur || c.region !== cur.region || c.u[0] * cur.u[0] + c.u[1] * cur.u[1] + c.u[2] * cur.u[2] < .9), from = far.length ? far : pool; if (from.length) select(from[Math.floor(Math.random() * from.length)].id); return; }
@@ -259,12 +265,16 @@
   const mapEl = () => document.querySelector('#atlas-shell .atlas-inner') || document.querySelector('#atlas-shell .atlas-grid');
   function open(opts = {}) {
     setTimeout(() => { try { window.PSAnomalies && window.PSAnomalies.visit('world'); } catch {} }, 3200);
-    prep(); if (!el) build(); if (opened) { if (opts.case) select(opts.case); return; }
+    prep(); if (!el) build();
+    if (opts.focus) { only = new Set(opts.focus.ids); onlyName = opts.focus.name; yr = [-8000, 2026]; el.querySelectorAll('[data-yr]').forEach((r, i) => r.value = i ? 400 : 0); closeDossierQuiet(); } else if (opts.case && only && !only.has(opts.case)) only = null;
+    if (opts.case && unread) unread = false;
+    paintFocus();
+    if (opened) { if (opts.case) select(opts.case); else if (opts.focus) { drift = false; flyTo(opts.focus.lon, opts.focus.lat, 2.4, 1100); } return; }
     opened = true; el.hidden = false; size(); sel = null; drift = true;
     const m = mapEl(); if (m) m.classList.add('wx-away');
     cam.lon = -98; cam.lat = 39; cam.z = 3.2; dirty = true; el.classList.remove('out'); requestAnimationFrame(() => el.classList.add('in'));
     try { const s = window.SignalAudio; s && s.ui && s.ui('wide'); } catch {}
-    setTimeout(() => { if (opts.case) select(opts.case); else flyTo(-30, 22, 1, 1600); }, RM() ? 0 : 320);
+    setTimeout(() => { if (opts.case) select(opts.case); else if (opts.focus) { drift = false; flyTo(opts.focus.lon, opts.focus.lat, 2.4, 1400); } else flyTo(-30, 22, 1, 1600); }, RM() ? 0 : 320);
     document.addEventListener('keydown', onKey);
   }
   function onKey(e) { if (!opened) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); const d = el.querySelector('.wx-dossier'); if (!d.hidden) closeDossier(); else toUS(); } }
