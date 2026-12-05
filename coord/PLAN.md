@@ -443,7 +443,7 @@ Why it matters: it is the most credible thing a UFO app can do, it gives a real 
 Tone: an observatory, not a game. No "alert" language, no claims about any specific sighting. The feature says what was in the sky; it never says what someone saw.
 
 #### S1. Sky engine and data (no UI beyond a debug list)
-Status: TODO
+Status: DONE (PR #129); accuracy table and privacy test in STATUS.md
 - Computation, all on the device:
   - Sun, Moon (with phase) and planets: use the Astronomy Engine library (github.com/cosinekitty/astronomy, MIT licence), vendored as one file, lazy-loaded. Show only naked-eye planets (Mercury, Venus, Mars, Jupiter, Saturn) when above the horizon in a dark or twilight sky. Compute altitude, azimuth, magnitude, rise and set times.
   - Satellites: SGP4 propagation with satellite.js (github.com/shashwatak/satellite-js, MIT), vendored, lazy-loaded, run in a Web Worker. For each object compute the passes for the next 24 hours at the observer: rise, peak and set time, peak altitude, direction of travel, and visibility (observer in darkness or twilight with the Sun at least 6 degrees below the horizon, satellite sunlit, peak altitude at least 10 degrees). Give an estimated brightness for the ISS and Tiangong and plain words ("very bright", "bright", "faint") for the rest; do not show false precision.
@@ -467,7 +467,7 @@ Status: TODO
 - Done when: `PSSky.tonight({lat, lon, date})` returns a sorted list of objects and passes offline from the bundled data; the accuracy table is in STATUS.md; nothing runs on the main thread longer than 8 ms; the worker is terminated when the screen closes.
 
 #### S2. The Sky Tonight screen
-Status: TODO
+Status: DONE (PR #129) except the optional daily pass notification; location prompt needs a check on a real iPhone
 - Entry points: a full-width tile on Mission Control ("THE SKY TONIGHT · Venus sets 19:42 · Space station 18:07" once a place is set; "See what is really overhead" before); a row in the TODAY block only when something notable is due in the next 12 hours (a station pass above 40 degrees, a fresh Starlink train, a shower peak); a "Check the sky for this night" link in Atlas dossiers (S3); deep link `projectsignal://open/sky`.
 - Layout, top to bottom, one calm screen:
   1. Header: place name and local time, "Tonight, Friday 4 December", darkness times (sunset, end of twilight), Moon phase as a small drawn disc with illumination percent.
