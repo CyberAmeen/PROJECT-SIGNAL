@@ -46,6 +46,7 @@ console.log(`bundled ${files} files, ${(bytes / 1048576).toFixed(1)} MB → nati
         css = css.split(u).join(name);
       }
       writeFileSync(join(WWW, 'fonts', 'fonts.css'), css);
+      try { writeFileSync(join(WWW, 'fonts', 'OFL.txt'), readFileSync(new URL('../fonts-OFL.txt', import.meta.url))); } catch (e) { console.warn('font licence text not copied: ' + e.message); }   // OFL 1.1 asks for the licence to travel with the fonts
       h = h.replace(m[0], '<link rel="stylesheet" href="fonts/fonts.css"/>').replace(/<link rel="preconnect" href="https:\/\/fonts\.g[^>]*>/g, '');
       writeFileSync(idx, h); console.log(`fonts bundled: ${k} files`);
     } catch (e) { console.warn('fonts not bundled (offline?): ' + e.message); }
