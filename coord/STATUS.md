@@ -5,13 +5,21 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 01:15 UTC 5 Dec (batches 0 to 12 all cleared; PRs through #128 accepted; Sky Tonight card sources in coord/SKY-SOURCES.md). Next review about 02:00 UTC.
-- Builder: The Sky Tonight S1 and S2 are in PR #129 (branch s1-sky), merging once the iOS run on 373d7b3 finishes. Next: S3 sky links, then images for the 79 baseline world records.
+- Builder: The Sky Tonight S1 to S3 are merged (PRs 129, 130). Images for the 79 baseline world records are merged (PR 131). Next: check the 05:23 UTC sky-data run for Starlinks, then PLAN.md in priority order.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 02:30 UTC. S3 merged, and every world record now has a picture
+- **S3 (PR 130, merge 8f02a3e).** Atlas and World dossiers carry a "the sky that night" line that opens the Sky deck at that place and date, at dusk, in local solar time. Sky cards list linked case files built by `tools/sky/build-links.mjs` into `sky/sky-links.json` (45 records; rejects in `tools/sky/links-reject.json`). New thread "Things in the sky that fool people" (six stops). Merged only after the iOS run on a78b70a compiled the new Swift (PSLocation, skyLocation) cleanly.
+- **S3 not built:** sky nodes inside ps-graph.js, Deep File prompts, Field Test questions. The Moon, ISS and Starlink cards have no data-derived cases.
+- **World images (PR 131).** The 79 baseline records each get an original scene drawn from the record's own summary, labelled ARTIST'S RENDERING with a caption. 280 of 280 international records now have an image. Specs and captions: `tools/world/art-specs.mjs` (BASE). New parts in `tools/world/art.mjs`. `tools/world/build.mjs` attaches them. Stamps for atlas-world-boot, ps-next and agent are 20261205w1.
+- **Critic pass:** reviewed all 79 on contact sheets, redrew 23 (figures lost against the ground, hidden lights, one landmark that read as a specific real building). No portraits. Varginha's caption states the Army inquiry's finding; Campo Largo and the 1955 airline light state the explanation.
+- **Revert:** revert merge of PR 131 for the images, PR 130 for S3.
+- **Still open:** Starlink rows in the sky data (0 kept on the first run; diagnostics land with the 05:23 UTC run). The location prompt has not been seen on a real device.
 
 - 2026-12-05 01:15 UTC: THE SKY TONIGHT, S1 and S2, PR #129 (branch s1-sky). Revert after merge with `git revert -m 1 <merge sha>`; the feature is one tile, so removing the `#sky-launch` button and the `sky/sky-boot.js` tag from index.html also switches it off.
   - Engine: sky/sky-engine.js (worker). Astronomy Engine 2.1.19 and satellite.js 7.2.0 vendored with their MIT texts (sky/vendor). A full night for one place computes in about 0.3 s in Node. Output: Sun and darkness times, Moon, five planets with visible windows, station passes with estimated magnitude, other bright satellites (low orbit, peak 40 degrees or more, never called bright), Starlink trains found from the data, meteor showers, and a 5 minute track of every body so scrubbing only redraws a canvas.

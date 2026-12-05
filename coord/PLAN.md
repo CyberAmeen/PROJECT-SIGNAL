@@ -60,7 +60,7 @@ Status: DONE (7c0dae4, counts 905b38c); Deep File tiers rebuild and share pages 
 - Done when: the existing 79 records render through the new loader with clustering on, counts come from counts.json everywhere (grep shows no literal "79"), and the validator runs in CI.
 
 #### W3. Wire in each research batch (BUILDER, repeating)
-Status: DONE for batches 0 to 12 (373d7b3): 280 international records, 100 countries, all 201 research records with an image. Open: images for the 79 baseline records, share pages, Deep File rebuild
+Status: DONE for batches 0 to 12 (373d7b3): 280 international records, 100 countries, all 201 research records with an image. Images for the 79 baseline records DONE (PR 131): all 280 records have one. Open: share pages, Deep File rebuild
 - Spec: when STATUS.md shows a new batch and the strategist has marked it REVIEWED in the Strategist log: run the validator, rebuild index, regions, counts, graph and coverage log, merge and deploy, and log before and after screenshots of the globe (same three rotations each time: Africa and Europe, Asia and the Pacific, the Americas) with records added by country. One merge per batch so the globe fills visibly. If the strategist lists records to hold back, ship the batch without them.
 - Done when: each batch is live and logged. This task stays open until the researcher stops.
 
@@ -494,7 +494,7 @@ Status: DONE (PR #129) except the optional daily pass notification; location pro
 - Done when: the screen works with location, with a chosen city, and offline; a critic pass by the builder as a "world-class product designer" is logged with before and after; screenshots at 393 x 852 for night, day and stale-data states are in STATUS.md; no console errors; the location test from S1 passes.
 
 #### S3. Sky links: Rabbit Hole, Atlas, and "what was up that night"
-Status: TODO
+Status: DONE (PR 130, merge 8f02a3e) for the sky that night in Atlas and World dossiers, the linked case files on Sky cards, and the new thread "Things in the sky that fool people". Not built: sky nodes inside the Connected Files graph, Deep File prompts, Field Test questions. Moon, ISS and Starlink cards have no data-derived cases yet.
 - Spec:
   1. Sky objects become nodes in ps-graph.js (deck `sky`: venus, jupiter, mars, moon, iss, starlink, satellite, meteor, aircraft, scintillation). Edges come from data, not opinion: an Atlas, World or Long Watch record links to a sky node only when its own text or `skeptic` line names that explanation (for example a record whose skeptical reading says Venus, Jupiter, a meteor or fireball, a satellite re-entry, or Starlink). Build the edges with a script that matches those words in the sourced fields and writes the reason from the record ("Skeptics proposed Jupiter for this case"). Each object card's CONNECTED FILES then lists those cases, and each such case lists the sky object.
   2. Atlas and World dossiers with a known date and place get one quiet line: "The sky that night" with a button. It opens the dome for that place and date showing the Sun, Moon and planets only (these can be computed for any date). Satellites are shown only for dates within a few days of the current orbit data; for older dates the line says "Satellite positions cannot be reconstructed for this date." The dome carries the caption: "Calculated positions of the Moon and planets. This does not explain the case." Never draw an arrow from a planet to "the UFO".
