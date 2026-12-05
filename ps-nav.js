@@ -117,7 +117,7 @@
   function mount() {
     const grid = document.querySelector('.bridge-console'); if (!grid || document.getElementById('random-signal')) return;
     const bar = document.createElement('div'); bar.className = 'pn-bar';
-    bar.innerHTML = `<button type="button" id="random-signal" class="pn-random" aria-label="Surprise me: jump to a case, file or entry you have not opened">${window.PSI ? PSI('shuffle', 'hub', 'psi-gap') : ''}<b>SURPRISE ME</b><small>a file you have not opened</small></button><p class="pn-totals" aria-live="polite"></p>`;
+    bar.innerHTML = `<button type="button" id="random-signal" class="pn-random" aria-label="Surprise me: jump to a case, file or entry you have not opened">${window.PSI ? PSI('shuffle', 'hub', 'psi-gap') : ''}<b>SURPRISE ME</b><small>an unopened file</small></button><p class="pn-totals" aria-live="polite"></p>`;
     grid.after(bar);
     bar.querySelector('#random-signal').addEventListener('click', () => { try { window.SignalAudio && window.SignalAudio.unlock && window.SignalAudio.unlock(); } catch {} window.PSNav.random(); });
     const paint = I => { const t = I.totals; bar.querySelector('.pn-totals').textContent = `${t.encounters} encounters · ${t.files} files · ${t.entries} entries across ${t.eras} eras of history`; };

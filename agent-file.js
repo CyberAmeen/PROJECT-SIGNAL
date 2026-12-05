@@ -52,6 +52,8 @@
       <section class="af-sec"><h3>DAILY DECRYPT</h3><div class="af-nums"><span><b>${s.decrypt.cur}</b>CURRENT STREAK</span><span><b>${s.decrypt.best}</b>BEST</span><span><b>${st.won}</b>SOLVED</span><span><b>${st.played ? Math.round(st.won / st.played * 100) : 0}%</b>WIN RATE</span></div>
         <div class="af-dist" aria-label="Guess distribution">${st.dist.map((v, i) => `<div><span>${i + 1}</span><i style="--w:${Math.max(6, v / max * 100)}%">${v}</i></div>`).join('')}</div>
         <button type="button" class="hk-btn hk-primary" data-dc>${s.decrypt.days[day] && s.decrypt.days[day].done ? 'REVIEW TODAY\'S DECRYPT' : `PLAY DECRYPT #${Math.max(1, day)}`}</button></section>
+      ${(() => { const f = s.fieldtest || {}; return `<section class="af-sec"><h3>FIELD TEST</h3><div class="af-nums"><span><b>${f.n || 0}</b>ANSWERED</span><span><b>${f.ok || 0}</b>CORRECT</span></div>
+        <p class="af-fine">An endless, untimed quiz. Every answer comes from a sourced record in this archive.</p><button type="button" class="hk-btn" data-ft>OPEN FIELD TEST</button></section>`; })()}
       ${(() => { const f = s.deepfile || { days: {} }, done = Object.values(f.days).filter(d => d.done), sums = done.map(d => (d.pts || []).reduce((x, y) => x + (y || 0), 0)), td = f.days[day] || {};
         return `<section class="af-sec"><h3>DEEP FILE</h3><div class="af-nums"><span><b>${f.cur || 0}</b>CURRENT STREAK</span><span><b>${f.best || 0}</b>BEST</span><span><b>${done.length}</b>DAYS PLAYED</span><span><b>${sums.length ? Math.max(...sums) : 0}</b>TOP SCORE</span></div>
         <p class="af-fine">Three prompts a day. Scored by how rarely a file is referenced in this archive, not by what other players chose.</p>
@@ -92,6 +94,7 @@
     if (t.closest('[data-board]')) { (await H.board()).open(); return; }
     if (t.closest('[data-about]')) { (await H.about()).open(); return; }
     if (t.closest('[data-df]')) { (await H.deepfile()).open(); return; }
+    if (t.closest('[data-ft]')) { (await H.fieldtest()).open(); return; }
     if (t.closest('[data-fc]')) { close(); setTimeout(() => window.__fcOpen && window.__fcOpen(), 260); return; }
     if (t.closest('[data-log]')) { (await H.signal()).log(); return; }
     const vl = t.closest('[data-vault]'); if (vl && window.__vaultOpen) { const n = +vl.dataset.vault; await (window.__vaultLoad && window.__vaultLoad()); const doc = window.PSVaultData && window.PSVaultData.docs.find(x => (x.decrypt || []).includes(n)); close(); window.__vaultOpen(doc ? { doc: doc.id } : undefined); return; }

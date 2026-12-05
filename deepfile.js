@@ -63,6 +63,7 @@
     const s = t.closest('.df-sug button'); if (s) return pick(+s.dataset.k);
     const o = t.closest('[data-open]'); if (o) { const [deck, id] = G.n[+o.dataset.open]; close(); setTimeout(() => { if (window.PSNext) window.PSNext.open(deck, id); else if (window.PSNav) window.PSNav.go(deck, id); }, RM() ? 0 : 280); return; }
     if (t.closest('[data-share]')) return share();
+    if (t.closest('[data-ft]')) { close(); setTimeout(async () => (await window.PSHooked.fieldtest()).open(), RM() ? 0 : 280); return; }
     if (t.closest('[data-dc]')) { close(); setTimeout(async () => (await window.PSHooked.decrypt()).open(), RM() ? 0 : 280); }
   }
   const stamp = (tier, anim) => tier < 0 ? `<span class="df-stamp t-x${anim ? ' in' : ''}"><b>NOT IN THIS SET</b><i>0</i></span>` : `<span class="df-stamp t-${tier}${anim ? ' in' : ''}"><b>${D.tiers[tier][0]}</b><i>+${D.tiers[tier][1]}</i></span>`;
@@ -127,7 +128,7 @@
     end.innerHTML = `<div class="df-total"><span>TODAY</span><b>${sum}</b><i>of 300</i></div>
       <p class="df-honest">Scored by how rarely a file is referenced in this archive, not by what other players chose.</p>
       <div class="df-deep"><span class="k">THE DEEPEST FILES TODAY</span>${deep.map((k, i) => `<button type="button" data-open="${k}"><small>PROMPT ${i + 1} · ${D.tiers[D.r[k][0]][0]}</small><b>${esc(G.n[k][2])}</b></button>`).join('')}</div>
-      <div class="hk-row"><button type="button" class="hk-btn hk-primary" data-open="${top}">OPEN THE DEEPEST FILE</button>${dc ? '' : '<button type="button" class="hk-btn" data-dc>TODAY\'S DECRYPT</button>'}<button type="button" class="hk-btn" data-share>SHARE RESULT</button></div>
+      <div class="hk-row"><button type="button" class="hk-btn hk-primary" data-open="${top}">OPEN THE DEEPEST FILE</button>${dc ? '' : '<button type="button" class="hk-btn" data-dc>TODAY\'S DECRYPT</button>'}<button type="button" class="hk-btn" data-share>SHARE RESULT</button><button type="button" class="hk-btn" data-ft>FIELD TEST</button></div>
       <p class="df-msg df-smsg" role="status" aria-live="polite"></p><p class="hk-next df-next"></p>`;
     tick();
   }
