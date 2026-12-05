@@ -26,16 +26,16 @@
       { t: 'The best-known example is Jimmy Carter\'s sighting at Leary, Georgia. The investigator Robert Sheaffer dated it to the evening of 6 January 1969 and found Venus in the west-southwest, 25 degrees up, close to where Carter said he looked.', src: 'Sheaffer, same article', url: SHEAFFER },
       { t: 'Not everyone accepts Venus. Sheaffer\'s own page now notes a later proposal, a barium cloud released by a research rocket, as a better fit.', src: 'Sheaffer, introduction to the reprint', url: SHEAFFER },
       { t: 'A 1953 scientific panel convened for the CIA judged that about 90 percent of sightings could be put down to astronomical and weather phenomena such as bright planets, stars and meteors.', src: 'Encyclopaedia Britannica', url: 'https://www.britannica.com/topic/unidentified-flying-object' }
-    ], [F.carter, F.condon, F.bluebook]),
+    ], [F.condon, F.bluebook]),
     jupiter: planet('Jupiter', 'The largest planet. After Venus it is the brightest steady light in the night sky, and it can be up all night.', [
       { t: 'Planets typically do not twinkle the way stars do, so they look like solid, steady lights.', src: 'Scientific American', url: SCIAM },
       { t: 'In the 1986 Japan Air Lines flight 1628 case over Alaska, the aviation journalist Philip Klass argued that a very bright Jupiter lay in the direction the captain reported. He first included Mars, about 20 degrees to its right, then dropped it and kept Jupiter.', src: 'Brian Dunning, Skeptoid 753', url: 'https://skeptoid.com/episodes/753' },
       { t: 'For the 1976 Tehran case Klass proposed that the pilots first saw an astronomical body, probably Jupiter. That reading is his and is disputed.', src: 'Klass, UFOs: The Public Deceived (1983), as summarised in the app\'s Tehran records' }
-    ], [F.jal, F.tehran, F.tehranVault]),
+    ], [F.tehranVault]),
     mars: planet('Mars', 'The fourth planet, recognisable by its steady orange tint. Its brightness changes a great deal over two years as Earth catches up with it and pulls away.', [
       { t: 'Planets typically do not twinkle the way stars do, so they look like solid, steady lights.', src: 'Scientific American', url: SCIAM },
       { t: 'In the Japan Air Lines flight 1628 case, Philip Klass at first suggested Mars, about 20 degrees to the right of Jupiter, as one of the lights. He later dropped Mars from his analysis.', src: 'Robert Sheaffer, Bad UFOs, 2014, reproducing Klass\'s press release', url: 'https://badufos.blogspot.com/2014/07/jal-1628-capt-terauchis-marvellous.html' }
-    ], [F.jal]),
+    ], []),
     saturn: planet('Saturn', 'The ringed planet. To the eye it is a steady, pale yellow point about as bright as the brighter stars; the rings need a telescope.', [
       { t: 'Planets typically do not twinkle the way stars do, so they look like solid, steady lights.', src: 'Scientific American', url: SCIAM }
     ], []),
@@ -72,7 +72,7 @@
       { t: 'A fireball is a very bright meteor, generally brighter than magnitude -4, about as bright as Venus. Reported colours run from red to bright blue.', src: 'American Meteor Society', url: AMS },
       { t: 'The glowing train a fireball leaves behind usually lasts only a few seconds, though on rare occasions it may linger for several minutes.', src: 'American Meteor Society', url: AMS },
       { t: 'Part of the job at NASA\'s Meteoroid Environment Office is working out when a reported sighting is not a fireball at all.', src: 'NASA, 2017', url: 'https://sma.nasa.gov/news/articles/newsitem/2017/07/11/it-s-a-bird-it-s-a-plane-it-s-a-fireball' }
-    ], files: [F.procession, F.processionLW] },
+    ], files: [F.procession] },
     aircraft: { kind: 'NOT CALCULATED', name: 'Aircraft', what: 'Aeroplanes and helicopters are not shown on this chart. An aircraft flying straight toward you shows a bright light that barely moves against the sky until it is close.', why: [
       { t: 'In the dark, a stationary light appears to move about when you stare at it for many seconds. Pilots are taught this as the autokinetic illusion.', src: 'FAA, Airplane Flying Handbook, chapter 11', url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/12_afh_ch11.pdf' },
       { t: 'At night, aircraft lights can blend in with the stars or with city lights.', src: 'FAA, Airplane Flying Handbook, chapter 11', url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/12_afh_ch11.pdf' }

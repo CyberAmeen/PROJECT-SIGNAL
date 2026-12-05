@@ -13,8 +13,11 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const I = (n, c) => window.PSI ? window.PSI(n, 'hub', c || '') : '';
   const minute = ms => Math.round(ms / MIN) * MIN;
-  const T = ms => new Date(minute(+new Date(ms))).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  const DAYNAME = ms => new Date(ms).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+  /* Tonight: the phone's clock. A past night: time by the Sun at that place (no time zone table is carried or implied). */
+  const hist = () => !!(S && S.history);
+  const T = ms => hist() ? new Date(minute(+new Date(ms)) + S.off).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) : new Date(minute(+new Date(ms))).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const DAYNAME = ms => hist() ? new Date(ms + S.off).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) : new Date(ms).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+  const dnum = ms => hist() ? new Date(ms + S.off).getUTCDate() : new Date(ms).getDate();
   const heightWord = a => a < 20 ? 'low' : a < 50 ? 'about halfway up' : a < 75 ? 'high' : 'almost overhead';
   const planetBright = (id, m) => id === 'mercury' ? 'Bright, but low in the twilight and easy to miss' : m <= -3.5 ? 'Brilliant: the brightest point of light in the sky' : m <= -1.5 ? 'Very bright, brighter than any star' : m <= 0.5 ? 'Bright' : 'As bright as the brighter stars';
   const COLOR = { mercury: '#cdd3dd', venus: '#fff4d6', mars: '#ff9f7c', jupiter: '#f6e0bb', saturn: '#ead8a0', moon: '#eef1ff' };
@@ -46,8 +49,11 @@
     opts = opts || {};
     if (root) close({ instant: true });
     lastFocus = document.activeElement;
-    S = { opts, history: !!(opts.date && isFinite(opts.lat) && isFinite(opts.lon)), sel: null, tSel: null, data: null, live: true };
-    build(); H.classList.add('sky-open');
+    S = { opts, over: !!opts.over, history: !!(opts.date && isFinite(opts.lat) && isFinite(opts.lon)), sel: null, tSel: null, data: null, live: true };
+    S.off = S.history ? Math.round(opts.lon / 15 * 60) * MIN : 0;
+    loadLinks(); build(); H.classList.add(S.history || S.over ? 'sky-night' : 'sky-open'); /* a past night opens over a dossier and keeps out of the deck routes */
+    if (S.history) root.classList.add('sk--night');
+    if (opts.card) later(() => root && card(opts.card), 700);
     requestAnimationFrame(() => root && root.classList.add('on'));
     later(() => { const h = root && root.querySelector('.sk-place'); h && h.focus({ preventScroll: true }); }, 60);
     addEventListener('resize', onResize); document.addEventListener('visibilitychange', onVis);
@@ -61,7 +67,7 @@
     timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
     removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis);
     try { P.stop(); } catch {}
-    H.classList.remove('sky-open');
+    H.classList.remove('sky-open', 'sky-night');
     const c = el.querySelector('canvas'); if (c) { c.width = c.height = 0; }
     if (o && o.instant) el.remove(); else { el.classList.remove('on'); setTimeout(() => el.remove(), 220); }
     try { lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); } catch {}
@@ -109,7 +115,7 @@
     try {
       const [d] = await Promise.all([P.tonight({ lat: pl.lat, lon: pl.lon }), loadStars()]);
       if (!root) return;
-      S.data = d; S.place = pl; S.t0 = Date.parse(d.from); S.tSel = S.t0; S.live = true;
+      S.data = d; S.place = pl; S.t0 = Date.parse(d.from); S.tSel = S.t0; S.tHome = S.t0; S.live = true;
       S.tEnd = scrubEnd(d); S.items = makeItems(d);
       render();
     } catch (e) {
@@ -127,11 +133,15 @@
       const [d] = await Promise.all([P.tonight({ lat: o.lat, lon: o.lon, date: when }), loadStars()]);
       if (!root) return;
       d.passes = []; d.trains = []; // satellites cannot be reconstructed for a past date from today's orbit data
-      S.data = d; S.place = { lat: P.round1(o.lat), lon: P.round1(o.lon), name: o.name || '', source: 'record' }; S.t0 = Date.parse(d.from); S.tSel = S.t0; S.live = false;
-      S.tEnd = S.t0 + 12 * 3600e3; S.items = makeItems(d);
+      S.data = d; S.place = { lat: P.round1(o.lat), lon: P.round1(o.lon), name: o.name || '', source: 'record' }; S.t0 = Date.parse(d.from); S.live = false;
+      S.tEnd = S.t0 + 15 * 3600e3; S.items = makeItems(d);
+      /* open on the evening sky: half an hour after the end of civil twilight, or 9 pm where there is none */
+      { const dusk = d.sun.civilDusk ? Date.parse(d.sun.civilDusk) + 30 * MIN : 0; S.tHome = dusk > S.t0 && dusk < S.tEnd ? minute(dusk) : S.t0 + 4 * 3600e3; S.tSel = S.tHome; }
       render();
     } catch (e) { if (root) body().innerHTML = `<section class="sk-intro"><h2>That sky could not be worked out</h2><p>Please try again.</p></section>`; }
   }
+  let links = null;
+  const loadLinks = () => links ? Promise.resolve(links) : fetch(BASE + 'sky-links.json' + (VER ? '?v=' + VER : '')).then(r => r.json()).then(j => (links = j)).catch(() => null);
   const loadStars = () => stars ? Promise.resolve(stars) : fetch(BASE + 'stars.json' + (VER ? '?v=' + VER : '')).then(r => r.json()).then(j => { stars = j.stars.map(s => ({ ra: s[0], sd: Math.sin(s[1] * D2R), cd: Math.cos(s[1] * D2R), m: s[2], n: s[3] || '' })); return stars; }).catch(() => (stars = []));
   const placeName = p => p.name ? p.name : p.source === 'device' ? 'Near you' : `${Math.abs(p.lat).toFixed(1)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon >= 0 ? 'E' : 'W'}`;
   /* the scrubber runs from now to the next sunrise (or 24 hours where the Sun does not rise) */
@@ -174,8 +184,8 @@
       <p class="sk-state" hidden></p>
       <section class="sk-dome"><canvas aria-hidden="true"></canvas><p class="sk-cap">${hist ? 'Calculated positions of the Moon and planets. This does not explain the case.' : 'Looking up: the centre is overhead, the rim is the horizon. East is on the left, as it is when you hold a chart above you.'}</p></section>
       <section class="sk-scrub" aria-label="Time">
-        <div class="sk-clock"><b class="sk-time" aria-live="off"></b><span class="sk-sun"></span><button type="button" class="sk-chip" data-act="now" hidden>${hist ? 'Reported time' : 'Now'}</button></div>
-        <div class="sk-track"><div class="sk-ticks" aria-hidden="true"></div><input type="range" min="0" max="${Math.round((S.tEnd - S.t0) / MIN)}" step="1" value="0" aria-label="Time, from ${hist ? 'the reported time' : 'now'} to ${T(S.tEnd)}"></div>
+        <div class="sk-clock"><b class="sk-time" aria-live="off"></b><span class="sk-sun"></span><button type="button" class="sk-chip" data-act="now" hidden>${hist ? 'Dusk' : 'Now'}</button></div>
+        <div class="sk-track"><div class="sk-ticks" aria-hidden="true"></div><input type="range" min="0" max="${Math.round((S.tEnd - S.t0) / MIN)}" step="1" value="0" aria-label="Time, from ${hist ? 'late afternoon' : 'now'} to ${T(S.tEnd)}"></div>
         <div class="sk-ends" aria-hidden="true"><span>${hist ? T(S.t0) : 'Now'}</span><span>${T(S.tEnd)}</span></div>
       </section>
       <section class="sk-list" data-list="next"></section>
@@ -184,11 +194,12 @@
       <section class="sk-list" data-list="also"><h3>Also in any night sky</h3><p class="sk-fine">Not calculated here, and often behind a report.</p>${[['stars', 'Bright stars near the horizon', 'They flash and change colour'], ['starlink', 'Starlink satellites', 'Trains after a launch, and brief flares'], ['satellite', 'Satellites and rocket stages', 'Steady movers and tumbling flashers'], ['meteor', 'Meteors and fireballs', 'Seconds long, sometimes brilliant'], ['aircraft', 'Aircraft', 'Lights that seem to hover']].map(a => `<button type="button" class="sk-row sk-row--plain" data-card="${a[0]}"><span class="sk-rt"><b>${a[1]}</b><span>${a[2]}</span></span>${I('chev', 'sk-go')}</button>`).join('')}</section>
       <footer class="sk-foot"></footer>`;
     const rng = root.querySelector('.sk-track input');
-    rng.addEventListener('input', () => { S.tSel = S.t0 + +rng.value * MIN; S.live = +rng.value === 0; S.sel = null; paintClock(); queueDraw(); });
+    rng.value = Math.round((S.tSel - S.t0) / MIN);
+    rng.addEventListener('input', () => { S.tSel = S.t0 + +rng.value * MIN; S.live = S.tSel === S.tHome; S.sel = null; paintClock(); queueDraw(); });
     rng.addEventListener('change', lists);
     ticks(); sizeCanvas(); paintClock(); lists(); foot(); draw(); state();
   }
-  const tzNote = () => { const p = S.place; if (p.source === 'device') return ''; let z = ''; try { z = new Intl.DateTimeFormat([], { timeZoneName: 'short' }).formatToParts(new Date(S.t0)).find(x => x.type === 'timeZoneName').value; } catch {} return `Times are shown in your phone's time zone${z ? ` (${z})` : ''}.`; };
+  const tzNote = () => { const p = S.place; if (S.history) return 'Times are by the Sun at that place, usually within an hour of the clock time there.'; if (p.source === 'device') return ''; let z = ''; try { z = new Intl.DateTimeFormat([], { timeZoneName: 'short' }).formatToParts(new Date(S.t0)).find(x => x.type === 'timeZoneName').value; } catch {} return `Times are shown in your phone's time zone${z ? ` (${z})` : ''}.`; };
   function moonSVG(ang, south) {
     const r = 15, a = ((ang % 360) + 360) % 360, wax = a <= 180, k = Math.abs(Math.cos(a * D2R)) * r, gib = a > 90 && a < 270;
     const lit = `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${k.toFixed(2)} ${r} 0 0 ${gib ? 1 : 0} 0 ${-r}Z`, flip = (wax ? 1 : -1) * (south ? -1 : 1);
@@ -203,9 +214,9 @@
   }
   function paintClock() {
     const t = S.tSel, sa = sunAltAt(t), el = root.querySelector('.sk-time'); if (!el) return;
-    el.textContent = T(t) + (new Date(t).getDate() !== new Date(S.t0).getDate() ? ' tomorrow' : '');
+    el.textContent = T(t) + (dnum(t) !== dnum(S.t0) ? ' tomorrow' : '');
     root.querySelector('.sk-sun').textContent = sa > 0 ? 'Daylight' : sa > -6 ? 'Twilight' : sa > -18 ? 'Deep twilight' : 'Full darkness';
-    root.querySelector('[data-act="now"]').hidden = S.live;
+    root.querySelector('[data-act="now"]').hidden = S.tSel === S.tHome;
     const rng = root.querySelector('.sk-track input'); rng.setAttribute('aria-valuetext', el.textContent);
     rng.parentNode.style.setProperty('--p', (+rng.value / (+rng.max || 1)).toFixed(4));
   }
@@ -216,7 +227,7 @@
   }
   function row(i, now) {
     const live = i.t <= now && i.tEnd >= now, when = live ? 'Now' : T(i.t);
-    return `<button type="button" class="sk-row${S.sel === i.key ? ' is-sel' : ''}" data-key="${esc(i.key)}"><span class="sk-ri sk-ri--${i.kind}" ${i.color ? `style="--c:${i.color}"` : ''}>${I(ICON[i.kind] || 'target')}</span><span class="sk-rt"><b>${esc(i.name)}</b><span>${esc(i.where)}</span><em>${esc(i.bright)}${i.approx ? ' · time approximate' : ''}</em></span><time>${esc(when)}${!live && new Date(i.t).getDate() !== new Date(S.t0).getDate() ? '<small>tomorrow</small>' : live && i.kind !== 'planet' && i.kind !== 'moon' && i.kind !== 'shower' ? `<small>until ${T(i.tEnd)}</small>` : ''}</time></button>`;
+    return `<button type="button" class="sk-row${S.sel === i.key ? ' is-sel' : ''}" data-key="${esc(i.key)}"><span class="sk-ri sk-ri--${i.kind}" ${i.color ? `style="--c:${i.color}"` : ''}>${I(ICON[i.kind] || 'target')}</span><span class="sk-rt"><b>${esc(i.name)}</b><span>${esc(i.where)}</span><em>${esc(i.bright)}${i.approx ? ' · time approximate' : ''}</em></span><time>${esc(when)}${!live && dnum(i.t) !== dnum(S.t0) ? '<small>tomorrow</small>' : live && i.kind !== 'planet' && i.kind !== 'moon' && i.kind !== 'shower' ? `<small>until ${T(i.tEnd)}</small>` : ''}</time></button>`;
   }
   function lists() {
     if (!root || !S.data) return; const d = S.data, now = S.history ? S.t0 : Math.max(S.t0, S.live ? Date.now() : S.t0);
@@ -371,16 +382,17 @@
   }
   function card(id, item) {
     const C = (window.PSSkyCards || {})[id]; if (!C) return;
-    const d = S.data, b = id === 'moon' ? d.moon : d.planets.find(p => p.id === id);
+    const d = S.data, b = !d ? null : id === 'moon' ? d.moon : d.planets.find(p => p.id === id);
     let tonight = '';
     if (item) tonight = `<p>${esc(item.where)}</p><p class="sk-fine">${esc(item.bright)}${item.pass ? ` · ${T(item.t)} to ${T(item.tEnd)}` : ''}${item.approx ? ' · time approximate' : ''}</p>${item.note ? `<p>${esc(item.note)} <a class="sk-inl" href="${esc(item.noteSrc)}" target="_blank" rel="noopener noreferrer">International Meteor Organization${I('ext')}</a></p>` : ''}`;
     else if (b) tonight = `<p>${b.visible ? `In a dark sky from about ${T(b.visibleFrom)} to ${T(b.visibleTo)}. Highest around ${T(b.bestAt)}, ${heightWord(b.bestAlt)} in the ${b.bestDir}.` : `${b.name === 'The Moon' ? 'The Moon is' : b.name + ' is'} not well placed in a dark sky in the next 24 hours.`}</p><p class="sk-fine">Rises ${b.rise ? T(b.rise) : 'not in the next 24 hours'} · Sets ${b.set ? T(b.set) : 'not in the next 24 hours'}</p>`;
     const why = (C.why || []).map(w => `<li>${esc(w.t)} ${src(w)}</li>`).join('');
-    const files = (C.files || []).map(f => `<button type="button" class="sk-file" data-go="${esc(f.deck)}:${esc(f.id)}"><b>${esc(f.title)}</b><span>${esc(f.why)}</span></button>`).join('');
+    const seen = new Set((C.files || []).map(f => f.deck + ':' + f.id)), more = ((links && links.objects[id]) || []).filter(f => !seen.has(f.deck + ':' + f.id)).slice(0, Math.max(0, 8 - seen.size)).map(f => ({ deck: f.deck, id: f.id, title: f.title + (f.year ? ', ' + f.year : ''), why: '\u201c' + f.quote + '\u201d' }));
+    const files = (C.files || []).concat(more).map(f => `<button type="button" class="sk-file" data-go="${esc(f.deck)}:${esc(f.id)}"><b>${esc(f.title)}</b><span>${esc(f.why)}</span></button>`).join('');
     sheet(`<small class="sk-eyebrow">${esc(C.kind)}</small><h2 tabindex="-1">${esc(C.name)}</h2><p class="sk-lede">${esc(C.what)}</p>
       ${tonight ? `<h3>${S.history ? 'That night' : 'Tonight'}</h3>${tonight}` : ''}
       ${why ? `<h3>Why this gets reported as a UFO</h3><ul class="sk-why">${why}</ul>` : ''}
-      ${files ? `<h3>Connected files</h3><div class="sk-files">${files}</div>` : ''}
+      ${files ? `<h3>Connected files</h3><p class="sk-fine">Records in the app whose own text names this object among the explanations.</p><div class="sk-files">${files}</div>` : ''}
       <p class="sk-honest">This shows what was in the sky. It cannot tell you what you saw.</p>`, C.name);
   }
   const src = w => w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${esc(w.src)}${I('ext')}</a>` : w.src ? `<span class="sk-src">${esc(w.src)}</span>` : '';
@@ -423,13 +435,13 @@
     if (t.dataset.card) { S.sel = t.dataset.card; draw(); return card(t.dataset.card, S.items.find(x => x.key === t.dataset.card)); }
     if (t.dataset.go) { const [deck, id] = t.dataset.go.split(':'); const go = () => { if (window.PSNext && window.PSNext.open) window.PSNext.open(deck, id); else if (window.PSNav) window.PSNav.go(deck, id); }; close({ instant: true }); return setTimeout(go, 30); }
     const a = t.dataset.act;
-    if (a === 'close') return window.history.state && window.history.state.psDeck === 'sky' ? history.back() : close();
+    if (a === 'close') return !S.history && !S.over && window.history.state && window.history.state.psDeck === 'sky' ? history.back() : close();
     if (a === 'sheet-close') return closeSheet();
     if (a === 'place') return placeSheet();
     if (a === 'locate') { closeSheet(); return locate(t.closest('.sk-intro') ? t : null); }
     if (a === 'retry') return load();
     if (a === 'sources') return sources();
-    if (a === 'now') { S.tSel = S.t0; S.live = true; S.sel = null; syncScrub(); lists(); return draw(); }
+    if (a === 'now') { S.tSel = S.tHome; S.live = true; S.sel = null; syncScrub(); lists(); return draw(); }
     if (a === 'forget') { P.forget(); S.data = null; return intro('Your location has been removed from this iPhone.'); }
     if (a === 'manual') { const la = parseFloat(root.querySelector('.sk-lat').value.replace(',', '.')), lo = parseFloat(root.querySelector('.sk-lon').value.replace(',', '.')), n = root.querySelector('.sk-manual .sk-note');
       if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) { n.hidden = false; n.textContent = 'Latitude runs from -90 to 90 and longitude from -180 to 180.'; return; }
