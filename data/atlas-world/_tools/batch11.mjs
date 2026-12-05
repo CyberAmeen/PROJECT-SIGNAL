@@ -48,7 +48,7 @@ const recs = [
      src('Wikipedia: 1967 British flying saucer hoax', 'https://en.wikipedia.org/wiki/1967_British_flying_saucer_hoax')],
     art('A small silver fibreglass disc lying in a dewy English field at dawn with a policeman and a soldier in 1960s uniform standing well back, faces not shown. Labelled as a documented hoax.', null), { hoax: true }),
 
-  rec('w-gorredijk-soesterberg-1979', 1979, '3 February 1979', 'The triangle over Soesterberg air base', 'Soesterberg air base, Utrecht', 'Netherlands', 'NL', EU, 52.127, 5.276, RE, ED, ['triangle', 'military', 'official'],
+  rec('w-soesterberg-1979', 1979, '3 February 1979', 'The triangle over Soesterberg air base', 'Soesterberg air base, Utrecht', 'Netherlands', 'NL', EU, 52.127, 5.276, RE, ED, ['triangle', 'military', 'official'],
     'In the early morning of 3 February 1979, twelve Dutch servicemen on duty at Soesterberg air base, which was shared with the United States Air Force, reported a large triangular object with bright lights hanging over the runway. According to the 2023 documentary by Bram Roza, the control tower also reported it, and it became one of the few Dutch sightings the government felt obliged to answer. The story then left the news, and the witnesses say they were mocked by the press, friends and family. The Netherlands military museum, which stands on the old base, still describes it as unexplained.',
     'No explanation has been confirmed, and the possibilities raised in the documentary include an experimental American aircraft and a mirage.',
     [src('Nationaal Militair Museum press release: De UFO\'s van Soesterberg', 'https://assets.nmm.nl/app/uploads/2025/10/Persbericht_UFOsvanSberg8nov.pdf'),
