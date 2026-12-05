@@ -1,0 +1,179 @@
+{
+ "v": 1,
+ "batch": 10,
+ "name": "Antarctica and the sub-Antarctic",
+ "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs.",
+ "date": "2026-12-05",
+ "count": 4,
+ "records": [
+  {
+   "id": "w-highjump-myth-1947",
+   "y": 1947,
+   "date": "1946 – 1947",
+   "title": "The Antarctic Nazi base",
+   "place": "Queen Maud Land and the Ross Ice Shelf, Antarctica",
+   "country": "Antarctica",
+   "iso": "AQ",
+   "region": "polar",
+   "lat": -71,
+   "lon": -3,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "military",
+    "disc",
+    "official"
+   ],
+   "summary": "The story runs that Germany built a secret base under the ice of Queen Maud Land, developed flying saucers there, and in 1946 beat off an American fleet sent to destroy it. The real pieces are these. A single German ship, the Schwabenland, spent about a month off that coast in early 1939, scouting for the whaling industry. Two U-boats surrendered in Argentina in 1945. And Operation Highjump, the largest expedition ever sent to Antarctica, trained the United States Navy for polar war from the Ross Ice Shelf, on the far side of the continent. Eleven journalists sailed with it; none mentioned Germans.",
+   "skeptic": "A 2007 study in Polar Record found no base, no battle and no possible U-boat voyage; Highjump was a training exercise aimed at the Soviet Union.",
+   "sources": [
+    {
+     "label": "Summerhayes and Beeching, \"Hitler’s Antarctic base: the myth and the reality\", Polar Record 43 (2007)",
+     "url": "https://www.cambridge.org/core/journals/polar-record/article/abs/hitlers-antarctic-base-the-myth-and-the-reality/56465FFEA98E416F559C7F02AB20CE19"
+    },
+    {
+     "label": "Mental Floss, \"Hitler on Ice: Did the Nazis Have a Secret Antarctic Fortress?\"",
+     "url": "https://www.mentalfloss.com/article/30249/hitler-ice-did-nazis-have-secret-antarctic-fortress"
+    }
+   ],
+   "kind": "myth",
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Grey 1940s warships and an aircraft carrier among pack ice under a low sun, a twin-engined ski plane overhead.",
+    "brief": "Grey 1940s warships and an aircraft carrier among pack ice under a low sun, a twin-engined ski plane overhead.",
+    "candidates": [
+     "U.S. Navy photographs of Operation Highjump are U.S. government works (public domain); exact file to be chosen in the image pass"
+    ]
+   },
+   "batch": 10
+  },
+  {
+   "id": "w-alh84001",
+   "y": 1984,
+   "date": "27 Dec 1984 (found); 7 Aug 1996 (announced)",
+   "title": "The rock from Mars",
+   "place": "Allan Hills ice field, Antarctica",
+   "country": "Antarctica",
+   "iso": "AQ",
+   "region": "polar",
+   "lat": -76.9,
+   "lon": 156.8,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "official"
+   ],
+   "summary": "On 27 December 1984 a meteorite hunter on the Allan Hills ice field picked up a greenish stone weighing just under two kilograms. It proved to be a piece of Mars, knocked off the planet some sixteen million years ago and fallen in Antarctica about 13,000 years ago. On 7 August 1996 NASA announced that a team led by David McKay had found in it organic molecules, magnetite grains and tiny worm-like shapes, and that the most reasonable reading was ancient Martian life. The President of the United States spoke about it on television. \"There is not any one finding,\" McKay cautioned, that proved it.",
+   "skeptic": "Each feature was later explained without biology, and a 2022 study concluded that the rock did not contain Martian life.",
+   "sources": [
+    {
+     "label": "NASA news release 96-160, \"Meteorite yields evidence of primitive life on early Mars\", 7 Aug 1996",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/text/mars_life.txt"
+    },
+    {
+     "label": "Wikipedia: Allan Hills 84001 (citing the 1996 Science paper and the 2022 study)",
+     "url": "https://en.wikipedia.org/wiki/Allan_Hills_84001"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A dark fist-sized stone lying on wind-polished blue ice with a numbered flag beside it and bare mountains on the horizon.",
+    "brief": "A dark fist-sized stone lying on wind-polished blue ice with a numbered flag beside it and bare mountains on the horizon.",
+    "candidates": [
+     "NASA photographs of ALH84001 and its microscopic structures are U.S. government works (public domain); exact Commons file pages to be supplied in the image pass"
+    ]
+   },
+   "batch": 10
+  },
+  {
+   "id": "w-anita-2020",
+   "y": 2020,
+   "date": "May 2020",
+   "title": "The \"parallel universe\" under the ice",
+   "place": "Balloon flights over the Antarctic ice sheet",
+   "country": "Antarctica",
+   "iso": "AQ",
+   "region": "polar",
+   "lat": -80,
+   "lon": 120,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "official"
+   ],
+   "summary": "ANITA is a cluster of radio antennas that circles Antarctica beneath a balloon some 37 kilometres up, listening for the crackle of high-energy particles striking the ice. Over four flights it caught two bursts that seemed to come the wrong way, up out of the ice toward space. About forty papers offered explanations, one of them a mirror universe in which time runs backwards. In May 2020 tabloids announced that NASA had found a parallel universe. It had not. The next month a study in the Annals of Glaciology proposed that ordinary cosmic rays from above had simply reflected off layers of compacted snow.",
+   "skeptic": "An idea that is consistent with two odd signals is not a discovery, as the astronomer Phil Plait put it; reflection inside the ice explains them more simply.",
+   "sources": [
+    {
+     "label": "SYFY Wire, Phil Plait, \"No, NASA did not discover a parallel universe where time runs backwards\", 21 May 2020",
+     "url": "https://www.syfy.com/syfy-wire/no-nasa-did-not-discover-a-parallel-universe-where-time-runs-backwards"
+    },
+    {
+     "label": "New Atlas, \"New explanation for Antarctic mystery doesn’t need parallel universe\", 11 Jun 2020",
+     "url": "https://newatlas.com/physics/antarctic-anomalies-not-parallel-universe"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A huge translucent research balloon high above a white ice sheet, a cluster of horn antennas hanging beneath it, the curve of the Earth beyond.",
+    "brief": "A huge translucent research balloon high above a white ice sheet, a cluster of horn antennas hanging beneath it, the curve of the Earth beyond.",
+    "candidates": [
+     "NASA photographs of the ANITA payload are U.S. government works (public domain); exact file to be chosen in the image pass"
+    ]
+   },
+   "batch": 10
+  },
+  {
+   "id": "w-vela-1979",
+   "y": 1979,
+   "date": "22 Sep 1979, night",
+   "title": "The double flash",
+   "place": "Near the Prince Edward Islands, Southern Ocean",
+   "country": "South Africa",
+   "iso": "ZA",
+   "region": "polar",
+   "lat": -46.9,
+   "lon": 37.75,
+   "cat": "Government investigation",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "nuclear",
+    "official",
+    "military"
+   ],
+   "summary": "On the night of 22 September 1979 an ageing American satellite, Vela 6911, built to watch for nuclear tests, recorded a double flash of light somewhere over the far South Atlantic. Every one of the 41 double flashes Vela satellites had seen before was a bomb. Underwater sound was later traced to the sea between Prince Edward and Marion islands. A White House panel concluded in 1980 that it was probably not a nuclear explosion, perhaps sunlight glinting off debris from a micrometeoroid strike. Defence intelligence called that a whitewash. No fallout was confirmed. Many analysts now believe Israel, perhaps with South African help, tested a small weapon.",
+   "skeptic": "The official panel judged it probably a satellite artefact, and no radioactive fallout was ever conclusively found.",
+   "sources": [
+    {
+     "label": "National Security Archive, \"The Vela Incident: South Atlantic Mystery Flash in September 1979\", Dec 2016",
+     "url": "https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2016-12-06/vela-incident-south-atlantic-mystery-flash-september-1979-raised-questions-about-nuclear-test"
+    },
+    {
+     "label": "Bulletin of the Atomic Scientists, \"Double Flash\", 25 Sep 2019",
+     "url": "https://thebulletin.org/2019/09/double-flash-vela-incident/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A dark, empty ocean under heavy cloud seen from orbit, with one brief point of white light near two small islands.",
+    "brief": "A dark, empty ocean under heavy cloud seen from orbit, with one brief point of white light near two small islands.",
+    "candidates": [
+     "Declassified U.S. documents in the National Security Archive posting are U.S. government works (public domain); a page scan could serve as the image"
+    ]
+   },
+   "batch": 10
+  }
+ ]
+}
