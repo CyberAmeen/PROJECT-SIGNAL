@@ -1,24 +1,27 @@
 # Batch 13: Belize
 
-2 records. Data: `data/atlas-world/batch-13-belize.json`.
+3 records. Data: `data/atlas-world/batch-13-belize.json`.
 
-Two documented nights when a returning space shuttle was taken for something else over Belize. Both are explained cases.
+One legend (tagged myth), one 1962 Air Force file closed as insufficient data, and one 2014 witness report. Held for owner review before merging.
 
 ## Records by country
 
 | Country | Date | Record (id) | Status | Sources |
 |---|---|---|---|---|
-| Belize | 24 July 2001 | The streak that jammed every phone line in Belize (`w-belize-atlantis-2001`) | Conventional explanation documented | [Channel 5 Belize (Great Belize Television), 25 July 2001: report on the object seen across the country](https://archive.channel5belize.com/?p=18762)<br>[Spaceflight Now, 24 July 2001: Atlantis returns to a night landing at Kennedy Space Center](https://spaceflightnow.com/station/stage7a/010724land) |
-| Belize | 21 February 2010 | The night Belize thought it was under attack (`w-belize-endeavour-2010`) | Conventional explanation documented | [Channel 5 Belize, 22 February 2010: street interviews after the boom](https://archive.channel5belize.com/?p=28624)<br>[Channel 5 Belize, 22 February 2010: Department of Civil Aviation explains the sonic boom](https://archive.channel5belize.com/?p=28619)<br>[Channel 7 Belize report, 22 February 2010, as reproduced on the Ambergris Caye forum](https://ambergriscaye.com/forum/ubbthreads.php/topics/368325/2.html)<br>[Ambergris Today, 22 February 2010: Sonic boom shakes Belize](https://ambergristoday.blogspot.com/2010/02/sonic-boom-shakes-belize.html)<br>[NASA news release, 21 February 2010: Space shuttle Endeavour crew returns to Earth](https://www.nasa.gov/news-release/space-shuttle-endeavour-crew-returns-to-earth-after-delivering-the-last-major-u-s-portion-of-the-international-space-station) |
+| Belize | Told since 1892 | The Stone Woman of Xunantunich (`w-xunantunich-stone-woman`) | Allegation · not independently verified | [History Hit: Xunantunich, history and facts](https://www.historyhit.com/locations/xunantunich/)<br>[Ancient Origins: The ancient Maya apparition who showed the way to Xunantunich](https://www.ancient-origins.net/ancient-places-americas/xunantunich-0012218)<br>[Wikipedia: Xunantunich (the legend passage is marked as needing a citation)](https://en.wikipedia.org/wiki/Xunantunich) |
+| Belize | 8 July 1962 | The letter that reached Strategic Air Command (`w-british-honduras-1962`) | Reported event · explanation disputed | [Project 10073 record card and Strategic Air Command covering letter, British Honduras, 8 July 1962 (scan)](https://www.ufoscans.com/raw/1962/1962-07-8678995-BritishHonduras-CentralAmerica.pdf)<br>[UFOscans index page for the same file, with transcribed card entries and a machine-written summary](https://www.ufoscans.com/1962-07-8678995-britishhonduras-centralamerica/) |
+| Belize | 11 March 2014 | The green light that waited over the street lamp (`w-orange-walk-2014`) | Allegation · not independently verified | [Open Minds, Roger Marsh, 16 April 2015: Brothers wonder why UFO is interested in Belize farming town (MUFON case 64587)](https://openminds.tv/belize-brothers-wonder-why-ufo-are-interested-in-thieir-farming-town/)<br>[UFO Hunters database entry: Orange Walk, 11 March 2014](https://www.ufo-hunters.com/sightings/search/552acde4ee28c4778c9df014/UFO%20Sighting%20in%20Orange%20Walk,%20Orange%20Walk%20(Belize)%20on%20Tuesday%2011%20March%202014) |
 
 ## Images
 
 | Record | Image | Author | Licence |
 |---|---|---|---|
-| `w-belize-atlantis-2001` | Artist's rendering TO MAKE: Night over a low Belizean town with palms and lamplit roofs, people in the street looking up at a bright white streak with a long pale smoke trail crossing the whole sky. Unverified Commons candidates: NASA photographs of the STS-104 night landing are public domain, but none shows the view from Belize, so a labelled rendering is used | to be made | Original artwork (to be made) |
-| `w-belize-endeavour-2010` | Artist's rendering TO MAKE: A Caribbean waterfront at night with palms, moored boats and lamplit houses, small figures on the sea wall looking up at a trail of orange fire heading north over the sea. Unverified Commons candidates: NASA photographs of the STS-130 night landing are public domain, but none shows the view from Belize, so a labelled rendering is used | to be made | Original artwork (to be made) |
+| `w-xunantunich-stone-woman` | Artist's rendering TO MAKE: A stepped Maya pyramid on a jungle ridge at night under a thin moon, and near the top of its stairway a small pale figure in white with two faint red points for eyes. Unverified Commons candidates: Photographs of El Castillo exist on Wikimedia Commons; licence to confirm in the image pass. The figure is legend, so the rendering is used | to be made | Original artwork (to be made) |
+| `w-british-honduras-1962` | Artist's rendering TO MAKE: Dusk on a Caribbean shore in 1962, four figures in silhouette beside a wooden house and palms, and one brilliant point of light hanging low over the sea to the north-east. Unverified Commons candidates: The record card scan is a U.S. government document and may be usable as a real image once legibility and source are checked | to be made | Original artwork (to be made) |
+| `w-orange-walk-2014` | Artist's rendering TO MAKE: A quiet unpaved street at the edge of a small Belizean town at midnight, one street lamp, and just above it a small dark cone-bottomed object with a vivid green point of light, two seated figures in silhouette by a shed. | to be made | Original artwork (to be made) |
 
 ## Counts by status
 
-- Conventional explanation documented: 2
-- Explained share: 100 percent
+- Allegation · not independently verified: 2
+- Reported event · explanation disputed: 1
+- Explained share: 0 percent
