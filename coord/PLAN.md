@@ -553,3 +553,14 @@ Status: TODO
 Status: TODO
 - Correction: the ON THIS DAY row already exists (A2, data/onthisday.json). Do not rebuild it.
 - Spec: make sure the generator reads all 280 World records and the Vault as well as Atlas and Long Watch, exact dates only. Prefer a file the reader has not opened when several match. Run it over all 366 days and log in STATUS.md how many days have an exact match and how many fall back to "this week in". If World and Vault are already included, mark DONE with the two numbers.
+
+#### F6. Hero line on Mission Control (owner request, 05:20 UTC 5 Dec): goes into the next build
+Status: TODO
+- Replace "Today's UFO news, famous cases on a map and the real declassified files. Every claim shows its source." with:
+  **"Governments kept files on this. Read them. 353 encounters across 100 countries, today's news, and every claim traced to its source."**
+- The two numbers are filled from data/counts.json (`encounters`, `countries`) at render, with the sentence above as the static fallback, and added to `tools/store/check-counts.mjs` so they can never go stale.
+- Store listing, same commit (native/APP-STORE.md): make the first two sentences of the description the same words ("Governments kept files on this. Read them."), followed by the existing independence sentence. Promotional text option: "Governments kept files on this. Read them: 353 encounters across 100 countries, each traced to its source." (under 170 characters).
+- Why it is truthful: the Vault holds 69 public government documents linked to their originals; counts.json gives 353 encounters and 100 countries; sources are on every record. It makes no claim about what the objects are.
+- Do not use: "the truth", "proof", "they don't want you to know", "cover-up", or any claim that a case is unexplained as a whole.
+- Done when: the line fits in four lines or fewer at 393 px wide without covering the first tile; VoiceOver reads the numbers; the count check passes.
+
