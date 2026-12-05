@@ -13,6 +13,16 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Builder log
 
+### 5 Dec, 01:50 UTC. L2 marks and names: grep report
+- Searched every js, html, css, swift and json file in the bundle.
+- "Grok", "Wordle", "TikTok", "Instagram": no matches.
+- "Tic Tac": prose only (the historical nickname in records, First Contact and quotes). One code comment. Not a feature name, not in native/APP-STORE.md.
+- "YouTube": the plain link label "Watch on YouTube" with a generic arrow icon, the fallback channel name, and an iframe title. No logo.
+- "Reddit": the Community Chatter source label and note in the Intel deck, text only, marked as user posts.
+- "Twitter": only the standard `twitter:card` meta tags on index.html and the share pages.
+- "seal": the app's own original icon named `seal` (First Contact briefed mark). No agency seal or logo is drawn anywhere; agencies appear as text.
+- Not checked here: Apple marks in the store screenshots (those are made outside the repo).
+
 ### 5 Dec, 01:37 UTC. H5 Field Test merged (PR 133)
 - 587 questions from sourced fields: which came first 190, who wrote it 26, how it is marked 233, where 125, who said it 13. Rebuild with `node tools/fieldtest/build.mjs` then `node tools/fieldtest/check.mjs` whenever records change (the check fails on any answer that no longer follows from its record).
 - Untimed, no lives, no leaderboard, does not feed clearance rank. Wrong answers return once, eight questions later. Entry: TODAY block row (not counted in the daily total), end of Deep File, Agent File.

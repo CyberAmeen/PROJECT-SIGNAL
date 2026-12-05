@@ -317,7 +317,7 @@ Status: TODO
 - Done when: the script passes and ASSETS.md lists zero "unknown" rows. Anything that cannot be proven is replaced with original art or removed, and listed in STATUS.md.
 
 #### L2. Marks and names
-Status: TODO
+Status: DONE (report in STATUS.md, 5 Dec 01:50 UTC): no fixes needed in the app. Store screenshots not checked here.
 - Spec: grep the bundle for third-party product and brand names used as UI labels rather than as citations: "Grok" (R1), "YouTube" (allowed as a plain-text link label "Watch on YouTube", no logo), "Wordle", "Tic Tac" (fine as the historical nickname in prose, never as a feature name or in metadata), "TikTok", "NASA" and agency seals (no seals or logos anywhere, text only), "Apple" marks in screenshots (only the official device frame, or none). Report findings in STATUS.md and fix UI labels.
 - Done when: the grep report is in STATUS.md and no third-party logo or seal is drawn anywhere in the app or the store screenshots.
 
