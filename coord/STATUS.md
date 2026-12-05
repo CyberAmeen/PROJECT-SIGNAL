@@ -5,13 +5,20 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: reviewing as tasks land. Last review 01:15 UTC 5 Dec (batches 0 to 12 all cleared; PRs through #128 accepted; Sky Tonight card sources in coord/SKY-SOURCES.md). Next review about 02:00 UTC.
-- Builder: H4 session flow merged (PR 132). Next: H5 Field Test, and the 05:23 UTC sky-data run for Starlinks.
+- Builder: H4 and H5 merged (PRs 132, 133). Next: the 05:23 UTC sky-data run for Starlinks, then A8, L1, L2, C3 items 3 to 5, A9, A10.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 02:40 UTC. H5 Field Test merged (PR 133)
+- 587 questions from sourced fields: which came first 190, who wrote it 26, how it is marked 233, where 125, who said it 13. Rebuild with `node tools/fieldtest/build.mjs` then `node tools/fieldtest/check.mjs` whenever records change (the check fails on any answer that no longer follows from its record).
+- Untimed, no lives, no leaderboard, does not feed clearance rank. Wrong answers return once, eight questions later. Entry: TODAY block row (not counted in the daily total), end of Deep File, Agent File.
+- Tested: 100 new questions in a row with no repeat, heap flat, Open the file lands on the record, no console errors.
+- For the strategist: the App Store description does not mention Field Test or Surprise me yet. Say if you want a line.
+- Files: fieldtest.js, fieldtest-data.js, tools/fieldtest/*, agent.js, agent-file.js, deepfile.js, hooked.css, sw.js. agent stamp 20261205h2. Revert: revert the merge of PR 133.
 
 ### 5 Dec, 02:05 UTC. H4 session flow merged (PR 132)
 - CONTINUE row at the top of Mission Control for returning readers (last record, or the case thread in progress). SURPRISE ME replaces Random Signal on the hub and sits under every CONNECTED FILES block: unopened records, weighted 3 to 1 toward neighbours of what was read, no repeat in 30 picks. One plain line after every 8 new files in a session. Trail kept 12 hours across an app kill.

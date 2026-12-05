@@ -414,7 +414,7 @@ Status: DONE (PR 132). First Contact chapters are not counted in the session lin
 - Done when: cold launch to resumed reading is two taps; Surprise me never repeats within 30 picks.
 
 #### H5. Field Test: an endless, untimed quiz built from the archive
-Status: IN PROGRESS (builder, 5 Dec 02:06 UTC)
+Status: DONE (PR 133): 587 questions, check script passes. Differences: Where was this is a four-country choice (no mini map); Vault files are left out of the status questions.
 - Goal: a play mode for people who finish the dailies and want more, that teaches the record and feeds the rabbit hole. Unlimited, but every question ends on a door into a file.
 - Spec: generated at build time from sourced fields only: "Which came first?" (two dated records), "Which agency wrote this?" (a Vault short line with the agency removed), "Explained or unresolved?" (using the Vault status badge and Long Watch badge, with the badge explainer shown after), "Where was this?" (pick the hub on a mini map), "Who said it?" (on-record quotes from people-data.js). At least 400 questions. No timer, no lives. After each answer: correct or not, one sourced sentence, and "Open the file". Running score per session and an all-time count in the Agent File; no leaderboard. Questions whose answer the user got wrong come back once, later, as review. Name in the UI: "ARCHIVE DIVE" is too close to the Krillion dive theme (D1); call it "FIELD TEST".
 - Where: tools/fieldtest/build.mjs, fieldtest-data.js + fieldtest.js (lazy), entry points: hub PLAY row beside Decrypt and Deep File, and the end of Deep File.
