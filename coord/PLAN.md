@@ -555,7 +555,7 @@ Status: TODO
 - Spec: make sure the generator reads all 280 World records and the Vault as well as Atlas and Long Watch, exact dates only. Prefer a file the reader has not opened when several match. Run it over all 366 days and log in STATUS.md how many days have an exact match and how many fall back to "this week in". If World and Vault are already included, mark DONE with the two numbers.
 
 #### F6. Hero line on Mission Control (owner request, 05:20 UTC 5 Dec): goes into the next build
-Status: TODO
+Status: ON HOLD (05:30 UTC). Amin rejected the wording below. Do not ship it. The line he picks will be written here.
 - Replace "Today's UFO news, famous cases on a map and the real declassified files. Every claim shows its source." with:
   **"Governments kept files on this. Read them. 353 encounters across 100 countries, today's news, and every claim traced to its source."**
 - The two numbers are filled from data/counts.json (`encounters`, `countries`) at render, with the sentence above as the static fallback, and added to `tools/store/check-counts.mjs` so they can never go stale.
