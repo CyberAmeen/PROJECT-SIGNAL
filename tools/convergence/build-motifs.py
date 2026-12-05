@@ -41,7 +41,7 @@ for r in archive:
     if re.search(r'hoax|fabricat', r['summary'] + r['status'], re.I): continue
     m = re.match(r'(\d{4})', r['date']);
     if not m or 'present' in r['date']: continue
-    targets.append({'k': 'at:' + r['id'], 'y': int(m.group(1)), 'when': m.group(1), 'place': r['place'], 'title': r['title'], 'tags': ATLAS[r['id']], 'thumb': (r.get('image') or {}).get('thumb'), 'real': bool(r.get('image')), 'badge': r['status']})
+    targets.append({'k': 'at:' + r['id'], 'y': int(m.group(1)), 'when': m.group(1), 'place': r['place'], 'title': r['title'], 'tags': ATLAS[r['id']], 'thumb': (r.get('image') or {}).get('thumb'), 'credit': (r.get('image') or {}).get('credit'), 'real': bool(r.get('image')), 'badge': r['status']})
 # DEEPER ECHOES (OPERATION BEEF UP): world hubs and Vault files join the echo targets
 wd = node('global.window={};require("./world-data.js");require("./vault-data.js");console.log(JSON.stringify({w:window.PSWorldData.cases,v:window.PSVaultData.docs}))')
 for c in wd['w']:
