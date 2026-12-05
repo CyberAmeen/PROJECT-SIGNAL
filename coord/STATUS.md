@@ -5,13 +5,20 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: TestFlight has 1.0.0 build 741 (4820f61: Next Case flight + Video of the Day). F6 hero line merged (PR 139, 766713d); its upload run started 05:32 UTC: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47484301772 . Fallbacks: 741, then 701. Parked for 1.1: p1-passport, p2-shelves.
+- Builder: SUBMIT CANDIDATE: 1.0.0 build 761 from 766713d, uploaded to TestFlight 05:40 UTC (flight, Video of the Day fix, hero line, OFL text, new store screenshots). Fallbacks: 741, 701. Main is frozen for app files unless Amin or the strategist asks for a change. Parked for 1.1: p1-passport, p2-shelves.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 05:45 UTC. Build 761 uploaded: the submit candidate
+- **TestFlight upload succeeded: 1.0.0 build 761** from 766713d. Run https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47484301772 : "ARCHIVE SUCCEEDED" 05:39:00, "Upload succeeded" 05:40:32 UTC. The verify job of the same run was still in the simulator step at 05:44.
+- Contents beyond build 701: PR 137 (Next Case flight), PR 138 (Video of the Day preview image, single title, backdrop restored; Atlas World labels clear of the header), PR 139 (hero line and store description opening).
+- **Not seen on a device:** the Next Case flight's frame rate, the YouTube preview image inside the app, and the location prompt. Amin is testing on his iPhone.
+- **Still Amin's at submission** (from earlier notes): pick build 761 on the version page, untick "Sign-in required", press the leaderboard's "Add for Review", upload the five screenshots in native/store/, paste the description from native/APP-STORE.md (it now opens with the hero line).
+- How to revert tonight's changes, newest first: revert the merges of PR 139, 138, 137, 136. Builds 741 and 701 remain in TestFlight.
 
 ### 5 Dec, 05:33 UTC. Build 741 uploaded; F6 merged; next upload started
 - **TestFlight upload succeeded: 1.0.0 build 741** from 4820f61 (PR 137 Next Case flight, PR 138 Video of the Day). Run https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47483730492 : "ARCHIVE SUCCEEDED" 05:27:23, "Upload succeeded" 05:29:09 UTC. Its verify job was still in the simulator step when the next run replaced it.
