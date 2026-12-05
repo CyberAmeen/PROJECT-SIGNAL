@@ -1,0 +1,938 @@
+{
+ "v": 1,
+ "batch": 11,
+ "name": "Western Europe",
+ "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs; two early broadsheets are public domain candidates.",
+ "date": "2026-12-05",
+ "count": 23,
+ "records": [
+  {
+   "id": "w-petit-rechain-1990",
+   "y": 1990,
+   "date": "4 April 1990",
+   "title": "The Petit-Rechain photograph",
+   "place": "Petit-Rechain, Liège",
+   "country": "Belgium",
+   "iso": "BE",
+   "region": "europe",
+   "lat": 50.61,
+   "lon": 5.83,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "triangle"
+   ],
+   "summary": "For two decades the sharpest image of the Belgian wave of 1989 and 1990 was a colour slide taken at Petit-Rechain: a black triangle with a glowing light at each corner and one in the centre. It was studied by scientists and printed around the world. In July 2011 the photographer, identified only as Patrick and aged 18 when he took it, told the RTL-TVI channel that it was a hoax. He and friends had made the triangle from polystyrene in a few hours, painted it, fitted lamps and photographed it at night. \"It's too easy to fool people, even with a cheap model,\" he said.",
+   "skeptic": "The confession concerns this one photograph, long treated as the best image of the wave, and not the other reports of 1989 and 1990.",
+   "sources": [
+    {
+     "label": "VRT News: Belgian UFO picture was really a forgery",
+     "url": "https://www.vrt.be/vrtnws/en/2011/07/27/belgian_ufo_picturewasreallyaforgery-1-1075881/"
+    },
+    {
+     "label": "Phys.org / AFP: Belgium UFO that puzzled NASA was polystyrene",
+     "url": "https://phys.org/news/2011-07-belgium-ufo-puzzled-nasa-polystyrene.html"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A painted polystyrene triangle with four small lamps hanging in a dark workshop, a film camera on a tripod in front of it. Labelled as a documented hoax.",
+    "brief": "A painted polystyrene triangle with four small lamps hanging in a dark workshop, a film camera on a tripod in front of it. Labelled as a documented hoax."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-valensole-1965",
+   "y": 1965,
+   "date": "1 July 1965",
+   "title": "The lavender field at Valensole",
+   "place": "Valensole, Alpes-de-Haute-Provence",
+   "country": "France",
+   "iso": "FR",
+   "region": "europe",
+   "lat": 43.84,
+   "lon": 5.98,
+   "cat": "Close encounter",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "beings",
+    "vehicle",
+    "official"
+   ],
+   "summary": "At about half past five in the morning, lavender farmer Maurice Masse heard a whistling sound and found an oval craft, which he compared in size to a Renault Dauphine, standing on legs in his field. He said two small figures, about the height of an eight-year-old child, were looking at his plants, and that one pointed a tube at him and left him unable to move for several minutes while the craft flew off. Gendarmes found a hole in the soil about 20 centimetres wide and judged him a credible witness. He kept to his account until his death.",
+   "skeptic": "Le Monde reported at the time that officials thought it was \"certainly a helicopter\" from nearby military manoeuvres, an answer the farmer always rejected.",
+   "sources": [
+    {
+     "label": "Le Monde, 4 July 1965 (reproduced by Patrick Gross)",
+     "url": "https://ufologie.patrickgross.org/press/lemonde4jul1965.htm"
+    },
+    {
+     "label": "Futura Sciences: the still unexplained Valensole case",
+     "url": "https://www.futura-sciences.com/sciences/actualites/univers-5-histoires-extraordinaires-non-resolues-ovnis-cas-toujours-inexplique-valensole-102033/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Dawn over rows of lavender in Provence, a small oval craft on thin legs between the rows, and two small silhouettes bending over the plants.",
+    "brief": "Dawn over rows of lavender in Provence, a small oval craft on thin legs between the rows, and two small silhouettes bending over the plants."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-france-reentry-1990",
+   "y": 1990,
+   "date": "5 November 1990",
+   "title": "The night France saw a giant triangle",
+   "place": "Bay of Biscay to Alsace",
+   "country": "France",
+   "iso": "FR",
+   "region": "europe",
+   "lat": 47,
+   "lon": 2.5,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "triangle",
+    "official",
+    "formation"
+   ],
+   "summary": "At about seven in the evening, people from the Bay of Biscay to Alsace watched a silent pattern of lights cross the sky for around a minute: a triangle of orange points, a white ball behind, and a long trail. Many were sure it was a single craft the size of an airliner passing only 100 to 150 metres overhead, and airline pilots took it for a jet in afterburner. The French space agency's study service received 233 gendarmerie reports and 860 testimonies. Within days it had the answer: the third stage of the Soviet rocket that launched the Gorizont 21 satellite, burning up at about 100 kilometres.",
+   "skeptic": "The French study service calls it a remarkable case because sincere witnesses placed lights that were about 100 kilometres up only a few hundred metres away.",
+   "sources": [
+    {
+     "label": "GEIPAN (CNES): Un cas remarquable, 5 November 1990",
+     "url": "https://www.geipan.fr/sites/default/files/Un%20cas%20remarquable-R.pdf"
+    },
+    {
+     "label": "Sud Ouest, 10 November 1990 (reproduced by Patrick Gross)",
+     "url": "https://ufology.patrickgross.org/press/sudouest10nov1990.htm"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A French village street at dusk in 1990, people looking up at a slow line of orange fragments with a white head and a long glowing trail across the whole sky.",
+    "brief": "A French village street at dusk in 1990, people looking up at a slow line of orange fragments with a white head and a long glowing trail across the whole sky."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-cometa-1999",
+   "y": 1999,
+   "date": "16 July 1999",
+   "title": "The COMETA report",
+   "place": "Paris",
+   "country": "France",
+   "iso": "FR",
+   "region": "europe",
+   "lat": 48.857,
+   "lon": 2.31,
+   "cat": "UFO/UAP archive",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "In July 1999 a private group of retired French generals, an admiral, engineers and former auditors of the national defence institute published a ninety-page study titled \"UFOs and Defence: What must we be prepared for?\" Chaired by Air Force General Denis Letty, with a preface by General Bernard Norlain and a foreword by a former head of the space agency, it was sent to President Jacques Chirac and Prime Minister Lionel Jospin before release. It reviewed French and foreign cases and argued that the physical reality of some objects was almost certain and that an extraterrestrial origin was the most probable explanation, though unproven.",
+   "skeptic": "The report was never an official document, the government did not respond to it, and the weekly L'Express dismissed it at the time as delirious.",
+   "sources": [
+    {
+     "label": "Patrick Gross: the COMETA report, summary and membership",
+     "url": "https://ufologie.patrickgross.org/htm/cometa.htm"
+    },
+    {
+     "label": "Wikipedia: COMETA report (cites L'Express, 4 August 1999, and the report text)",
+     "url": "https://en.wikipedia.org/wiki/COMETA_report"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A plain bound French report titled in block capitals on a dark desk beside an air force officer's cap, with a window onto Paris rooftops.",
+    "brief": "A plain bound French report titled in block capitals on a dark desk beside an air force officer's cap, with a window onto Paris rooftops."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-geipan-archives-2007",
+   "y": 2007,
+   "date": "22 March 2007",
+   "title": "France opens its files",
+   "place": "CNES, Toulouse",
+   "country": "France",
+   "iso": "FR",
+   "region": "europe",
+   "lat": 43.56,
+   "lon": 1.48,
+   "cat": "UFO/UAP archive",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official"
+   ],
+   "summary": "In March 2007 the French space agency put the archive of its study group GEIPAN online, which European Union research news described as the first time a national body had opened such files. It covered about 1,600 cases reported since 1954, with a quarter posted at first, and the website failed within hours under the weight of visitors. Around a quarter of cases were classed as unexplained after investigation. \"We do not have the least proof that extra-terrestrials are behind the unexplained phenomena,\" said the group's head, Jacques Patenet. \"Nor do we have the least proof that they aren't.\"",
+   "skeptic": "Unexplained here means a case with no answer found after investigation, and the office says it has no proof either way.",
+   "sources": [
+    {
+     "label": "CORDIS (European Commission): France opens UFO archives",
+     "url": "https://cordis.europa.eu/article/id/27439-france-opens-ufo-archives"
+    },
+    {
+     "label": "Space Daily / AFP: France opens secret UFO files covering 50 years",
+     "url": "https://www.spacedaily.com/reports/France_Opens_Secret_UFO_Files_Covering_50_Years_999.html"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Rows of grey archive boxes labelled by year from 1954, one open with gendarmerie report sheets and a hand-drawn sketch of a light over a field.",
+    "brief": "Rows of grey archive boxes labelled by year from 1954, one open with gendarmerie report sheets and a hand-drawn sketch of a light over a field."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-nuremberg-1561",
+   "y": 1561,
+   "date": "14 April 1561",
+   "title": "The battle in the sky over Nuremberg",
+   "place": "Nuremberg",
+   "country": "Germany",
+   "iso": "DE",
+   "region": "europe",
+   "lat": 49.45,
+   "lon": 11.08,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "formation",
+    "orb",
+    "cylinder"
+   ],
+   "summary": "At sunrise on 14 April 1561, between four and five in the morning, people in Nuremberg watched what a printed broadsheet by Hans Glaser describes as a fight in the sky. Blood-red arcs, dark balls, crosses and rods seemed to struggle around the sun for over an hour, then fell toward the earth \"as if they all burned\" and faded in smoke, while a great black spear shape appeared. A copy of the broadsheet survives in the Zentralbibliothek Zürich.",
+   "skeptic": "The description closely fits a display of sundogs and solar halos, read at the time as a warning from God.",
+   "sources": [
+    {
+     "label": "Public Domain Review: Celestial phenomenon over Nuremberg, April 14th, 1561",
+     "url": "https://publicdomainreview.org/collection/celestial-phenomenon-over-nuremberg-april-14th-1561"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Woodcut-style dawn sky over a walled city with red arcs, dark spheres, crosses and rods around a pale sun, and a long black spear shape.",
+    "brief": "Woodcut-style dawn sky over a walled city with red arcs, dark spheres, crosses and rods around a pale sun, and a long black spear shape.",
+    "candidates": [
+     "Hans Glaser broadsheet, 1561, Zentralbibliothek Zürich (public domain by age); exact file page to confirm in the image pass"
+    ]
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-ireland-pilots-2018",
+   "y": 2018,
+   "date": "9 November 2018",
+   "title": "Bright lights off the Kerry coast",
+   "place": "Off County Kerry",
+   "country": "Ireland",
+   "iso": "IE",
+   "region": "europe",
+   "lat": 51.9,
+   "lon": -10.5,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "orb",
+    "formation",
+    "official",
+    "radar"
+   ],
+   "summary": "At about 6.47 in the morning the pilot of a British Airways flight asked Shannon air traffic control whether military exercises were under way, because something was \"moving so fast\". The pilot described \"a very bright light\" that came up along the left side and \"disappeared at very high speed\". A Virgin Atlantic pilot reported \"multiple objects following the same sort of trajectory\", and another called the speed \"astronomical, it was like Mach 2\". Controllers had nothing on primary or secondary radar. The Irish Aviation Authority said it would investigate under its normal confidential occurrence process.",
+   "skeptic": "The authority reported that in all probability the lights were meteorites entering the atmosphere, which fits the speed, the trails and the empty radar.",
+   "sources": [
+    {
+     "label": "Irish Examiner: UFO seen off Irish coast in all probability were meteorites",
+     "url": "https://www.irishexaminer.com/breakingnews/ireland/update-ufo-seen-off-irish-coast-in-all-probability-were-meteorites-884774.html"
+    },
+    {
+     "label": "Time: Pilots report UFO sightings off the coast of Ireland",
+     "url": "https://time.com/5453027/ireland-ufo"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. View from an airliner cockpit before dawn over the Atlantic, the Irish coast faint ahead, and two brilliant streaks passing fast along the left side.",
+    "brief": "View from an airliner cockpit before dawn over the Atlantic, the Irish coast faint ahead, and two brilliant streaks passing fast along the left side."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-zanfretta-1978",
+   "y": 1978,
+   "date": "6 December 1978",
+   "title": "The night watchman of Torriglia",
+   "place": "Marzano di Torriglia, Liguria",
+   "country": "Italy",
+   "iso": "IT",
+   "region": "europe",
+   "lat": 44.52,
+   "lon": 9.16,
+   "cat": "Alleged entity encounter",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "beings",
+    "missing",
+    "official",
+    "vehicle"
+   ],
+   "summary": "Night watchman Pier Fortunato Zanfretta, 26, radioed his control room from a villa in the hills above Genoa, shouting that what he faced were not men. Colleagues found him in shock. He described beings about three metres tall and a huge bright craft. The Carabinieri recorded a flattened semicircle of grass in the garden and collected 52 accounts of strange lights from the area that night. After a second episode on 27 December, when searchers reported giant footprints near his car, a Genoa magistrate opened a file. Under hypnosis he told of being taken aboard, and he later claimed eleven abductions.",
+   "skeptic": "Critics note that hypnosis can create false memories, that the grass patch matched where a horse was tethered, and that Italy's national UFO centre does not regard the case as valid.",
+   "sources": [
+    {
+     "label": "Mentelocale Genova: Il caso Zanfretta, the second episode",
+     "url": "https://www.mentelocale.it/genova/86345-il-caso-zanfretta-e-gli-ufo-a-genova-il-secondo-episodio-e-l-incontro-con-gli-alieni-a-rossi.htm"
+    },
+    {
+     "label": "Wikipedia: Zanfretta UFO incident (cites the Genoa magistrate's dossier, RaiNews and La Repubblica)",
+     "url": "https://en.wikipedia.org/wiki/Zanfretta_UFO_Incident"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A dark Ligurian hillside villa at night, a security guard's small car with its door open and radio handset hanging, and a strong glow behind the house.",
+    "brief": "A dark Ligurian hillside villa at night, a security guard's small car with its door open and radio handset hanging, and a strong glow behind the house."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-italy-air-force-ovni-1978",
+   "y": 1978,
+   "date": "Since 1978",
+   "title": "The Italian Air Force desk for unidentified objects",
+   "place": "Air Force General Staff, Rome",
+   "country": "Italy",
+   "iso": "IT",
+   "region": "europe",
+   "lat": 41.903,
+   "lon": 12.513,
+   "cat": "UFO/UAP archive",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "After a wave of sightings in 1978, Prime Minister Giulio Andreotti named the Italian Air Force as the body that collects, checks and monitors reports of unidentified flying objects, known in Italian as OVNI. The work sits with the General Security Department of the Air Force Staff. A witness fills in a detailed form and hands it to the nearest Carabinieri station, and the department then asks air traffic, air defence and weather services whether anything matches. Cases with no technical or natural explanation are listed as OVNI in yearly summaries published online. \"Very few cases have reached a certain conclusion,\" its head said in 2015.",
+   "skeptic": "The same officer stressed that it is not the Air Force's job to decide whether intelligent life from space exists, and the label covers only cases where no match was found.",
+   "sources": [
+    {
+     "label": "Aeronautica Militare: Unidentified Flying Objects",
+     "url": "https://www.aeronautica.difesa.it/en/?p=66216"
+    },
+    {
+     "label": "INAF Media: interview with General Massimo Berti, head of the sightings department",
+     "url": "https://www.media.inaf.it/2015/09/14/massimo-berti-intervista/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A printed Italian sighting report form with sketch boxes for shape and direction, on a Carabinieri station desk beside a rubber stamp.",
+    "brief": "A printed Italian sighting report form with sketch boxes for shape and direction, on a Carabinieri station desk beside a rubber stamp."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-gorredijk-soesterberg-1979",
+   "y": 1979,
+   "date": "3 February 1979",
+   "title": "The triangle over Soesterberg air base",
+   "place": "Soesterberg air base, Utrecht",
+   "country": "Netherlands",
+   "iso": "NL",
+   "region": "europe",
+   "lat": 52.127,
+   "lon": 5.276,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "triangle",
+    "military",
+    "official"
+   ],
+   "summary": "In the early morning of 3 February 1979, twelve Dutch servicemen on duty at Soesterberg air base, which was shared with the United States Air Force, reported a large triangular object with bright lights hanging over the runway. According to the 2023 documentary by Bram Roza, the control tower also reported it, and it became one of the few Dutch sightings the government felt obliged to answer. The story then left the news, and the witnesses say they were mocked by the press, friends and family. The Netherlands military museum, which stands on the old base, still describes it as unexplained.",
+   "skeptic": "No explanation has been confirmed, and the possibilities raised in the documentary include an experimental American aircraft and a mirage.",
+   "sources": [
+    {
+     "label": "Nationaal Militair Museum press release: De UFO's van Soesterberg",
+     "url": "https://assets.nmm.nl/app/uploads/2025/10/Persbericht_UFOsvanSberg8nov.pdf"
+    },
+    {
+     "label": "Screen Anarchy: The UFOs of Soesterberg review",
+     "url": "https://screenanarchy.com/2023/12/the-ufos-of-soesterberg-review-keeping-things-refreshingly-down-to-earth.html"
+    },
+    {
+     "label": "Vox (Radboud University): How a Frisian village became obsessed with UFOs",
+     "url": "https://www.voxweb.nl/en/how-a-frisian-village-became-obsessed-with-ufos"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A winter night at a Cold War air base, runway lights in mist, and a dark triangle with bright corner lights low over the runway, watched by two sentries in silhouette.",
+    "brief": "A winter night at a Cold War air base, runway lights in mist, and a dark triangle with bright corner lights low over the runway, watched by two sentries in silhouette."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-lemos-ferreira-1957",
+   "y": 1957,
+   "date": "4 September 1957",
+   "title": "Four Portuguese jets and the changing light",
+   "place": "Ota air base, night flight over Spain",
+   "country": "Portugal",
+   "iso": "PT",
+   "region": "europe",
+   "lat": 39.09,
+   "lon": -8.96,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "orb",
+    "formation",
+    "military"
+   ],
+   "summary": "Captain José Lemos Ferreira led four Portuguese Air Force F-84 jets from Ota on a night navigation flight toward Córdoba and Cáceres in Spain. At about 9,000 metres the pilots saw a bright sphere above the horizon that swelled, shrank and changed colour. Later it turned reddish and dropped below the horizon, and four smaller yellowish lights seemed to gather around it. Near ten at night the lights appeared to rush toward the formation, which broke apart to avoid them. The crews wrote a joint report. Lemos Ferreira, later chief of the armed forces, said the episode lasted about 35 minutes.",
+   "skeptic": "The general himself declined to offer any explanation, saying that to link the events of that night would be speculation.",
+   "sources": [
+    {
+     "label": "RTP / Lusa: General Lemos Ferreira recalls the encounter 50 years on",
+     "url": "https://www.rtp.pt/noticias/pais/general-lemos-ferreira-recorda-encontro-nos-ceus-50-anos-depois_n46796"
+    },
+    {
+     "label": "Sábado: obituary of General José Lemos Ferreira",
+     "url": "https://www.sabado.pt/vida/detalhe/morreu-jose-lemos-ferreira-o-general-que-jurou-ter-visto-um-ovni"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Four straight-wing 1950s jets in loose formation at night above cloud, a large reddish light low on the horizon with four small yellow lights around it.",
+    "brief": "Four straight-wing 1950s jets in loose formation at night above cloud, a large reddish light low on the horizon with four small yellow lights around it."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-ummo-1967",
+   "y": 1967,
+   "date": "1 June 1967",
+   "title": "The Ummo letters and the San José de Valderas saucer",
+   "place": "San José de Valderas, Madrid",
+   "country": "Spain",
+   "iso": "ES",
+   "region": "europe",
+   "lat": 40.35,
+   "lon": -3.8,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "disc",
+    "beings"
+   ],
+   "summary": "From 1965 a Madrid circle led by Fernando Sesma received long typed letters from supposed visitors from a planet called Ummo, said to circle a star 14.6 light years away. On 1 June 1967 photographs appeared of a disc over the suburb of San José de Valderas with an Ummo symbol on its underside, and the letters spread across Europe for decades. It was a hoax. Analysts at Ground Saucer Watch found the disc was a small model held close to the camera, and in 1993 José Luis Jordán Peña wrote that he had invented the Ummo myth, with a false landing and falsified traces.",
+   "skeptic": "The man who wrote the letters said he then set up a group to study how people reacted to what he called extraterrestrial forgeries.",
+   "sources": [
+    {
+     "label": "Encyclopedia.com: Ummo hoax",
+     "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/ummo-hoax"
+    },
+    {
+     "label": "Valencia Plaza: Ummo, a tale of Martians in Franco's Spain",
+     "url": "https://valenciaplaza.com/ummo-una-de-marcianos-en-la-espana-de-franco"
+    },
+    {
+     "label": "José Luis Jordán Peña, 1993 article (reproduced by Patrick Gross)",
+     "url": "https://ufologie.patrickgross.org/ummo/pena1993.htm"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A typewriter and stacked typed letters stamped with a symbol like a letter H crossed by a vertical bar, beside a small plate-like model on a thread. Labelled as a documented hoax.",
+    "brief": "A typewriter and stacked typed letters stamped with a symbol like a letter H crossed by a vertical bar, beside a small plate-like model on a thread. Labelled as a documented hoax."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-spain-files-2016",
+   "y": 2016,
+   "date": "24 October 2016",
+   "title": "Spain puts its air force files online",
+   "place": "Ministry of Defence, Madrid",
+   "country": "Spain",
+   "iso": "ES",
+   "region": "europe",
+   "lat": 40.42,
+   "lon": -3.7,
+   "cat": "UFO/UAP archive",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military"
+   ],
+   "summary": "Spain began declassifying its air force sighting files in 1991, but for years they could be read only in person at the air force library in Madrid. On 24 October 2016 the Ministry of Defence placed 80 files, about 1,900 pages, on its virtual library. They run from a 1962 report at San Javier in Murcia to a 1995 report at Morón air base near Seville, with witness names removed. Reports are still handled under a standing air force instruction, known as IG 40-5, which treats them as confidential until reviewed. It remains the only time Spain has released such records.",
+   "skeptic": "The files are reports and internal assessments with witness names removed, and their release was not a finding that anything unknown was present.",
+   "sources": [
+    {
+     "label": "The Objective: Defence Ministry brings to light 80 classified UFO files",
+     "url": "https://theobjective.com/general/2016-10-24/el-ministerio-de-defensa-saca-a-luz-80-expedientes-clasificados-sobre-ovnis-en-espana/"
+    },
+    {
+     "label": "Maldita.es: how the Spanish forces handle UFO reports",
+     "url": "https://maldita.es/malditateexplica/20230331/ovnis-espana-notificacion-tratamiento-ejercito/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A stack of yellowed Spanish air force folders with a declassification stamp, one open to a typed report and a hand-drawn map.",
+    "brief": "A stack of yellowed Spanish air force folders with a declassification stamp, one open to a typed report and a hand-drawn map."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-basel-1566",
+   "y": 1566,
+   "date": "27 July to 7 August 1566",
+   "title": "The black spheres over Basel",
+   "place": "Basel",
+   "country": "Switzerland",
+   "iso": "CH",
+   "region": "europe",
+   "lat": 47.557,
+   "lon": 7.592,
+   "cat": "Historical testimony",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "mass",
+    "orb",
+    "formation"
+   ],
+   "summary": "A leaflet printed in Basel by Samuel Apiarius, with text by the student Samuel Coccius, records three strange skies in the summer of 1566. On 27 July the sun set blood red, a lunar eclipse followed overnight, and the next sunrise was red again. Then on 7 August, at sunrise, many large black balls were seen moving before the sun at speed, turning against one another as if fighting, some becoming red and fiery before they faded. The leaflet, with its woodcut of watchers on the cathedral square, is kept in the Zentralbibliothek Zürich.",
+   "skeptic": "The Swiss National Museum notes that natural causes are likely, though no single explanation has been confirmed.",
+   "sources": [
+    {
+     "label": "Swiss National Museum blog: The celestial event over Basel in 1566",
+     "url": "https://blog.nationalmuseum.ch/en/2024/07/the-celestial-event-over-basel-in-1566/"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. Woodcut-style view of a cathedral square at sunrise with townspeople pointing at dark spheres crossing a large sun.",
+    "brief": "Woodcut-style view of a cathedral square at sunrise with townspeople pointing at dark spheres crossing a large sun.",
+    "candidates": [
+     "Apiarius and Coccius leaflet, 1566, Zentralbibliothek Zürich (public domain by age); exact file page to confirm in the image pass"
+    ]
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-meier-1975",
+   "y": 1975,
+   "date": "From 28 January 1975",
+   "title": "Billy Meier and the \"beamship\" photographs",
+   "place": "Zürich Oberland",
+   "country": "Switzerland",
+   "iso": "CH",
+   "region": "europe",
+   "lat": 47.42,
+   "lon": 8.83,
+   "cat": "Alleged entity encounter",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "disc",
+    "beings"
+   ],
+   "summary": "Swiss farmer Eduard \"Billy\" Meier, born in Bülach in 1937, says that on 28 January 1975 he began meeting a visitor named Semjase from the Pleiades. He produced photographs of discs over the Swiss countryside and founded an organisation of followers in the late 1970s. The evidence did not hold. Meier admitted using models for some scenes. In 1997 his former wife said the craft were made from household items, including a dustbin lid, and that the stories were invented. Photographs said to show two alien women were found to be dancers from an American television show.",
+   "skeptic": "Neurologist Steven Novella, among others, has shown that the base of one famous craft matches a particular make of dustbin lid.",
+   "sources": [
+    {
+     "label": "Steven Novella, Neurologica: The Billy Meier affair, wedding cake edition",
+     "url": "https://theness.com/neurologicablog/the-billy-meier-affair-wedding-cake-edition/"
+    },
+    {
+     "label": "Wikipedia: Billy Meier (cites Kinder, Korff, Nickell and Prothero and Callahan)",
+     "url": "https://en.wikipedia.org/wiki/Billy_Meier"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A small metallic disc model hanging beside a thin tree over a Swiss meadow, the supporting thread faintly visible. Labelled as a rendering of a discredited claim.",
+    "brief": "A small metallic disc model hanging beside a thin tree over a Swiss meadow, the supporting thread faintly visible. Labelled as a rendering of a discredited claim."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-mainbrace-topcliffe-1952",
+   "y": 1952,
+   "date": "19 September 1952",
+   "title": "The Topcliffe disc during Exercise Mainbrace",
+   "place": "RAF Topcliffe, North Yorkshire",
+   "country": "United Kingdom",
+   "iso": "GB",
+   "region": "europe",
+   "lat": 54.2,
+   "lon": -1.38,
+   "cat": "Reported event",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "disc",
+    "military",
+    "official"
+   ],
+   "summary": "During the large NATO naval exercise Mainbrace, Flight Lieutenant John Kilburn and other Shackleton aircrew at RAF Topcliffe were watching a Meteor jet descend when they noticed a silver, circular object about five miles behind it. Kilburn reported that it swung like a falling sycamore leaf, stopped, rotated on its axis and then accelerated away to the west, all within fifteen to twenty seconds. \"I have never seen such a phenomenon before,\" he wrote. His report survives in Fighter Command papers at the National Archives. Asked in Parliament in 1959 what the inquiry found, the Air Minister replied: \"No object was identified.\"",
+   "skeptic": "The sighting lasted fifteen to twenty seconds and rests on what the airmen saw by eye, and the official inquiry identified nothing.",
+   "sources": [
+    {
+     "label": "Sign Historical Group: Kilburn report, Topcliffe, 19 September 1952 (AIR 16/1199)",
+     "url": "https://mail.project1947.com/shg/ukufo/1952topcliffe.htm"
+    },
+    {
+     "label": "Hansard, written answers, 2 February 1959: NATO Exercise Mainbrace (unidentified object)",
+     "url": "https://api.parliament.uk/historic-hansard/written-answers/1959/feb/02/nato-exercise-mainbrace-unidentified"
+    },
+    {
+     "label": "History.com: UK UFO sightings during Exercise Mainbrace",
+     "url": "https://www.history.com/articles/uk-ufos-mainbrace-nato"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A 1950s RAF airfield in afternoon light, a Meteor jet descending, and a small silver disc tilting high behind it, seen from beside a parked Shackleton.",
+    "brief": "A 1950s RAF airfield in afternoon light, a Meteor jet descending, and a small silver disc tilting high behind it, seen from beside a parked Shackleton."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-solway-spaceman-1964",
+   "y": 1964,
+   "date": "Late May 1964",
+   "title": "The Solway Firth \"spaceman\" photograph",
+   "place": "Burgh Marsh, Cumbria",
+   "country": "United Kingdom",
+   "iso": "GB",
+   "region": "europe",
+   "lat": 54.93,
+   "lon": -3.07,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "beings",
+    "official"
+   ],
+   "summary": "Carlisle fireman Jim Templeton photographed his young daughter on the marshes beside the Solway Firth in late May 1964. One print showed a white figure standing behind her head that looked like a person in a space suit. Templeton said nobody had been there. Kodak and the police found no sign of tampering with the negative, the picture went round the world, and Templeton said two men who gave only numbers as names later questioned him, a visit the local police said they knew nothing about. The Ministry of Defence offered to analyse the film but he declined to hand it over.",
+   "skeptic": "Researcher David Clarke concluded in 2014 that the figure is Templeton's wife walking away with her back to the camera, her pale blue dress bleached white by overexposure.",
+   "sources": [
+    {
+     "label": "David Clarke and Andy Roberts: The Solway Spaceman photograph (Fortean Times 286)",
+     "url": "https://drdavidclarke.co.uk/secret-files/the-solway-spaceman-photograph/"
+    },
+    {
+     "label": "Wikipedia: Solway Firth Spaceman",
+     "url": "https://en.wikipedia.org/wiki/Solway_Firth_Spaceman"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A flat green marsh under a bright overexposed sky, and in the distance a small white figure seen from behind, slightly tilted. No recognisable people.",
+    "brief": "A flat green marsh under a bright overexposed sky, and in the distance a small white figure seen from behind, slightly tilted. No recognisable people."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-british-saucer-hoax-1967",
+   "y": 1967,
+   "date": "4 September 1967",
+   "title": "Six saucers across southern England",
+   "place": "Chippenham and five other sites",
+   "country": "United Kingdom",
+   "iso": "GB",
+   "region": "europe",
+   "lat": 51.46,
+   "lon": -2.12,
+   "cat": "Reported event",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "disc",
+    "military",
+    "official",
+    "formation"
+   ],
+   "summary": "On the morning of 4 September 1967, six silver discs were found lying in fields in a line across southern England, from Clevedon in the west to the Isle of Sheppey in the east. Some bleeped. Police, the army and the Royal Air Force turned out, a helicopter carried one away, and bomb disposal men blew up the one at Chippenham. Within about twelve hours it was revealed as a hoax. Apprentices at the Royal Aircraft Establishment in Farnborough had built the fibreglass saucers for roughly thirty pounds each, filled them with flour paste and a battery beeper, and placed them overnight for a charity week.",
+   "skeptic": "The students said they wanted to see whether the authorities had any plan for a landing, and no action was taken against them.",
+   "sources": [
+    {
+     "label": "Smithsonian Magazine: How British college students convinced authorities that flying saucers were invading",
+     "url": "https://www.smithsonianmag.com/history/how-british-college-students-convinced-authorities-that-flying-saucers-were-invading-the-uk-180985442/"
+    },
+    {
+     "label": "Wikipedia: 1967 British flying saucer hoax",
+     "url": "https://en.wikipedia.org/wiki/1967_British_flying_saucer_hoax"
+    }
+   ],
+   "hoax": true,
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A small silver fibreglass disc lying in a dewy English field at dawn with a policeman and a soldier in 1960s uniform standing well back, faces not shown. Labelled as a documented hoax.",
+    "brief": "A small silver fibreglass disc lying in a dewy English field at dawn with a policeman and a soldier in 1960s uniform standing well back, faces not shown. Labelled as a documented hoax."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-broad-haven-1977",
+   "y": 1977,
+   "date": "4 February 1977",
+   "title": "The Broad Haven school sighting",
+   "place": "Broad Haven, Pembrokeshire",
+   "country": "United Kingdom",
+   "iso": "GB",
+   "region": "europe",
+   "lat": 51.78,
+   "lon": -5.1,
+   "cat": "Close encounter",
+   "status": "Reported event · explanation disputed",
+   "tags": [
+    "cylinder",
+    "beings",
+    "mass",
+    "official"
+   ],
+   "summary": "Fourteen pupils at Broad Haven Primary School, aged about nine to eleven, said they saw a silver cigar-shaped object in a field behind the school, and some described a silver figure beside it. They took a petition to the police station, and when the headteacher separated them and asked each to draw what they had seen, the pictures were strikingly alike. More reports followed that spring from a hotel and a farm nearby. The Ministry of Defence asked Royal Air Force police for a \"discreet enquiry\", which suggested a practical joker. As adults, the witnesses have not withdrawn their account.",
+   "skeptic": "In 1996 a member of the local Round Table told the Western Mail he had walked the area in a silver suit as a prank, and a sewage tanker working in the field has also been proposed.",
+   "sources": [
+    {
+     "label": "David Clarke: Did the village see aliens?",
+     "url": "https://drclarke.substack.com/p/did-the-village-see-aliens"
+    },
+    {
+     "label": "WalesOnline via inkl: The world famous UFO sighting by a group of schoolchildren in Pembrokeshire",
+     "url": "https://inkl.com/news/the-world-famous-ufo-sighting-by-a-group-of-schoolchildren-in-pembrokeshire-45-years-ago"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A row of children's pencil drawings of a cigar-shaped craft with a dome, pinned to a 1970s classroom wall, with a wet Welsh field visible through the window. No children shown.",
+    "brief": "A row of children's pencil drawings of a cigar-shaped craft with a dome, pinned to a 1970s classroom wall, with a wet Welsh field visible through the window. No children shown."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-todmorden-1980",
+   "y": 1980,
+   "date": "November 1980",
+   "title": "The constable on Burnley Road",
+   "place": "Todmorden, West Yorkshire",
+   "country": "United Kingdom",
+   "iso": "GB",
+   "region": "europe",
+   "lat": 53.716,
+   "lon": -2.098,
+   "cat": "Close encounter",
+   "status": "Allegation · not independently verified",
+   "tags": [
+    "beings",
+    "missing",
+    "vehicle"
+   ],
+   "summary": "Police Constable Alan Godfrey was out before dawn looking for stray cattle when, he says, he met a diamond-shaped object with a dome and a row of windows hovering just above Burnley Road. He sketched it in his notebook. Then came a burst of light, and he found himself further down the road with the object gone and, by his watch, about 25 minutes unaccounted for. His boot was split and the road beneath where it had hovered was dry. Other officers reported lights that morning. Under hypnosis he later described being taken aboard. He says the affair ended his police career.",
+   "skeptic": "The account of being taken aboard emerged only under hypnosis, and no other witness saw the object on the road.",
+   "sources": [
+    {
+     "label": "Sky History: The Todmorden UFO mystery",
+     "url": "https://www.history.co.uk/articles/the-todmorden-ufo-mystery-a-close-encounter-in-west-yorkshire"
+    },
+    {
+     "label": "Todmorden News: The story of the Todmorden UFO sighting",
+     "url": "https://www.todmordennews.co.uk/arts-and-culture/film-and-tv/happy-valley-the-story-of-the-todmorden-ufo-sighting-mentioned-in-sally-wainwrights-bbc-drama-3988774"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A wet Pennine valley road before dawn seen through a 1980 police car windscreen, a spinning diamond-shaped object with a domed top hovering just above the tarmac ahead.",
+    "brief": "A wet Pennine valley road before dawn seen through a 1980 police car windscreen, a spinning diamond-shaped object with a domed top hovering just above the tarmac ahead."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-cosford-1993",
+   "y": 1993,
+   "date": "31 March 1993",
+   "title": "The Cosford incident",
+   "place": "RAF Cosford and RAF Shawbury, Shropshire",
+   "country": "United Kingdom",
+   "iso": "GB",
+   "region": "europe",
+   "lat": 52.64,
+   "lon": -2.31,
+   "cat": "Government investigation",
+   "status": "Conventional explanation documented",
+   "tags": [
+    "triangle",
+    "military",
+    "official",
+    "mass"
+   ],
+   "summary": "At about a quarter past one in the morning, some seventy people across Devon, Cornwall, Wales and the Midlands saw bright white lights moving fast and trailing vapour, which many took for one huge triangular craft. A Ministry of Defence police patrol at RAF Cosford reported it, and the weather officer at RAF Shawbury later described a vast humming triangle with a beam of light. Nick Pope of the ministry's UFO desk wrote that something had crossed British air defences undetected and urged further investigation. Researchers then matched the lights to the re-entry of the rocket that had launched the Russian satellite Cosmos 2238.",
+   "skeptic": "Pope himself wrote in 1994 that most of the sightings could be attributed to the rocket, and the Shawbury officer now believes he saw a police helicopter.",
+   "sources": [
+    {
+     "label": "David Clarke: Case closed, 30th anniversary of the Cosford UFO flap",
+     "url": "https://drclarke.substack.com/p/case-closed-30th-anniversary-of-the"
+    },
+    {
+     "label": "Shropshire Star: 20 years since Cosford UFO mystery",
+     "url": "https://www.shropshirestar.com/news/2013/03/30/20-years-since-cosford-ufo-mystery"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A British air base perimeter fence at night with two bright white lights and luminous trails crossing high above the hangars, seen by a patrol in silhouette.",
+    "brief": "A British air base perimeter fence at night with two bright white lights and luminous trails crossing high above the hangars, seen by a patrol in silhouette."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-condign-2006",
+   "y": 2006,
+   "date": "Written 1997 to 2000, released 15 May 2006",
+   "title": "Project Condign",
+   "place": "Ministry of Defence, London",
+   "country": "United Kingdom",
+   "iso": "GB",
+   "region": "europe",
+   "lat": 51.504,
+   "lon": -0.125,
+   "cat": "Government investigation",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official",
+    "military",
+    "radar"
+   ],
+   "summary": "Between 1997 and 2000 British Defence Intelligence produced a secret study of about 400 pages titled \"Unidentified Aerial Phenomena in the UK Air Defence Region\". It drew on roughly 10,000 sightings and called the existence of the phenomena \"indisputable\", but found no evidence that any were \"hostile or under any type of control\". Most, it said, were aircraft and natural events, and it proposed that some were glowing plasmas in the atmosphere. Researcher David Clarke obtained it under freedom of information law after about eighteen months, and it was released on 15 May 2006.",
+   "skeptic": "Clarke told Nature that \"the science it's been based on is very questionable\", and astronomer Ian Ridpath said the report only restated what sceptics already knew.",
+   "sources": [
+    {
+     "label": "Nature news, 8 May 2006: report on the Condign study",
+     "url": "https://www.nature.com/news/2006/060508/full/news060508-6.html"
+    },
+    {
+     "label": "Wikipedia: Project Condign",
+     "url": "https://en.wikipedia.org/wiki/Project_Condign"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. A thick grey ministry report stamped with a struck-through secrecy marking on a Whitehall desk, a diagram of a glowing atmospheric plasma on the open page.",
+    "brief": "A thick grey ministry report stamped with a struck-through secrecy marking on a Whitehall desk, a diagram of a glowing atmospheric plasma on the open page."
+   },
+   "batch": 11
+  },
+  {
+   "id": "w-vatican-funes-2008",
+   "y": 2008,
+   "date": "13 May 2008",
+   "title": "\"The extraterrestrial is my brother\"",
+   "place": "Vatican City",
+   "country": "Vatican City",
+   "iso": "VA",
+   "region": "europe",
+   "lat": 41.903,
+   "lon": 12.453,
+   "cat": "Historical testimony",
+   "status": "Official record / proceeding",
+   "tags": [
+    "official"
+   ],
+   "summary": "On 13 May 2008 the Vatican newspaper L'Osservatore Romano printed an interview under the headline \"The extraterrestrial is my brother\". The speaker was Father José Gabriel Funes, an Argentine Jesuit and director of the Vatican Observatory. He said that life elsewhere in the universe is possible, \"even if until now, we have no proof\", and that believing so does not contradict Christian faith, because to rule it out would be \"putting limits\" on the creative freedom of God. He borrowed the language of Saint Francis, who called all creatures brothers and sisters. News agencies carried the interview around the world.",
+   "skeptic": "It was one astronomer's theological opinion in an interview and not a doctrinal statement or a claim that any contact has occurred.",
+   "sources": [
+    {
+     "label": "Space.com / Associated Press: Vatican says aliens could exist",
+     "url": "https://space.com/5338-vatican-aliens.html"
+    },
+    {
+     "label": "EWTN News: Believing in aliens not opposed to Christianity, Vatican's top astronomer says",
+     "url": "https://www.ewtnnews.com/vatican/believing-in-aliens-not-opposed-to-christianity-vaticans-top-astronomer-says?redirectedfrom=cna"
+    }
+   ],
+   "image": {
+    "real": false,
+    "needed": true,
+    "kind": "Artist's rendering",
+    "label": "ARTIST'S RENDERING, based on the recorded account",
+    "caption": "Artist's rendering. An old observatory dome on a rooftop at dusk with the first stars out, and a folded newspaper in the foreground with an Italian headline.",
+    "brief": "An old observatory dome on a rooftop at dusk with the first stars out, and a folded newspaper in the foreground with an Italian headline."
+   },
+   "batch": 11
+  }
+ ]
+}

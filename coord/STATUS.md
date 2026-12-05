@@ -179,6 +179,7 @@ Two limits of the research environment, both affecting images: it cannot open Wi
 
 No screenshots from me: I do not touch app code, so the globe changes only when a batch is wired in (W3).
 
+- 2026-12-05 Researcher: batch 11 Western Europe pushed (23 records: FR 4, GB 7, IE, ES 2, PT, IT 2, CH 2, NL, BE, DE, VA). Three documented hoaxes labelled (Ummo 1967, British saucer hoax 1967, Petit-Rechain photo). No legends. Files: data/atlas-world/batch-11-western-europe.json, BATCH-11.md. Totals now 183 new records, 93 ISO countries. Held for a second source: Gorredijk 1974. Next: batch 12 (East Asia, Oceania, Africa extras) to pass 200.
 - 2026-12-05 02:25 UTC: BATCH 10 PUSHED (Antarctica and the sub-Antarctic, 4 records, `batch-10-antarctica.json`, report `BATCH-10.md`). Totals: 160 new records, 88 ISO countries, international total 239.
   - Records: the Vela double flash of 1979 near the Prince Edward Islands (official files, still disputed), the Mars meteorite ALH84001 (found 1984, NASA announcement 1996, since explained), the ANITA "parallel universe" story of 2020 (explained), and the Antarctic Nazi base and Operation Highjump legend (`kind: "myth"`, debunked in Polar Record 2007).
   - Legend count since the one-in-eight rule: 3 in 58 records (chupacabra, Visoko, Highjump).
