@@ -665,3 +665,9 @@ body:has(.lw-sheet.on) .ps-return,body:has(.lw-lb) .ps-return{opacity:0;pointer-
 @media (prefers-reduced-motion:reduce){.ix-gold-banner *{animation:none!important}}
 .ix-gold-neb{position:absolute;inset:-10% -10% 40% -10%;background:radial-gradient(45% 55% at 50% 40%,rgba(255,209,92,.16),transparent 70%),radial-gradient(30% 35% at 20% 20%,rgba(255,170,80,.08),transparent 70%),radial-gradient(28% 30% at 82% 26%,rgba(255,226,150,.07),transparent 70%);filter:blur(6px)}
 .ix-gold .ix-gold-bg{opacity:1;background-image:none}
+/* R6: in the iPhone app the video slot shows our own title card (no third-party artwork); story sheets link to support */
+.vx-owncard{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:18px 18px 20px;box-sizing:border-box;background:radial-gradient(120% 90% at 20% 0%,#5a0f1c 0%,#2a0810 55%,#12040a 100%);color:#fff;text-align:left}
+.vx-owncard b{font:700 18px/1.25 Oxanium,system-ui,sans-serif;letter-spacing:.3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vx-owncard small{font:600 11px/1 Oxanium,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffc2ca}
+.ix-report{display:inline-block;margin-top:14px;font-size:12px;color:rgba(190,220,245,.72);text-decoration:underline;text-underline-offset:3px;min-height:32px;line-height:32px}
+.ix-cred[data-ix-credinfo]{cursor:pointer}
