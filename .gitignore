@@ -1,1 +1,3 @@
 data/world/art-src/
+__pycache__/
+*.pyc
