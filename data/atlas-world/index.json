@@ -6,8 +6,8 @@
   "file": "world-data.js",
   "count": 79
  },
- "added": 183,
- "totalInternational": 262,
+ "added": 181,
+ "totalInternational": 260,
  "countriesInNewRecords": 93,
  "isoCodes": [
   "AM",
@@ -109,7 +109,7 @@
   "polar": 6,
   "americas": 41,
   "asia-pacific": 51,
-  "europe": 57
+  "europe": 55
  },
  "byCountry": {
   "Algeria": 1,
@@ -138,7 +138,7 @@
   "Egypt": 2,
   "Fiji": 1,
   "France": 6,
-  "Germany": 4,
+  "Germany": 3,
   "Greenland": 1,
   "Guatemala": 1,
   "Guyana": 1,
@@ -193,7 +193,7 @@
   "Sri Lanka": 1,
   "Sudan": 1,
   "Sweden": 2,
-  "Switzerland": 2,
+  "Switzerland": 1,
   "Taiwan": 1,
   "Tanzania": 1,
   "Thailand": 1,
@@ -210,7 +210,7 @@
   "Zimbabwe": 1
  },
  "byStatus": {
-  "Conventional explanation documented": 77,
+  "Conventional explanation documented": 75,
   "Reported event · explanation disputed": 61,
   "Allegation · not independently verified": 26,
   "Official record / proceeding": 19
@@ -219,7 +219,7 @@
  "images": {
   "real": 6,
   "renderingInRepo": 26,
-  "renderingToMake": 151
+  "renderingToMake": 149
  },
  "batches": [
   {
@@ -303,7 +303,7 @@
    "n": 11,
    "name": "Western Europe",
    "file": "data/atlas-world/batch-11-western-europe.json",
-   "count": 23,
+   "count": 21,
    "date": "2026-12-05"
   }
  ]

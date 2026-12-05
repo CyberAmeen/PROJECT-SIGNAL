@@ -2,9 +2,9 @@
  "v": 1,
  "batch": 11,
  "name": "Western Europe",
- "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs; two early broadsheets are public domain candidates.",
+ "note": "New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs.",
  "date": "2026-12-05",
- "count": 23,
+ "count": 21,
  "records": [
   {
    "id": "w-petit-rechain-1990",
@@ -200,46 +200,6 @@
     "label": "ARTIST'S RENDERING, based on the recorded account",
     "caption": "Artist's rendering. Rows of grey archive boxes labelled by year from 1954, one open with gendarmerie report sheets and a hand-drawn sketch of a light over a field.",
     "brief": "Rows of grey archive boxes labelled by year from 1954, one open with gendarmerie report sheets and a hand-drawn sketch of a light over a field."
-   },
-   "batch": 11
-  },
-  {
-   "id": "w-nuremberg-1561",
-   "y": 1561,
-   "date": "14 April 1561",
-   "title": "The battle in the sky over Nuremberg",
-   "place": "Nuremberg",
-   "country": "Germany",
-   "iso": "DE",
-   "region": "europe",
-   "lat": 49.45,
-   "lon": 11.08,
-   "cat": "Historical testimony",
-   "status": "Conventional explanation documented",
-   "tags": [
-    "mass",
-    "formation",
-    "orb",
-    "cylinder"
-   ],
-   "summary": "At sunrise on 14 April 1561, between four and five in the morning, people in Nuremberg watched what a printed broadsheet by Hans Glaser describes as a fight in the sky. Blood-red arcs, dark balls, crosses and rods seemed to struggle around the sun for over an hour, then fell toward the earth \"as if they all burned\" and faded in smoke, while a great black spear shape appeared. A copy of the broadsheet survives in the Zentralbibliothek Zürich.",
-   "skeptic": "The description closely fits a display of sundogs and solar halos, read at the time as a warning from God.",
-   "sources": [
-    {
-     "label": "Public Domain Review: Celestial phenomenon over Nuremberg, April 14th, 1561",
-     "url": "https://publicdomainreview.org/collection/celestial-phenomenon-over-nuremberg-april-14th-1561"
-    }
-   ],
-   "image": {
-    "real": false,
-    "needed": true,
-    "kind": "Artist's rendering",
-    "label": "ARTIST'S RENDERING, based on the recorded account",
-    "caption": "Artist's rendering. Woodcut-style dawn sky over a walled city with red arcs, dark spheres, crosses and rods around a pale sun, and a long black spear shape.",
-    "brief": "Woodcut-style dawn sky over a walled city with red arcs, dark spheres, crosses and rods around a pale sun, and a long black spear shape.",
-    "candidates": [
-     "Hans Glaser broadsheet, 1561, Zentralbibliothek Zürich (public domain by age); exact file page to confirm in the image pass"
-    ]
    },
    "batch": 11
   },
@@ -528,45 +488,6 @@
     "label": "ARTIST'S RENDERING, based on the recorded account",
     "caption": "Artist's rendering. A stack of yellowed Spanish air force folders with a declassification stamp, one open to a typed report and a hand-drawn map.",
     "brief": "A stack of yellowed Spanish air force folders with a declassification stamp, one open to a typed report and a hand-drawn map."
-   },
-   "batch": 11
-  },
-  {
-   "id": "w-basel-1566",
-   "y": 1566,
-   "date": "27 July to 7 August 1566",
-   "title": "The black spheres over Basel",
-   "place": "Basel",
-   "country": "Switzerland",
-   "iso": "CH",
-   "region": "europe",
-   "lat": 47.557,
-   "lon": 7.592,
-   "cat": "Historical testimony",
-   "status": "Conventional explanation documented",
-   "tags": [
-    "mass",
-    "orb",
-    "formation"
-   ],
-   "summary": "A leaflet printed in Basel by Samuel Apiarius, with text by the student Samuel Coccius, records three strange skies in the summer of 1566. On 27 July the sun set blood red, a lunar eclipse followed overnight, and the next sunrise was red again. Then on 7 August, at sunrise, many large black balls were seen moving before the sun at speed, turning against one another as if fighting, some becoming red and fiery before they faded. The leaflet, with its woodcut of watchers on the cathedral square, is kept in the Zentralbibliothek Zürich.",
-   "skeptic": "The Swiss National Museum notes that natural causes are likely, though no single explanation has been confirmed.",
-   "sources": [
-    {
-     "label": "Swiss National Museum blog: The celestial event over Basel in 1566",
-     "url": "https://blog.nationalmuseum.ch/en/2024/07/the-celestial-event-over-basel-in-1566/"
-    }
-   ],
-   "image": {
-    "real": false,
-    "needed": true,
-    "kind": "Artist's rendering",
-    "label": "ARTIST'S RENDERING, based on the recorded account",
-    "caption": "Artist's rendering. Woodcut-style view of a cathedral square at sunrise with townspeople pointing at dark spheres crossing a large sun.",
-    "brief": "Woodcut-style view of a cathedral square at sunrise with townspeople pointing at dark spheres crossing a large sun.",
-    "candidates": [
-     "Apiarius and Coccius leaflet, 1566, Zentralbibliothek Zürich (public domain by age); exact file page to confirm in the image pass"
-    ]
    },
    "batch": 11
   },

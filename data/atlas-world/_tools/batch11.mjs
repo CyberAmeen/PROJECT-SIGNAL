@@ -4,18 +4,6 @@ const { A, ED, CE, OR } = ST, EU = 'europe';
 const RE = 'Reported event', GI = 'Government investigation', HT = 'Historical testimony', EE = 'Alleged entity encounter', CL = 'Close encounter', AR = 'UFO/UAP archive';
 
 const recs = [
-  rec('w-nuremberg-1561', 1561, '14 April 1561', 'The battle in the sky over Nuremberg', 'Nuremberg', 'Germany', 'DE', EU, 49.45, 11.08, HT, CE, ['mass', 'formation', 'orb', 'cylinder'],
-    'At sunrise on 14 April 1561, between four and five in the morning, people in Nuremberg watched what a printed broadsheet by Hans Glaser describes as a fight in the sky. Blood-red arcs, dark balls, crosses and rods seemed to struggle around the sun for over an hour, then fell toward the earth "as if they all burned" and faded in smoke, while a great black spear shape appeared. A copy of the broadsheet survives in the Zentralbibliothek Zürich.',
-    'The description closely fits a display of sundogs and solar halos, read at the time as a warning from God.',
-    [src('Public Domain Review: Celestial phenomenon over Nuremberg, April 14th, 1561', 'https://publicdomainreview.org/collection/celestial-phenomenon-over-nuremberg-april-14th-1561')],
-    art('Woodcut-style dawn sky over a walled city with red arcs, dark spheres, crosses and rods around a pale sun, and a long black spear shape.', ['Hans Glaser broadsheet, 1561, Zentralbibliothek Zürich (public domain by age); exact file page to confirm in the image pass'])),
-
-  rec('w-basel-1566', 1566, '27 July to 7 August 1566', 'The black spheres over Basel', 'Basel', 'Switzerland', 'CH', EU, 47.557, 7.592, HT, CE, ['mass', 'orb', 'formation'],
-    'A leaflet printed in Basel by Samuel Apiarius, with text by the student Samuel Coccius, records three strange skies in the summer of 1566. On 27 July the sun set blood red, a lunar eclipse followed overnight, and the next sunrise was red again. Then on 7 August, at sunrise, many large black balls were seen moving before the sun at speed, turning against one another as if fighting, some becoming red and fiery before they faded. The leaflet, with its woodcut of watchers on the cathedral square, is kept in the Zentralbibliothek Zürich.',
-    'The Swiss National Museum notes that natural causes are likely, though no single explanation has been confirmed.',
-    [src('Swiss National Museum blog: The celestial event over Basel in 1566', 'https://blog.nationalmuseum.ch/en/2024/07/the-celestial-event-over-basel-in-1566/')],
-    art('Woodcut-style view of a cathedral square at sunrise with townspeople pointing at dark spheres crossing a large sun.', ['Apiarius and Coccius leaflet, 1566, Zentralbibliothek Zürich (public domain by age); exact file page to confirm in the image pass'])),
-
   rec('w-mainbrace-topcliffe-1952', 1952, '19 September 1952', 'The Topcliffe disc during Exercise Mainbrace', 'RAF Topcliffe, North Yorkshire', 'United Kingdom', 'GB', EU, 54.2, -1.38, RE, ED, ['disc', 'military', 'official'],
     'During the large NATO naval exercise Mainbrace, Flight Lieutenant John Kilburn and other Shackleton aircrew at RAF Topcliffe were watching a Meteor jet descend when they noticed a silver, circular object about five miles behind it. Kilburn reported that it swung like a falling sycamore leaf, stopped, rotated on its axis and then accelerated away to the west, all within fifteen to twenty seconds. "I have never seen such a phenomenon before," he wrote. His report survives in Fighter Command papers at the National Archives. Asked in Parliament in 1959 what the inquiry found, the Air Minister replied: "No object was identified."',
     'The sighting lasted fifteen to twenty seconds and rests on what the airmen saw by eye, and the official inquiry identified nothing.',
@@ -167,5 +155,5 @@ const recs = [
     art('View from an airliner cockpit before dawn over the Atlantic, the Irish coast faint ahead, and two brilliant streaks passing fast along the left side.', null)),
 ];
 
-const out = writeBatch(11, 'western-europe', 'Western Europe', 'New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs; two early broadsheets are public domain candidates.', recs);
-report(11, 'western-europe', 'Western Europe', out, 'Fills gaps in France, the United Kingdom, Ireland, Spain, Portugal, Italy, Switzerland, the Netherlands, Belgium, Germany and Vatican City. Three records are documented hoaxes and are labelled as such.');
+const out = writeBatch(11, 'western-europe', 'Western Europe', 'New research. Every source URL was opened and read on 2026-12-05. Images are rendering briefs.', recs);
+report(11, 'western-europe', 'Western Europe', out, 'Fills gaps in France, the United Kingdom, Ireland, Spain, Portugal, Italy, Switzerland, the Netherlands, Belgium and Vatican City. Three records are documented hoaxes and are labelled as such.');
