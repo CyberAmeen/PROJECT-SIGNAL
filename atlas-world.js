@@ -56,13 +56,14 @@
       <button type="button" class="wx-listbtn" data-listbtn aria-expanded="false">${PSI('menu','atlas', 'psi-gap')}CASES</button>
       <ul class="wx-list" aria-label="International cases"></ul>
       <div class="wx-tip" aria-hidden="true"></div>
+      <div class="wx-route" role="status" aria-live="polite"></div>
       <aside class="wx-dossier" hidden aria-live="polite"></aside>
       <p class="wx-note">Markers show the region of a report, not an exact site. Coastlines only — no borders are drawn.</p>`;
     (document.getElementById('atlas-shell') || document.body).appendChild(el);
     cv = el.querySelector('.wx-cv'); ctx = cv.getContext('2d');
     el.addEventListener('click', onClick); el.addEventListener('input', onInput);
     cv.addEventListener('contextmenu', e => e.preventDefault()); cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu); cv.addEventListener('pointerleave', () => { hover = null; tip(); });
-    cv.addEventListener('wheel', e => { e.preventDefault(); stopFly(); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0016), .8, 6.5); dirty = true; kick(); }, { passive: false });
+    cv.addEventListener('wheel', e => { e.preventDefault(); if (route) return; stopFly(); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0016), .8, 6.5); dirty = true; kick(); }, { passive: false });
     addEventListener('resize', size); document.addEventListener('visibilitychange', () => { if (!document.hidden && opened) kick(); });
     list(); paintTime();
   }
@@ -80,13 +81,15 @@
     raf = 0; if (!opened) return;
     const now = performance.now();
     if (!sun || now - sunT > 60000) { sun = sunVec(); sunT = now; }
-    const idle = !fly && !drag && !inert;
+    const narrow = Wd < 760, liftTo = narrow && sel && !route ? 1 : 0;   // on a phone the open dossier covers the lower half: raise the globe so the selected spot stays in view
+    if (liftV !== liftTo) { liftV = RM() ? liftTo : liftV + clamp(liftTo - liftV, -(now - lastT) / 420, (now - lastT) / 420); if (Math.abs(liftTo - liftV) < .004) liftV = liftTo; dirty = true; }
+    const idle = !fly && !drag && !inert && !route && liftV === liftTo;
     if (idle && (frame++ & 1)) { kick(); return; } // idle drift and pulses run at half rate
     if (fly) stepFly(now); else if (drift && !drag && !RM()) { cam.lon += (now - lastT) * 0.0025; dirty = true; }
     lastT = now;
-    if (!dirty && !fly) return; dirty = false;
+    if (!dirty && !fly && !route) return; dirty = false;
     const c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, Wd, Ht);
-    const narrow = Wd < 760; R = Math.min(Wd, Ht) * (narrow ? .42 : .36) * cam.z; cx = narrow ? Wd / 2 : Wd * .44; cy = Ht * (narrow ? .46 : .5);
+    R = Math.min(Wd, Ht) * (narrow ? .42 : .36) * cam.z; cx = narrow ? Wd / 2 : Wd * .44; cy = Ht * (narrow ? .46 - .19 * ease(liftV) : .5);
     // stars
     c.fillStyle = '#dff8ee'; for (const s of stars) { c.globalAlpha = s.a; c.fillRect(s.x * Wd, s.y * Ht, s.s, s.s); } c.globalAlpha = 1;
     // atmosphere
@@ -137,6 +140,7 @@
       c.globalAlpha = .25 + .2 * pulse; c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], rr * 2.6, 0, 6.2832); c.fill(); c.globalAlpha = 1;
       c.fillStyle = k.hist ? '#ffcf9a' : col; c.beginPath(); c.arc(p[0], p[1], rr, 0, 6.2832); c.fill();
       c.strokeStyle = k.hist ? 'rgba(255,207,154,.9)' : 'rgba(255,255,255,.85)'; c.lineWidth = on ? 2 : 1; c.beginPath(); c.arc(p[0], p[1], rr + (on ? 5 + pulse * 4 : 2), 0, 6.2832); c.stroke(); }
+    if (route) drawRoute(c, V, now);
     c.textAlign = 'center'; c.textBaseline = 'middle';
     for (const k of vis) { if (!k.cluster) continue; const p = pos.get(k.id); if (!p) continue; const hv = hover && hover.id === k.id, rr = (9 + Math.min(9, Math.sqrt(k.n) * 2.2)) * (.85 + .15 * p[2]) * ps * (hv ? 1.12 : 1);
       c.globalAlpha = .16 + .1 * pulse; c.fillStyle = k.mix[0][0]; c.beginPath(); c.arc(p[0], p[1], rr + 7, 0, 6.2832); c.fill(); c.globalAlpha = 1;
@@ -181,10 +185,10 @@
 
   /* ---------------------------------------------------------------- flights */
   let fly = null;
-  function flyTo(lon, lat, z, dur = 1400, done) {
+  function flyTo(lon, lat, z, dur = 1400, done, pk) {
     stopFly(); if (RM()) { cam.lon = lon; cam.lat = lat; cam.z = z; dirty = true; kick(); done && done(); return; }
     let dl = ((lon - cam.lon) % 360 + 540) % 360 - 180; const from = { ...cam }, peak = Math.min(from.z, z, 1.1) * (Math.abs(dl) > 60 || Math.abs(lat - from.lat) > 40 ? .8 : 1);
-    fly = { from, to: { lon: from.lon + dl, lat, z }, peak, t0: performance.now(), dur, done }; kick();
+    fly = { from, to: { lon: from.lon + dl, lat, z }, peak: pk || peak, t0: performance.now(), dur, done }; kick();
   }
   function stepFly(now) { const f = fly, k = clamp((now - f.t0) / f.dur, 0, 1), e = ease(k); cam.lon = f.from.lon + (f.to.lon - f.from.lon) * e; cam.lat = f.from.lat + (f.to.lat - f.from.lat) * e; const zl = f.from.z + (f.to.z - f.from.z) * e, dip = Math.sin(k * Math.PI) * Math.max(0, (Math.min(f.from.z, f.to.z) - f.peak)); cam.z = zl - dip; dirty = true; if (k >= 1) { const d = f.done; fly = null; d && d(); } }
   function stopFly() { fly = null; }
@@ -192,7 +196,7 @@
   /* ---------------------------------------------------------------- input */
   let drag = null, inert = null; const ptrs = new Map();
   function near(e, rad) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, n = Math.ceil(rad / 64); let best = null, bd = rad; for (let gx = (x >> 6) - n; gx <= (x >> 6) + n; gx++) for (let gy = (y >> 6) - n; gy <= (y >> 6) + n; gy++) { const a = grid.get((gx << 12) | (gy & 4095)); if (!a) continue; for (const id of a) { const p = hubPos.get(id); if (!p) continue; const d = Math.hypot(p[0] - x, p[1] - y) - (id.startsWith('c:') ? 8 : 0); if (d < bd) { bd = d; best = id; } } } return best; }
-  function pd(e) { clearTimeout(lpT); if (e.pointerType !== 'mouse') { const at = { clientX: e.clientX, clientY: e.clientY }; lpT = setTimeout(() => { if (!drag || drag.moved >= 8 || ptrs.size !== 1) return; drag.long = true; const id = near(at, 64); const h = id ? item(id) : null; if (!h) return; hover = h; dirty = true; kick(); tip(at); try { const N = window.PSNative; N && N.isNative && N.haptic('light'); } catch {} }, 450); }
+  function pd(e) { if (route) return; clearTimeout(lpT); if (e.pointerType !== 'mouse') { const at = { clientX: e.clientX, clientY: e.clientY }; lpT = setTimeout(() => { if (!drag || drag.moved >= 8 || ptrs.size !== 1) return; drag.long = true; const id = near(at, 64); const h = id ? item(id) : null; if (!h) return; hover = h; dirty = true; kick(); tip(at); try { const N = window.PSNative; N && N.isNative && N.haptic('light'); } catch {} }, 450); }
     cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopFly(); drift = false; inert = null; drag = { x: e.clientX, y: e.clientY, lon: cam.lon, lat: cam.lat, z: cam.z, t: performance.now(), moved: 0, vx: 0, vy: 0, d0: ptrs.size === 2 ? dist() : 0 }; }
   const dist = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   function pm(e) {
@@ -217,7 +221,7 @@
   function select(id, opts = {}) {
     const k = BYID.get(id); if (!k) return; sel = k; drift = false; const n = ++selN;
     if (!visible(k)) { yr = [-8000, 2026]; el.querySelectorAll('[data-yr]').forEach((r, i) => r.value = i ? 400 : 0); paintTime(); list(); }
-    flyTo(k.lon, clamp(k.lat, -60, 70), Math.max(cam.z, 2.1), opts.instant ? 1 : 1300);
+    if (!opts.stay) flyTo(k.lon, clamp(k.lat, -60, 70), Math.max(cam.z, 2.1), opts.instant ? 1 : 1300);
     const d = el.querySelector('.wx-dossier'), col = STATUS_C[k.status] || '#7dffc8';
     const head = `<div class="wx-dh"><span>◈ INTERNATIONAL DOSSIER · ${esc(k.id.replace('w-', 'INTL-').toUpperCase())}</span><button type="button" class="wx-x" data-dx aria-label="Close dossier">${PSI('close','atlas')}</button></div>
       <h3>${esc(k.title)}</h3><span class="wx-st" style="--c:${col}">${esc(k.status.toUpperCase())}</span>${k.hoax ? '<span class="wx-st wx-hoax" style="--c:#8b949c">HOAX · KEPT AS A HOAX</span>' : ''}`;
@@ -239,13 +243,40 @@
       <div class="wx-src"><b>SOURCES</b>${(k.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${PSI('ext','atlas', 'psi-after')}</a>`).join('')}<small>Summary written from these sources — consult the originals for detail. The marker shows the region, not an exact site.</small></div>
       <div class="ax-next"><button type="button" class="ax-next-btn" data-wnext><span class="ax-next-t"><span class="ax-next-k">NEXT CASE</span><span class="ax-next-s">A surprise file, anywhere on the globe</span></span><span class="ax-next-go" aria-hidden="true">›</span></button></div>`;
   }
+  /* ---- NEXT CASE: the card steps aside, a line is drawn along the great circle while the camera pulls back and follows it,
+     the destination rings once, then the new dossier comes up. Under two seconds; touches are ignored until it lands. */
+  let route = null, liftV = 0;
+  function cancelRoute() { route = null; const ch = el.querySelector('.wx-route'); if (ch) ch.classList.remove('on'); el.classList.remove('is-route'); dirty = true; kick(); }
+  function nextFlight(k) {
+    const a = sel; if (RM() || !a) { select(k.id); return; }
+    const d = el.querySelector('.wx-dossier'); d.classList.remove('in'); ++selN;
+    const dot = clamp(a.u[0] * k.u[0] + a.u[1] * k.u[1] + a.u[2] * k.u[2], -1, 1), ang = Math.acos(dot), dur = Math.round(820 + 520 * ang / Math.PI);
+    const r = route = { a: a.u, b: k.u, ang, t0: performance.now() + 140, dur, id: k.id, land: 0 };
+    sel = k; drift = false; hover = null; tip(); full(k).catch(() => {});   // start the file loading so the card is ready on landing
+    const ch = el.querySelector('.wx-route'); ch.innerHTML = `<b>NEXT CASE</b><span>${esc(k.title)}</span><small>${esc([k.place, k.y < 0 ? -k.y + ' BCE' : k.y].filter(Boolean).join(' · '))}</small>`; ch.classList.add('on'); el.classList.add('is-route');
+    try { const s = window.SignalAudio; s && s.ui && s.ui('wide'); } catch {}
+    const z0 = cam.z, pk = Math.max(.9, Math.min(z0, 2.4) - 1.5 * Math.min(1, ang / 1.2));   // a short hop barely pulls back; a long one shows the whole globe
+    setTimeout(() => { if (route !== r) return; flyTo(k.lon, clamp(k.lat, -60, 70), 2.4, dur, () => { if (route !== r) return; r.land = performance.now(); try { const N = window.PSNative; N && N.isNative && N.haptic('light'); } catch {}
+      setTimeout(() => { if (route !== r) return; cancelRoute(); select(k.id, { stay: true }); }, 200); }, pk); }, 140);
+    kick();
+  }
+  function drawRoute(c, V, now) {
+    const r = route, k = clamp((now - r.t0) / r.dur, 0, 1), head = ease(k), tail = Math.max(0, head - .5), so = Math.sin(r.ang) || 1e-6, N = 28;
+    const at = t => { const w0 = Math.sin((1 - t) * r.ang) / so, w1 = Math.sin(t * r.ang) / so, h = 1 + .06 * Math.sin(t * Math.PI) * Math.min(1, r.ang); return V.rot([(r.a[0] * w0 + r.b[0] * w1) * h, (r.a[1] * w0 + r.b[1] * w1) * h, (r.a[2] * w0 + r.b[2] * w1) * h]); };
+    c.save(); c.lineCap = 'round'; c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < N; i++) { const t0 = tail + (head - tail) * i / N, t1 = tail + (head - tail) * (i + 1) / N, p0 = at(t0), p1 = at(t1); if (p0[2] <= 0 || p1[2] <= 0) continue; const f = (i + 1) / N;
+      c.strokeStyle = `rgba(190,255,228,${(.08 + .8 * f * f).toFixed(3)})`; c.lineWidth = .8 + 2 * f; c.beginPath(); c.moveTo(cx + p0[0] * R, cy - p0[1] * R); c.lineTo(cx + p1[0] * R, cy - p1[1] * R); c.stroke(); }
+    const h = at(head); if (h[2] > 0 && !r.land) { const x = cx + h[0] * R, y = cy - h[1] * R, g = c.createRadialGradient(x, y, 0, x, y, 14); g.addColorStop(0, 'rgba(235,255,246,.95)'); g.addColorStop(.3, 'rgba(125,255,200,.5)'); g.addColorStop(1, 'rgba(125,255,200,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 14, 0, 6.2832); c.fill(); }
+    if (r.land) { const q = clamp((now - r.land) / 420, 0, 1), e = at(1); if (e[2] > 0) { c.strokeStyle = `rgba(215,255,238,${(.9 * (1 - q)).toFixed(3)})`; c.lineWidth = 2; c.beginPath(); c.arc(cx + e[0] * R, cy - e[1] * R, 8 + 34 * ease(q), 0, 6.2832); c.stroke(); } }
+    c.restore(); dirty = true;
+  }
   function closeDossier() { const d = el.querySelector('.wx-dossier'); d.classList.remove('in'); setTimeout(() => { d.hidden = true; }, 260); sel = null; dirty = true; kick(); }
   function onClick(e) {
-    const t = e.target;
+    const t = e.target; if (route) cancelRoute();
     if (t.closest('[data-us]')) { toUS(); return; }
     const lb = t.closest('[data-listbtn]'); if (lb) { const on = !el.classList.contains('show-list'); el.classList.toggle('show-list', on); lb.setAttribute('aria-expanded', String(on)); return; }
     if (t.closest('[data-dx]')) { closeDossier(); return; }
-    if (t.closest('[data-wnext]')) { const cur = sel, pool = CASES.filter(c => visible(c) && (!cur || c.id !== cur.id)), far = pool.filter(c => !cur || c.region !== cur.region || c.u[0] * cur.u[0] + c.u[1] * cur.u[1] + c.u[2] * cur.u[2] < .9), from = far.length ? far : pool; if (from.length) select(from[Math.floor(Math.random() * from.length)].id); return; }
+    if (t.closest('[data-wnext]')) { const cur = sel, pool = CASES.filter(c => visible(c) && (!cur || c.id !== cur.id)), far = pool.filter(c => !cur || c.region !== cur.region || c.u[0] * cur.u[0] + c.u[1] * cur.u[1] + c.u[2] * cur.u[2] < .9), from = far.length ? far : pool; if (from.length) nextFlight(from[Math.floor(Math.random() * from.length)]); return; }
     const rg = t.closest('[data-reg]'); if (rg) { const r = REGIONS[+rg.dataset.reg]; drift = false; flyTo(r[1], r[2], r[3]); try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui('wide'); } catch {} return; }
     const ly = t.closest('[data-layer]'); if (ly) { const k = ly.dataset.layer; L[k] = !L[k]; ly.setAttribute('aria-pressed', String(L[k])); dirty = true; kick(); try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui(L[k] ? 'layerOn' : 'layerOff', {}); } catch {} return; }
     const cs = t.closest('[data-case]'); if (cs) { el.classList.remove('show-list'); select(cs.dataset.case); return; }
