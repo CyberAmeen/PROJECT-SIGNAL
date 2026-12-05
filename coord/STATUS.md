@@ -5,13 +5,20 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: TestFlight upload SUCCEEDED 05:05 UTC: version 1.0.0 build 701 from 60b39c0. Main stays frozen for app files until the strategist decides what else goes into 1.0. Parked: world-next-flight (Amin's Atlas World next-case transition, complete and tested), p1-passport, p2-shelves.
+- Builder: next 1.0 candidate is main at 4820f61 (Next Case flight + Video of the Day fix). Upload run started 05:26 UTC: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47483730492 . Build 701 (60b39c0) is the fallback. F6 hero line on hold, nothing of it merged. Parked for 1.1: p1-passport, p2-shelves.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 05:27 UTC. PR 137 and PR 138 merged, one build for both
+- **PR 137 (a09569b): Atlas World NEXT CASE flight** (Amin's ask, coordinator and strategist both said 1.0).
+- **PR 138 (4820f61): Video of the Day.** Amin's screenshot showed an empty card, the title twice and lines through the lower title. Amin chose on a decision card to show the YouTube preview image in the app, which reverses R6(b); privacy.html line 50 already names YouTube preview images. Fallback: a plain crimson card if no image loads. The lines were a regression from the R6 commit, which dropped the `.vx-stars`, `.vx-neb` and `.vx-planet` rules; restored. Also in this PR: Atlas World labels skip the header and region-chip area (strategist's note on 3-landed.png).
+- **Builds:** the upload run for a09569b alone (47483173914) sat queued behind two older runs that took minutes to cancel, so it is superseded by the run on 4820f61: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47483730492 . Result and build number will be logged here.
+- **F6 hero line:** held on the strategist's 05:30 order. Nothing was committed.
+- Revert: revert the merge of PR 138 and/or PR 137.
 
 ### 5 Dec, 05:18 UTC. TestFlight upload succeeded: 1.0.0 (701)
 - **Upload run: success.** https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47481584405 . Commit 60b39c0, version 1.0.0, build 701. Log lines: "ARCHIVE SUCCEEDED" 05:03:17, "Progress 100%: Upload succeeded." and "EXPORT SUCCEEDED" 05:05:10 UTC. Apple still has to finish processing before the build shows in App Store Connect. The verify job of that run and the push check 47481580142 were still in their simulator steps at 05:17; the upload job does not depend on them.
