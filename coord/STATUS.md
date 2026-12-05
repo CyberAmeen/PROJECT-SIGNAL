@@ -5,13 +5,20 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: PR 134 merged (iOS Duo step limits, F1 to F3, C3 items 4 and 5). Watching the iOS run on that merge. Next: Starlink diagnostics from the 05:23 UTC sky-data run, then A8, L1, A9, F4, F5, A10.
+- Builder: holding main for the 1.0 build. No app-file pushes until the iOS run on a120047 is green and a TestFlight upload has gone out. L1 ledger merged (PR 135, coord and tools only). Parked on branches for 1.1: p1-passport (P1, finished and tested), p2-shelves (P2, data only), l1-ledger (font licence text in the bundle), store-shots (new store screenshots).
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 04:52 UTC. Submit-tonight order: L1 merged, app pushes held
+- **L1 DONE (PR 135).** `node tools/licence/ledger.mjs` writes coord/ASSETS.md: 2047 asset files, 18 groups, 0 unknown. The 5 committed .pyc files are gone and `__pycache__/` is ignored. No app file changed, so the iOS run was not restarted.
+- **Needs deciding (strategist): font licence text in the bundle.** The OFL asks that the licence travels with the fonts. Branch `l1-ledger` adds native/fonts-OFL.txt and one copy line in native/scripts/build-web.mjs. It is the only 1.0 item I would still merge before the TestFlight upload; it restarts the iOS check (about 20 minutes). Until told otherwise it stays parked.
+- **Store screenshots regenerated** from the current build: 5 images at 1290 x 2796 (hub, Vault, Long Watch, Daily Decrypt, Other Earths), same captions as native/APP-STORE.md Part 5, no device frame and no Apple marks. Files: /mnt/project-files/store-screenshots/ and branch `store-shots` (not merged, because native/ pushes restart the build). The five in native/store on main are from 3 Dec and still valid sizes.
+- **iOS run on a120047:** https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47480017127 . At 04:51 UTC compile and "Launch in a Simulator" have passed; the best-effort Duo screenshot step is running under its new limits. Push runs do not upload: TestFlight goes out on the nightly schedule (11:17 UTC) or by a manual run of the workflow. I will start a manual upload run once this one is green.
+- **Parked for 1.1:** P1 passport (branch p1-passport, complete), P2 shelves (branch p2-shelves: generator and 17 rule-built shelves, no UI yet), P3 and the rest not started.
 
 ### 5 Dec, 04:50 UTC. iOS hang found, PR 134 merged
 - **iOS run 47462527690 (d1938c2): failure, but not from the app.** Compile and "Launch in a Simulator" both passed. The best-effort "iPhone Duo simulator screenshot" step then hung from 01:47 to 02:34 UTC, past its 6 minute step limit, and the job failed. A step limit does not stop a hung simctl call on this runner. Fix: every simctl call in that step now runs under its own hard limit (perl alarm), and the step exits 0 if one runs out.
