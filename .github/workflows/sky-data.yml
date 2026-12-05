@@ -1,0 +1,29 @@
+# THE SKY TONIGHT: orbital elements for the space stations, the brightest satellites and fresh Starlink launches.
+# Fetched from CelesTrak three times a day (their data updates every 2 hours; one download per group per run, see
+# https://celestrak.org/usage-policy.php), reduced by .github/scripts/sky-fetch.mjs and committed as data/sky/elements.json.
+# The app only ever reads that file from this site. On any reply that is not HTTP 200 the run stops and the last file stays.
+name: sky-data
+on:
+  schedule: [{ cron: '23 5,13,21 * * *' }]
+  workflow_dispatch: {}
+  push: { branches: ['sky-data-run'] }
+permissions: { contents: write, actions: write }
+concurrency: { group: sky-data, cancel-in-progress: false }
+jobs:
+  elements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fetch and reduce
+        run: |
+          if [ -f .github/scripts/sky-fetch.mjs ]; then node .github/scripts/sky-fetch.mjs; else git fetch -q origin "$GITHUB_SHA" && git show "$GITHUB_SHA":.github/scripts/sky-fetch.mjs > /tmp/sky-fetch.mjs && node /tmp/sky-fetch.mjs; fi
+      - name: Commit
+        run: |
+          git config user.name "project-signal-sky"; git config user.email "sky@users.noreply.github.com"
+          git add data/sky/elements.json
+          if ! git diff --cached --quiet; then git commit -m "Sky data: orbital elements $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push origin HEAD:main && gh workflow run static.yml --ref main; fi
+        env: { GH_TOKEN: "${{ github.token }}" }
