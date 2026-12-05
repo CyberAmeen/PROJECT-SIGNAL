@@ -95,7 +95,7 @@ Tip from an iPhone: open the `.p8` in the Files app → share → Copy, or open 
 Today's Daily Decrypt is live. Recover the redacted word from a real declassified record, then open the file it came from in the Vault.
 
 **Description:**
-Project Signal is a home for the real UFO and UAP record: the government files, the history and the news, presented clearly and honestly. Project Signal is independent and is not affiliated with any government agency.
+Pilots saw it. Radar tracked it. Governments filed it. Now you can open the file. Project Signal is a home for the real UFO and UAP record: the government files, the history and the news, presented clearly and honestly. Project Signal is independent and is not affiliated with any government agency.
 
 THE VAULT
 Sixty-nine real government documents from 1947 to today. Air Force memos, FBI teletypes, CIA panels, cockpit reports and Pentagon briefings, each with the original scanned pages and a plain-English account of why it matters. Save any file for offline reading as a PDF.
