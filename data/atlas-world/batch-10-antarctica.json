@@ -59,14 +59,14 @@
    "country": "Antarctica",
    "iso": "AQ",
    "region": "polar",
-   "lat": -76.9,
-   "lon": 156.8,
+   "lat": -76.72,
+   "lon": 159.67,
    "cat": "Government investigation",
    "status": "Conventional explanation documented",
    "tags": [
     "official"
    ],
-   "summary": "On 27 December 1984 a meteorite hunter on the Allan Hills ice field picked up a greenish stone weighing just under two kilograms. It proved to be a piece of Mars, knocked off the planet some sixteen million years ago and fallen in Antarctica about 13,000 years ago. On 7 August 1996 NASA announced that a team led by David McKay had found in it organic molecules, magnetite grains and tiny worm-like shapes, and that the most reasonable reading was ancient Martian life. The President of the United States spoke about it on television. \"There is not any one finding,\" McKay cautioned, that proved it.",
+   "summary": "On 27 December 1984 a meteorite hunter on the Allan Hills ice field picked up a stone weighing just under two kilograms. It proved to be a piece of Mars, knocked off the planet some sixteen million years ago and fallen in Antarctica about 13,000 years ago. On 7 August 1996 NASA announced that a team led by David McKay had found in it organic molecules, magnetite grains and what might be microscopic fossils, and that the most reasonable reading was ancient Martian life. The President of the United States spoke about it on television. \"There is not any one finding,\" McKay cautioned, that proved it.",
    "skeptic": "Each feature was later explained without biology, and a 2022 study concluded that the rock did not contain Martian life.",
    "sources": [
     {
@@ -107,7 +107,7 @@
    "tags": [
     "official"
    ],
-   "summary": "ANITA is a cluster of radio antennas that circles Antarctica beneath a balloon some 37 kilometres up, listening for the crackle of high-energy particles striking the ice. Over four flights it caught two bursts that seemed to come the wrong way, up out of the ice toward space. About forty papers offered explanations, one of them a mirror universe in which time runs backwards. In May 2020 tabloids announced that NASA had found a parallel universe. It had not. The next month a study in the Annals of Glaciology proposed that ordinary cosmic rays from above had simply reflected off layers of compacted snow.",
+   "summary": "ANITA is a cluster of radio antennas that floats over Antarctica beneath a balloon some 37 kilometres up, listening for the radio bursts made when high-energy particles strike the ice. Over four flights it caught two bursts that seemed to come the wrong way, up out of the ice toward space. About forty papers offered explanations, one of them a mirror universe in which time runs backwards. In May 2020 tabloids announced that NASA had found a parallel universe. It had not. The next month a study in the Annals of Glaciology proposed that ordinary cosmic rays from above had simply reflected off layers of compacted snow.",
    "skeptic": "An idea that is consistent with two odd signals is not a discovery, as the astronomer Phil Plait put it; reflection inside the ice explains them more simply.",
    "sources": [
     {
@@ -150,7 +150,7 @@
     "official",
     "military"
    ],
-   "summary": "On the night of 22 September 1979 an ageing American satellite, Vela 6911, built to watch for nuclear tests, recorded a double flash of light somewhere over the far South Atlantic. Every one of the 41 double flashes Vela satellites had seen before was a bomb. Underwater sound was later traced to the sea between Prince Edward and Marion islands. A White House panel concluded in 1980 that it was probably not a nuclear explosion, perhaps sunlight glinting off debris from a micrometeoroid strike. Defence intelligence called that a whitewash. No fallout was confirmed. Many analysts now believe Israel, perhaps with South African help, tested a small weapon.",
+   "summary": "On the night of 22 September 1979 an ageing American satellite, Vela 6911, built to watch for nuclear tests, recorded a double flash of light over the far South Atlantic. Every one of the 41 double flashes Vela satellites had seen before was a bomb. Underwater sound was later traced to the sea between Prince Edward and Marion islands. A White House panel concluded in 1980 that it was probably not a nuclear explosion, perhaps sunlight glinting off debris from a micrometeoroid strike. A Defense Intelligence Agency official called that a whitewash. No fallout was confirmed. Many analysts now believe Israel, perhaps with South African help, tested a small weapon.",
    "skeptic": "The official panel judged it probably a satellite artefact, and no radioactive fallout was ever conclusively found.",
    "sources": [
     {

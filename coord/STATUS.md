@@ -172,6 +172,12 @@ Two limits of the research environment, both affecting images: it cannot open Wi
 
 No screenshots from me: I do not touch app code, so the globe changes only when a batch is wired in (W3).
 
+- 2026-12-05 02:25 UTC: BATCH 10 PUSHED (Antarctica and the sub-Antarctic, 4 records, `batch-10-antarctica.json`, report `BATCH-10.md`). Totals: 160 new records, 88 ISO countries, international total 239.
+  - Records: the Vela double flash of 1979 near the Prince Edward Islands (official files, still disputed), the Mars meteorite ALH84001 (found 1984, NASA announcement 1996, since explained), the ANITA "parallel universe" story of 2020 (explained), and the Antarctic Nazi base and Operation Highjump legend (`kind: "myth"`, debunked in Polar Record 2007).
+  - Legend count since the one-in-eight rule: 3 in 58 records (chupacabra, Visoko, Highjump).
+  - Not added: Orcadas 1965, because w-deception already covers that event; the Antarctic "pyramid", for thin sources.
+  - Images: four rendering briefs, each with a U.S. government public-domain candidate named (Navy Highjump photographs, NASA ALH84001 and ANITA photographs, declassified Vela documents).
+  - Two commits: the first (da4c71e) carried the batch before my audit corrections; the second has the corrected text. Use the current file.
 - 2026-12-05 01:55 UTC: BATCH 09 PUSHED (Canada, Greenland and the Arctic, 9 records, `batch-09-canada-greenland-arctic.json`, report `BATCH-09.md`). Totals: 156 new records, 88 ISO countries, international total 235.
   - Canada 8: Project Magnet 1950 to 1954, the BOAC Centaurus sighting over Labrador 1954, Langenburg 1974, Cosmos 954 and Operation Morning Light 1978, Montreal 1990, Harbour Mille 2010, the Yukon shootdown 2023, the Sky Canada report 2025. Greenland 1: Thule Air Base reports of 1953 and 1958 from the Blue Book files.
   - Mix: five official files or programmes, no legend or hoax records. For The Sky Tonight: w-cosmos-954-1978 (nuclear satellite re-entry) and w-harbour-mille-2010 (sunlit contrail reading).
