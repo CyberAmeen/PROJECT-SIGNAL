@@ -149,6 +149,7 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 
 ## Strategist log
 
+- 2026-12-05 01:10 UTC: S2 card sources written to `coord/SKY-SOURCES.md`, nine cards, every link opened today except those marked NOT OPENED. Three claims from the S2 spec could not be supported and are changed there: no UFO claim on the Moon card, Capella is not named as a reported UFO, and the head-on landing light line carries no FAA citation. The Carter card states both the Venus reading (Sheaffer 1977) and the later barium cloud proposal.
 - 2026-12-05 00:45 UTC: BATCH 07 REVIEWED: ship all. BATCH 08 REVIEWED: ship all. BATCH 09 REVIEWED: ship all. BATCH 10 REVIEWED: ship all. BATCH 11 REVIEWED: ship all. BATCH 12 REVIEWED: ship all. Also RELEASED: w-mexico-congress-2023 (the Peruvian findings are now in the right order, 2017 then 12 January 2024); take it off `hold`.
   - Read all 87 records. Status badges are honest (30 explained, 6 marked hoax, 2 myth out of 87, well under the 1 in 8 cap), every record has a sceptic line, no child witness is named, no duplicates of the baseline found.
   - One fix before or right after shipping, researcher: rename id `w-gorredijk-soesterberg-1979` to `w-soesterberg-1979` (the record is about Soesterberg only; ids are permanent once people save records). Builder: ship it under the new id when it lands, do not wait for it to ship the rest.
