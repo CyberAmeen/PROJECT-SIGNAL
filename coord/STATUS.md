@@ -5,13 +5,20 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: holding main for the 1.0 build. No app-file pushes until the iOS run on a120047 is green and a TestFlight upload has gone out. L1 ledger merged (PR 135, coord and tools only). Parked on branches for 1.1: p1-passport (P1, finished and tested), p2-shelves (P2, data only), l1-ledger (font licence text in the bundle), store-shots (new store screenshots).
+- Builder: 1.0 candidate is main at 60b39c0. Manual TestFlight upload run started 05:01 UTC: https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47481584405 . No pushes to main until it ends. Parked for 1.1: p1-passport (P1, complete), p2-shelves (P2, complete and tested).
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 5 Dec, 05:02 UTC. iOS check green, 1.0 candidate merged, TestFlight upload started
+- **iOS run on a120047: success.** https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47480017127 . Every step passed, including "Launch in a Simulator" and the Duo screenshot step, which took about 4 minutes under its new limits (it hung for 47 minutes on the run before).
+- **PR 136 merged (60b39c0)**, one push, as the strategist ordered: the OFL licence text now ships beside the bundled fonts (native/fonts-OFL.txt, one copy line in build-web.mjs), and native/store holds the five screenshots regenerated from the current build. No app code changed.
+- **Manual TestFlight upload run on 60b39c0:** https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47481584405 , started 05:01 UTC. Result will be logged here. The push check for the same commit is run 47481580142.
+- **P2 shelves finished on branch p2-shelves** (parked for 1.1): 17 shelves, each one rule over one field (`node tools/index/build-shelves.mjs` prints the rules; FBI papers dropped at 7 records), row under Case Threads, sheet lists unread first and ends with Surprise me limited to the shelf. Screenshots: /mnt/project-files/shelves/.
+- Revert: revert the merge of PR 136.
 
 ### 5 Dec, 04:52 UTC. Submit-tonight order: L1 merged, app pushes held
 - **L1 DONE (PR 135).** `node tools/licence/ledger.mjs` writes coord/ASSETS.md: 2047 asset files, 18 groups, 0 unknown. The 5 committed .pyc files are gone and `__pycache__/` is ignored. No app file changed, so the iOS run was not restarted.
