@@ -48,6 +48,7 @@
     // DEEP FILE: keep whichever copy of a day has more locked answers (answers cannot be changed once locked)
     m.deepfile = { days: { ...(a.deepfile?.days || {}) }, cur: 0, best: Math.max(a.deepfile?.best || 0, b.deepfile?.best || 0) };
     for (const [d, v] of Object.entries(b.deepfile?.days || {})) if (((m.deepfile.days[d] || {}).a || []).length < (v.a || []).length) m.deepfile.days[d] = v;
+    { const x = a.fieldtest || {}, y = b.fieldtest || {}, big = (x.n || 0) >= (y.n || 0) ? x : y; if (big.n) m.fieldtest = JSON.parse(JSON.stringify(big)); }   // FIELD TEST: keep the fuller tally
     m.prefs = { ...(b.prefs || {}), ...(a.prefs || {}) };
     m.rank = (rankOf(a) === 'agent' || rankOf(b) === 'agent') ? 'agent' : 'cadet';
     m.fc = { ...(b.fc || {}), ...(a.fc || {}), ch: { ...((b.fc || {}).ch || {}), ...((a.fc || {}).ch || {}) } }; if ((a.fc || {}).briefed || (b.fc || {}).briefed) m.fc.briefed = (a.fc || {}).briefed || (b.fc || {}).briefed;
@@ -126,12 +127,13 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261205w1', loaded = {};
+  const V = '20261205h2', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
     V, js, css,
     async decrypt() { css('hooked.css'); await js('decrypt-data.js'); await js('decrypt.js'); return window.PSDecrypt; },
+    async fieldtest() { css('hooked.css'); await js('fieldtest-data.js'); await js('fieldtest.js'); return window.PSFieldTest; },
     async deepfile() { css('hooked.css'); await Promise.all([js('deepfile-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('deepfile.js'); return window.PSDeepFile; },
     async promo() { css('hooked.css'); await js('agent-file.js'); return window.PSAgentFile; },
     async board() { css('hooked.css'); await Promise.all([js('board-data.js'), window.PSNext ? window.PSNext.load() : js('ps-graph.js')]); await js('board.js'); return window.PSBoard; },
@@ -181,13 +183,14 @@
     if (!strip) {
       strip = document.createElement('section'); strip.className = 'hk-daily hk-today'; strip.setAttribute('aria-label', 'Today');
       const row = (c, k) => `<button type="button" class="hk-trow ${c}"><span class="k">${k}</span><b class="t"></b><span class="s"></span></button>`;
-      strip.innerHTML = `<h3 class="hk-thead" aria-live="polite"></h3>${row('hk-dc', 'DAILY DECRYPT')}${row('hk-df', 'DEEP FILE')}${row('hk-otd', 'ON THIS DAY')}${row('hk-tx', 'THE SIGNAL <em>FICTION</em>')}`;
+      strip.innerHTML = `<h3 class="hk-thead" aria-live="polite"></h3>${row('hk-dc', 'DAILY DECRYPT')}${row('hk-df', 'DEEP FILE')}${row('hk-otd', 'ON THIS DAY')}${row('hk-tx', 'THE SIGNAL <em>FICTION</em>')}${row('hk-ft', 'FIELD TEST')}`;
       // someone who has been here before sees TODAY first; a first visit sees First Contact and the decks first
       const first = document.getElementById('fc-launch'), anchor = document.getElementById('scan-console');
       if (existed && first && first.parentNode === con) con.insertBefore(strip, first); else con.insertBefore(strip, anchor || null);
       strip.querySelector('.hk-dc').addEventListener('click', async () => (await PSHooked.decrypt()).open());
       strip.querySelector('.hk-df').addEventListener('click', async () => (await PSHooked.deepfile()).open());
       strip.querySelector('.hk-tx').addEventListener('click', async () => (await PSHooked.signal()).openLatest());
+      strip.querySelector('.hk-ft').addEventListener('click', async () => (await PSHooked.fieldtest()).open());
       strip.querySelector('.hk-otd').addEventListener('click', () => { if (!otd) return; A.seen['otd' + PSClock.day()] = Date.now(); save(); renderStrip(); if (window.PSNext) window.PSNext.open(otdKind(otd), otd.id); else if (window.PSNav) window.PSNav.go(otdKind(otd), otd.id); });
       askOtd();
     }
@@ -204,6 +207,7 @@
     const avail = signalAvailable(), got = Object.keys(A.log).filter(k => +k <= avail).length, fresh = avail > 0 && !A.log[avail] && !A.seen['tx' + avail];
     set(tx, avail ? `Fragment ${avail} of ${SIGNAL_TOTAL}` : 'No signal yet', avail ? (fresh ? 'Waiting' : 'Received') : 'Starts tomorrow', avail > 0 && !fresh);
     tx.classList.toggle('new', fresh);
+    { const f = A.fieldtest || {}; set(strip.querySelector('.hk-ft'), 'Quiz the archive', f.n ? `${f.ok} of ${f.n} correct` : 'No timer', false); }   // not a daily: never counted in the TODAY total
     strip.dataset.done = [dcDone, dfDone, odDone, avail > 0 && !fresh].filter(Boolean).length;
     tickCountdown();
   }
