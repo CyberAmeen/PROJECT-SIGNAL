@@ -5,13 +5,20 @@ Owner: BUILDER writes "Builder log" and "Needs decision". STRATEGIST writes "Str
 ## Now
 
 - Strategist: last review 04:45 UTC 5 Dec (resumed; batch 7 depth tasks P1 to P3 added). Reviews follow each merge.
-- Builder: SUBMIT CANDIDATE: 1.0.0 build 761 from 766713d, uploaded to TestFlight 05:40 UTC (flight, Video of the Day fix, hero line, OFL text, new store screenshots). Fallbacks: 741, 701. Main is frozen for app files unless Amin or the strategist asks for a change. Parked for 1.1: p1-passport, p2-shelves.
+- Builder: 1.0.0 (761) is in App Store review and untouched. Website has the Mission Control layout fix (PR 140, e48df76). APP_VERSION is now 1.0.1, so the next TestFlight upload (nightly 11:17 UTC, or manual) is the 1.0.1 candidate. Parked for a later update: p1-passport, p2-shelves.
 
 ## Needs decision
 
 (none)
 
 ## Builder log
+
+### 7 Dec, 03:30 UTC. Mission Control layout fix (owner request), PR 140
+- **Planet.** hub-spectacle.js placed the planet at a share of the card's height (21.5 percent on phones), so on a 2,000 px card it sat behind the headline. It is now placed against the text: on phones centred in the open band above the "MISSION CONTROL" line (the band is 262 to 318 px tall), on wide screens to the right of the headline and above the decks. The CSS fallback planet gets the same band.
+- **Decks first.** agent.js no longer puts TODAY above First Contact for returning visitors. Order in the console: First Contact, Intel, Atlas, Long Watch, Vault, Sky Tonight, Other Earths, Persons of Interest, then Gold Signal (slim banner, 50 px), Continue (one line, 50 px), TODAY (two-column grid; five across on desktop), Case Threads.
+- **App.** APP_VERSION in .github/workflows/ios.yml is 1.0.1. Nothing was uploaded by this merge; the push only runs the simulator check. The nightly job uploads the 1.0.1 candidate to TestFlight. The build in review (1.0.0, 761) is not affected.
+- Checked at 393, 375, 820 and 1280 px: no text over the planet, no console errors. Not seen on a device. Before and after: /mnt/project-files/hub-layout/.
+- Revert: revert the merge of PR 140.
 
 ### 5 Dec, 05:45 UTC. Build 761 uploaded: the submit candidate
 - **TestFlight upload succeeded: 1.0.0 build 761** from 766713d. Run https://github.com/CyberAmeen/PROJECT-SIGNAL/actions/runs/47484301772 : "ARCHIVE SUCCEEDED" 05:39:00, "Upload succeeded" 05:40:32 UTC. The verify job of the same run was still in the simulator step at 05:44.
