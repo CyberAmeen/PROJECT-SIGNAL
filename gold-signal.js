@@ -129,7 +129,7 @@
       b = document.createElement('button'); b.type = 'button'; b.id = 'gs-strip'; b.className = 'gs-strip';
       b.addEventListener('click', () => open());
     }
-    const anchor = con.querySelector(':scope > .hk-daily') || con.querySelector(':scope > .scan-console') || con.querySelector(':scope > .bridge-console-bottom');
+    const anchor = con.querySelector(':scope > .pn-continue') || con.querySelector(':scope > .hk-daily') || con.querySelector(':scope > .scan-console') || con.querySelector(':scope > .bridge-console-bottom');
     if (anchor && b.nextElementSibling !== anchor) con.insertBefore(b, anchor); else if (!anchor && !b.parentNode) con.appendChild(b);
     b.innerHTML = stripHTML(state.gold);
     b.setAttribute('aria-label', 'Latest Gold Signal, ' + age(state.gold) + (isNew(state.gold) ? ', new' : '') + ': ' + state.gold.title + '. Open, including past Gold Signals');

@@ -101,3 +101,31 @@ button,[role="button"],[role="tab"],[role="radio"],[role="option"],summary,label
 button,[role="button"],a,canvas,input[type="range"]{-webkit-tap-highlight-color:transparent}
 .wx-dossier,.wx-dossier *,.wx-list li b,.vv-side,.vv-side *,.ax-dossier,.ax-dossier p{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 .wx-dossier button,.wx-dossier button *,.wx-dossier nav,.vv-side button,.vv-side button *,.ax-dossier button,.ax-dossier button *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+
+/* ---- MISSION CONTROL LAYOUT (owner, 7 Dec): planet clear of the text, decks first, one compact daily section under them.
+   Revert: delete this block and restore the three insert lines in agent.js, ps-next.js and gold-signal.js. */
+/* the hero keeps a band of open sky above the "MISSION CONTROL" line; hub-spectacle.js centres the planet in it */
+@media (max-width:699px){
+  .cosmic-bridge .bridge-content{padding-top:clamp(262px,35svh,318px)!important}
+  /* without WebGL the CSS planet is used: same band, centred, fixed size */
+  .cosmic-bridge:not(.hs-on) .bridge-planet{width:190px!important;left:calc(50% - 95px)!important;right:auto!important;top:62px!important}
+  .cosmic-bridge:not(.hs-on) .bridge-ring{width:330px!important;height:54px!important;left:calc(50% - 165px)!important;right:auto!important;top:130px!important}
+}
+/* the daily section: slim Gold banner, compact Continue, then TODAY as a two-column grid */
+.bridge-console>.gs-strip{min-height:48px;padding:7px 12px;margin:14px 0 0;gap:10px}
+.bridge-console>.gs-strip .gs-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bridge-console>.gs-strip>span{min-width:0}
+.bridge-console>.gs-strip .gs-k{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){.cosmic-bridge.hs-on .bridge-orbit-label{display:none}}
+.bridge-console>.pn-continue{grid-column:1/-1;min-height:48px;margin:10px 0 0;padding:7px 14px;border-radius:14px}
+.bridge-console>.pn-continue em{display:none}.bridge-console>.pn-continue b{font-size:15px}.bridge-console>.pn-continue span{gap:3px}
+.bridge-console>.hk-today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 2px}
+.bridge-console>.hk-today .hk-thead{grid-column:1/-1;margin:0}
+.bridge-console>.hk-today .hk-trow{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "t" "s";row-gap:4px;min-height:0;margin:0;padding:9px 11px;border-radius:12px;align-content:start}
+.bridge-console>.hk-today .hk-trow .t{font-size:14px}
+.bridge-console>.hk-today .hk-trow .s{justify-self:start;max-width:100%;padding:0;border:0;background:none;text-align:left;font-size:10.5px;color:rgba(200,240,222,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bridge-console>.hk-today .hk-trow.new .s{background:none;color:#e3d0ff}
+.bridge-console>.hk-today .hk-trow:last-child:nth-child(even){grid-column:1/-1}
+@media (min-width:900px){.bridge-console>.hk-today{grid-template-columns:repeat(5,minmax(0,1fr))}.bridge-console>.hk-today .hk-trow:last-child:nth-child(even){grid-column:auto}}
+/* Other Earths and Persons of Interest close the deck list at the same size as the other tiles */
+.bridge-console>#poi-launch{grid-column:1/-1}

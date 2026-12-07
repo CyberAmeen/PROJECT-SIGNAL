@@ -127,7 +127,7 @@
   window.PSAgent = PSAgent;
 
   /* ---------------------------------------------------------------- lazy loader for the HOOKED modules */
-  const V = '20261205f1', loaded = {};
+  const V = '20261207a1', loaded = {};
   const js = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${src}?v=${V}`; s.onload = res; s.onerror = () => { delete loaded[src]; rej(); }; document.head.appendChild(s); }));
   const css = href => { if (document.querySelector(`link[data-h="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${href}?v=${V}`; l.dataset.h = href; document.head.appendChild(l); };
   window.PSHooked = {
@@ -184,9 +184,8 @@
       strip = document.createElement('section'); strip.className = 'hk-daily hk-today'; strip.setAttribute('aria-label', 'Today');
       const row = (c, k) => `<button type="button" class="hk-trow ${c}"><span class="k">${k}</span><b class="t"></b><span class="s"></span></button>`;
       strip.innerHTML = `<h3 class="hk-thead" aria-live="polite"></h3>${row('hk-dc', 'DAILY DECRYPT')}${row('hk-df', 'DEEP FILE')}${row('hk-otd', 'ON THIS DAY')}${row('hk-tx', 'THE SIGNAL <em>FICTION</em>')}${row('hk-ft', 'FIELD TEST')}`;
-      // someone who has been here before sees TODAY first; a first visit sees First Contact and the decks first
-      const first = document.getElementById('fc-launch'), anchor = document.getElementById('scan-console');
-      if (existed && first && first.parentNode === con) con.insertBefore(strip, first); else con.insertBefore(strip, anchor || null);
+            const first = document.getElementById('fc-launch'), anchor = document.getElementById('scan-console');
+      con.insertBefore(strip, anchor || null);   // decks first for everyone (owner, 7 Dec): the daily rows sit under them
       strip.querySelector('.hk-dc').addEventListener('click', async () => (await PSHooked.decrypt()).open());
       strip.querySelector('.hk-df').addEventListener('click', async () => (await PSHooked.deepfile()).open());
       strip.querySelector('.hk-tx').addEventListener('click', async () => (await PSHooked.signal()).openLatest());

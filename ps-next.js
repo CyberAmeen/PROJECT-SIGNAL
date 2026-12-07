@@ -6,7 +6,7 @@
    Revert: remove the ps-next.js script tag from index.html (the older KEEP EXPLORING rail returns). */
 (() => {
   'use strict';
-  const V = '20261205f1';
+  const V = '20261207a1';
   const N = window.PSNav; if (!N) return;
   let G = null, GP = null, KEY = null;
   const load = () => G ? Promise.resolve(G) : GP || (GP = new Promise((res, rej) => {
@@ -153,7 +153,7 @@
       let el = con.querySelector(':scope > .pn-continue');
       if (!o) { if (el) el.remove(); return; }
       if (el && el.dataset.k === o.key) return;
-      if (!el) { el = document.createElement('button'); el.type = 'button'; el.className = 'pn-continue'; const today = con.querySelector(':scope > .hk-today'); con.insertBefore(el, today || con.firstChild); }
+      if (!el) { el = document.createElement('button'); el.type = 'button'; el.className = 'pn-continue'; const today = con.querySelector(':scope > .hk-today'); con.insertBefore(el, today || document.getElementById('scan-console') || null); }
       el.dataset.k = o.key; el.innerHTML = `<span><small>${esc(o.kicker)}</small><b>${esc(o.title)}</b><em>${esc(o.sub)}</em></span><i aria-hidden="true">›</i>`;
       el.onclick = () => { try { window.SignalAudio && window.SignalAudio.ui && window.SignalAudio.ui('select', {}); } catch {} o.go(); };
     } catch {}
