@@ -197,9 +197,16 @@
     S = Math.min(dpr * quality, Math.sqrt(1.7e6 / (cssW * cssH)));
     if (canvas) { canvas.width = Math.round(cssW * S); canvas.height = Math.round(cssH * S); }
     const phone = cssW < 700;
-    const R = phone ? Math.min(cssW * 0.31, cssH * 0.17) : Math.min(cssH * 0.25, cssW * 0.18);
-    layout = { phone, R, px: phone ? cssW * 0.58 : cssW * 0.70, py: phone ? cssH * 0.215 : cssH * 0.40,
-      gx: phone ? cssW * 0.15 : cssW * 0.47, gy: phone ? cssH * 0.075 : cssH * 0.13, gr: R * (phone ? 0.15 : 0.13) };
+    // The planet is placed against the text, never by a share of the card's height: the card grows with the decks and the
+    // daily rows under them, which used to drag the planet down behind the headline. Phone: centred in the band above the
+    // "MISSION CONTROL" line. Wide: to the right of the headline, above the decks.
+    const topOf = el => { let y = 0; for (let n = el; n && n !== card; n = n.offsetParent) y += n.offsetTop; return y; };
+    const kick = card.querySelector('.bridge-kicker'), con = card.querySelector('.bridge-console');
+    const kTop = kick ? topOf(kick) : (phone ? 290 : 130), cTop = con ? topOf(con) : kTop + 380;
+    let R, px, py, gx, gy;
+    if (phone) { const top0 = 44, band = Math.max(120, kTop - 18 - top0); R = Math.min(cssW * 0.23, band * 0.37); px = cssW * 0.5; py = top0 + band * 0.52; gx = cssW * 0.13; gy = top0 + band * 0.2; }
+    else { const top0 = 70, band = Math.max(240, cTop - 30 - top0); R = Math.min(band * 0.3, cssW * 0.112); px = cssW * 0.805; py = top0 + band * 0.5; gx = cssW * 0.585; gy = top0 + band * 0.16; }
+    layout = { phone, R, px, py, gx, gy, gr: R * (phone ? 0.15 : 0.13) };
   }
   function moons(t) {
     const L = layout, out = [];
